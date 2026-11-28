@@ -11,3 +11,4 @@
 | 28/11/2026 | Pacotes de lançamento (3 primeiras vendas): Starter US$ 250 · Cinematic US$ 450 · Premium US$ 900; depois de 3 avaliações sobe para 600/1.000/2.200; manutenção US$ 120/mês; agências US$ 450 por landing | Preço baixo só para ganhar as primeiras avaliações rápido |
 | 28/11/2026 | Hoje (sáb): kit do dólar. Amanhã (dom): as 3 amostras locais e a rota de segunda | Dólar é a prioridade; amostras ainda servem para a rota |
 | 28/11/2026 | Rotina: 10 a 12 h por dia em blocos (manhã: propostas e contatos; tarde: produção; noite: 30 min de inglês) | Constância vence maratona; evitar esgotamento |
+| 28/11/2026 | Dólar: Fiverr e Wise pela conta da responsável legal (com permissão, regra oficial do Fiverr); agências e clientes diretos pelo MEI do senhor; sem Upwork | Regras de idade das plataformas; nada de conta irregular |
