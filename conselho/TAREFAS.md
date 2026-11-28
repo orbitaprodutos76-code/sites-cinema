@@ -1,12 +1,24 @@
 # Fila de tarefas do JARVIS Agente
 
 O Sócio escreve; o Agente executa na ordem e marca `[x]` com o link.
+Contexto das decisões: `conselho/DECISOES.md` (28/11/2026). O senhor **não fala inglês**: tudo em inglês é escrito pelo Agente, em texto simples, com tradução em português ao lado para ele revisar.
 
-## Até segunda 30/11 (dia das rotas)
-- [ ] **Amostra pet shop** (Mineiros-GO): uma página, CTA de WhatsApp, máx. 4 h e 2 rodadas. Pasta `clientes/amostra-pet-shop/`.
-- [ ] **Amostra lanchonete**: idem; reaproveitar a base de `clientes/brasa-e-massa/`. Pasta `clientes/amostra-lanchonete/`.
-- [ ] **Amostra distribuidora (bebidas)**: idem. Pasta `clientes/amostra-distribuidora/`.
-- [ ] **Rota de segunda**: saindo do Betel (Solar Betel), ordenar por bairro os leads de `prospeccao/leads/top50-mineiros-2026-11-27.csv` (barbearia, academia, pet shop, lanchonete, distribuidora) para não atravessar a cidade duas vezes. Para cada parada: nome, endereço, link do mapa, qual amostra mostrar. Salvar em `prospeccao/rotas/2026-11-30.md`.
+## HOJE, sábado 28/11: kit do dólar
+1. [ ] **3 vídeos de 20 s** (sem voz, legenda em inglês) dos sites Lord Lumberjack, Body Gym e Fernanda Melo rolando (gravação com Playwright em 1440 e versão vertical 1080×1920). Salvar em `dolar/portfolio/`. Se algum site estiver fraco para gringo, dizer ao senhor antes.
+2. [ ] **Perfis em inglês** para Upwork, Contra e Fiverr: título, resumo, as 3 peças do portfólio e os pacotes abaixo. Posicionamento: *"Cinematic websites that make local businesses look premium — delivered in 5 days."* Salvar em `dolar/perfis.md` (inglês + tradução).
+   - Starter US$ 250 (1 página, abertura animada, mobile, botão de contato, 5 dias, 1 rodada)
+   - Cinematic US$ 450 (Starter + 3 seções com scroll animado + textos em inglês + SEO básico, 7 dias, 2 rodadas)
+   - Premium US$ 900 (até 5 páginas + 3D ou vídeo + Google Business, 14 dias, 3 rodadas)
+   - Extra: manutenção US$ 120/mês. Preços de lançamento só para as 3 primeiras vendas.
+3. [ ] **Modelo de proposta do Upwork** (curto, até 120 palavras, com o vídeo) + guia de quais pedidos responder (palavras de busca, filtros, sinais de cliente bom e ruim). Conferir no site o custo atual dos Connects e das taxas. Salvar em `dolar/upwork-propostas.md`.
+4. [ ] **30 agências americanas pequenas** (Clutch, Google, LinkedIn) que fazem site para negócio local e não mostram animação cinematográfica no portfólio: nome, site, e-mail ou formulário, cidade. Mais a mensagem white-label (US$ 450 por landing, primeiro site com desconto para teste) e 3 follow-ups. Salvar em `dolar/agencias.csv` e `dolar/agencias-mensagens.md`.
+5. [ ] **Passo a passo para o senhor criar as contas** (Upwork, Contra, Fiverr; recebimento via Wise ou Payoneer), em português, com prints se possível. Avisar o que exige documento. Conferir se o MEI dele cobre esse serviço para o exterior. Salvar em `dolar/criar-contas.md`.
 
-## EUA (começa 1/12)
-- [ ] **Pacote de entrada EUA, nicho estética automotiva** (detailing, ceramic coating, insulfilm): oferta US$ 250/mês sem entrada; uma amostra em inglês; roteiro de e-mail frio com vídeo curto (Loom); lista de 30 leads/dia (Google Places). Conferir como receber (Wise/Payoneer) e se o MEI do senhor cobre exportação desse serviço.
+## AMANHÃ, domingo 29/11: amostras para a rota de segunda
+- [ ] **Amostra pet shop** (Mineiros-GO): 1 página, CTA de WhatsApp, máx. 4 h e 2 rodadas. `clientes/amostra-pet-shop/`.
+- [ ] **Amostra lanchonete**: idem, a partir da base de `clientes/brasa-e-massa/`. `clientes/amostra-lanchonete/`.
+- [ ] **Amostra distribuidora (bebidas)**: idem. `clientes/amostra-distribuidora/`.
+- [ ] **Rota de segunda 30/11**: saindo do Betel (Solar Betel), ordenar por bairro os leads de `prospeccao/leads/` (barbearia, academia, pet shop, lanchonete, distribuidora), para não atravessar a cidade duas vezes. Para cada parada: nome, endereço, link do mapa e qual amostra mostrar. `prospeccao/rotas/2026-11-30.md`.
+
+## Depois (mês 2)
+- [ ] Abordagem direta a negócios americanos com mensalidade, no nicho que os pedidos do Upwork e das agências mostrarem.
