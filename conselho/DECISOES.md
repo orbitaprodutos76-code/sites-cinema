@@ -7,3 +7,5 @@
 | 28/11/2026 | Dólar pela "escada": 1º marketplaces (Upwork/Contra/Fiverr) + agências americanas white-label; direto ao negócio americano só no mês 2, no nicho que a demanda mostrar | Resposta: no marketplace o cliente já pediu; agência dá volume; nicho deixa de ser palpite |
 | 28/11/2026 | Frente dólar: 2 h por dia; Mineiros segue como caixa principal | Precisa de renda rápida aqui enquanto o dólar amadurece |
 | 28/11/2026 | Inglês zero → toda comunicação com gringo é por escrito (JARVIS redige, senhor revisa), vídeo com legenda; sem chamadas por enquanto; 20 min de inglês por dia | Não travar a venda pelo idioma |
+| 28/11/2026 | MUDANÇA: foco total no dólar (substitui as 2 h/dia); regional só para pagar as contas | O senhor quer faturar em dólar rápido e comprar um PC melhor para trabalhar de casa |
+| 28/11/2026 | Pacotes de lançamento (3 primeiras vendas): Starter US$ 250 · Cinematic US$ 450 · Premium US$ 900; depois de 3 avaliações sobe para 600/1.000/2.200; manutenção US$ 120/mês; agências US$ 450 por landing | Preço baixo só para ganhar as primeiras avaliações rápido |
