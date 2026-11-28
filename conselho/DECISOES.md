@@ -4,3 +4,6 @@
 |---|---|---|
 | 28/11/2026 | Criar o JARVIS Sócio: chat separado só para debater negócio | O senhor quer um sócio que discorde e aponte o melhor caminho, sem gastar crédito com execução |
 | 28/11/2026 | Amostras até segunda (30/11): pet shop, lanchonete e distribuidora, uma página cada, no máximo 4 h e 2 rodadas de ajuste; barbearia e academia usam as que já existem | Rota de segunda atravessa a cidade (sai do Betel); meta é fechar rápido, não polir |
+| 28/11/2026 | Dólar pela "escada": 1º marketplaces (Upwork/Contra/Fiverr) + agências americanas white-label; direto ao negócio americano só no mês 2, no nicho que a demanda mostrar | Resposta: no marketplace o cliente já pediu; agência dá volume; nicho deixa de ser palpite |
+| 28/11/2026 | Frente dólar: 2 h por dia; Mineiros segue como caixa principal | Precisa de renda rápida aqui enquanto o dólar amadurece |
+| 28/11/2026 | Inglês zero → toda comunicação com gringo é por escrito (JARVIS redige, senhor revisa), vídeo com legenda; sem chamadas por enquanto; 20 min de inglês por dia | Não travar a venda pelo idioma |
