@@ -34,3 +34,9 @@
 ## 29/11, 8h
 - Correção 4 feita: o topo tinha "Pedir no WhatsApp" duplicado (cabeçalho + topo + botão flutuante). Agora o cabeçalho tem só EN e Cardápio; o pedido fica no botão do topo e no flutuante, que aparece só depois do primeiro scroll.
 - As outras 5 correções esperam as fotos e o vídeo reais que o senhor vai baixar do Pexels. Openverse e Wikimedia continuam bloqueados (429) até ~16h40 UTC.
+
+## 29/11, noite — v2 no estilo Crav Burgers (referência escolhida pelo senhor)
+- Fotos: o Openverse liberou. Peguei **fotos reais CC0** (rawpixel/WordPress), licenças em `img/v2/LICENCAS.md`. Hambúrguer do topo recortado do fundo branco por script nosso.
+- `v2-quadros.html`: **3 quadros parados** para aprovação (topo vermelho-ketchup com lanche gigante recortado + cards de foto inclinados + selo "230°"; cardápio em creme com linha mostarda e foto inclinada no hover; "Monte o seu" mostarda com o lanche real fatiado em camadas + chips + placar). Cores: ketchup, mostarda, creme. Fonte única: Bricolage Grotesque.
+- **PENDENTE:** aprovação do senhor nos quadros → depois animar (camadas caindo com a rolagem, foto seguindo o cursor, placar) e levar para o `index.html` com PT/EN.
+- Cancelado: modelo 3D do Sketchfab (não precisa mais do `.glb`).
