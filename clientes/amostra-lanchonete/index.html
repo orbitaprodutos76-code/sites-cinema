@@ -35,6 +35,7 @@ a{color:inherit}
 .btn-sec{background:transparent;color:var(--creme);box-shadow:inset 0 0 0 1.5px var(--linha)}
 /* topo fixo */
 .topo{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:14px max(20px,env(safe-area-inset-right,0px)) 14px var(--gut);padding-top:calc(14px + env(safe-area-inset-top,0px));mix-blend-mode:normal}
+.topo::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(18,11,7,.92),rgba(18,11,7,.6) 70%,transparent);opacity:var(--fundo,0);transition:opacity .4s}
 .marca{font-family:var(--disp);font-weight:900;font-size:26px;letter-spacing:.02em;text-decoration:none}
 .marca b{color:var(--mostarda)}
 .topo nav{display:flex;gap:10px;align-items:center}
@@ -278,7 +279,7 @@ function atualiza(anima, novo) {
     gsap.fromTo(topo, { y: -40 }, { y: 0, duration: .9, ease: 'elastic.out(1,.5)' });
   }
   const total = BASE + ING.filter(g => escolha.has(g.id)).reduce((s, g) => s + g.p, 0);
-  placar(document.getElementById('placar'), 'R$ ' + brl(total), anima);
+  placar(document.getElementById('placar'), 'R$\u00a0' + brl(total), anima);
   const nomes = ING.filter(g => escolha.has(g.id)).map(g => LG === 'en' ? g.en : g.n).join(', ');
   document.getElementById('zap-monte').href = zap((LG === 'en' ? 'Hi Chapa 77! Build-your-own burger: brioche + ' : 'Olá, Chapa 77! Monte o seu: brioche + ') + nomes + ` · R$ ${brl(total)}`);
   document.getElementById('zap-monte').target = '_blank';
@@ -297,6 +298,7 @@ function placar(el, txt, anima) {
 }
 
 /* ---------- animações de entrada e rolagem ---------- */
+addEventListener('scroll', () => document.querySelector('.topo').style.setProperty('--fundo', scrollY > 80 ? 1 : 0), { passive: true });
 const flt = document.querySelector('.flutua'); function fl(v) { flt.style.opacity = v; flt.style.transform = v ? 'none' : 'translateY(20px)'; flt.style.pointerEvents = v ? 'auto' : 'none'; }
 if (!calmo) fl(0);
 idioma(LG);
