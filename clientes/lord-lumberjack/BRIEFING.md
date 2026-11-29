@@ -127,3 +127,11 @@ Opção B: no PC, copiar `amostra-lord` para dentro de `sites-cinema/clientes/lo
 - Versão mostrada: `index-v6.html` (https://claude.ai/artifact/5n89DQHieagr6b2KLe1PPV).
 - Pacote público pronto em `publicar/` (v6 + Open Graph + dados BarberShop para o Google + robots). Não publicado: faltou o token da Netlify.
 - Resultado nas palavras do senhor: "a primeira abordagem foi um fracasso total". PENDENTE: entender o que o dono disse e o que travou.
+
+## v7 (29/11/2026, manhã): miolo para nota 9 (pedido do senhor via Sócio)
+- Arquivo: `index-v7.html` (v6 e `publicar/` intactos).
+- Fotos tratadas em `img/v7/*.webp` (900 px, mais luz, contraste e nitidez; as originais eram 600 px escuras).
+- **Ambiente:** o trilho horizontal com buracos pretos virou **faixas que expandem** (7 fotos reais; a rolagem e o mouse escolhem a faixa aberta).
+- **Carta:** nomes e preços maiores; **foto do ambiente segue o cursor** ao passar por cada serviço (só com mouse).
+- **Loja:** a lista vazia virou **dois letreiros rolando** com os 28 produtos (um cheio, outro vazado, em sentidos opostos).
+- PENDENTE: OK do senhor nos 3 quadros; depois revisar equipe/club/reputação, prints 1440/390, reduced motion.
