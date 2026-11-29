@@ -40,3 +40,9 @@
 - `v2-quadros.html`: **3 quadros parados** para aprovação (topo vermelho-ketchup com lanche gigante recortado + cards de foto inclinados + selo "230°"; cardápio em creme com linha mostarda e foto inclinada no hover; "Monte o seu" mostarda com o lanche real fatiado em camadas + chips + placar). Cores: ketchup, mostarda, creme. Fonte única: Bricolage Grotesque.
 - **PENDENTE:** aprovação do senhor nos quadros → depois animar (camadas caindo com a rolagem, foto seguindo o cursor, placar) e levar para o `index.html` com PT/EN.
 - Cancelado: modelo 3D do Sketchfab (não precisa mais do `.glb`).
+
+## 29/11, noite — v2 animada (decisões do senhor)
+- Quadros: nota **7-8**. Reprovado: "cortes retos e secos" no Monte o seu (lição 14 no HISTORICO). Escolha do senhor: **lanche inteiro que cresce**. Topo e cardápio aprovados como estavam, "só animar".
+- `index.html` agora é a v2 (a v1 tipográfica ficou em `index-v1.html`). Tem: entrada (letras sobem, lanche cai com quique, cards voam, selo gira), rolagem do topo (lanche desce e gira), letreiro que acelera com a rolagem, cardápio com foto seguindo o cursor (no celular, toque abre a foto e o 2º toque pede), Monte o seu (lanche real inteiro: simples ↔ duplo quando entra cheddar, bacon ou carne extra; cresce a cada ingrediente com amassadinha; placar de rodoviária; pedido pronto no WhatsApp), seção Chega quente, PT/EN, botão flutuante.
+- Testado: 1440 e 390 sem rolagem lateral, sem erro no console, reduced motion OK, conta do placar (16 + 1,50 + 1,50 + 10 + 5 = R$ 34,00) OK.
+- **PENDENTE:** nota do senhor na v2 animada; número real de WhatsApp (`TODO`); peso total ≈ 0,6 MB de imagens.
