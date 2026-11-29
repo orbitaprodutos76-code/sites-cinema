@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Montagem</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&display=block" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<style>
+:root{--cor:#00ff5e;--cor2:#b8ffd2;--fundo:#030504;--W:1920px;--H:1080px}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:var(--W);height:var(--H);overflow:hidden;background:#000}
+body{font-family:'Space Grotesk',sans-serif;color:#fff;-webkit-font-smoothing:antialiased}
+.cena{position:absolute;inset:0;visibility:hidden;overflow:hidden}
+.cheia img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* letreiro */
+.card{background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.card .kick{font-size:calc(var(--u)*1.25);letter-spacing:.42em;text-transform:uppercase;color:var(--cor2);opacity:.85;margin-bottom:calc(var(--u)*1.6);font-weight:500}
+.card .big{font-family:Anton,sans-serif;font-size:calc(var(--u)*11);line-height:.92;text-transform:uppercase;letter-spacing:.01em}
+.card .big .w{display:inline-block;will-change:transform;margin:0 .11em}
+.card .big em{font-style:normal;color:var(--cor);text-shadow:0 0 calc(var(--u)*3) color-mix(in srgb,var(--cor) 55%,transparent)}
+.card .sub{margin-top:calc(var(--u)*2);font-size:calc(var(--u)*1.7);letter-spacing:.06em;color:#d9dfdb}
+.card .sub b{color:var(--cor);font-weight:700}
+/* vitrine */
+.vit{background:radial-gradient(60% 55% at 50% 58%,color-mix(in srgb,var(--cor) 16%,#0a0c0b) 0%,#060707 55%,#020202 100%)}
+.vit .chao{position:absolute;left:-10%;right:-10%;bottom:-6%;height:30%;background:radial-gradient(50% 60% at 50% 0%,color-mix(in srgb,var(--cor) 10%,transparent),transparent 70%)}
+.palco{position:absolute;inset:0;will-change:transform}
+.note{position:absolute;left:44%;top:47%;width:calc(var(--u)*66)}
+.note .tela{position:relative;width:100%;aspect-ratio:16/10;background:#000;border-radius:calc(var(--u)*1.4) calc(var(--u)*1.4) 0 0;padding:calc(var(--u)*1.2);
+  box-shadow:0 0 0 calc(var(--u)*.18) #2b2f2d inset,0 calc(var(--u)*4) calc(var(--u)*8) rgba(0,0,0,.65)}
+.note .tela::before{content:"";position:absolute;inset:0;border-radius:inherit;border:calc(var(--u)*.12) solid #3b403e;pointer-events:none}
+.note .vidro{position:relative;width:100%;height:100%;overflow:hidden;border-radius:calc(var(--u)*.3);background:#000}
+.note .vidro img{width:100%;height:100%;object-fit:cover;object-position:top}
+.note .vidro::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.08) 0%,rgba(255,255,255,0) 38%)}
+.note .base{position:relative;left:-6%;width:112%;height:calc(var(--u)*2.2);background:linear-gradient(#c9ccca,#7b807d 55%,#3c403e);border-radius:0 0 calc(var(--u)*1.6) calc(var(--u)*1.6)}
+.note .base::before{content:"";position:absolute;left:42%;width:16%;top:0;height:42%;background:#5d625f;border-radius:0 0 calc(var(--u)*.8) calc(var(--u)*.8)}
+.cel{position:absolute;width:calc(var(--u)*17);aspect-ratio:390/844;border-radius:calc(var(--u)*4);background:#0b0c0c;padding:calc(var(--u)*.9);
+  box-shadow:0 0 0 calc(var(--u)*.25) #3a3f3c,0 calc(var(--u)*3) calc(var(--u)*7) rgba(0,0,0,.7)}
+.cel .vidro{position:relative;width:100%;height:100%;overflow:hidden;border-radius:calc(var(--u)*3.2);background:#000}
+.cel .vidro img{width:100%;height:100%;object-fit:cover;object-position:top}
+.cel .ilha{position:absolute;left:50%;top:calc(var(--u)*1.9);width:28%;height:calc(var(--u)*2.1);transform:translateX(-50%);background:#000;border-radius:99px;z-index:2}
+.assina{position:absolute;left:0;right:0;bottom:calc(var(--u)*5);text-align:center;font-family:Anton,sans-serif;font-size:calc(var(--u)*2.1);letter-spacing:.32em;color:#fff;opacity:.9}
+.assina small{display:block;font-family:'Space Grotesk',sans-serif;font-size:.42em;letter-spacing:.35em;color:var(--cor2);margin-top:.6em;opacity:.8}
+.legenda{position:absolute;left:0;right:0;bottom:calc(var(--u)*4.2);text-align:center;font-size:calc(var(--u)*1.75);letter-spacing:.05em;color:#e9eeeb}
+.legenda b{color:var(--cor);font-weight:700}
+.legenda i{font-style:normal;opacity:.45;margin:0 .6em}
+/* acabamento */
+#grao{position:absolute;inset:-50%;opacity:.07;mix-blend-mode:overlay;pointer-events:none;z-index:50;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+#vinheta{position:absolute;inset:0;z-index:49;pointer-events:none;background:radial-gradient(120% 90% at 50% 50%,transparent 55%,rgba(0,0,0,.55) 100%)}
+#flash{position:absolute;inset:0;z-index:48;background:#fff;opacity:0;pointer-events:none;mix-blend-mode:screen}
+#preto{position:absolute;inset:0;z-index:47;background:#000;opacity:0;pointer-events:none}
+.vertical .note{left:50%;top:26%;width:calc(var(--u)*92)}
+.vertical .cel{width:calc(var(--u)*36)}
+</style></head>
+<body>
+<div id="raiz"></div>
+<div id="flash"></div><div id="preto"></div><div id="vinheta"></div><div id="grao"></div>
+<script>
+// roteiro: ?r=arquivo.json   (render(t) é chamado quadro a quadro pelo gravador)
+const Q = new URLSearchParams(location.search);
+const raiz = document.getElementById('raiz');
+let R, tl, camadas = [];
+const pad = n => String(n).padStart(5, '0');
+function el(html) { const d = document.createElement('div'); d.innerHTML = html.trim(); return d.firstChild; }
+function palavras(txt) { let dentro = false; return txt.split(' ').map(w => { let a = w.startsWith('*'), b = w.endsWith('*'); w = w.replace(/\*/g, ''); if (a) dentro = true; const em = dentro; if (b) dentro = false; return `<span class="w">${em ? `<em>${w}</em>` : w}</span>`; }).join(''); }
+async function monta() {
+  R = await (await fetch(Q.get('r'))).json();
+  const W = R.W, H = R.H, u = Math.min(W, H * 16 / 9) / 100;
+  document.documentElement.style.cssText = `--W:${W}px;--H:${H}px;--u:${u}px;--cor:${R.cor};--cor2:${R.cor2 || '#fff'}`;
+  if (H > W) document.body.classList.add('vertical');
+  tl = gsap.timeline({ paused: true });
+  for (const c of R.cenas) {
+    let n;
+    if (c.tipo === 'clipe') {
+      n = el(`<section class="cena cheia"><img></section>`);
+      camadas.push({ img: n.querySelector('img'), c, dir: c.dir, fps: c.fps || 60, src: c.src, vel: c.vel || 1, ini: c.ini, fim: c.fim, max: c.max });
+      tl.fromTo(n.querySelector('img'), { scale: c.zoom ? c.zoom[0] : 1 }, { scale: c.zoom ? c.zoom[1] : 1, duration: c.fim - c.ini, ease: 'none' }, c.ini);
+    } else if (c.tipo === 'card') {
+      n = el(`<section class="cena card">${c.kick ? `<p class="kick">${c.kick}</p>` : ''}<h2 class="big">${c.linhas.map(l => palavras(l)).join('<br>')}</h2>${c.sub ? `<p class="sub">${c.sub}</p>` : ''}${c.assina ? `<p class="assina">${c.assina}<small>${c.assinaSub || ''}</small></p>` : ''}</section>`);
+      const ws = n.querySelectorAll('.w');
+      const passo = c.passo || 0.12;
+      tl.fromTo(ws, { yPercent: 55, opacity: 0, scale: 1.12 }, { yPercent: 0, opacity: 1, scale: 1, duration: .45, ease: 'expo.out', stagger: passo }, c.ini + (c.atraso || 0));
+      tl.fromTo(n.querySelector('.big'), { scale: 1 }, { scale: 1.06, duration: c.fim - c.ini, ease: 'none' }, c.ini);
+      if (c.kick) tl.fromTo(n.querySelector('.kick'), { opacity: 0, letterSpacing: '.7em' }, { opacity: .85, letterSpacing: '.42em', duration: .8, ease: 'expo.out' }, c.ini);
+      if (c.assina) tl.fromTo(n.querySelector('.assina'), { opacity: 0, y: 14 }, { opacity: .9, y: 0, duration: 1.0, ease: 'expo.out' }, c.ini + 1.1);
+      if (c.sub) tl.fromTo(n.querySelector('.sub'), { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: .6, ease: 'expo.out' }, c.ini + (c.subEm || .35));
+    } else if (c.tipo === 'vitrine') {
+      n = el(`<section class="cena vit"><div class="chao"></div><div class="palco">
+        <div class="note"><div class="tela"><div class="vidro"><img class="pc"></div></div><div class="base"></div></div>
+        <div class="cel"><div class="ilha"></div><div class="vidro"><img class="mob"></div></div></div>
+        ${c.legenda ? `<p class="legenda">${c.legenda}</p>` : ''}</section>`);
+      camadas.push({ img: n.querySelector('.pc'), dir: c.pc.dir, fps: c.pc.fps || 60, src: c.pc.src, vel: 1, ini: c.ini, fim: c.fim, max: c.pc.max });
+      camadas.push({ img: n.querySelector('.mob'), dir: c.cel.dir, fps: c.cel.fps || 60, src: c.cel.src, vel: 1, ini: c.ini + (c.celEm || 0), fim: c.fim, max: c.cel.max });
+      const D = c.fim - c.ini, palco = n.querySelector('.palco'), cel = n.querySelector('.cel'), note = n.querySelector('.note');
+      const vert = H > W;
+      // posição final do celular
+      if (vert) gsap.set(cel, { left: '50%', top: '44%', xPercent: -50 }); else gsap.set(cel, { left: '70%', top: '19%' });
+      tl.fromTo(palco, { scale: 1.0, y: 0 }, { scale: 1.07, y: vert ? -H * .02 : -H * .015, duration: D, ease: 'power1.inOut' }, c.ini);
+      tl.fromTo(note, { xPercent: -50, yPercent: vert ? -40 : -44, opacity: 0 }, { xPercent: -50, yPercent: -50, opacity: 1, duration: .9, ease: 'expo.out' }, c.ini);
+      tl.fromTo(cel, { x: vert ? 0 : W * .25, y: vert ? H * .35 : 0, rotate: vert ? 0 : 6, opacity: 0 }, { x: 0, y: 0, rotate: 0, opacity: 1, duration: 1.1, ease: 'expo.out' }, c.ini + (c.celEm || 0));
+      if (c.legenda) tl.fromTo(n.querySelector('.legenda'), { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: .7, ease: 'expo.out' }, c.ini + .5);
+    }
+    raiz.appendChild(n);
+    tl.set(n, { visibility: 'visible' }, c.ini).set(n, { visibility: 'hidden' }, c.fim);
+    if (c.flash) tl.fromTo('#flash', { opacity: c.flash }, { opacity: 0, duration: .22, ease: 'power2.out', immediateRender: false }, c.ini);
+  }
+  gsap.set(['#flash','#preto'], { opacity: 0 });
+  for (const f of (R.pretos || [])) tl.fromTo('#preto', { opacity: f.de }, { opacity: f.para, duration: f.dur, ease: 'power2.inOut', immediateRender: false }, f.em);
+  tl.set({}, {}, R.dur);
+  await document.fonts.ready;
+  window.pronto = true;
+}
+window.render = async function (t) {
+  tl.seek(t);
+  const ps = [];
+  for (const k of camadas) {
+    if (t < k.ini || t >= k.fim) continue;
+    let i = Math.floor((k.src + (t - k.ini) * k.vel) * k.fps + 1e-6);
+    if (k.max != null) i = Math.min(i, k.max);
+    const s = `${k.dir}/q${pad(i)}.png`;
+    if (k.img.dataset.s !== s) { k.img.dataset.s = s; k.img.src = s; ps.push(k.img.decode().catch(() => {})); }
+  }
+  // grão que muda a cada quadro (determinístico)
+  const g = document.getElementById('grao'), f = Math.floor(t * 24);
+  g.style.transform = `translate(${(f * 37) % 23 - 11}%,${(f * 53) % 19 - 9}%)`;
+  await Promise.all(ps);
+};
+monta();
+</script>
+</body></html>

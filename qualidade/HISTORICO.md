@@ -51,3 +51,5 @@ Formato: data · projeto · entrega · nota · reação do senhor · o que fez a
 - 26/11 · BG · abertura v14 (5 s, metal + lava + piscadas) · sem nota · "eu tinha gostado do modelo da Body Gym com a visão da paisagem; implementar o símbolo; aumentar a qualidade e tirar poluição".
 - 26/11 · BG · abertura v15/v16 (pôr do sol nas letras 3D, emblema, acabamento) · **APROVADA** ("aprovado, implemente no site") · referência concreta do senhor + quadro parado antes de animar = acerto. Eu estimei 7 com desconto; a régua com −3 ficou próxima.
 - 26/11 · BG · site v7 (abertura no site + topo com pôr do sol real) · **aguardando nota do senhor**.
+
+- 29/11 · Vídeos do portfólio (Lord e Body Gym, 16:9 e 9:16) · estimativa com desconto 6,5 (abertura 8 · letreiros 7 · vitrine 6) · 3 quadros aprovados antes da montagem · **aguardando nota do senhor**. Prévia: https://claude.ai/artifact/G6ZzHYGzjsbPWUKD5iBkgH

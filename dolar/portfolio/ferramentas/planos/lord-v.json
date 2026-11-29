@@ -1,0 +1,1 @@
+{"eventos": [{"t": 3.6, "js": "dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}))"}], "rolagem": [], "antes": "var u=document.getElementById('ui'); if(u) u.style.visibility='hidden'"}
