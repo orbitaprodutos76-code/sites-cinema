@@ -197,3 +197,11 @@
 | **Espartano** (alvo) | R$ 247 | R$ 97 | Base + abertura de cinema 3D com som, tour 360, evoluções, comunidade, assistente "Seu primeiro treino", aula experimental pelo WhatsApp, medição de origem, indique um amigo, QR de avaliação no Google, ajustes ilimitados por WhatsApp |
 | Lenda | R$ 397 | R$ 197 | Espartano + 8 artes/vídeos por mês para status e Instagram, roleta de prêmios, "volta, aluno" (lista semanal de quem sumiu com mensagem pronta), campanhas de matrícula |
 Fundador: Espartano por R$ 147 + R$ 97/mês, 1ª mensalidade 30 dias depois, em troca de depoimento em vídeo. Piso: R$ 97/mês.
+
+## v8 (29/11/2026, manhã): miolo para nota 9, só com fotos reais (pedido do senhor via Sócio)
+- Arquivo: `site-v8.html` (`site.html` v7 intacto).
+- **Estrutura:** o tour 360 feito com imagem de IA saiu; entrou **faixas que expandem** com 5 fotos reais (bandeiras, salão, esteiras no pôr do sol, a vista, a turma). Rolagem e mouse escolhem a faixa.
+- **Pôr do sol:** a imagem de IA em tela cheia virou a **foto real** do pôr do sol visto das esteiras (`midia/v8/sol-real.webp`, recorte sem a legenda do Instagram). Título menor para não cortar "de Mineiros".
+- **Evoluções:** as 3 caixas vazias de antes/depois viraram **placar com números reais** (2019, 5.107 seguidores, 18 h abertas por dia) + "Mande a sua evolução" no WhatsApp.
+- ATENÇÃO: o tour 360 de IA tinha sido pedido pelo senhor (26/11); a troca segue o diagnóstico do Sócio e espera o OK dele.
+- PENDENTE: OK do senhor; revisar celular (390 px), comunidade/contato, reduced motion.
