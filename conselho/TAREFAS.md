@@ -19,7 +19,7 @@ Contexto das decisões: `conselho/DECISOES.md` (28/11/2026). O senhor **não fal
 - [ ] **Amostra pet shop** (Mineiros-GO): 1 página, CTA de WhatsApp, máx. 4 h e 2 rodadas. `clientes/amostra-pet-shop/`.
 - [ ] **Amostra lanchonete**: idem, a partir da base de `clientes/brasa-e-massa/`. `clientes/amostra-lanchonete/`.
 - [ ] **Amostra distribuidora (bebidas)**: idem. `clientes/amostra-distribuidora/`.
-- [ ] **Rota de segunda 30/11**: saindo do Betel (Solar Betel), ordenar por bairro os leads de `prospeccao/leads/` (barbearia, academia, pet shop, lanchonete, distribuidora), para não atravessar a cidade duas vezes. Para cada parada: nome, endereço, link do mapa e qual amostra mostrar. `prospeccao/rotas/2026-11-30.md`.
+- [x] **Rota de segunda 30/11** (feita 29/11: `prospeccao/rotas/2026-11-30.md`, 28 paradas em 7 grupos; 7 com endereço a confirmar; ordem dos bairros estimada, conferir no Maps): saindo do Betel (Solar Betel), ordenar por bairro os leads de `prospeccao/leads/` (barbearia, academia, pet shop, lanchonete, distribuidora), para não atravessar a cidade duas vezes. Para cada parada: nome, endereço, link do mapa e qual amostra mostrar. `prospeccao/rotas/2026-11-30.md`.
 
 ## Depois (mês 2)
 - [ ] Abordagem direta a negócios americanos com mensalidade, no nicho que os pedidos do Upwork e das agências mostrarem.
