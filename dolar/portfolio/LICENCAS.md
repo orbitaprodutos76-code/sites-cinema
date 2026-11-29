@@ -1,15 +1,15 @@
 # Licenças das músicas dos vídeos do portfólio
 
-| Vídeo | Música | Autor / fonte | Trecho usado | Licença |
+## v2 (atual, 29/11/2026): escolhida pelo senhor
+| Vídeos | Música | Autor / fonte | Trecho | Licença |
 |---|---|---|---|---|
-| `lord-lumberjack-16x9.mp4` e `-9x16.mp4` | **Epical Drums 02** | Mixkit (https://assets.mixkit.co/music/759/759.mp3) | 0:08 a 0:26 | Mixkit Stock Music Free License |
-| `body-gym-16x9.mp4` e `-9x16.mp4` | **Epical Drums 05** | Mixkit (https://assets.mixkit.co/music/466/466.mp3) | 0:00 a 0:19 | Mixkit Stock Music Free License |
+| Os 4 (`lord-lumberjack-*`, `body-gym-*`) | **Five Armies** | Kevin MacLeod, https://incompetech.com/music/royalty-free/mp3-royaltyfree/Five%20Armies.mp3 | 0:12 a 0:40 | **Creative Commons BY 4.0** |
 
-## O que a licença permite (conferido em 29/11/2026)
-- Uso grátis, **inclusive comercial**, em vídeos, anúncios, redes sociais e sites. Página oficial: https://mixkit.co/license/#musicFree
-- Crédito ao autor **não é obrigatório** (é bem-vindo). Fonte: https://mixkit.co/free-stock-music/
-- **Não pode**: vender ou redistribuir a música sozinha, usar em disco físico, jogo, TV ou rádio, nem registrar a música no Content ID do YouTube.
-- Para portfólio no Fiverr, Contra, Behance, LinkedIn e e-mail para agências: **liberado**.
+### O que a CC BY 4.0 exige
+- Uso **comercial liberado** (portfólio, Fiverr, anúncio, e-mail), desde que o **crédito apareça**.
+- Crédito já está no fim de cada vídeo. Repita na descrição sempre que postar o vídeo (Fiverr, YouTube, Behance, LinkedIn):
+  > Music: "Five Armies" Kevin MacLeod (incompetech.com) · Licensed under Creative Commons: By Attribution 4.0 · https://creativecommons.org/licenses/by/4.0/
+- Fonte da licença: https://incompetech.com/music/royalty-free/licenses/
 
-## Se um dia o senhor trocar a música
-Use só faixa com licença comercial escrita (Mixkit, Pixabay Music, Uppbeat no plano grátis com crédito) e anote aqui.
+## v1 (substituída; o senhor reprovou a trilha)
+- Epical Drums 02 e 05, do Mixkit (Mixkit Stock Music Free License, https://mixkit.co/license/#musicFree). Não está mais em uso.
