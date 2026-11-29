@@ -30,3 +30,7 @@
 - Openverse e Wikimedia Commons: bloqueados por excesso de pedidos (429), liberam só em ~12 h.
 - Mixkit: os vídeos de hambúrguer são de licença **restrita** (só uso pessoal).
 - **Saídas, em ordem:** (1) o senhor cria uma chave grátis da **Pexels API** (pexels.com/api, 2 min) e cola no formulário seguro que eu abro; (2) o senhor baixa no celular 6 a 10 fotos e 1 vídeo do Pexels/Unsplash (eu mando a lista com links) e envia aqui; (3) esperar o Openverse liberar (~13h de 29/11).
+
+## 29/11, 8h
+- Correção 4 feita: o topo tinha "Pedir no WhatsApp" duplicado (cabeçalho + topo + botão flutuante). Agora o cabeçalho tem só EN e Cardápio; o pedido fica no botão do topo e no flutuante, que aparece só depois do primeiro scroll.
+- As outras 5 correções esperam as fotos e o vídeo reais que o senhor vai baixar do Pexels. Openverse e Wikimedia continuam bloqueados (429) até ~16h40 UTC.

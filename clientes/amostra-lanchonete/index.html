@@ -39,7 +39,7 @@ a{color:inherit}
 .marca{font-family:var(--disp);font-weight:900;font-size:26px;letter-spacing:.02em;text-decoration:none}
 .marca b{color:var(--mostarda)}
 .topo nav{display:flex;gap:10px;align-items:center}
-.lang{background:none;border:1px solid var(--linha);color:var(--creme2);border-radius:999px;font:600 12px var(--corpo);letter-spacing:.12em;padding:9px 12px;cursor:pointer}
+.lang{text-decoration:none;background:none;border:1px solid var(--linha);color:var(--creme2);border-radius:999px;font:600 12px var(--corpo);letter-spacing:.12em;padding:9px 12px;cursor:pointer}
 .topo .btn{padding:11px 16px;font-size:14px}
 /* HERO */
 .hero{position:relative;min-height:100svh;display:grid;align-items:end;overflow:hidden;background:radial-gradient(60% 55% at 70% 45%,#4a250e 0%,#1f120a 45%,var(--carvao) 75%)}
@@ -122,7 +122,7 @@ footer{padding-block:28px 40px;color:#8f8272;font-size:13px;display:flex;justify
   <a class="marca" href="#inicio">CHAPA <b>77</b></a>
   <nav>
     <button class="lang" id="lang" type="button" aria-label="Mudar idioma">EN</button>
-    <a class="btn btn-zap" href="#" data-zap data-i18n="pedir">Pedir no WhatsApp</a>
+    <a class="lang" href="#cardapio" data-i18n="menu">Cardápio</a>
   </nav>
 </header>
 
@@ -201,7 +201,7 @@ const TX = {
     vercard: 'See the menu', k1: 'The griddle', hchapa: 'Three numbers <em>we never bend.</em>',
     d1: 'Griddle temperature. Crust outside, juicy inside.', d2: 'Chuck and brisket ground daily. Nothing frozen.', d3: 'From WhatsApp order to your door, downtown Mineiros.',
     hmenu: 'Menu', kmenu: 'Tap to order', k3: 'Build your own', hmonte: 'Your way, <em>layer by layer.</em>', total: 'Total', pedirmonte: 'Order this burger',
-    hvisite: 'Arrives hot.', dthora: 'Hours', hora: 'Tuesday to Sunday, 6 pm to 11:30 pm', dtonde: 'Where', onde: 'Downtown Mineiros, GO · pickup or delivery', dtpedir: 'Orders', exemplo: '(sample number)',
+    hvisite: 'Arrives hot.', menu: 'Menu', dthora: 'Hours', hora: 'Tuesday to Sunday, 6 pm to 11:30 pm', dtonde: 'Where', onde: 'Downtown Mineiros, GO · pickup or delivery', dtpedir: 'Orders', exemplo: '(sample number)',
     amostra: 'sample website by Inside Video. Name, menu and prices are illustrative.'
   }
 };
