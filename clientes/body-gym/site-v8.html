@@ -342,29 +342,14 @@ section{position:relative}
 }
 @media (prefers-reduced-motion:reduce){.btn,.polaroide,.menu a::after,.ab-pular{transition:none}}
 
-/* v8: miolo com fotos reais */
-.estr{padding-block:clamp(90px,10vw,150px) clamp(40px,5vw,70px);background:#0b0b0d}
-.estr-cab{display:grid;gap:14px;justify-items:start;padding-inline:var(--calha) var(--calha-d);margin-bottom:clamp(24px,4vw,48px)}
-.estr .horario{display:flex;gap:8px;flex-wrap:wrap}
-.estr .horario span{padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.06);font-size:13px}
-.estr .horario em{font-style:normal;color:var(--rubro,#d7192a);font-weight:700;margin-right:6px}
-.fxs{display:flex;gap:10px;height:min(74vh,660px);padding-inline:var(--calha) var(--calha-d)}
-.fx{position:relative;flex:1;min-width:0;overflow:hidden;border-radius:8px;cursor:pointer;transition:flex 1s cubic-bezier(.16,1,.3,1)}
-.fx.on{flex:5}
-.fx img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.08);filter:brightness(.55) saturate(.85);transition:transform 1.4s cubic-bezier(.16,1,.3,1),filter .8s}
-.fx.on img{transform:scale(1);filter:none}
-.fx::after{content:"";position:absolute;inset:auto 0 0;height:45%;background:linear-gradient(transparent,rgba(0,0,0,.7));pointer-events:none}
-.fx figcaption{position:absolute;left:18px;right:18px;bottom:16px;z-index:1;display:flex;gap:12px;align-items:baseline;white-space:nowrap;font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:clamp(18px,2vw,30px);opacity:0;transform:translateY(12px);transition:opacity .5s .2s,transform .6s .2s}
-.fx.on figcaption{opacity:1;transform:none}
-.fx figcaption b{color:var(--rubro,#d7192a);font-size:.6em}
+/* v8: pôr do sol real e placar (tour 360 mantido a pedido do senhor) */
 .placares{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:rgba(255,255,255,.1);border-radius:10px;overflow:hidden;margin-top:clamp(30px,4vw,56px)}
 .placares div{background:#0e0e11;padding:clamp(24px,3vw,44px);display:grid;gap:8px}
 .placares b{font-size:clamp(56px,7vw,120px);line-height:.85;font-weight:900;font-variant-numeric:tabular-nums;background:linear-gradient(180deg,#fff,#9a9aa2);-webkit-background-clip:text;background-clip:text;color:transparent}
 .placares span{color:#b9b9c0}
 .evolucoes .nota a{color:#fff}
 .sol h2{font-size:clamp(44px,6.6vw,118px)}
-@media (max-width:760px){.fxs{height:auto;flex-direction:column}.fx,.fx.on{flex:none;height:44vh}.fx img{filter:none;transform:none}.fx figcaption{opacity:1;transform:none}.placares{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){.fx,.fx img{transition:none}}
+@media (max-width:760px){.placares{grid-template-columns:1fr}}
 </style>
 
 <!-- ABERTURA: só visual (aria-hidden); o conteúdo real está no topo logo abaixo -->
@@ -419,13 +404,22 @@ section{position:relative}
   <div class="faixa-lema" aria-hidden="true"><div class="trem"><span>Você além de um simples treino<i>Body Gym</i></span><span>Você além de um simples treino<i>Body Gym</i></span><span>Você além de um simples treino<i>Body Gym</i></span></div></div>
 
   <!-- ESTRUTURA: TOUR 360 -->
-  <section class="estr" id="estrutura" aria-labelledby="t-estrutura">
-    <div class="estr-cab">
-      <span class="etiqueta">O espaço</span>
-      <h2 class="titulo t-xl" id="t-estrutura"><span class="lin"><span class="cromo">A estrutura</span></span></h2>
-      <div class="horario"><span><em>Seg–Sex</em> 5h às 23h</span><span><em>Sáb</em> 8h às 16h</span><span><em>Dom</em> 8h às 12h</span></div>
+  <section class="tour" id="estrutura" aria-labelledby="t-estrutura">
+    <div class="tour-palco">
+      <img class="tour-reserva" src="midia/tour-1.webp" width="1536" height="864" alt="Vista panorâmica do salão: parede preta com as bandeiras de Goiás, Body Gym e Brasil, esteiras de frente para os janelões e aparelhos de musculação" loading="lazy">
+      <canvas id="tour-canvas" aria-hidden="true"></canvas>
+      <div class="tour-veu"></div>
+      <div class="tour-luz"></div>
+      <div class="tour-cab">
+        <span class="etiqueta">O espaço</span>
+        <h2 class="titulo t-xl" id="t-estrutura"><span class="lin"><span class="cromo">A estrutura</span></span></h2>
+        <div class="horario"><span><em>Seg–Sex</em> 5h às 23h</span><span><em>Sáb</em> 8h às 16h</span><span><em>Dom</em> 8h às 12h</span></div>
+      </div>
+      <div class="tour-rotulo" aria-live="polite"><span class="num"></span><span class="nome"><span></span></span><span class="desc"></span></div>
+      <div class="tour-barra" aria-hidden="true"><i></i></div>
+      <span class="tour-dica" aria-hidden="true">Role para andar</span>
+      <span class="tour-nota">Ambiente recriado em 3D</span>
     </div>
-    <div class="fxs" id="faixas"><figure class="fx" tabindex="0"><img src="midia/real-bandeiras-hd.webp" alt="Nossa parede da Body Gym" loading="lazy" style="object-position:50% 30%"><figcaption><b>01</b><span>Nossa parede</span></figcaption></figure><figure class="fx" tabindex="0"><img src="midia/real-salao-sol-hd.webp" alt="O salão da Body Gym" loading="lazy" style="object-position:50% 80%"><figcaption><b>02</b><span>O salão</span></figcaption></figure><figure class="fx on" tabindex="0"><img src="midia/real-esteiras-sol-hd.webp" alt="Esteiras no pôr do sol da Body Gym" loading="lazy" style="object-position:50% 35%"><figcaption><b>03</b><span>Esteiras no pôr do sol</span></figcaption></figure><figure class="fx" tabindex="0"><img src="midia/real-janelas-hd.webp" alt="A vista da Body Gym" loading="lazy" style="object-position:50% 60%"><figcaption><b>04</b><span>A vista</span></figcaption></figure><figure class="fx" tabindex="0"><img src="midia/insta-turma-hd.webp" alt="A turma da Body Gym" loading="lazy" style="object-position:50% 55%"><figcaption><b>05</b><span>A turma</span></figcaption></figure></div>
   </section>
 
   <!-- PÔR DO SOL -->
@@ -623,7 +617,7 @@ section{position:relative}
       q('.ev-nome .atual',sec).textContent=D[i].nome; q('.ev-nome .eco',sec).textContent=D[i].nome; q('.ev-tipo',sec).textContent=D[i].tipo; q('.ev-desc',sec).textContent=D[i].desc;
     })});
   }
-  if (!window.gsap || calmo){ document.documentElement.classList.remove('com-abertura'); eventosSimples(); cortina.style.display='none'; if(q('.tour')){q('.tour').classList.add('calmo'); var r=q('.tour-rotulo'); q('.num',r).textContent='5 ÁREAS'; q('.nome span',r).textContent='Do rack ao pôr do sol'; q('.desc',r).textContent='Peso livre, musculação, halteres e esteiras de frente para os morros.';} return; }
+  if (!window.gsap || calmo){ document.documentElement.classList.remove('com-abertura'); eventosSimples(); cortina.style.display='none'; q('.tour').classList.add('calmo'); var r=q('.tour-rotulo'); q('.num',r).textContent='5 ÁREAS'; q('.nome span',r).textContent='Do rack ao pôr do sol'; q('.desc',r).textContent='Peso livre, musculação, halteres e esteiras de frente para os morros.'; return; }
   gsap.registerPlugin(ScrollTrigger);
 
   var lenis = window.Lenis ? new Lenis({duration:1.15}) : null; window.lenis=lenis;
@@ -781,10 +775,7 @@ section{position:relative}
   }
 
   /* Estrutura: tour 360 com a câmera avançando */
-  /* Estrutura: faixas que expandem */
-  (function(){ var fx=qa('.fx'); function at(k){fx.forEach(function(f,n){f.classList.toggle('on',n===k)})}
-    fx.forEach(function(f,n){f.addEventListener('mouseenter',function(){at(n)});f.addEventListener('focus',function(){at(n)})});
-    ScrollTrigger.create({trigger:'#faixas',start:'top 75%',end:'bottom 25%',onUpdate:function(st){at(Math.min(fx.length-1,Math.floor(st.progress*fx.length)))}}); })();
+  iniciaTour(desk);
 
   /* Pôr do sol: a câmera recua e as faixas de cinema se abrem */
   gsap.timeline({scrollTrigger:{trigger:'.sol',start:'top top',end:desk?'+=120%':'+=80%',pin:true,scrub:1}})
