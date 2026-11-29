@@ -1,0 +1,244 @@
+{
+ "W": 1920,
+ "H": 1080,
+ "cor": "#ff2a2f",
+ "cor2": "#ffc978",
+ "dur": 28.0,
+ "cenas": [
+  {
+   "tipo": "clipe",
+   "ini": 0,
+   "fim": 3.0,
+   "dir": "/bg-ab",
+   "fps": 30,
+   "src": 1.85,
+   "max": 194,
+   "cam": {
+    "de": [
+     1.0,
+     50,
+     50
+    ],
+    "para": [
+     1.06,
+     50,
+     50
+    ]
+   }
+  },
+  {
+   "tipo": "clipe",
+   "ini": 3.0,
+   "fim": 4.97,
+   "dir": "/bg-ab",
+   "fps": 30,
+   "src": 4.85,
+   "vel": 0.3,
+   "max": 194,
+   "flash": 0.3,
+   "cam": {
+    "de": [
+     1.0,
+     50,
+     55
+    ],
+    "para": [
+     1.15,
+     50,
+     60
+    ]
+   },
+   "rotulo": "3D intro with the<br>gym's real sunset",
+   "indice": "01"
+  },
+  {
+   "tipo": "clipe",
+   "ini": 4.97,
+   "fim": 7.6,
+   "dir": "/v2-bg-site",
+   "src": 1.0,
+   "max": 551,
+   "flash": 0.15,
+   "cam": {
+    "de": [
+     1.0,
+     50,
+     40
+    ],
+    "para": [
+     1.15,
+     60,
+     45
+    ]
+   },
+   "rotulo": "Scroll storytelling",
+   "indice": "02"
+  },
+  {
+   "tipo": "clipe",
+   "ini": 7.6,
+   "fim": 9.71,
+   "dir": "/v2-bg-site",
+   "src": 3.6,
+   "max": 551,
+   "flash": 0.15,
+   "cam": {
+    "de": [
+     1.05,
+     50,
+     50
+    ],
+    "para": [
+     1.25,
+     50,
+     55
+    ]
+   },
+   "rotulo": "Real photos,<br>not stock",
+   "indice": "03"
+  },
+  {
+   "tipo": "clipe",
+   "ini": 9.71,
+   "fim": 12.87,
+   "dir": "/v2-bg-site",
+   "src": 1.0,
+   "vel": 0.1,
+   "max": 551,
+   "flash": 0.15,
+   "cam": {
+    "de": [
+     1.0,
+     30,
+     50
+    ],
+    "para": [
+     1.15,
+     25,
+     45
+    ]
+   },
+   "rotulo": "Bold type over<br>the real view",
+   "indice": "04"
+  },
+  {
+   "tipo": "clipe",
+   "ini": 12.87,
+   "fim": 14.94,
+   "dir": "/v2-bg-site",
+   "src": 8.4,
+   "max": 551,
+   "flash": 0.15,
+   "cam": {
+    "de": [
+     1.05,
+     50,
+     45
+    ],
+    "para": [
+     1.2,
+     45,
+     50
+    ]
+   },
+   "rotulo": "Community,<br>front and center",
+   "indice": "05",
+   "vel": 0.38
+  },
+  {
+   "tipo": "clipe",
+   "ini": 14.94,
+   "fim": 17.58,
+   "dir": "/v2-bg-quiz",
+   "src": 0.2,
+   "max": 203,
+   "flash": 0.15,
+   "cam": {
+    "de": [
+     1.15,
+     60,
+     50
+    ],
+    "para": [
+     1.5,
+     62,
+     60
+    ]
+   },
+   "rotulo": "First-workout quiz",
+   "indice": "06"
+  },
+  {
+   "tipo": "cel",
+   "ini": 17.58,
+   "fim": 20.74,
+   "dir": "/v2-bg-zap",
+   "src": 0.0,
+   "vel": 0.8,
+   "max": 203,
+   "toque": {
+    "t": 1.5,
+    "x": 305,
+    "y": 718
+   },
+   "zoomCel": 1.1,
+   "flash": 0.15,
+   "rotulo": "WhatsApp<br>in one tap",
+   "indice": "07"
+  },
+  {
+   "tipo": "vitrine",
+   "ini": 20.74,
+   "fim": 23.87,
+   "pc": {
+    "dir": "/v2-bg-site",
+    "src": 1.0,
+    "max": 551
+   },
+   "cel": {
+    "dir": "/bg-cel",
+    "src": 1.0,
+    "max": 509
+   },
+   "celEm": 0.27,
+   "giro": [
+    -12,
+    8
+   ],
+   "flash": 0.15,
+   "rotulo": "Every screen.",
+   "indice": "08"
+  },
+  {
+   "tipo": "card",
+   "ini": 23.87,
+   "fim": 28.0,
+   "kick": "Inside Video",
+   "linhas": [
+    "CINEMATIC WEBSITE",
+    "FOR A *GYM.*"
+   ],
+   "passo": 0.16,
+   "sub": "Built in <b>5 days</b> · mobile-first · built to convert",
+   "subEm": 0.9,
+   "assina": "INSIDE VIDEO",
+   "assinaSub": "Cinematic websites",
+   "credito": "Music: “Five Armies” Kevin MacLeod (incompetech.com) · CC BY 4.0",
+   "flash": 0.12
+  }
+ ],
+ "pretos": [
+  {
+   "em": 0,
+   "de": 1,
+   "para": 0,
+   "dur": 0.25
+  },
+  {
+   "em": 27.3,
+   "de": 0,
+   "para": 1,
+   "dur": 0.7
+  }
+ ]
+}

@@ -1,0 +1,245 @@
+{
+ "W": 1080,
+ "H": 1920,
+ "cor": "#00ff5e",
+ "cor2": "#b8ffd2",
+ "dur": 28.0,
+ "cenas": [
+  {
+   "tipo": "clipe",
+   "ini": 0,
+   "fim": 3.0,
+   "dir": "/lord-v",
+   "src": 0.2,
+   "vel": 1.05,
+   "max": 419,
+   "cam": {
+    "de": [
+     1.0,
+     50,
+     50
+    ],
+    "para": [
+     1.08,
+     50,
+     45
+    ]
+   }
+  },
+  {
+   "tipo": "clipe",
+   "ini": 3.0,
+   "fim": 4.97,
+   "dir": "/lord-v",
+   "src": 4.5,
+   "max": 419,
+   "flash": 0.3,
+   "cam": {
+    "de": [
+     1.1,
+     40,
+     45
+    ],
+    "para": [
+     1.0,
+     50,
+     50
+    ]
+   },
+   "rotulo": "Opens like a movie.",
+   "indice": "01"
+  },
+  {
+   "tipo": "clipe",
+   "ini": 4.97,
+   "fim": 7.6,
+   "dir": "/v2-lord-caps",
+   "src": 0.0,
+   "max": 167,
+   "flash": 0.15,
+   "cam": {
+    "de": [
+     1.35,
+     14.0,
+     38
+    ],
+    "para": [
+     1.75,
+     14.0,
+     40
+    ]
+   },
+   "rotulo": "Tap a service.<br>Watch it pour.",
+   "indice": "02",
+   "posV": "14% 40%"
+  },
+  {
+   "tipo": "clipe",
+   "ini": 7.6,
+   "fim": 9.71,
+   "dir": "/lord-show",
+   "src": 2.4,
+   "max": 389,
+   "flash": 0.15,
+   "cam": {
+    "de": [
+     1.0,
+     62.0,
+     40
+    ],
+    "para": [
+     1.18,
+     62.0,
+     45
+    ]
+   },
+   "rotulo": "Scroll-driven chapters",
+   "indice": "03",
+   "posV": "62% 50%"
+  },
+  {
+   "tipo": "clipe",
+   "ini": 9.71,
+   "fim": 12.87,
+   "dir": "/v2-lord-carta",
+   "src": 0.2,
+   "max": 203,
+   "flash": 0.15,
+   "cam": {
+    "de": [
+     1.15,
+     50.0,
+     55
+    ],
+    "para": [
+     1.6,
+     50.0,
+     62
+    ]
+   },
+   "rotulo": "Prices that light up",
+   "indice": "04",
+   "posV": "50% 60%"
+  },
+  {
+   "tipo": "clipe",
+   "ini": 12.87,
+   "fim": 14.94,
+   "dir": "/v2-lord-equipe",
+   "src": 0.3,
+   "max": 155,
+   "flash": 0.15,
+   "cam": {
+    "de": [
+     1.2,
+     22.0,
+     55
+    ],
+    "para": [
+     1.45,
+     22.0,
+     62
+    ]
+   },
+   "rotulo": "Meet the crew",
+   "indice": "05",
+   "posV": "22% 55%"
+  },
+  {
+   "tipo": "clipe",
+   "ini": 14.94,
+   "fim": 17.58,
+   "dir": "/v2-lord-club",
+   "src": 0.3,
+   "max": 179,
+   "flash": 0.15,
+   "cam": {
+    "de": [
+     1.2,
+     35.0,
+     60
+    ],
+    "para": [
+     1.6,
+     35.0,
+     66
+    ]
+   },
+   "rotulo": "Memberships built in",
+   "indice": "06",
+   "posV": "35% 60%"
+  },
+  {
+   "tipo": "cel",
+   "ini": 17.58,
+   "fim": 20.74,
+   "dir": "/v2-lord-agenda",
+   "src": 0.0,
+   "vel": 0.42,
+   "max": 203,
+   "toque": {
+    "t": 2.38,
+    "x": 125,
+    "y": 728
+   },
+   "zoomCel": 1.1,
+   "flash": 0.15,
+   "rotulo": "Live booking,<br>one tap",
+   "indice": "07"
+  },
+  {
+   "tipo": "vitrine",
+   "ini": 20.74,
+   "fim": 23.87,
+   "pc": {
+    "dir": "/lord-show",
+    "src": 2.8,
+    "max": 389
+   },
+   "cel": {
+    "dir": "/lord-cel",
+    "src": 2.0,
+    "max": 509
+   },
+   "celEm": 0.27,
+   "giro": [
+    -12,
+    8
+   ],
+   "flash": 0.15,
+   "rotulo": "Every screen.",
+   "indice": "08"
+  },
+  {
+   "tipo": "card",
+   "ini": 23.87,
+   "fim": 28.0,
+   "kick": "Inside Video",
+   "linhas": [
+    "CINEMATIC WEBSITE",
+    "FOR A *BARBERSHOP.*"
+   ],
+   "passo": 0.16,
+   "sub": "Built in <b>5 days</b> · mobile-first · built to convert",
+   "subEm": 0.9,
+   "assina": "INSIDE VIDEO",
+   "assinaSub": "Cinematic websites",
+   "credito": "Music: “Five Armies” Kevin MacLeod (incompetech.com) · CC BY 4.0",
+   "flash": 0.12
+  }
+ ],
+ "pretos": [
+  {
+   "em": 0,
+   "de": 1,
+   "para": 0,
+   "dur": 0.25
+  },
+  {
+   "em": 27.3,
+   "de": 0,
+   "para": 1,
+   "dur": 0.7
+  }
+ ]
+}

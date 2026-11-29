@@ -19,13 +19,16 @@ const PULA = +(plano.pula || 0); // segundos a avançar antes de começar a grav
     if (!arq.startsWith(RAIZ) || !fs.existsSync(arq)) return r.fulfill({ status: 404, body: '' });
     r.fulfill({ status: 200, body: fs.readFileSync(arq), headers: { 'content-type': TIPOS[path.extname(arq).toLowerCase()] || 'application/octet-stream' } });
   });
+  // links externos (agenda, WhatsApp, API) viram página vazia: a página não sai do lugar durante a gravação
+  await ctx.route(/appbarber|wa\.me|api\.whatsapp|\/api\//, r => r.fulfill({ status: 204, body: '' }));
   if (plano.init) await ctx.addInitScript(plano.init);
-  await p.clock.install({ time: new Date('2026-11-28T20:00:00') });
-  await p.clock.pauseAt(new Date('2026-11-28T20:00:01')); // relógio parado: só anda com runFor
+  const H0 = new Date(plano.hora || '2026-11-28T20:00:00');
+  await p.clock.install({ time: H0 });
+  await p.clock.pauseAt(new Date(H0.getTime() + 1000)); // relógio parado: só anda com runFor
   p.on('pageerror', e => console.error('ERRO pagina:', e.message));
   await p.goto(url, { waitUntil: 'load' });
   await p.waitForTimeout(2500); // fontes e imagens (tempo real; o relógio da página fica parado)
-  if (plano.antes) await p.evaluate(plano.antes);
+  if (plano.antes) { await p.evaluate(plano.antes); await p.clock.runFor(100); }
   const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
   const passo = async () => {
     await p.clock.runFor(1000 / FPS);
@@ -39,7 +42,7 @@ const PULA = +(plano.pula || 0); // segundos a avançar antes de começar a grav
         const k = ease((t - r.de) / (r.ate - r.de));
         await p.evaluate(([y0, y1, k]) => {
           const max = document.documentElement.scrollHeight - innerHeight;
-          const res = v => v === 'fim' ? max : (typeof v === 'string' ? (document.querySelector(v).getBoundingClientRect().top + scrollY) : v);
+          const res = v => { if (v === 'fim') return max; if (typeof v !== 'string') return v; const m = v.match(/^(.*?)([+-]\d+)?$/); return document.querySelector(m[1]).getBoundingClientRect().top + scrollY + (+(m[2] || 0)); };
           const y = res(y0) + (res(y1) - res(y0)) * k;
           scrollTo(0, y);
         }, [r.y0, r.y1, k]);
