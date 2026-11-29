@@ -260,6 +260,11 @@ html.livre .caps{display:block}
 @media (prefers-reduced-motion:reduce){.quadro img{transform:none}.conta .barra i,.barras i::after{transition:none}}
 
 /* v7: miolo novo */
+.nome{grid-template-columns:3.5rem clamp(4.5rem,7vw,6.5rem) 1fr auto}
+.nome .mini{display:block;width:100%;border-radius:6px;filter:grayscale(.35) contrast(1.05);transition:filter .5s,transform .6s cubic-bezier(.16,1,.3,1)}
+.nome:hover .mini,.nome:focus-visible .mini{filter:none;transform:scale(1.06)}
+@media (max-width:760px){.nome{grid-template-columns:2.2rem 3.4rem 1fr}}
+
 .faixas{display:flex;gap:10px;height:min(72vh,640px);padding-inline:clamp(1.25rem,6vw,5rem);margin-block:clamp(2rem,5vw,3.5rem)}
 .faixa{position:relative;flex:1;min-width:0;overflow:hidden;border-radius:6px;cursor:pointer;transition:flex 1s cubic-bezier(.16,1,.3,1)}
 .faixa.on{flex:5}
@@ -886,7 +891,7 @@ window.iniciaSite=function(){
       addEventListener('mousemove',e=>{ xTo(e.clientX+24); yTo(e.clientY-120); }); }
     // 03: nomes sobem de dentro da linha
     g.utils.toArray('.nome .t').forEach((t,i)=>{ const d=i%2?1:-1;
-      g.fromTo(t,{x:()=>d*innerWidth*.12},{x:()=>-d*innerWidth*.06,ease:'none',scrollTrigger:{trigger:t,start:'top bottom',end:'bottom top',scrub:.6,invalidateOnRefresh:true}}); });
+      g.fromTo(t,{x:()=>d*innerWidth*.035},{x:()=>-d*innerWidth*.02,ease:'none',scrollTrigger:{trigger:t,start:'top bottom',end:'bottom top',scrub:.6,invalidateOnRefresh:true}}); });
     fotoBarbeiro();
     numeroGigante(ST);
     lanterna();

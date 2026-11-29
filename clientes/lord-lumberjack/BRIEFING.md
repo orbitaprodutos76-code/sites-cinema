@@ -134,4 +134,6 @@ Opção B: no PC, copiar `amostra-lord` para dentro de `sites-cinema/clientes/lo
 - **Ambiente:** o trilho horizontal com buracos pretos virou **faixas que expandem** (7 fotos reais; a rolagem e o mouse escolhem a faixa aberta).
 - **Carta:** nomes e preços maiores; **foto do ambiente segue o cursor** ao passar por cada serviço (só com mouse).
 - **Loja:** a lista vazia virou **dois letreiros rolando** com os 28 produtos (um cheio, outro vazado, em sentidos opostos).
-- PENDENTE: OK do senhor nos 3 quadros; depois revisar equipe/club/reputação, prints 1440/390, reduced motion.
+- **Aprovado pelo senhor (29/11).** Equipe agora com foto de cada barbeiro ao lado do nome e deslizamento menor (os nomes não cortam mais). Prints 1440/390 sem rolagem lateral.
+- Prévia v7: https://claude.ai/artifact/HBdrVruznsgLp9kYS2qgoG
+- PENDENTE: nota do senhor; trocar `publicar/` pela v7 quando ele der nota ≥ 9.
