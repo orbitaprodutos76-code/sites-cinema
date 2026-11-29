@@ -13,3 +13,5 @@
 | 28/11/2026 | Rotina: 10 a 12 h por dia em blocos (manhã: propostas e contatos; tarde: produção; noite: 30 min de inglês) | Constância vence maratona; evitar esgotamento |
 | 28/11/2026 | Dólar: Fiverr e Wise pela conta da responsável legal (com permissão, regra oficial do Fiverr); agências e clientes diretos pelo MEI do senhor; sem Upwork | Regras de idade das plataformas; nada de conta irregular |
 | 28/11/2026 | Canal "bastidores": produzir sites white-label para freelancers Top Rated sobrecarregados do Upwork e agências, faturando pelo MEI; oferta-teste US$ 300 (paga só se o cliente dele aprovar), depois US$ 450 | Caminho legal e mais rápido para o primeiro dólar sem conta no Upwork |
+| 29/11/2026 | Marca do estúdio: **Inside Video** (assinatura das mensagens e dos vídeos); envios pelo e-mail Inside Video que já existe; domínio próprio só depois de 30+ envios/dia ou da 1ª venda | Já existe; não gastar tempo nem dinheiro agora |
+| 29/11/2026 | MEI será aberto com o contador da família na segunda | Ele resolve emancipação, atividade (CNAE) e recebimento do exterior |
