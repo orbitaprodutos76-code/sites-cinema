@@ -18,3 +18,4 @@ Sites novos começam copiando `template/` (Astro). Os sites antigos, importados 
 | `lord-lumberjack/` | Barbearia Lord Lumberjack, Mineiros-GO | Abertura aprovada · site v6 em revisão | https://claude.ai/artifact/5n89DQHieagr6b2KLe1PPV |
 
 Peça ao Claude: *"novo site para <empresa>"*.
+| `amostra-lanchonete/` | Chapa 77 (nome inventado), amostra de lanchonete PT/EN | Em produção: falta o lanche 3D escaneado | https://claude.ai/artifact/7gMyaqK1AnkHxHzCf8tja1 |
