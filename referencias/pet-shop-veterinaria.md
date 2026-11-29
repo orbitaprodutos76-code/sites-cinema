@@ -1,5 +1,6 @@
 # Referências de pet shop / veterinária (exemplos oficiais Inside Video)
 
+**Aprovado pelo senhor em 29/11/2026: estes são os exemplos oficiais do nicho.**
 Escolhidas pelo JARVIS Pesquisador em 29/11/2026. Abertas em 1440 × 900 com Playwright, prints do topo e após rolar, peso medido nos primeiros ~8 s.
 **Só 3 passaram.** Pet premiado de verdade é raro, e **veterinária premiada no ar não achei nenhuma**: o senhor pediu qualidade, então entrego 3 e não 5.
 Testados e descartados: **Kindred Pet Care** (veterinária premiada 2024, mas **25 MB**), **Chewchoo** (domínio vendido, virou outro site), **ROOOF** e **Minsom** (fora do ar, erro 502), **Cat Genius** (não abriu), **All Ears Vet**, **Paws Playgrounds** e **Tailwaggers** (no ar, sem prêmio, visual comum: pop-up e cara de modelo pronto).

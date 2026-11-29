@@ -1,5 +1,6 @@
 # Referências de oficina / estética automotiva / lava-jato (exemplos oficiais Inside Video)
 
+**Aprovado pelo senhor em 29/11/2026: estes são os exemplos oficiais do nicho.**
 Escolhidas pelo JARVIS Pesquisador em 29/11/2026. Abertas em 1440 × 900 com Playwright, prints do topo e após rolar, peso medido nos primeiros ~8 s.
 **Só 3 passaram, e nenhum é lava-jato ou oficina de bairro.** Não existe lava-jato/oficina premiada no ar que preste: os sites do nicho (Speeders, Calgary Car Detail, All-N-1, JURGH) são modelo pronto, nota 6 a 7,5. Os 3 abaixo são do mundo do carro e servem de **régua visual**.
 Testados e descartados: **Devouring Details** (não é estética automotiva, é curso de design), Speeders Car Wash (simpático, mascote bom, mas sem prêmio e poluído), Calgary Car Detail e All-N-1 (genéricos), JURGH (limpo, mas comum).

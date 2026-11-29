@@ -1,5 +1,6 @@
 # Referências de barbearia (exemplos oficiais Inside Video)
 
+**Aprovado pelo senhor em 29/11/2026: estes são os exemplos oficiais do nicho.**
 Escolhidas pelo JARVIS Pesquisador em 29/11/2026. Abertas em 1440 × 900 com Playwright, prints do topo e após rolar, peso medido nos primeiros ~8 s.
 Testados e descartados: **Blind Barber 10 anos** (Site of the Day 2020, colagem linda, mas **24,5 MB**: trava), **Frank Nitti Barbers** (página fora do ar, 404), Gentlemen Barber Clubs / Tweed / Dascola (prêmios de 2011–2015, visual datado).
 Sem nota 10 cravada no nicho: barbearia premiada é rara. Os 2 ⭐ são os que valem copiar o espírito.

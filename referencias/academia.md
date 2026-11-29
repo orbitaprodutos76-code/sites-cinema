@@ -1,5 +1,6 @@
 # Referências de academia / estúdio fitness (exemplos oficiais Inside Video)
 
+**Aprovado pelo senhor em 29/11/2026: estes são os exemplos oficiais do nicho.**
 Escolhidas pelo JARVIS Pesquisador em 29/11/2026. Abertas em 1440 × 900 com Playwright, prints do topo e após rolar, peso medido nos primeiros ~8 s.
 Testados e descartados: **Phive** (Site of the Day ago/2025, mas **19,7 MB** e banner de cookies cobrindo tudo), **Kinective** (19,5 MB, chat e cookies por cima), **Between the Ears** (é terapia, não academia), **Buckler** (bonito e brasileiro, mas vende equipamento para academia, não é academia; 464 requisições).
 Sem nota 10 cravada. Os 2 ⭐ são os modelos.

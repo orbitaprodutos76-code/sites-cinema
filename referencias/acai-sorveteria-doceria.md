@@ -1,5 +1,6 @@
 # Referências de açaí / sorveteria / doceria (exemplos oficiais Inside Video)
 
+**Aprovado pelo senhor em 29/11/2026: estes são os exemplos oficiais do nicho.**
 Escolhidas pelo JARVIS Pesquisador em 29/11/2026. Abertas em 1440 × 900 com Playwright, prints do topo e após rolar, peso medido nos primeiros ~8 s.
 Testados e descartados: **NOPE** sorvete (Honorable Mention 2025, mas **55 MB**: trava), **Mode Chocolate** (11 MB e pop-up de e-mail tapando a tela), **FIX Chocolatier** (bloqueia acesso, Cloudflare), **Boba Ice Cream** (não abriu).
 **Açaí:** nenhum premiado encontrado. Usar Gelato La Boca e Doe como régua (cor chapada + produto real + humor).
