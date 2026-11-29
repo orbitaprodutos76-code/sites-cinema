@@ -46,3 +46,7 @@
 - `index.html` agora é a v2 (a v1 tipográfica ficou em `index-v1.html`). Tem: entrada (letras sobem, lanche cai com quique, cards voam, selo gira), rolagem do topo (lanche desce e gira), letreiro que acelera com a rolagem, cardápio com foto seguindo o cursor (no celular, toque abre a foto e o 2º toque pede), Monte o seu (lanche real inteiro: simples ↔ duplo quando entra cheddar, bacon ou carne extra; cresce a cada ingrediente com amassadinha; placar de rodoviária; pedido pronto no WhatsApp), seção Chega quente, PT/EN, botão flutuante.
 - Testado: 1440 e 390 sem rolagem lateral, sem erro no console, reduced motion OK, conta do placar (16 + 1,50 + 1,50 + 10 + 5 = R$ 34,00) OK.
 - **PENDENTE:** nota do senhor na v2 animada; número real de WhatsApp (`TODO`); peso total ≈ 0,6 MB de imagens.
+
+## 29/11, noite — cola de venda e versão americana
+- `COLA-DE-VENDA.md`: folha de balcão com a conta da taxa de app, as funções reais do site e as 3 objeções.
+- Versão em inglês para os EUA em `clientes/chapa-77-en/` (ver BRIEFING de lá). Prévia: https://claude.ai/artifact/ReFKVgFBdvsDN5eRQbwVwS

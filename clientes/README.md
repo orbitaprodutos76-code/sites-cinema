@@ -19,3 +19,4 @@ Sites novos começam copiando `template/` (Astro). Os sites antigos, importados 
 
 Peça ao Claude: *"novo site para <empresa>"*.
 | `amostra-lanchonete/` | Chapa 77 (nome inventado), amostra de lanchonete PT/EN | Em produção: falta o lanche 3D escaneado | https://claude.ai/artifact/7gMyaqK1AnkHxHzCf8tja1 |
+| `chapa-77-en/` | Chapa 77 em inglês, amostra para hamburguerias dos EUA (pedido por formulário + telefone, US$) | Amostra pronta | https://claude.ai/artifact/ReFKVgFBdvsDN5eRQbwVwS |
