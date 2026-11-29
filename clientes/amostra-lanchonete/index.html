@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chapa 77 · Lanches na chapa em Mineiros-GO</title>
+<meta name="description" content="X-tudo, smash e lanches na chapa em Mineiros-GO. Monte o seu e peça no WhatsApp. (Amostra Inside Video)">
+<meta property="og:title" content="Chapa 77 · Lanches na chapa">
+<meta property="og:description" content="O X-tudo que Mineiros espera a semana inteira. Monte o seu e peça no WhatsApp.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23120b07'/%3E%3Ctext x='32' y='44' font-family='Arial Black,Arial' font-size='30' text-anchor='middle' fill='%23f2b631'%3E77%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FastFoodRestaurant","name":"Chapa 77 (amostra)","servesCuisine":"Hambúrguer","address":{"@type":"PostalAddress","addressLocality":"Mineiros","addressRegion":"GO","addressCountry":"BR"},"openingHours":"Tu-Su 18:00-23:30"}</script>
+<style>
+/* Layout: lanchonete à noite — chapa quente no escuro, tipografia condensada gigante, mostarda e ketchup como únicas cores fortes. */
+:root{
+  --carvao:#120b07; --carvao2:#1b120c; --brasa:#2a170c; --creme:#f7ead2; --creme2:#cdbda3;
+  --mostarda:#f2b631; --ketchup:#e0402a; --linha:rgba(247,234,210,.14);
+  --disp:'Big Shoulders Display','Arial Narrow',Impact,sans-serif; --corpo:'Instrument Sans',system-ui,sans-serif;
+  --gut:max(20px,env(safe-area-inset-left,0px)); color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--carvao);color:var(--creme)}
+body{font-family:var(--corpo);font-size:17px;line-height:1.55;background:var(--carvao);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--mostarda);outline-offset:3px;border-radius:6px}
+.wrap{padding-left:var(--gut);padding-right:max(20px,env(safe-area-inset-right,0px));max-width:1440px;margin:0 auto}
+.disp{font-family:var(--disp);font-weight:900;text-transform:uppercase;line-height:.86;letter-spacing:-.005em}
+.kick{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--mostarda);font-weight:600}
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:15px;padding:15px 22px;border-radius:999px;text-decoration:none;border:0;cursor:pointer;transition:transform .35s cubic-bezier(.2,.9,.2,1),background .3s}
+.btn:hover{transform:translateY(-2px)}
+.btn-zap{background:var(--mostarda);color:#1a1006}
+.btn-zap:hover{background:#ffc94a}
+.btn-sec{background:transparent;color:var(--creme);box-shadow:inset 0 0 0 1.5px var(--linha)}
+/* topo fixo */
+.topo{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:14px max(20px,env(safe-area-inset-right,0px)) 14px var(--gut);padding-top:calc(14px + env(safe-area-inset-top,0px));mix-blend-mode:normal}
+.marca{font-family:var(--disp);font-weight:900;font-size:26px;letter-spacing:.02em;text-decoration:none}
+.marca b{color:var(--mostarda)}
+.topo nav{display:flex;gap:10px;align-items:center}
+.lang{background:none;border:1px solid var(--linha);color:var(--creme2);border-radius:999px;font:600 12px var(--corpo);letter-spacing:.12em;padding:9px 12px;cursor:pointer}
+.topo .btn{padding:11px 16px;font-size:14px}
+/* HERO */
+.hero{position:relative;min-height:100svh;display:grid;align-items:end;overflow:hidden;background:radial-gradient(60% 55% at 70% 45%,#4a250e 0%,#1f120a 45%,var(--carvao) 75%)}
+#palco{position:absolute;inset:0;width:100%;height:100%;display:block}
+.calor{position:absolute;inset:0;pointer-events:none;background:radial-gradient(40% 30% at 68% 62%,rgba(242,182,49,.22),transparent 70%);mix-blend-mode:screen;animation:pulsa 4s ease-in-out infinite}
+@keyframes pulsa{50%{opacity:.6}}
+.hero-txt{position:relative;z-index:3;padding-block:0 9vh;display:grid;gap:26px}
+.hero h1{font-size:clamp(64px,13.5vw,212px)}
+.hero h1 .l{display:block;overflow:hidden;padding-bottom:.04em}
+.hero h1 .l span{display:block}
+.hero h1 em{font-style:normal;color:var(--mostarda)}
+.hero-rodape{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.hero-rodape p{max-width:38ch;color:var(--creme2)}
+.agora{display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:600;letter-spacing:.06em;color:var(--creme)}
+.agora i{width:9px;height:9px;border-radius:50%;background:#53d36b;box-shadow:0 0 0 0 rgba(83,211,107,.6);animation:ping 1.8s infinite}
+.agora.fechado i{background:var(--ketchup);animation:none}
+@keyframes ping{70%{box-shadow:0 0 0 10px rgba(83,211,107,0)}100%{box-shadow:0 0 0 0 rgba(83,211,107,0)}}
+.ctas{display:flex;gap:10px;flex-wrap:wrap}
+/* CHAPA (momento 1: números da chapa contando) */
+.chapa{position:relative;padding-block:16vh 12vh;border-top:1px solid var(--linha)}
+.chapa-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--linha);border:1px solid var(--linha);border-radius:4px;overflow:hidden;margin-top:48px}
+.dado{background:var(--carvao);padding:34px 26px 30px;display:grid;gap:10px;min-width:0}
+.dado .n{font-family:var(--disp);font-weight:900;font-size:clamp(72px,9vw,150px);line-height:.8;font-variant-numeric:tabular-nums;color:var(--creme)}
+.dado .n small{font-size:.38em;color:var(--mostarda);margin-left:.06em}
+.dado p{color:var(--creme2);max-width:30ch}
+.chapa h2{font-size:clamp(44px,7vw,110px);max-width:14ch}
+.chapa h2 em{font-style:normal;color:var(--ketchup)}
+/* CARDÁPIO (lista grande com hover) */
+.menu{padding-block:14vh 10vh}
+.menu-cab{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:34px}
+.menu-cab h2{font-size:clamp(56px,9vw,140px)}
+.lista{list-style:none;border-top:1px solid var(--linha)}
+.item{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 24px;align-items:baseline;padding:22px 4px;border-bottom:1px solid var(--linha);cursor:pointer;overflow:hidden}
+.item::before{content:"";position:absolute;inset:0;background:var(--mostarda);transform:translateY(101%);transition:transform .55s cubic-bezier(.7,0,.2,1);z-index:0}
+.item:hover::before,.item:focus-within::before{transform:translateY(0)}
+.item > *{position:relative;z-index:1;transition:color .35s}
+.item:hover > *,.item:focus-within > *{color:#1a1006}
+.item h3{font-family:var(--disp);font-weight:900;text-transform:uppercase;font-size:clamp(40px,6.2vw,92px);line-height:.9}
+.item .p{font-family:var(--disp);font-weight:800;font-size:clamp(28px,3.4vw,48px);font-variant-numeric:tabular-nums}
+.item p{grid-column:1/-1;color:var(--creme2);max-width:60ch;font-size:15px}
+.item a{position:absolute;inset:0;z-index:2}
+/* MONTE O SEU (momento 2) */
+.monte{padding-block:14vh;background:linear-gradient(var(--carvao),var(--brasa) 40%,var(--carvao))}
+.monte-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center;margin-top:38px}
+.monte h2{font-size:clamp(56px,9vw,140px)}
+.monte h2 em{font-style:normal;color:var(--mostarda)}
+.torre{position:relative;min-height:min(64vh,560px);display:flex;flex-direction:column-reverse;justify-content:flex-start;gap:2px;padding:10px 0}
+.camada{font-family:var(--disp);font-weight:900;text-transform:uppercase;font-size:clamp(40px,6vw,92px);line-height:.86;color:var(--c);white-space:nowrap;will-change:transform}
+.camada.pao{color:var(--creme);opacity:.92}
+.camada small{font-family:var(--corpo);font-weight:600;font-size:13px;letter-spacing:.2em;color:var(--creme2);margin-left:14px;vertical-align:middle}
+.opcoes{display:grid;gap:10px}
+.op{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px;border-radius:14px;background:rgba(247,234,210,.04);box-shadow:inset 0 0 0 1px var(--linha);cursor:pointer;font:500 16px var(--corpo);color:var(--creme);text-align:left;transition:background .3s,box-shadow .3s}
+.op[aria-pressed="true"]{background:rgba(242,182,49,.12);box-shadow:inset 0 0 0 1.5px var(--mostarda)}
+.op span:last-child{color:var(--creme2);font-variant-numeric:tabular-nums}
+.op i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:10px;vertical-align:1px;background:var(--c)}
+.total{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:22px 0 16px;padding-top:18px;border-top:1px solid var(--linha)}
+.placar{font-family:var(--disp);font-weight:900;font-size:clamp(64px,8vw,110px);line-height:.8;font-variant-numeric:tabular-nums;color:var(--mostarda);display:inline-flex;overflow:hidden}
+.placar .d{display:inline-block;height:.9em;overflow:hidden}
+.placar .d span{display:block;height:.9em;line-height:.9}
+/* VISITE */
+.visite{padding-block:12vh 8vh;border-top:1px solid var(--linha)}
+.visite-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:30px}
+.visite h2{font-size:clamp(56px,10vw,170px)}
+.visite dt{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--mostarda);margin-bottom:6px}
+.visite dd{color:var(--creme2)}
+footer{padding-block:28px 40px;color:#8f8272;font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--linha)}
+.flutua{transition:opacity .4s,transform .4s;position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+@media (max-width:820px){
+  .chapa-grid,.visite-grid{grid-template-columns:1fr}
+  .monte-grid{grid-template-columns:1fr}
+  .torre{height:340px}
+  .topo .btn{display:none}
+}
+@media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+.gravar .flutua,.gravar .topo nav{display:none}
+</style>
+</head>
+<body>
+<header class="topo">
+  <a class="marca" href="#inicio">CHAPA <b>77</b></a>
+  <nav>
+    <button class="lang" id="lang" type="button" aria-label="Mudar idioma">EN</button>
+    <a class="btn btn-zap" href="#" data-zap data-i18n="pedir">Pedir no WhatsApp</a>
+  </nav>
+</header>
+
+<main id="inicio">
+  <section class="hero" aria-labelledby="h1">
+    <canvas id="palco" aria-hidden="true"></canvas>
+    <div class="calor"></div>
+    <div class="wrap hero-txt">
+      <span class="agora" data-agora><i></i><span data-i18n="aberto">Aberto hoje · 18h às 23h30</span></span>
+      <h1 id="h1" class="disp"><span class="l"><span data-i18n="h1a">O X-tudo que</span></span><span class="l"><span data-i18n="h1b">Mineiros espera</span></span><span class="l"><span><em data-i18n="h1c">a semana inteira.</em></span></span></h1>
+      <div class="hero-rodape">
+        <p data-i18n="sub">Blend de 160 g na chapa a 230 °C, cheddar derretido na hora e pão brioche selado na manteiga. Pede pelo WhatsApp e chega quente.</p>
+        <div class="ctas"><a class="btn btn-zap" href="#" data-zap data-i18n="pedir">Pedir no WhatsApp</a><a class="btn btn-sec" href="#cardapio" data-i18n="vercard">Ver cardápio</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapa wrap" aria-labelledby="h-chapa">
+    <p class="kick" data-i18n="k1">A chapa</p>
+    <h2 id="h-chapa" class="disp" data-i18n-html="hchapa">Três números que <em>não negociamos.</em></h2>
+    <div class="chapa-grid">
+      <div class="dado"><span class="n" data-conta="230">0<small>°C</small></span><p data-i18n="d1">Temperatura da chapa. Crosta por fora, suco por dentro.</p></div>
+      <div class="dado"><span class="n" data-conta="160">0<small>g</small></span><p data-i18n="d2">Blend de acém e peito moído no dia. Nada congelado.</p></div>
+      <div class="dado"><span class="n" data-conta="12">0<small>min</small></span><p data-i18n="d3">Do pedido no WhatsApp até a porta, no centro de Mineiros.</p></div>
+    </div>
+  </section>
+
+  <section class="menu wrap" id="cardapio" aria-labelledby="h-menu">
+    <div class="menu-cab"><h2 id="h-menu" class="disp" data-i18n="hmenu">Cardápio</h2><p class="kick" data-i18n="kmenu">Toque para pedir</p></div>
+    <ul class="lista" id="lista"></ul>
+  </section>
+
+  <section class="monte" id="monte" aria-labelledby="h-monte">
+    <div class="wrap">
+      <p class="kick" data-i18n="k3">Monte o seu</p>
+      <h2 id="h-monte" class="disp" data-i18n-html="hmonte">Do seu jeito, <em>camada por camada.</em></h2>
+      <div class="monte-grid">
+        <div class="torre" id="torre" aria-live="polite"></div>
+        <div>
+          <div class="opcoes" id="opcoes"></div>
+          <div class="total"><span class="kick" data-i18n="total">Total</span><span class="placar" id="placar" aria-live="polite"></span></div>
+          <a class="btn btn-zap" href="#" id="zap-monte" data-i18n="pedirmonte">Pedir este lanche</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="visite wrap" aria-labelledby="h-visite">
+    <h2 id="h-visite" class="disp" data-i18n="hvisite">Chega quente.</h2>
+    <dl class="visite-grid">
+      <div><dt data-i18n="dthora">Horário</dt><dd data-i18n="hora">Terça a domingo, 18h às 23h30</dd></div>
+      <div><dt data-i18n="dtonde">Onde</dt><dd data-i18n="onde">Centro de Mineiros-GO · retirada no balcão ou entrega</dd></div>
+      <div><dt data-i18n="dtpedir">Pedidos</dt><dd>WhatsApp (64) 9 0000-0000 <span data-i18n="exemplo">(número de exemplo)</span></dd></div>
+    </dl>
+  </section>
+</main>
+<footer class="wrap"><span>Chapa 77 · <span data-i18n="amostra">amostra de site criada pela Inside Video. Nome, cardápio e preços são ilustrativos.</span></span><span>Inside Video · Cinematic websites</span></footer>
+<a class="btn btn-zap flutua" href="#" data-zap data-i18n="pedir">Pedir no WhatsApp</a>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+(() => {
+'use strict';
+const Q = new URLSearchParams(location.search);
+if (Q.has('gravar')) document.documentElement.classList.add('gravar');
+const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ZAP = '5564900000000'; // TODO: número real do cliente
+const brl = v => v.toFixed(2).replace('.', ',');
+
+/* ---------- textos PT / EN ---------- */
+const TX = {
+  pt: {}, en: {
+    pedir: 'Order on WhatsApp', aberto: 'Open today · 6 pm to 11:30 pm', h1a: 'The burger', h1b: 'Mineiros waits', h1c: 'all week for.',
+    sub: '160 g blend on a 230 °C griddle, cheddar melted to order and a butter-toasted brioche bun. Order on WhatsApp, it arrives hot.',
+    vercard: 'See the menu', k1: 'The griddle', hchapa: 'Three numbers <em>we never bend.</em>',
+    d1: 'Griddle temperature. Crust outside, juicy inside.', d2: 'Chuck and brisket ground daily. Nothing frozen.', d3: 'From WhatsApp order to your door, downtown Mineiros.',
+    hmenu: 'Menu', kmenu: 'Tap to order', k3: 'Build your own', hmonte: 'Your way, <em>layer by layer.</em>', total: 'Total', pedirmonte: 'Order this burger',
+    hvisite: 'Arrives hot.', dthora: 'Hours', hora: 'Tuesday to Sunday, 6 pm to 11:30 pm', dtonde: 'Where', onde: 'Downtown Mineiros, GO · pickup or delivery', dtpedir: 'Orders', exemplo: '(sample number)',
+    amostra: 'sample website by Inside Video. Name, menu and prices are illustrative.'
+  }
+};
+let LG = 'pt';
+document.querySelectorAll('[data-i18n],[data-i18n-html]').forEach(el => { const k = el.dataset.i18n || el.dataset.i18nHtml; TX.pt[k] = el.dataset.i18nHtml ? el.innerHTML : el.textContent; });
+function idioma(l) {
+  LG = l; document.documentElement.lang = l === 'en' ? 'en' : 'pt-BR';
+  document.querySelectorAll('[data-i18n]').forEach(el => { const t = TX[l][el.dataset.i18n]; if (t) el.textContent = t; });
+  document.querySelectorAll('[data-i18n-html]').forEach(el => { const t = TX[l][el.dataset.i18nHtml]; if (t) el.innerHTML = t; });
+  document.getElementById('lang').textContent = l === 'en' ? 'PT' : 'EN';
+  montaLista(); montaOpcoes(); atualiza(false); horario();
+}
+document.getElementById('lang').onclick = () => idioma(LG === 'pt' ? 'en' : 'pt');
+if (Q.get('lang') === 'en') LG = 'en';
+
+/* ---------- WhatsApp ---------- */
+function zap(msg) { return `https://wa.me/${ZAP}?text=${encodeURIComponent(msg)}`; }
+document.querySelectorAll('[data-zap]').forEach(a => { a.href = zap('Olá, Chapa 77! Quero fazer um pedido.'); a.target = '_blank'; a.rel = 'noopener'; });
+
+/* ---------- horário "aberto agora" ---------- */
+function horario() {
+  const d = new Date(), h = d.getHours() + d.getMinutes() / 60, dia = d.getDay();
+  const aberto = dia !== 1 && h >= 18 && h < 23.5;
+  const el = document.querySelector('[data-agora]'); el.classList.toggle('fechado', !aberto);
+  el.querySelector('span').textContent = LG === 'en' ? (aberto ? 'Open now · until 11:30 pm' : 'Closed now · opens 6 pm, Tue–Sun') : (aberto ? 'Aberto agora · até 23h30' : 'Fechado agora · abre às 18h, terça a domingo');
+}
+
+/* ---------- cardápio ---------- */
+const MENU = [
+  { n: 'X-Tudo 77', en: 'The 77 Works', p: 32.9, d: 'Blend 160 g, cheddar, bacon, ovo, alface, tomate e maionese da casa.', de: '160 g patty, cheddar, bacon, egg, lettuce, tomato and house mayo.' },
+  { n: 'Smash Duplo', en: 'Double Smash', p: 29.9, d: 'Duas carnes de 90 g prensadas na chapa, cheddar duplo e cebola caramelizada.', de: 'Two 90 g smashed patties, double cheddar and caramelized onion.' },
+  { n: 'X-Bacon', en: 'Bacon Burger', p: 27.9, d: 'Blend 160 g, bacon crocante, cheddar e molho barbecue.', de: '160 g patty, crispy bacon, cheddar and barbecue sauce.' },
+  { n: 'X-Salada', en: 'Classic Salad', p: 22.9, d: 'Blend 160 g, queijo prato, alface, tomate e cebola roxa.', de: '160 g patty, cheese, lettuce, tomato and red onion.' },
+  { n: 'Batata 77', en: '77 Fries', p: 16.9, d: 'Batata rústica com páprica e cheddar cremoso.', de: 'Rustic fries with paprika and creamy cheddar.' }
+];
+function montaLista() {
+  const ul = document.getElementById('lista'); ul.innerHTML = '';
+  MENU.forEach(m => { const li = document.createElement('li'); li.className = 'item';
+    const nome = LG === 'en' ? m.en : m.n;
+    li.innerHTML = `<h3>${nome}</h3><span class="p">R$ ${brl(m.p)}</span><p>${LG === 'en' ? m.de : m.d}</p><a href="${zap((LG === 'en' ? 'Hi Chapa 77! I want: ' : 'Olá, Chapa 77! Quero: ') + nome)}" target="_blank" rel="noopener" aria-label="${(LG === 'en' ? 'Order ' : 'Pedir ') + nome}"></a>`;
+    ul.appendChild(li); });
+}
+
+/* ---------- monte o seu ---------- */
+const ING = [
+  { id: 'carne', n: 'Carne 160 g', en: '160 g patty', p: 12, c: '#c9763e', fixo: true },
+  { id: 'cheddar', n: 'Cheddar', en: 'Cheddar', p: 4, c: '#f2b631' },
+  { id: 'bacon', n: 'Bacon crocante', en: 'Crispy bacon', p: 5, c: '#e0402a' },
+  { id: 'ovo', n: 'Ovo', en: 'Egg', p: 3, c: '#fbf3df' },
+  { id: 'carne2', n: 'Carne extra', en: 'Extra patty', p: 10, c: '#c9763e' },
+  { id: 'alface', n: 'Alface', en: 'Lettuce', p: 1.5, c: '#7fc64a' },
+  { id: 'tomate', n: 'Tomate', en: 'Tomato', p: 1.5, c: '#ff6a4d' },
+];
+const BASE = 9; // pão brioche
+const escolha = new Set(['carne', 'cheddar']);
+function montaOpcoes() {
+  const box = document.getElementById('opcoes'); box.innerHTML = '';
+  ING.forEach(g => { const b = document.createElement('button'); b.type = 'button'; b.className = 'op'; b.setAttribute('aria-pressed', escolha.has(g.id));
+    if (g.fixo) b.disabled = true;
+    b.innerHTML = `<span><i style="--c:${g.c}"></i>${LG === 'en' ? g.en : g.n}</span><span>${g.fixo ? (LG === 'en' ? 'included' : 'incluso') : '+ R$ ' + brl(g.p)}</span>`;
+    b.onclick = () => { escolha.has(g.id) ? escolha.delete(g.id) : escolha.add(g.id); b.setAttribute('aria-pressed', escolha.has(g.id)); atualiza(true, g.id); };
+    box.appendChild(b); });
+}
+function camada(g) { const d = document.createElement('div'); d.className = 'camada'; d.dataset.id = g.id; d.style.setProperty('--c', g.c); d.innerHTML = `${LG === 'en' ? g.en : g.n}`; return d; }
+function atualiza(anima, novo) {
+  const t = document.getElementById('torre');
+  const antes = new Set([...t.children].map(c => c.dataset.id));
+  t.innerHTML = '';
+  const base = document.createElement('div'); base.className = 'camada pao'; base.dataset.id = 'base'; base.innerHTML = 'Brioche<small>' + (LG === 'en' ? 'bottom' : 'base') + '</small>'; t.appendChild(base);
+  ING.forEach(g => { if (escolha.has(g.id)) t.appendChild(camada(g)); });
+  const topo = document.createElement('div'); topo.className = 'camada pao'; topo.dataset.id = 'topo'; topo.innerHTML = 'Brioche<small>' + (LG === 'en' ? 'top' : 'topo') + '</small>'; t.appendChild(topo);
+  if (anima && !calmo && window.gsap) {
+    const nova = t.querySelector(`[data-id="${novo}"]`);
+    if (nova && !antes.has(novo)) gsap.fromTo(nova, { y: -260, rotation: gsap.utils.random(-6, 6), opacity: 0 }, { y: 0, rotation: 0, opacity: 1, duration: .7, ease: 'expo.out' });
+    gsap.fromTo(topo, { y: -40 }, { y: 0, duration: .9, ease: 'elastic.out(1,.5)' });
+  }
+  const total = BASE + ING.filter(g => escolha.has(g.id)).reduce((s, g) => s + g.p, 0);
+  placar(document.getElementById('placar'), 'R$ ' + brl(total), anima);
+  const nomes = ING.filter(g => escolha.has(g.id)).map(g => LG === 'en' ? g.en : g.n).join(', ');
+  document.getElementById('zap-monte').href = zap((LG === 'en' ? 'Hi Chapa 77! Build-your-own burger: brioche + ' : 'Olá, Chapa 77! Monte o seu: brioche + ') + nomes + ` · R$ ${brl(total)}`);
+  document.getElementById('zap-monte').target = '_blank';
+}
+/* placar: cada dígito gira como painel de rodoviária */
+function placar(el, txt, anima) {
+  const velhos = el.dataset.v || ''; el.dataset.v = txt; el.innerHTML = '';
+  [...txt].forEach((ch, i) => { const d = document.createElement('span'); d.className = 'd';
+    if (/\d/.test(ch) && anima && !calmo && window.gsap) {
+      const de = /\d/.test(velhos[i] || '') ? +velhos[i] : 0, para = +ch; const col = document.createElement('span');
+      const seq = []; let k = de; for (let n = 0; n < 10 && k !== para; n++) { seq.push(k); k = (k + 1) % 10; } seq.push(para);
+      seq.forEach(v => { const s = document.createElement('span'); s.textContent = v; col.appendChild(s); });
+      d.appendChild(col); gsap.fromTo(col, { yPercent: 0 }, { yPercent: -100 * (seq.length - 1) / seq.length, duration: .5 + i * .04, ease: 'power3.out' });
+    } else { const s = document.createElement('span'); s.textContent = ch; d.appendChild(s); }
+    el.appendChild(d); });
+}
+
+/* ---------- animações de entrada e rolagem ---------- */
+const flt = document.querySelector('.flutua'); function fl(v) { flt.style.opacity = v; flt.style.transform = v ? 'none' : 'translateY(20px)'; flt.style.pointerEvents = v ? 'auto' : 'none'; }
+if (!calmo) fl(0);
+idioma(LG);
+if (!calmo && window.gsap) {
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.from('.hero h1 .l span', { yPercent: 110, duration: 1.15, ease: 'expo.out', stagger: .09, delay: .15 });
+  gsap.from(['.hero-rodape', '.agora'], { opacity: 0, y: 24, duration: 1, ease: 'expo.out', delay: .55, stagger: .08 });
+  document.querySelectorAll('[data-conta]').forEach(el => { const alvo = +el.dataset.conta, suf = el.querySelector('small').outerHTML, o = { v: 0 };
+    ScrollTrigger.create({ trigger: el, start: 'top 85%', once: true, onEnter: () => gsap.to(o, { v: alvo, duration: 1.6, ease: 'power3.out', onUpdate: () => { el.innerHTML = Math.round(o.v) + suf; } }) }); });
+  gsap.utils.toArray('.chapa h2, .menu-cab h2, .monte h2, .visite h2').forEach(h => gsap.from(h, { yPercent: 40, opacity: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: h, start: 'top 88%' } }));
+  gsap.from('.item', { yPercent: 60, opacity: 0, duration: .9, ease: 'expo.out', stagger: .07, scrollTrigger: { trigger: '#lista', start: 'top 82%' } });
+  ScrollTrigger.create({ trigger: '.chapa', start: 'top 80%', onToggle: () => {}, onEnter: () => fl(1), onLeaveBack: () => fl(0) });
+} else { document.querySelectorAll('[data-conta]').forEach(el => { el.innerHTML = el.dataset.conta + el.querySelector('small').outerHTML; }); }
+
+/* ---------- palco 3D: o lanche escaneado entra aqui quando img/lanche.glb existir ---------- */
+window.__palco = document.getElementById('palco');
+})();
+</script>
+</body>
+</html>
