@@ -20,3 +20,13 @@
 - Sem imagem de comida fake: até o modelo escaneado chegar, a página é só tipografia e luz. O "Monte o seu" virou tipografia de propósito (a torre desenhada em CSS tinha cara de brinquedo).
 - Prévia: https://claude.ai/artifact/7gMyaqK1AnkHxHzCf8tja1
 - **PENDENTE:** arquivo `.glb` do "Delicious Hamburger" (o senhor baixa e envia) → entra no `<canvas id="palco">` do topo, girando com a rolagem; prints 1440/390 com o 3D; reduced motion; comparação lado a lado com 3 premiados; nota do senhor. Número de WhatsApp é de exemplo (`TODO`).
+
+## Reprovado pelo senhor (29/11, madrugada): "tá uma bosta"
+- Diagnóstico do Sócio: site de hambúrguer **sem hambúrguer**; só tipografia sobre marrom, não dá fome. Foto/vídeo **real** de banco com licença comercial é obrigatório; proibido é só imagem com cara de IA.
+- Plano v2 (do Sócio): topo em tela cheia com **vídeo real** de hambúrguer na chapa; cardápio com **foto** de cada lanche no hover/toque; "Monte o seu" com **fotos recortadas** das camadas caindo; ambiente com fotos reais de lanchonete à noite; corrigir os dois botões "Pedir no WhatsApp" encavalados no topo; o 3D escaneado entra quando o `.glb` chegar. Mostrar 3 quadros parados (topo, cardápio, monte o seu) antes de animar.
+
+## BLOQUEIO para conseguir foto e vídeo reais (testado às 01:35 de 29/11)
+- Pexels e Unsplash: o site recusa acesso daqui (403/401, verificação de humano); a API exige chave.
+- Openverse e Wikimedia Commons: bloqueados por excesso de pedidos (429), liberam só em ~12 h.
+- Mixkit: os vídeos de hambúrguer são de licença **restrita** (só uso pessoal).
+- **Saídas, em ordem:** (1) o senhor cria uma chave grátis da **Pexels API** (pexels.com/api, 2 min) e cola no formulário seguro que eu abro; (2) o senhor baixa no celular 6 a 10 fotos e 1 vídeo do Pexels/Unsplash (eu mando a lista com links) e envia aqui; (3) esperar o Openverse liberar (~13h de 29/11).
