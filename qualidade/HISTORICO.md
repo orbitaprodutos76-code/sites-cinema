@@ -57,3 +57,6 @@ Formato: data · projeto · entrega · nota · reação do senhor · o que fez a
 - 29/11 · Vídeos v2 (28 s, site inteiro) · Sócio: 3-4 (telas escuras, transição pela metade, mockup apagado, legenda sobre preço). Lição (13): reel curto só com o que brilha; conferir um quadro a cada 0,5 s antes de mostrar.
 - 29/11 · Reel de aberturas (11,5 s) · estimativa com desconto 7,5 (aberturas 9 · closes 6 · cartão 7) · 4 quadros aprovados pelo senhor · **aguardando nota**.
 - 29/11 · Chapa 77 v2, 3 quadros parados (estilo Crav, fotos reais CC0) · **nota do senhor: 7-8** · "aprovado com ajustes". Frase dele sobre o "Monte o seu": "você dividiu o hambúrguer em cortes retos e secos, odeio isso, deixa o site com cara de amador". Lição (14): nunca fatiar uma foto em faixas retas para fingir camadas; cada camada precisa ser um ingrediente inteiro, recortado pelo contorno real.
+
+## Amostra barbearia (Barbearia Irmão Nilton)
+- 30/11 · Amostra completa (abertura: navalha de luz corta o nome ao meio; tabela com foto no cursor; cápsulas de couro líquido + placar; faixas do ritual; galeria que acende) · estimativa com desconto **7** (abertura 7 · entrada 7 · design geral 7; conteúdo real 4 por serem fotos de banco) · **aguardando nota do senhor**. Prévia: https://claude.ai/artifact/3dtMvYPUGMNwXk8PnQSips
