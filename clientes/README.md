@@ -14,7 +14,7 @@ Sites novos começam copiando `template/` (Astro). Os sites antigos, importados 
 | `garimpados/provador-3d/` | Provador 3D (corpo + roupas em WebGL) | Importado | https://claude.ai/artifact/6vg9p3GsxTTYjffMhSwnzz |
 | `garimpados/garimpos-do-chefe/` | Garimpos do Chefe (primeira versão da vitrine) | Importado | https://claude.ai/artifact/JFA8yjPDts7dWc8D78aerx |
 | `fernanda-melo/` | Barbearia Fernanda Melo | Site completo v1 em aprovação (topo aprovado) | https://claude.ai/artifact/2VGMNqR3EGJL4pEGDk979n |
-| `body-gym/` | Body Gym Academia (Mineiros-GO) | v7: abertura aprovada no site + topo com pôr do sol real · abertura isolada: https://claude.ai/artifact/SiZfdtPofuUnTWTvBvRoEq | https://claude.ai/artifact/YbigACjfUkiwTn5zf8DWVZ |
+| `body-gym/` | Body Gym Academia (Mineiros-GO) | v9: site v8 + abertura acertada para celular (30/11) · abertura isolada: https://claude.ai/artifact/SiZfdtPofuUnTWTvBvRoEq | https://claude.ai/artifact/YbigACjfUkiwTn5zf8DWVZ |
 | `body-gym-video/` | Reel do Douglas (Body Gym + PRETTO Consultoria) | versão nuvem v1: finais PRETTO e Body Gym, aguardando nota | https://claude.ai/artifact/N2zmXDJPuRB7ar9kTwRmdL |
 | `lord-lumberjack/` | Barbearia Lord Lumberjack, Mineiros-GO | Abertura aprovada · site v6 em revisão | v7 (miolo novo): https://claude.ai/artifact/HBdrVruznsgLp9kYS2qgoG |
 

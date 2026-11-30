@@ -204,3 +204,14 @@ Fundador: Espartano por R$ 147 + R$ 97/mês, 1ª mensalidade 30 dias depois, em 
 - **Evoluções:** as 3 caixas vazias de antes/depois viraram **placar com números reais** (2019, 5.107 seguidores, 18 h abertas por dia) + "Mande a sua evolução" no WhatsApp.
 - **Decisão do senhor (29/11): MANTER o tour 360** na Estrutura. As faixas de fotos reais saíram de lá; ficam o pôr do sol real e o placar.
 - PENDENTE: OK do senhor; revisar celular (390 px), comunidade/contato, reduced motion.
+
+## v9 (30/11/2026): abertura acertada para o celular (Douglas vê amanhã no celular)
+- Pedido: "dar mais alguns talentos na abertura, coisa pouca, só pra ver no celular certinho". Sem redesenho.
+- Testado em Playwright como iPhone 13 (390 px) e Android médio (360x800), quadros a cada 0,25 s: `referencias/abertura-v17-celular-quadros.jpg`.
+- **Corrigido na abertura (`abertura.html`):** ALÉM não sai mais cortado nas bordas (câmera mais longe no celular); todas as palavras com margem lateral (ocupam 80% da largura, antes 86%); BODY GYM menor e mais alto no celular, sem encostar nas bordas e com a legenda "Mineiros · GO — desde 2019" livre do GYM; TREINO acende mais cedo (antes ficava quase preto por 0,3 s).
+- **Não travar:** duração fixa de 5 s mesmo em aparelho lento (sem "câmera lenta" quando um quadro demora); qualidade automática decide em 10 quadros (antes 24) e tem 2 degraus (o mais leve: resolução 0,75 sem desfoque e sem brilho); materiais 3D compilados antes de começar (sem engasgo quando cada palavra aparece); linha dourada de "carregando" no lugar da tela preta; se a cena não começar em 6 s (rede ruim), vai direto para o site.
+- Acabamento: legenda entra com subida mais macia (power4.out); barra de progresso some no mergulho.
+- **Site (`site-v8.html`):** frase "Você além de um simples treino" do topo com sombra para ler em cima do sol no celular. Primeira dobra com WhatsApp, "Agendar aula experimental" e "Ver planos" visíveis; sem rolagem lateral; reduzir movimento pula a abertura. 1440 px conferido.
+- Link do site (agora com a v8 + abertura v17): https://claude.ai/artifact/YbigACjfUkiwTn5zf8DWVZ (versão 9).
+- Observação: o teste em navegador sem placa de vídeo não mede o fps real de um celular; conferir no aparelho antes de mostrar ao Douglas.
+- PENDENTE: nota do senhor no celular; demais pendências da v8.

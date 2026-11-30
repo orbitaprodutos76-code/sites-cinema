@@ -39,8 +39,12 @@ html,body{margin:0;height:100%;background:#000;color:#fff;font-family:var(--font
 #painel button{font:700 13px/1 var(--fonte-texto);letter-spacing:.06em;color:#fff;background:#18181b;border:1px solid #3a3a40;border-radius:40px;padding:13px 18px;cursor:pointer}
 #painel button.on{background:var(--v);border-color:var(--v)}
 button:focus-visible{outline:3px solid var(--o);outline-offset:3px}
+.carrega{position:absolute;left:50%;top:50%;width:64px;height:1px;margin-left:-32px;z-index:6;overflow:hidden;background:rgba(255,255,255,.08);transition:opacity .3s}
+.carrega::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,var(--o),transparent);animation:carrega 1.1s cubic-bezier(.65,0,.35,1) infinite}
+@keyframes carrega{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.pronta .carrega{opacity:0}
 @media (max-width:760px){.sub{bottom:12%;letter-spacing:.3em;font-size:10px}}
-@media (prefers-reduced-motion:reduce){.grao{animation:none}}
+@media (prefers-reduced-motion:reduce){.grao,.carrega::after{animation:none}}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
@@ -53,6 +57,7 @@ button:focus-visible{outline:3px solid var(--o);outline-offset:3px}
   <span class="sub">Mineiros · GO <b>—</b> desde 2019</span>
   <div class="grao"></div>
   <div class="cine c"></div><div class="cine b"></div>
+  <div class="carrega" aria-hidden="true"></div>
   <div class="progresso"></div>
   <button class="pular" type="button">Pular</button>
   <button class="som" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path class="ondas" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="mudo" d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Ativar som</span></button>
@@ -64,6 +69,10 @@ button:focus-visible{outline:3px solid var(--o);outline-offset:3px}
   <button type="button" data-vel="0.25">Quadro a quadro 0,25x</button>
 </div>
 
+<script>
+/* rede lenta: se a cena não começar em 6 s, vai direto para o site (ninguém fica olhando tela preta) */
+setTimeout(function(){ if(!document.documentElement.classList.contains('pronta') && /embed/.test(location.search)) try{ parent.postMessage('abertura-fim','*'); }catch(e){} }, 6000);
+</script>
 <script type="module">
 import * as THREE from 'three';
 import { FontLoader } from 'three/addons/loaders/FontLoader.js';
@@ -257,12 +266,13 @@ function pisca(t, padrao, quem) { let k = t; padrao.forEach(([v, d]) => { tl.set
 const mostra = (n, t) => Object.keys(PAL).forEach(k => tl.set(PAL[k], { visible: k === n }, t));
 const treme = (t, f) => tl.fromTo(C, { trem: f }, { trem: 0, duration: .4, ease: 'power3.out', immediateRender: false }, t);
 function monta() {
-  const oc = desk ? .7 : .86; let g, d;
-  tl.to('.progresso', { scaleX: 1, duration: 5, ease: 'none' }, 0).set(LUZ, { fumF: .8 }, 0);
+  const oc = desk ? .7 : .8; let g, d;
+  tl.to('.progresso', { scaleX: 1, duration: 5, ease: 'none' }, 0).to('.progresso', { opacity: 0, duration: .25 }, 4.7).set(LUZ, { fumF: .8 }, 0);
   // ALÉM · luz liga falhando; câmera desliza rente ao metal (macro, foco raso)
   g = PAL.alem; d = dist(g, oc); mostra('alem', 0);
   pisca(.12, [[.7, .04], [0, .05], [1, .03], [.2, .03], [1, 0]]);
-  tl.fromTo(C, { x: -g.userData.larg * .2, y: .15, z: d * .62, lx: -g.userData.larg * .12, ly: 0, lz: 0, rol: .06, abert: .006 }, { x: g.userData.larg * .12, z: d * .7, lx: g.userData.larg * .08, rol: .02, duration: .62, ease: 'power1.inOut' }, .12);
+  const zA = desk ? [.62, .7] : [.98, 1.04], xA = desk ? 1 : .45;
+  tl.fromTo(C, { x: -g.userData.larg * .2 * xA, y: .15, z: d * zA[0], lx: -g.userData.larg * .12 * xA, ly: 0, lz: 0, rol: .06, abert: .006 }, { x: g.userData.larg * .12 * xA, z: d * zA[1], lx: g.userData.larg * .08, rol: .02, duration: .62, ease: 'power1.inOut' }, .12);
   somEm('alem', .2); treme(.2, .02);
   // piscada → DE UM · de baixo para cima
   pisca(.72, [[0, .06], [1, 0]]); g = PAL.deum; d = dist(g, desk ? .5 : .7); mostra('deum', .76);
@@ -278,7 +288,7 @@ function monta() {
   tl.set(LUZ, { n: 0, fumF: 0 }, 1.92); tl.add(() => Som.estalo(1), 1.92);
   g = PAL.treino; d = dist(g, oc); mostra('treino', 1.92);
   tl.fromTo(C, { x: .2, y: .1, z: d * 1.12, lx: 0, ly: 0, lz: 0, rol: -.02, abert: .002 }, { x: 0, z: d * .96, rol: 0, duration: .9, ease: 'power1.out' }, 1.92)
-    .fromTo(LUZ, { lava: 0 }, { lava: .45, duration: .28, ease: 'power2.in', immediateRender: false }, 1.98)
+    .fromTo(LUZ, { lava: .12 }, { lava: .5, duration: .28, ease: 'power2.out', immediateRender: false }, 1.96)
     .to(LUZ, { lava: 1.6, duration: .05 }, 2.3).to(LUZ, { lava: 1, duration: .5, ease: 'power2.out' }, 2.35)
     .add(() => estouraBrasas(g.userData.larg, g.userData.alt), 2.3)
     .set(LUZ, { fumQ: 1 }, 2.3);
@@ -288,16 +298,16 @@ function monta() {
   tl.set(LUZ, { n: 0 }, 2.86).to(LUZ, { lava: 0, fumQ: 0, duration: .14, ease: 'power2.in' }, 2.86);
   // BODY GYM · luz volta falhando; câmera recua da macro até a marca inteira; risco azul e estilhaços soprados
   g = PAL.marca; const altTot = g.userData.alt + g.userData.alt * (desk ? .42 : .3) * 2.6; g.userData.altT = altTot;
-  d = Math.max(dist(g, desk ? .62 : .84), (altTot / 2) / Math.tan(THREE.MathUtils.degToRad(cam.fov) / 2) / .78); mostra('marca', 3.02);
+  d = Math.max(dist(g, desk ? .62 : .74), (altTot / 2) / Math.tan(THREE.MathUtils.degToRad(cam.fov) / 2) / (desk ? .78 : .7)); const sobe = desk ? 0 : g.userData.alt * .1; mostra('marca', 3.02);
   tl.set(LUZ, { sol: 1 }, 3.02);
   pisca(3.02, [[.6, .03], [0, .04], [1, .03], [.3, .03], [1, 0]]);
   tl.set(LUZ, { fumF: 1 }, 3.02)
-    .fromTo(C, { x: -g.userData.larg * .3, y: .2, z: d * .32, lx: -g.userData.larg * .26, ly: .1, lz: 0, rol: .08, abert: .007 }, { x: g.userData.larg * .04, y: g.userData.alt * .45, z: d, lx: 0, ly: g.userData.alt * .45, rol: 0, abert: .0015, duration: .75, ease: 'expo.out', immediateRender: false }, 3.05)
+    .fromTo(C, { x: -g.userData.larg * .3, y: .2, z: d * .32, lx: -g.userData.larg * .26, ly: .1, lz: 0, rol: .08, abert: .007 }, { x: g.userData.larg * .04, y: g.userData.alt * .45 - sobe, z: d, lx: 0, ly: g.userData.alt * .45 - sobe, rol: 0, abert: .0015, duration: .75, ease: 'expo.out', immediateRender: false }, 3.05)
     .to(C, { z: d * .94, duration: .75, ease: 'none' }, 3.8)
     .fromTo(SOPRO, { k: 0 }, { k: 1, duration: 1.4, ease: 'expo.out', immediateRender: false }, 3.35)
     .fromTo(FL, { x: -1, a: .9 }, { x: 1, a: 0, duration: .7, ease: 'power2.inOut', immediateRender: false }, 3.35)
     .to('.cine.c,.cine.b', { scaleY: 0, duration: .7, ease: 'expo.inOut' }, 3.4)
-    .fromTo('.sub', { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: .5, ease: 'expo.out', immediateRender: false }, 3.7);
+    .fromTo('.sub', { opacity: 0, y: 14, scale: .96 }, { opacity: 1, y: 0, scale: 1, duration: .7, ease: 'power4.out', immediateRender: false }, 3.66);
   somEm('marca', 3.38); treme(3.38, .03); somEm('brilho', 3.7);
   // saída: mergulho no "O" até o pôr do sol tomar a tela
   const oX = FOCO_O(g); tl.to('.sub', { opacity: 0, duration: .15 }, 4.5)
@@ -309,29 +319,31 @@ function monta() {
 
 let acabou = false; const EMBUTIDA = P.has('embed');
 if (EMBUTIDA) q('#painel').remove();
-function fim() { if (acabou) return; acabou = true; if (EMBUTIDA) { try { parent.postMessage('abertura-fim', '*'); } catch (e) {} return; } q('#painel').classList.add('fim'); }
+function fim() { if (acabou) return; acabou = true; performance.mark('ab-fim'); if (EMBUTIDA) { try { parent.postMessage('abertura-fim', '*'); } catch (e) {} return; } q('#painel').classList.add('fim'); }
 q('.pular').addEventListener('click', () => { tl.progress(1); fim(); });
 addEventListener('keydown', e => { if (e.key === 'Escape') tl.progress(1); });
 if (!EMBUTIDA) qa('#painel button').forEach(b => { b.classList.toggle('on', +b.dataset.vel === VEL);
   b.addEventListener('click', () => { VEL = +b.dataset.vel; if (b.dataset.som) Som.liga(true); qa('#painel button').forEach(x => x.classList.toggle('on', x === b)); q('#painel').classList.remove('fim'); acabou = false;
     tempo = 0; Som.pronto().then(() => tl.timeScale(VEL).restart()); }); });
 
-let ult = performance.now(), amostras = [], ajustado = false;
+gsap.ticker.lagSmoothing(0); // a abertura dura 5 s mesmo em aparelho lento (pula quadros em vez de arrastar)
+let ult = performance.now(), amostras = [], ajustes = 0;
 gsap.ticker.add(() => { const t = performance.now(), bruto = (t - ult) / 1000, dt = Math.min(.05, bruto) * (PAUSA !== null ? 0 : VEL); ult = t; if (!PAL.marca) return;
-  if (!ajustado && PAUSA === null && tl.isActive()) { amostras.push(bruto); if (amostras.length === 24) { ajustado = true; const med = amostras.sort((a, b) => a - b)[12];
-    if (med > 1 / 40) { r.setPixelRatio(1); dof.enabled = false; bloom.strength = .3; ajusta(); } else if (med > 1 / 52) { r.setPixelRatio(Math.min(devicePixelRatio || 1, 1.4)); ajusta(); } } }
+  if (ajustes < 2 && PAUSA === null && tl.isActive()) { amostras.push(bruto); if (amostras.length === 10) { ajustes++; const med = amostras.sort((a, b) => a - b)[5]; amostras = [];
+    if (med > 1 / 22) { r.setPixelRatio(.75); dof.enabled = false; bloom.enabled = false; ajusta(); } else if (med > 1 / 40) { r.setPixelRatio(1); dof.enabled = false; bloom.strength = .3; ajusta(); } else if (med > 1 / 52) { r.setPixelRatio(Math.min(devicePixelRatio || 1, 1.4)); ajusta(); } else ajustes = 2; } }
   render(dt); });
 
 new FontLoader().load('midia/anton-3d.json', fonte => {
-  ajusta(); addEventListener('resize', ajusta);
+  performance.mark('ab-fonte'); document.documentElement.classList.add('pronta'); ajusta(); addEventListener('resize', ajusta);
   PAL.alem = palavra(fonte, 'ALÉM'); PAL.deum = palavra(fonte, 'DE UM'); PAL.simples = palavra(fonte, 'SIMPLES');
   FONTE = fonte; PAL.treino = palavra(fonte, 'TREINO', true); PAL.marca = palavra(fonte, 'BODY GYM', false, true);
   const R = PAL.marca.userData.alt * (desk ? .42 : .3); EMB = emblema(R); EMB.position.set(0, PAL.marca.userData.alt / 2 + R * 1.25, 0); PAL.marca.add(EMB); EMB.visible = true; EMB.position.sub(PAL.marca.position);
   monta();
+  try { const vis = Object.values(PAL).map(g => g.visible); Object.values(PAL).forEach(g => g.visible = true); r.compile(cena, cam); Object.values(PAL).forEach((g, i) => g.visible = vis[i]); } catch (e) {}
   if (calmo) { tl.seek(4.2).pause(); LUZ.n = 1; render(0); fim(); return; }
   if (PAUSA !== null) { tl.seek(PAUSA).pause(); tempo = PAUSA; if (PAUSA > 2.3 && PAUSA < 2.9) { estouraBrasas(PAL.treino.userData.larg, PAL.treino.userData.alt); passoBrasas(PAUSA - 2.3); } render(0); return; }
-  tl.timeScale(VEL).play(0);
-}, undefined, () => { document.documentElement.classList.add('sem3d'); setTimeout(fim, 1800); });
+  performance.mark('ab-play'); tl.timeScale(VEL).play(0);
+}, undefined, () => { document.documentElement.classList.add('sem3d', 'pronta'); setTimeout(fim, 1800); });
 window.abertura = { tl, LUZ, C };
 </script>
 </body>
