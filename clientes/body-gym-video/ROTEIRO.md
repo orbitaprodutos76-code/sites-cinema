@@ -63,6 +63,13 @@ Legenda: **negrito** = palavra destacada. "SFX" = efeito sonoro; "Batida" = onde
 
 Versão PRETTO: mesmo vídeo, cartão final com a logo da consultoria e o @douglaspretto89.
 
+**DECISÃO DO SENHOR (30/11): o final da PRETTO Consultoria TEM que ser editado também.** É onde o Douglas vai ver valor. Em vez de descartar os 8 s finais (28,4–36,6 s do bruto), refazer esse encerramento em motion:
+- A logo PRETTO não fica parada: monta-se por formas (traços/cortes que se fundem na marca), transição cinética leve vinda do último quadro do Douglas.
+- Chamada da consultoria em legenda animada no mesmo estilo (ex.: "CONSULTORIA ONLINE · TREINO E DIETA SOB MEDIDA"), @douglaspretto89 e botão "Chama no direct / WhatsApp".
+- 3–4 s, magic reveal + impacto final no fechamento da logo.
+- Entregar as duas versões: final PRETTO (principal, para mostrar ao Douglas) e final Body Gym.
+- Pedir ao Douglas a logo PRETTO em arquivo (PNG/SVG) para vetorizar e animar sem perda.
+
 ## Gancho dos 2 primeiros segundos
 Abrir pela pergunta mais dura do Douglas, **"Até quando você vai ficar nessa realidade?"**, em vez do "Vem aqui te mostrar" (morno). Três palavras gigantes, impacto no quadro 0 e flash no "realidade" em 2,0 s.
 
