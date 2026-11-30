@@ -17,8 +17,10 @@ Frase: **"Com 20 pedidos no mês pelo site, ele já se pagou. O resto fica no se
 
 Pergunte: *"Quanto o aplicativo te cobra por pedido? E quantos pedidos você faz no mês?"* Faça a conta com ele, na calculadora do celular dele.
 
-## Preço de fundador (só para os 5 primeiros)
-- **R$ 147 na entrega + R$ 97 por mês, travado para sempre.** (Preço normal: R$ 247 + R$ 97.)
+## Preços (tabela de 30/11/2026) — mostre o Completo primeiro
+- **Completo:** R$ 797 + R$ 247/mês (site + 8 vídeos/artes por mês para o Instagram).
+- **Vendas:** R$ 497 + R$ 147/mês.
+- **Fundador (só 3 vagas, se ele recuar):** R$ 297 + R$ 97/mês, travado para sempre. Entrada pode ser em 2x.
 - 1ª mensalidade só 30 dias depois. Sem contrato de fidelidade; para cancelar, avisa com 30 dias.
 - Em troca: um depoimento curto em vídeo.
 
@@ -44,7 +46,7 @@ Pergunte: *"Quanto o aplicativo te cobra por pedido? E quantos pedidos você faz
 "Ótimo, continua usando. O Instagram mostra, o site vende: cardápio com preço, monte o seu e pedido pronto. A gente coloca o link do site na sua bio."
 
 **"Tá caro."**
-"Quanto o aplicativo te cobrou no mês passado? Com 20 pedidos pelo site, os R$ 97 já se pagaram. E a primeira mensalidade só vem depois de 30 dias."
+"Quanto o aplicativo te cobrou no mês passado? Com 20 pedidos pelo site, a mensalidade já se pagou. E a primeira mensalidade só vem depois de 30 dias."
 
 **"Vou pensar."**
 "Claro. Só lembra que o preço de fundador é para os 5 primeiros e fica travado para sempre. Posso deixar o seu site pronto com o seu nome para você ver no celular amanhã?"

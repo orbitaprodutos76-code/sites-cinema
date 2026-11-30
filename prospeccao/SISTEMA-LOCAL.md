@@ -41,17 +41,18 @@ Logo: o site não pode depender de clique, e o dono precisa ver resultado em nú
 - **Status da semana:** artes/vídeos curtos para o status do WhatsApp e o Instagram (plano Completo).
 - **Dono atualiza sozinho:** preço/cardápio numa planilha no celular, o site muda sozinho.
 
-## Preços (revisados 27/11 — realistas para quem está começando; tudo termina em 7)
+## Preços (revisados 30/11 — decisão do senhor; tudo termina em 7)
 | Plano | Implantação | Mensal | Inclui |
 |---|---|---|---|
-| Vitrine | R$ 147 | R$ 47 | página única + QR + Google Maps + relatório |
-| **Vendas** (o que a gente quer vender) | R$ 247 | R$ 97 | + 1 módulo principal + fidelidade + avaliações + ajustes por WhatsApp |
-| Completo | R$ 397 | R$ 197 | + 8 artes/vídeos por mês para status e Instagram |
-Oferta de fundador (5 primeiros): Vendas por **R$ 147 na entrega + R$ 97/mês travado**, 1ª mensalidade só 30 dias depois; em troca, depoimento em vídeo.
-(Tabela antiga 297/497/797 + 97/197/397 fica para quando houver 10 clientes e prova local.)
+| Vitrine (não revisado; só se pedirem) | R$ 147 | R$ 47 | página única + QR + Google Maps + relatório |
+| **Vendas** (o que a gente quer vender) | R$ 497 | R$ 147 | + 1 módulo principal + fidelidade + avaliações + ajustes por WhatsApp |
+| Completo (mostrar primeiro) | R$ 797 | R$ 247 | + 8 artes/vídeos por mês para status e Instagram |
+Oferta de fundador (só **3** vagas): **R$ 297 na entrega + R$ 97/mês travado**, 1ª mensalidade só 30 dias depois; em troca, depoimento em vídeo. Entrada parcelável em 2x.
+Trava: se as 10 primeiras apresentações derem todas "caro", rever a tabela.
+(Tabela de 27/11, 147/247/397 + 47/97/197, foi substituída.)
 
 Como cobrar:
-- **5 primeiros = "clientes fundadores":** implantação de fundador (R$ 147), mensal travado para sempre, em troca de depoimento em vídeo.
+- **3 primeiros = "clientes fundadores":** implantação de fundador (R$ 297), mensal travado para sempre, em troca de depoimento em vídeo.
 - **Risco zero:** 1ª mensalidade só depois de 30 dias, se chegar pedido pelo site.
 - Cobrança mensal automática (Pix Automático/assinatura) todo dia 5; anual = 12 por 10.
 - Contrato de 1 página, sem fidelidade, aviso de 30 dias para cancelar.
