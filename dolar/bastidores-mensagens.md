@@ -30,13 +30,13 @@ Quando achar um post, anote em `dolar/bastidores.csv` (nova linha, `canal_de_con
 >
 > Hi {first name}, love your {project name} work on Dribbble.
 >
-> I run a small studio that builds cinematic landing pages (GSAP, scroll animation, 3D) as a white-label partner, under your name. 20-second sample: {video link}
+> I run a small studio that builds cinematic landing pages (GSAP, scroll animation, 3D) as a white-label partner, under your name. live sample (open it on your phone): https://claude.ai/artifact/ReFKVgFBdvsDN5eRQbwVwS
 >
 > Offer to start: your next landing page for **US$ 300, and you only pay if your client approves it**. After that, US$ 450 per landing.
 >
 > Written communication, delivery in 5 days. Worth a try on your next project?
 >
-> {your name} · Inside Video
+> {your name} · Cinematic Sites
 
 🇧🇷 **Tradução:**
 > **Assunto:** Mãos extras para as suas landing pages
@@ -49,7 +49,7 @@ Quando achar um post, anote em `dolar/bastidores.csv` (nova linha, `canal_de_con
 >
 > Comunicação por escrito, entrega em 5 dias. Vale testar no seu próximo projeto?
 >
-> {seu nome} · Inside Video
+> {seu nome} · Cinematic Sites
 
 **Regras de envio:**
 - Personalize **sempre** `{project name}` com um trabalho real do perfil. Mensagem genérica é ignorada, e no Dribbble pode virar denúncia de spam.
@@ -66,7 +66,7 @@ Quando achar um post, anote em `dolar/bastidores.csv` (nova linha, `canal_de_con
 *(A amostra grátis é só a **abertura**, umas 2 a 3 horas de trabalho, nunca o site inteiro.)*
 
 ## 3. Follow-up do dia 7 (último)
-> Hi {first name}, last note from me. If your calendar fills up and a client wants something more cinematic than usual, keep this link: {video link}. US$ 300 for the first one, paid only if your client approves. Have a great week.
+> Hi {first name}, last note from me. If your calendar fills up and a client wants something more cinematic than usual, keep this link: https://claude.ai/artifact/ReFKVgFBdvsDN5eRQbwVwS. US$ 300 for the first one, paid only if your client approves. Have a great week.
 
 🇧🇷 Oi {primeiro nome}, última mensagem minha. Se a sua agenda lotar e um cliente quiser algo mais cinematográfico que o normal, guarde este link: {link do vídeo}. US$ 300 pela primeira, paga só se o seu cliente aprovar. Ótima semana.
 
