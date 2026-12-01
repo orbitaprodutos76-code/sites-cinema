@@ -215,3 +215,7 @@ Fundador: Espartano por R$ 147 + R$ 97/mês, 1ª mensalidade 30 dias depois, em 
 - Link do site (agora com a v8 + abertura v17): https://claude.ai/artifact/YbigACjfUkiwTn5zf8DWVZ (versão 9).
 - Observação: o teste em navegador sem placa de vídeo não mede o fps real de um celular; conferir no aparelho antes de mostrar ao Douglas.
 - PENDENTE: nota do senhor no celular; demais pendências da v8.
+
+## Pendente (01/12/2026): lentidão da abertura no celular
+- Causa: a abertura 3D baixa uns 2 MB de JS (three@0.160 sem minificar + mais de 10 addons, carregados à parte no iframe) e o site baixa uma 2ª cópia (three r128 + GSAP). Em 4G passa dos 6 s → o fallback pula a abertura e aparecem quadros travados. Bloom + bokeh engasgam na 1ª compilação em GPU fraca.
+- Solução recomendada: gravar a abertura como vídeo (MP4/WebM de 1-2 MB) e tocar no site. O senhor decidiu esperar: o Douglas deve pedir alterações primeiro. Na visita, abrir o site antes de entrar (cache).
