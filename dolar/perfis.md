@@ -111,9 +111,12 @@ English (Conversational) · Portuguese (Native)
 **Conta que o senhor precisa saber:** o Fiverr fica com **20%** de tudo. Starter de US$ 250 → chega **US$ 200**; Cinematic US$ 450 → **US$ 360**; Premium US$ 900 → **US$ 720**. Fonte: guias de taxas de 2026 ([golance](https://golance.com/blogs/best-fiverr-alternatives-2026), [hireinsouth](https://hireinsouth.com/post/fiverr-pricing)); confirme o número na tela de retirada da conta.
 
 ### Galeria do anúncio
-1. Vídeo: `dolar/portfolio/lord-lumberjack-16x9.mp4` (o Fiverr aceita 1 vídeo de até 75 s)
-2. Imagem: quadro da abertura da Lord (1280×769 é o tamanho recomendado)
-3. Imagem: quadro da Body Gym com o notebook e o celular
+Três imagens 1280×769 (PNG, < 1 MB), feitas com prints da Chapa 77 EN (`clientes/chapa-77-en/`):
+1. `dolar/fiverr-galeria/1-capa.png` — capa: notebook + celular com o topo da Chapa 77 EN e o título "Cinematic websites that sell." (Scroll animations · Mobile-first · Fast).
+2. `dolar/fiverr-galeria/2-recursos.png` — 4 recursos com mini-prints: scroll animations, online order form, mobile-first, SEO-ready.
+3. `dolar/fiverr-galeria/3-processo.png` — "From idea to live site in 7 days" em 3 passos, com notebook ("Build yours") e celular ("Come hungry").
+
+Vídeo: fica para depois. Os vídeos de `dolar/portfolio/` foram reprovados (nota 0–3) e não entram no anúncio.
 
 ### Perguntas frequentes do anúncio (FAQ)
 **Q: Do you use templates?** — No. Every opening animation is designed for your business, from your logo and photos.
