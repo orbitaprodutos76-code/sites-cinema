@@ -2,7 +2,7 @@
 
 ## A escada (nesta ordem)
 1. **Bastidores / white-label:** o senhor faz o site e o freelancer ou a agência dos EUA entrega com a marca deles. Eles já têm cliente e falam inglês; o senhor só produz. **Melhor degrau para quem não fala inglês.**
-2. **Fiverr** pela conta da sua mãe (regra oficial do Fiverr para 13-17 anos). Clientes chegam sozinhos, mas demora a pegar tração.
+2. **Fiverr** pela conta do seu pai (regra oficial do Fiverr para 13-17 anos). Clientes chegam sozinhos, mas demora a pegar tração.
 3. **Cliente direto nos EUA:** só depois de ter casos e algum inglês.
 
 ## O que já temos
@@ -25,8 +25,8 @@
 - 30 min de inglês por dia.
 
 ## O que trava (resolver nesta semana)
-1. **Conversar em casa:** a conta do Fiverr e a da Wise ficam no nome da sua mãe. Sem isso não há como receber.
-2. **Recebimento das agências:** MEI ou ME (ver `receber-pagamento.md`). Até resolver, o dinheiro entra pela conta da sua mãe.
+1. **Conversar em casa:** a conta do Fiverr e a da Wise ficam no nome do seu pai. Sem isso não há como receber.
+2. **Recebimento das agências:** MEI ou ME (ver `receber-pagamento.md`). Até resolver, o dinheiro entra pela conta do seu pai.
 3. **Portfólio em inglês:** a Chapa 77 EN já serve. O site da Body Gym com tradução seria o segundo caso.
 
 ## Expectativa honesta
