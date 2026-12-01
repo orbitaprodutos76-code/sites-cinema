@@ -219,3 +219,9 @@ Fundador: Espartano por R$ 147 + R$ 97/mês, 1ª mensalidade 30 dias depois, em 
 ## Pendente (01/12/2026): lentidão da abertura no celular
 - Causa: a abertura 3D baixa uns 2 MB de JS (three@0.160 sem minificar + mais de 10 addons, carregados à parte no iframe) e o site baixa uma 2ª cópia (three r128 + GSAP). Em 4G passa dos 6 s → o fallback pula a abertura e aparecem quadros travados. Bloom + bokeh engasgam na 1ª compilação em GPU fraca.
 - Solução recomendada: gravar a abertura como vídeo (MP4/WebM de 1-2 MB) e tocar no site. O senhor decidiu esperar: o Douglas deve pedir alterações primeiro. Na visita, abrir o site antes de entrar (cache).
+
+## VENDA FECHADA (01/12/2026)
+- Plano Fundador: R$ 297 na entrega + R$ 97/mês a partir de 30 dias depois. Mesmo plano para o 2º site (PRETTO Consultoria On Line).
+- Pagamento combinado na entrega (relação de confiança). Pedir depoimento em vídeo (contrapartida do fundador).
+- Douglas vai mandar material (vídeo original sem legenda, logo PRETTO, fotos). Quer os 2 sites "bem animados".
+- Próximo: publicar de verdade (domínio .com.br + hospedagem), trocar abertura 3D por vídeo leve, criar a PRETTO.
