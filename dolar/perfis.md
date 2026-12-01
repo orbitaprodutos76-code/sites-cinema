@@ -97,7 +97,7 @@ English (Conversational) · Portuguese (Native)
 > Preços de lançamento para os primeiros clientes. Mande mensagem antes de comprar e respondemos por escrito com um plano para o seu negócio.
 
 ### Pacotes (preço de lançamento, só para as 3 primeiras vendas)
-| | **Starter** · US$ 250 | **Cinematic** · US$ 450 | **Premium** · US$ 900 |
+| | **Starter** · US$ 150 (estreia, até 3 avaliações; depois US$ 250) | **Cinematic** · US$ 450 | **Premium** · US$ 900 |
 |---|---|---|---|
 | Descrição curta (EN) | One-page site with an animated intro, mobile-ready, contact button | Starter + 3 scroll-animated sections, English copy and basic SEO | Up to 5 pages + 3D scene or video intro + Google Business setup |
 | 🇧🇷 | Site de 1 página com abertura animada, pronto para celular, botão de contato | Starter + 3 seções com animação na rolagem, textos em inglês e SEO básico | Até 5 páginas + cena 3D ou vídeo na abertura + configuração do Google Business |
@@ -111,7 +111,7 @@ English (Conversational) · Portuguese (Native)
 🇧🇷 Cuidado mensal: atualizações, fotos e correções, US$ 120 por mês.
 *(No Fiverr, mensalidade funciona melhor como "Subscription" no anúncio, se a conta tiver essa opção liberada. Se não tiver, oferecer por mensagem depois da entrega.)*
 
-**Conta que o senhor precisa saber:** o Fiverr fica com **20%** de tudo. Starter de US$ 250 → chega **US$ 200**; Cinematic US$ 450 → **US$ 360**; Premium US$ 900 → **US$ 720**. Fonte: guias de taxas de 2026 ([golance](https://golance.com/blogs/best-fiverr-alternatives-2026), [hireinsouth](https://hireinsouth.com/post/fiverr-pricing)); confirme o número na tela de retirada da conta.
+**Conta que o senhor precisa saber:** o Fiverr fica com **20%** de tudo. Starter de estreia US$ 150 → chega **US$ 120** (depois, US$ 250 → **US$ 200**); Cinematic US$ 450 → **US$ 360**; Premium US$ 900 → **US$ 720**. Fonte: guias de taxas de 2026 ([golance](https://golance.com/blogs/best-fiverr-alternatives-2026), [hireinsouth](https://hireinsouth.com/post/fiverr-pricing)); confirme o número na tela de retirada da conta.
 
 ### Galeria do anúncio
 Três imagens 1280×769 (PNG, < 1 MB), feitas com prints da Chapa 77 EN (`clientes/chapa-77-en/`):
