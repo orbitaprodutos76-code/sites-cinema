@@ -33,3 +33,4 @@
 | 01/12/2026 | Wise criada no nome do pai (que aprovou o projeto). Fiverr fica para os próximos dias | Primeira peça do dólar no lugar |
 | 01/12/2026 | Fiverr: username cinematicsites; Starter de estreia US$ 150 até 3 avaliações, depois US$ 250 (Cinematic 450 e Premium 900 mantidos como âncora); foto do perfil = pai | Conta nova sem avaliação não vende a 250; primeiras vendas compram estrelas |
 | 01/12/2026 | Marca nos EUA = Cinematic Sites (Fiverr, e-mails, assinaturas); Inside Video fica para o Brasil e vídeos. Mensagens às agências usam a Chapa 77 EN no lugar dos vídeos reprovados | Nome diz o que vende e casa com o Fiverr |
+| 01/12/2026 | Na rua, só oferecer nichos com amostra genérica (barbearia = amostra Irmão Nilton; lanche/hambúrguer/açaí = Chapa 77). Nunca mostrar site de um cliente ao concorrente dele (Body Gym não vai para outras academias) | Amostra de cliente é dele; concorrente vendo queima o cliente quente |
