@@ -15,6 +15,9 @@ Como o perfil fica no nome da sua mãe, todo texto fala como **estúdio** ("we",
 
 ## 1. Fiverr (conta da sua mãe)
 
+### Nome de usuário (username, não muda depois)
+`cinematicsites` (alternativas: `cinematic_sites`, `cinematicsites_br`), decidido em 01/12/2026
+
 ### Nome de exibição
 `Inside Video`
 
