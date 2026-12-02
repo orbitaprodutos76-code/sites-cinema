@@ -22,3 +22,4 @@ Peça ao Claude: *"novo site para <empresa>"*.
 | `amostra-lanchonete/` | Chapa 77 (nome inventado), amostra de lanchonete PT/EN | Em produção: falta o lanche 3D escaneado | https://claude.ai/artifact/7gMyaqK1AnkHxHzCf8tja1 |
 | `chapa-77-en/` | Chapa 77 em inglês, amostra para hamburguerias dos EUA (pedido por formulário + telefone, US$) | Amostra pronta | https://claude.ai/artifact/ReFKVgFBdvsDN5eRQbwVwS |
 | `amostra-barbearia/` | Barbearia Irmão Nilton (nome confirmado), amostra de barbearia clássica, Mineiros-GO; serve para qualquer barbearia (dados no `CONFIG`) | Amostra pronta, fotos de banco (TODO) | https://claude.ai/artifact/3dtMvYPUGMNwXk8PnQSips |
+| `amostra-academia/` | Aresta Academia (nome fictício), amostra genérica de academia para outras cidades (Jataí, Rio Verde…); papel claro + verde-limão + P&B, visual oposto ao da Body Gym; dados no `CONFIG` | Amostra pronta, fotos de banco (TODO) | https://claude.ai/artifact/UY3VQY6J9ezgirJ33JJPaR |

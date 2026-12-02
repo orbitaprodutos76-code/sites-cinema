@@ -63,3 +63,6 @@ Formato: data · projeto · entrega · nota · reação do senhor · o que fez a
 
 ## Amostra barbearia (Barbearia Irmão Nilton)
 - 30/11 · Amostra completa (abertura: navalha de luz corta o nome ao meio; tabela com foto no cursor; cápsulas de couro líquido + placar; faixas do ritual; galeria que acende) · estimativa com desconto **7** (abertura 7 · entrada 7 · design geral 7; conteúdo real 4 por serem fotos de banco) · **aguardando nota do senhor**. Prévia: https://claude.ai/artifact/3dtMvYPUGMNwXk8PnQSips
+
+## Amostra academia (Aresta, nome fictício)
+- 02/12 · Amostra genérica para academias de outras cidades (norte skulptfitness.nl: papel claro, Archivo condensada, verde-limão, fotos P&B; abertura cronômetro 3-2-1-VAI em 2,1 s sem 3D; trilho horizontal fixo nas modalidades; calculadora de plano; antes/depois de arrastar; "BORA?" de borda a borda) · estimativa com desconto **7,5** (abertura 7 · entrada 7,5 · design geral 7,5; conteúdo real 4 por serem fotos de banco) · testado 1440/390, CPU 4x, reduced motion, sem erro e sem rolagem lateral · **aguardando nota do senhor**. Prévia: https://claude.ai/artifact/UY3VQY6J9ezgirJ33JJPaR
