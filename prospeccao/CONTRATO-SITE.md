@@ -23,7 +23,7 @@
 
 **8. Cancelamento.** Sem fidelidade. Qualquer parte cancela com **aviso de 30 dias** por escrito (WhatsApp vale). Com 2 mensalidades atrasadas, o site pode ser suspenso até a regularização.
 
-**9. Divulgação.** O CONTRATADO pode mostrar os sites em seu portfólio. Em troca do preço de fundador, o CONTRATANTE grava um **depoimento curto em vídeo** após a entrega.
+**9. Divulgação.** O CONTRATADO pode mostrar os sites em seu portfólio. (Depoimento em vídeo: pedir pessoalmente na entrega, nunca como obrigação no contrato.)
 
 **10. Foro.** Comarca de Mineiros-GO.
 
