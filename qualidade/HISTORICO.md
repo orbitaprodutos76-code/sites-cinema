@@ -66,3 +66,8 @@ Formato: data · projeto · entrega · nota · reação do senhor · o que fez a
 
 ## Amostra academia (Aresta, nome fictício)
 - 02/12 · Amostra genérica para academias de outras cidades (norte skulptfitness.nl: papel claro, Archivo condensada, verde-limão, fotos P&B; abertura cronômetro 3-2-1-VAI em 2,1 s sem 3D; trilho horizontal fixo nas modalidades; calculadora de plano; antes/depois de arrastar; "BORA?" de borda a borda) · estimativa com desconto **7,5** (abertura 7 · entrada 7,5 · design geral 7,5; conteúdo real 4 por serem fotos de banco) · testado 1440/390, CPU 4x, reduced motion, sem erro e sem rolagem lateral · **aguardando nota do senhor**. Prévia: https://claude.ai/artifact/UY3VQY6J9ezgirJ33JJPaR
+
+## Amostras para brasileiros nos EUA (02/12)
+- 02/12 · Bunker Barbershop (EN, base amostra-barbearia, fotos e dados reais do site dele) · estimativa com desconto **8** (abertura 7 · entrada 8 · design geral 8,5; conteúdo real 9) · testado 1440/390, reduced motion, sem erro · **aguardando nota do senhor**. Sem link público (prints em `clientes/amostra-bunker-barbershop/prints/`).
+- 02/12 · Pão Brasil Bakery (EN, base chapa-77-en, balança do self-service por libra) · estimativa com desconto **8** (abertura 7,5 · entrada 8 · design geral 8; fotos do site de 2020 são de celular) · **aguardando nota do senhor**.
+- 02/12 · Restaurante Brasil (EN, base chapa-77-en, buffet do dia por unidade + pedido para retirada) · estimativa com desconto **8** (abertura 7,5 · entrada 8 · design geral 8) · **aguardando nota do senhor**.
