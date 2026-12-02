@@ -1,27 +1,36 @@
-# Passagem do JARVIS Sócio (29/11/2026, noite)
+# Passagem do JARVIS Sócio (02/12/2026)
 
-O Sócio anterior ficou pesado demais (conversa longa gasta o limite de 5 h). Este arquivo é o ponto de partida do novo. Decisões completas: `conselho/DECISOES.md`.
+O Sócio anterior ficou longo demais. Comece por aqui; decisões completas em `conselho/DECISOES.md` (as de 29/11 a 02/12 resumem tudo abaixo).
 
-## Estado do negócio
-- **Marca:** Inside Video. **Senhor:** Mineiros-GO, inglês zero; restrições de idade das plataformas estão em `dolar/receber-pagamento.md` (tudo em inglês vai com tradução). Tem a regra de perguntas: sempre múltipla escolha com `multiSelect: true` e campo Outro.
-- **Dólar:** escada = bastidores/white-label para freelancers e agências dos EUA + Fiverr pela conta da responsável (regra oficial do Fiverr). Upwork/Wise/Payoneer/Contra exigem 18+ (ou PJ no Contra). **Envio em massa espera a peça nova** (Chapa 77 em inglês, nota 9). Listas prontas em `dolar/` (50 freelancers do Dribbble, 30 agências, mensagens, contrato, perfis Fiverr).
-- **Pacotes de lançamento:** US$ 250 / 450 / 900; manutenção US$ 120/mês; agências US$ 450 (teste US$ 300, "só paga se o cliente aprovar").
-- **Recebimento:** contador da família na segunda (30/11). Alerta: web design talvez **não** caiba no MEI; perguntas prontas no histórico (MEI ou ME, custo, receber do exterior, renda pela conta da responsável).
-- **Mineiros:** rota de segunda pronta em `prospeccao/rotas/2026-11-30.md` (ordem dos bairros estimada; confirmar no Maps). Regra: só entrar onde o **dono está no balcão**; amostra genérica abre, prévia personalizada só para quem levantou a mão.
-- **Visão longa:** sites → recorrência → vender resultado → produto por assinatura para comércio (semente em `prospeccao/SISTEMA-LOCAL.md`). Meta de vida: ~R$ 25 mil/mês + casa de R$ 500 mil.
+## Vitória
+- **1ª VENDA (01/12):** Douglas (Body Gym + PRETTO Consultoria On Line), **2 sites no plano Fundador: R$ 297 cada na entrega + R$ 97/mês cada, 30 dias depois.** Ele levou susto com o "cada" (foi dito na venda); o senhor manteve o preço. Contrato em PDF: `prospeccao/contrato-douglas.pdf` (2 alterações simples/semana em 24 h, domínio no nome dele, sem fidelidade, sem depoimento obrigatório). O JARVIS do PC imprime.
+- Entrega: **Body Gym até sábado 05/12**; PRETTO até 7 dias após o material (prometer menos, entregar mais). Material pedido: logos, vídeo original sem legenda, antes/depois, preços, vídeo-tour da academia (térreo e 2º andar).
+- Presentes combinados: QR Code (recepção/vidro), canal de avisos do WhatsApp. Pedir depoimento em vídeo na entrega, como favor.
+- Fernanda (amiga dele) e Nilton (aluno dele) vêm por indicação se a entrega for excelente.
 
-## Agentes (sessões)
-| Agente | Faz | Link |
-|---|---|---|
-| 1º | **Chapa 77** (lanchonete, estilo Crav, "lanche que cresce"), Lord v7, Body Gym v8 | https://claude.ai/code/session_01UeWHrpJ8FZ7wYCVrGKbPMv |
-| 2º | Rota (feita); **pausado**; pet shop depois das referências | https://claude.ai/code/session_01UeWHrqbYmkjMe7EAESK82A |
-| Pesquisador | 5 sites nota 9-10 por nicho (barbearia, academia, açaí, pet shop, oficina) → `referencias/<nicho>.md` | https://claude.ai/code/session_01UeWHrqDF67G19mDQU8wQZd |
+## Pendências técnicas da entrega
+- Publicar de verdade (domínio .com.br no nome do Douglas + hospedagem): primeira vez.
+- Abertura 3D da Body Gym trava no 4G (ver `clientes/body-gym/BRIEFING.md`, "Pendente"): trocar por vídeo leve.
+- Todo site sai com contagem de visitas/cliques (ferramenta gratuita pronta); relatório mensal por print. Painel com login só com 5+ clientes.
+- Vídeo do Douglas: versão nuvem ficou ruim; o JARVIS do PC fez uma melhor, que ainda não foi salva no GitHub (pedir push em `clientes/body-gym-video/pc/`).
 
-## Pendências do senhor
-1. Nota da Chapa 77 v2 (https://claude.ai/artifact/7gMyaqK1AnkHxHzCf8tja1), da Lord v7 (https://claude.ai/artifact/HBdrVruznsgLp9kYS2qgoG) e da Body Gym v8 (https://claude.ai/artifact/YbigACjfUkiwTn5zf8DWVZ).
-2. Foto de ambiente para a Chapa 77 (Pexels: `burger restaurant night neon`).
-3. Rota de segunda + contador.
-4. Conversar em casa sobre as contas do Fiverr e da Wise.
+## Método de venda (descoberta do senhor)
+- Chegar com o **site pronto** do cliente (amostra personalizada) vende; modelos genéricos mandados por mensagem foram ignorados. Cobrar na publicação; entrada de 50% só para pedido do zero.
+- Na rua, só nichos com amostra genérica: barbearia (`clientes/amostra-barbearia`), lanche/hambúrguer/açaí (Chapa 77 em `clientes/amostra-lanchonete`), academia (`clientes/amostra-academia`, "Aresta", só FORA de Mineiros). Nunca mostrar site de cliente ao concorrente.
+- Preços BR: Completo R$ 797 + 247 · Vendas R$ 497 + 147 · Fundador R$ 297 + 97 (3 vagas; Douglas usou). Meta: 20 clientes a R$ 147.
 
-## Réguas de qualidade
-`referencias/TOP-ANIMACAO.md`, `referencias/BIBLIOTECA-EFEITOS.md` (regras para não travar), `referencias/HAMBURGUERIA-PIZZARIA.md`, `qualidade/HISTORICO.md`.
+## Dólar (o senhor quer acelerar)
+- Wise criada no nome do **pai** (que apoia). Fiverr: conta criada, falta virar vendedor pelo site (o app não deixa), foto do pai, textos em `dolar/perfis.md`, galeria em `dolar/fiverr-galeria/`. Username `cinematicsites`; Starter de estreia US$ 150 até 3 avaliações.
+- Marca nos EUA: **Cinematic Sites**. Gmail novo criado. Mensagens para 30 agências/50 freelancers prontas em `dolar/` (amostra = Chapa 77 EN). **Nenhuma enviada ainda.**
+- **PROPOSTA PENDENTE (o senhor não confirmou):** manutenção EUA em 2 planos: Care US$ 97/mês e Growth US$ 149/mês (relatório + Google + 4 alterações). 5 clientes ≈ R$ 3.100-3.700/mês.
+- Divisão de tempo proposta: meio a meio Brasil/dólar (antes era 4-5 h Brasil).
+
+## Próximos passos
+1. Douglas: contrato assinado + material → Body Gym no ar sábado.
+2. Confirmar planos Care/Growth e gravar em `dolar/SISTEMA-DOLAR.md` e `dolar/perfis.md`.
+3. Primeiras 10 mensagens em inglês para agências (do Gmail novo).
+4. Fiverr no ar (pelo site, no computador).
+5. Nota do senhor: amostra de academia (https://claude.ai/artifact/UY3VQY6J9ezgirJ33JJPaR) e barbearia (https://claude.ai/artifact/3dtMvYPUGMNwXk8PnQSips).
+
+## Lembretes de estilo
+O senhor tem 16 anos, é emancipado, não fala inglês. Perguntas sempre em caixa com multiSelect: true. Quando ele fica nervoso numa venda, acalmar e dar a mensagem pronta; nunca deixar baixar preço por medo.
