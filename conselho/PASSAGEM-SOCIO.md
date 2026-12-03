@@ -1,36 +1,35 @@
-# Passagem do JARVIS Sócio (02/12/2026)
+# Passagem do JARVIS Sócio (atualizada 03/12/2026, fim do V3)
 
-O Sócio anterior ficou longo demais. Comece por aqui; decisões completas em `conselho/DECISOES.md` (as de 29/11 a 02/12 resumem tudo abaixo).
+Comece por aqui; decisões completas em `conselho/DECISOES.md` (02 e 03/12). Padrão de resposta e regras: `conselho/SOCIO-INSTRUCOES.md`. Música da noite: `conselho/MUSICAS.md`.
+Contexto pessoal do senhor (família, saúde, metas de vida): pergunte a ele no início do V4; não fica gravado no repositório.
 
-## Vitória
-- **1ª VENDA (01/12):** Douglas (Body Gym + PRETTO Consultoria On Line), **2 sites no plano Fundador: R$ 297 cada na entrega + R$ 97/mês cada, 30 dias depois.** Ele levou susto com o "cada" (foi dito na venda); o senhor manteve o preço. Contrato em PDF: `prospeccao/contrato-douglas.pdf` (2 alterações simples/semana em 24 h, domínio no nome dele, sem fidelidade, sem depoimento obrigatório). O JARVIS do PC imprime.
-- Entrega: **Body Gym até sábado 05/12**; PRETTO até 7 dias após o material (prometer menos, entregar mais). Material pedido: logos, vídeo original sem legenda, antes/depois, preços, vídeo-tour da academia (térreo e 2º andar).
-- Presentes combinados: QR Code (recepção/vidro), canal de avisos do WhatsApp. Pedir depoimento em vídeo na entrega, como favor.
-- Fernanda (amiga dele) e Nilton (aluno dele) vêm por indicação se a entrega for excelente.
+## Estratégia atual
+- Meta: R$ 3.000+/mês já; US$ 5.000+/mês em 6 meses.
+- **Canal principal: LIGAÇÃO** (Brasil e EUA). Rua só para fechar Mineiros (Douglas, Irmão Nilton, Fernanda). Revisar na quarta 09/12 com números.
+- Funil: ligação → amostra no WhatsApp (link do claude.ai é PRIVADO: mandar vídeo de tela ou prints) → chamada de vídeo de 10 min com prévia pronta → fecha. Preço nunca na ligação.
+- Metas da semana (03 a 09/12): 200 ligações EUA, ligações Brasil, 8 reuniões, 5 a 8 prévias (só para quem marcou), 100 e-mails, Body Gym entregue.
+- EUA: donos brasileiros (barbearia, limpeza, reforma, beleza, comida). US$ 497 + 97/mês para os 3 primeiros (em troca de depoimento), depois 997 e 1.500. App de ligação: Rebtel e Viber falharam; Talk360 funciona, falta crédito. Discar com "+1".
+- Brasil por telefone: DDD 64 é local. Amostras: barbearia, lanchonete (Chapa 77), academia (só fora de Mineiros: Body Gym é cliente).
+- Limites: ~50 ligações/dia normal, 100 forte, 150-200 uma vez por semana. 1.000/dia é inviável.
+- Amigo ligando por comissão: só depois de 3 reuniões e 1 venda por ligação; começar com 1, R$ 30-50 por reunião realizada.
+- Instagram @cinematic_sites: directs bloqueados até 01/01/2027; vira vitrine. Verificação de identidade: só com documento do próprio dono da conta. Posts 1 e 2 em `dolar/instagram/` (download: https://claude.ai/artifact/7bH3SEzCJGYa7WwFBJN922). Pendentes: post 3 (Chapa 77) e vídeo-teste da Chapa.
+- Recusado: 200 e-mails/dia num Gmail novo (fazer em janeiro com domínio e aquecimento), VPN/disparo em massa no WhatsApp, fixo para os EUA (caro).
 
-## Pendências técnicas da entrega
-- Publicar de verdade (domínio .com.br no nome do Douglas + hospedagem): primeira vez.
-- Abertura 3D da Body Gym trava no 4G (ver `clientes/body-gym/BRIEFING.md`, "Pendente"): trocar por vídeo leve.
-- Todo site sai com contagem de visitas/cliques (ferramenta gratuita pronta); relatório mensal por print. Painel com login só com 5+ clientes.
-- Vídeo do Douglas: versão nuvem ficou ruim; o JARVIS do PC fez uma melhor, que ainda não foi salva no GitHub (pedir push em `clientes/body-gym-video/pc/`).
+## Listas prontas (prospeccao/leads/)
+- `ligacoes-eua-2026-12-03.md` (48, ordem de discar) + `prospeccao/roteiro-ligacao-eua.md`.
+- `ligacoes-brasil-2026-12-03.md` (25, Rio Verde e Jataí) + `prospeccao/roteiro-ligacao-brasil.md`. Le Pinguê, Cazzero e Big Rock não atenderam em 03/12.
+- `mineiros-barbearias-2026-12-03.md` (13). Patronus fica dentro da academia Health: não citar a Body Gym.
+- Amostras EUA (sem link público): Bunker, Pão Brasil, Restaurante Brasil em `clientes/amostra-*/`.
+- Lucas Lima Barbers (5 unidades + cursos): WhatsApp enviado 02/12; ligar.
 
-## Método de venda (descoberta do senhor)
-- Chegar com o **site pronto** do cliente (amostra personalizada) vende; modelos genéricos mandados por mensagem foram ignorados. Cobrar na publicação; entrada de 50% só para pedido do zero.
-- Na rua, só nichos com amostra genérica: barbearia (`clientes/amostra-barbearia`), lanche/hambúrguer/açaí (Chapa 77 em `clientes/amostra-lanchonete`), academia (`clientes/amostra-academia`, "Aresta", só FORA de Mineiros). Nunca mostrar site de cliente ao concorrente.
-- Preços BR: Completo R$ 797 + 247 · Vendas R$ 497 + 147 · Fundador R$ 297 + 97 (3 vagas; Douglas usou). Meta: 20 clientes a R$ 147.
+## Douglas (venda ainda NÃO paga)
+- Fundador: 2 sites, R$ 297 cada na entrega + R$ 97/mês cada. Enviados: valores, contrato e áudio. Assinar e receber Pix no sábado 05/12 com a Body Gym pronta (topo ainda reprovado). Entregar em link provisório e registrar o .com.br com os dados dele. Se atrasar, avisar antes.
 
-## Dólar (o senhor quer acelerar)
-- Wise criada no nome do **pai** (que apoia). Fiverr: conta criada, falta virar vendedor pelo site (o app não deixa), foto do pai, textos em `dolar/perfis.md`, galeria em `dolar/fiverr-galeria/`. Username `cinematicsites`; Starter de estreia US$ 150 até 3 avaliações.
-- Marca nos EUA: **Cinematic Sites**. Gmail novo criado. Mensagens para 30 agências/50 freelancers prontas em `dolar/` (amostra = Chapa 77 EN). **Nenhuma enviada ainda.**
-- **PROPOSTA PENDENTE (o senhor não confirmou):** manutenção EUA em 2 planos: Care US$ 97/mês e Growth US$ 149/mês (relatório + Google + 4 alterações). 5 clientes ≈ R$ 3.100-3.700/mês.
-- Divisão de tempo proposta: meio a meio Brasil/dólar (antes era 4-5 h Brasil).
+## Geladeira (só depois do 1º dinheiro)
+Genos (JARVIS de compras/finanças), loja de roupa com provador (mês 3), JARVIS de casa com voz (Raspberry Pi + API + ElevenLabs; portão: 1º mês de R$ 3.000), página de voz do JARVIS, agências americanas (mês 3), e-mail em volume (janeiro).
 
-## Próximos passos
-1. Douglas: contrato assinado + material → Body Gym no ar sábado.
-2. Confirmar planos Care/Growth e gravar em `dolar/SISTEMA-DOLAR.md` e `dolar/perfis.md`.
-3. Primeiras 10 mensagens em inglês para agências (do Gmail novo).
-4. Fiverr no ar (pelo site, no computador).
-5. Nota do senhor: amostra de academia (https://claude.ai/artifact/UY3VQY6J9ezgirJ33JJPaR) e barbearia (https://claude.ai/artifact/3dtMvYPUGMNwXk8PnQSips).
-
-## Lembretes de estilo
-O senhor tem 16 anos, é emancipado, não fala inglês. Perguntas sempre em caixa com multiSelect: true. Quando ele fica nervoso numa venda, acalmar e dar a mensagem pronta; nunca deixar baixar preço por medo.
+## Lições do Sócio
+- Pôr o melhor caminho na mesa primeiro; não elogiar ideia por enfeite.
+- Aqui só se pensa; execução por Agente quando o senhor pedir.
+- Fuso: EUA (Leste) = Brasília − 2h em dezembro.
+- Depois das 23h: só a música da noite e boa noite.
