@@ -24,22 +24,29 @@ figure{margin:0}
 figure img{width:100%;height:auto;display:block;border-radius:6px;border:1px solid var(--line)}
 figcaption{font-size:13px;color:var(--mut);margin-top:6px}
 .cap{margin-top:18px;background:#141311;border:1px solid var(--line);border-radius:8px;padding:16px 18px;white-space:pre-line;font-size:15px}
+.dl{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:22px}
+button{font:500 16px Inter,sans-serif;border-radius:8px;cursor:pointer;min-height:48px;padding:0 22px}
+.all{background:var(--g);color:#0a0a0a;border:0}
+.one{background:transparent;color:var(--ink);border:1px solid var(--line);min-height:40px;padding:0 12px;font-size:14px;margin-top:8px;width:100%}
+button:disabled{opacity:.55;cursor:default}
+#st{color:var(--mut);font-size:15px}
 .cap span{display:block;color:var(--g);font-size:13px;margin-bottom:6px}
 @media(max-width:700px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 
 <div class="band">
 <h1>Posts do Instagram</h1>
-<p class="how">Para salvar no celular: <b>toque e segure</b> cada imagem e escolha <b>Baixar imagem</b> (no Chrome) ou <b>Salvar na galeria</b>. Poste na ordem: primeiro o Post 1, depois o Post 2, cada um como carrossel com as telas de 1 a 5.</p>
+<p class="how">Toque em <b>Baixar todas em ordem</b> e confirme cada imagem (são 10). Elas saem numeradas de 01 a 10, na ordem de postar: Post 1 telas 1 a 5, depois Post 2 telas 1 a 5. Também dá para baixar uma por uma no botão embaixo de cada tela.</p>
+<div class="dl"><button class="all" id="all">Baixar todas em ordem</button><span id="st" aria-live="polite"></span></div>
 
 <section class="post">
 <div class="head"><h2>Post 1 · Como funciona</h2><span class="when">Publicar primeiro</span></div>
 <div class="grid">
-<figure><img src="post-1/slide-1.jpg" width="1080" height="1350" alt="Tela 1: Seu negócio é bom. Seu site está à altura?"><figcaption>Tela 1</figcaption></figure>
-<figure><img src="post-1/slide-2.jpg" width="1080" height="1350" alt="Tela 2: 3 segundos para confiar"><figcaption>Tela 2</figcaption></figure>
-<figure><img src="post-1/slide-3.jpg" width="1080" height="1350" alt="Tela 3: prévia grátis"><figcaption>Tela 3</figcaption></figure>
-<figure><img src="post-1/slide-4.jpg" width="1080" height="1350" alt="Tela 4: chamada de 10 minutos"><figcaption>Tela 4</figcaption></figure>
-<figure><img src="post-1/slide-5.jpg" width="1080" height="1350" alt="Tela 5: só paga com o site no ar"><figcaption>Tela 5</figcaption></figure>
+<figure><img src="post-1/slide-1.jpg" width="1080" height="1350" alt="Tela 1: Seu negócio é bom. Seu site está à altura?"><figcaption>Tela 1</figcaption><button class="one" data-i="0">Baixar</button></figure>
+<figure><img src="post-1/slide-2.jpg" width="1080" height="1350" alt="Tela 2: 3 segundos para confiar"><figcaption>Tela 2</figcaption><button class="one" data-i="1">Baixar</button></figure>
+<figure><img src="post-1/slide-3.jpg" width="1080" height="1350" alt="Tela 3: prévia grátis"><figcaption>Tela 3</figcaption><button class="one" data-i="2">Baixar</button></figure>
+<figure><img src="post-1/slide-4.jpg" width="1080" height="1350" alt="Tela 4: chamada de 10 minutos"><figcaption>Tela 4</figcaption><button class="one" data-i="3">Baixar</button></figure>
+<figure><img src="post-1/slide-5.jpg" width="1080" height="1350" alt="Tela 5: só paga com o site no ar"><figcaption>Tela 5</figcaption><button class="one" data-i="4">Baixar</button></figure>
 </div>
 <div class="cap"><span>Legenda</span>Seu negócio é bom. Mas o cliente americano decide em 3 segundos se confia em você, e ele decide pelo site. 🇧🇷🇺🇸
 Eu monto uma prévia grátis do seu site, em inglês, com o nome do seu negócio. Você só paga se gostar e quiser publicar.
@@ -49,13 +56,52 @@ Chama no direct: PRÉVIA 👇</div>
 <section class="post">
 <div class="head"><h2>Post 2 · Academia Aresta</h2><span class="when">Publicar depois do Post 1</span></div>
 <div class="grid">
-<figure><img src="post-2/slide-1.jpg" width="1080" height="1350" alt="Tela 1: dois celulares com o site da academia"><figcaption>Tela 1</figcaption></figure>
-<figure><img src="post-2/slide-2.jpg" width="1080" height="1350" alt="Tela 2: o site no computador"><figcaption>Tela 2</figcaption></figure>
-<figure><img src="post-2/slide-3.jpg" width="1080" height="1350" alt="Tela 3: modalidades"><figcaption>Tela 3</figcaption></figure>
-<figure><img src="post-2/slide-4.jpg" width="1080" height="1350" alt="Tela 4: calculadora de plano"><figcaption>Tela 4</figcaption></figure>
-<figure><img src="post-2/slide-5.jpg" width="1080" height="1350" alt="Tela 5: Quer um assim para o seu negócio?"><figcaption>Tela 5</figcaption></figure>
+<figure><img src="post-2/slide-1.jpg" width="1080" height="1350" alt="Tela 1: dois celulares com o site da academia"><figcaption>Tela 1</figcaption><button class="one" data-i="5">Baixar</button></figure>
+<figure><img src="post-2/slide-2.jpg" width="1080" height="1350" alt="Tela 2: o site no computador"><figcaption>Tela 2</figcaption><button class="one" data-i="6">Baixar</button></figure>
+<figure><img src="post-2/slide-3.jpg" width="1080" height="1350" alt="Tela 3: modalidades"><figcaption>Tela 3</figcaption><button class="one" data-i="7">Baixar</button></figure>
+<figure><img src="post-2/slide-4.jpg" width="1080" height="1350" alt="Tela 4: calculadora de plano"><figcaption>Tela 4</figcaption><button class="one" data-i="8">Baixar</button></figure>
+<figure><img src="post-2/slide-5.jpg" width="1080" height="1350" alt="Tela 5: Quer um assim para o seu negócio?"><figcaption>Tela 5</figcaption><button class="one" data-i="9">Baixar</button></figure>
 </div>
 <div class="cap"><span>Legenda</span>Projeto conceito para academias 🏋️ Primeira tela que leva direto para a aula experimental, modalidades que deslizam no dedo e uma calculadora que mostra o plano certo em 10 segundos.
 Quer um assim para o seu negócio? Chama no direct: PRÉVIA 👇</div>
 </section>
 </div>
+
+<script>
+{
+const imgs=[...document.querySelectorAll('figure img')];
+const st=document.getElementById('st');
+const all=document.getElementById('all');
+const ones=[...document.querySelectorAll('.one')];
+const nameOf=i=>String(i+1).padStart(2,'0')+'-cinematic-post'+(i<5?1:2)+'-tela'+((i%5)+1)+'.jpg';
+let dl=null;const dlP=(window.claude&&window.claude.use)?window.claude.use('downloads').catch(()=>null):Promise.resolve(null);
+const setBusy=b=>{all.disabled=b;ones.forEach(x=>x.disabled=b)};
+async function saveOne(i){
+  const r=await fetch(imgs[i].getAttribute('src'));
+  const blob=await r.blob();
+  return dl.save({filename:nameOf(i),data:blob});
+}
+async function run(list){
+  if(!dl){st.textContent='Preparando…';dl=await dlP}
+  if(!dl){st.textContent='Download indisponível aqui: abra pelo navegador ou toque e segure a imagem.';return}
+  setBusy(true);
+  let ok=0;
+  for(const i of list){
+    st.textContent='Baixando '+(i+1)+' de 10…';
+    try{await saveOne(i);ok++}
+    catch(e){
+      const c=e&&e.code;
+      if(c==='rate_limited'){await new Promise(r=>setTimeout(r,1500));try{await saveOne(i);ok++;continue}catch(e2){}}
+      if(c==='declined'){st.textContent='Parado na imagem '+(i+1)+'. Toque de novo para continuar.';setBusy(false);return}
+      if(c==='host_unavailable'){st.textContent='Este app não salva arquivos. Abra o link no navegador do celular.';setBusy(false);return}
+      st.textContent='Não deu para baixar a imagem '+(i+1)+'.';setBusy(false);return;
+    }
+  }
+  st.textContent=ok===list.length?(list.length>1?'Pronto: '+ok+' imagens baixadas.':'Imagem baixada.'):'';
+  setBusy(false);
+}
+all.addEventListener('click',()=>run([...imgs.keys()]));
+ones.forEach(b=>b.addEventListener('click',()=>run([+b.dataset.i])));
+dlP.then(d=>{dl=d;if(!d){all.hidden=true;ones.forEach(x=>x.hidden=true);st.textContent='Para salvar: toque e segure cada imagem.'}}).catch(()=>{});
+}
+</script>
