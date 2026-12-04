@@ -12,6 +12,11 @@
 - Link de prévia: **sem link do claude.ai** (economia de crédito; prints no repositório e no PR).
 - Aguardando: aprovação do senhor → mostrar ao Douglas → só então código (regra da casa).
 
+## 1º rascunho REPROVADO (04/12/2026)
+- Senhor: "não gostei do resultado; busque 5 referências de outros sites de consultoria para ficar FODA".
+- Referências salvas em `referencias/consultoria/` (COACHEDBY, Fitlab, Ultimate Performance, Forge, Fitbody), com o que roubar de cada uma.
+- Próximo: o senhor escolhe o que quer de cada referência → rascunho 2.
+
 ## Decisões do senhor (04/12/2026)
 - Tom: **premium sóbrio, foco no preto**. Cromo nos títulos, dourado só no que leva à ação.
 - Topo: **marca + Douglas** ("quero acertar de primeira, a venda já está fechada"). Douglas sai do escuro com o V gigante atrás.
