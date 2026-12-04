@@ -265,3 +265,30 @@ Fundador: Espartano por R$ 147 + R$ 97/mês, 1ª mensalidade 30 dias depois, em 
 - Link: https://claude.ai/artifact/YbigACjfUkiwTn5zf8DWVZ (versão 12). Quadros: `referencias/abertura-v12-quadros-390.jpg`, `-1440.jpg`, `abertura-v12-no-site-390.png`; topo `topo-v12-*.png`.
 - PENDENTE: nota do senhor vendo no celular de verdade.
 - 04/12 (versão 13 do link): o senhor disse que a abertura "não aparece quando clica". Conferido no visualizador do claude.ai: ela roda; a causa era o "uma vez por visita" (a aba lembra que já tocou). **Fase de demonstração: a abertura agora toca TODA vez** (`var UMA_VEZ=false` no topo do `site-v8.html`). **Na entrega final, trocar para `true`.** Se ainda não aparecer no celular dele: conferir "Reduzir movimento" (iPhone: Ajustes › Acessibilidade › Movimento), que desliga a abertura de propósito.
+
+## v13 (04/12/2026, noite): diagnóstico do Sócio aplicado (abertura travando + site travando), sem perder visual
+**Abertura (fogo de verdade, mais leve):**
+- Partículas desenhadas com **sprites de brilho prontos** (16 tons: branco-amarelo → laranja → vermelho → 4 de fumaça) via `drawImage` + `globalAlpha`; nada de `rgba()` por partícula.
+- **Um lote por mistura**: fumaça em `source-over`, todo o fogo em `lighter`.
+- Sem os 3 rastros por partícula: **motion blur** apagando só parte do quadro anterior (`destination-out`, independente do fps).
+- **Cara de fogo**: empuxo (sobe), turbulência leve, tremulação, tamanho cresce e encolhe, cor esfria de branco-amarelo a vermelho e vira fumaça; brasas subindo atrás das palavras; no clarão as **faíscas sobem em arco** e caem; brilho suave numa cópia a 1/4 da resolução, desfocada, por baixo.
+- 2.500 partículas no celular, 5.000 no PC; canvas com DPR no máximo 1,5.
+- Corrigido: brasas nasciam paradas no centro (tracinho horizontal).
+- Quadros: `referencias/abertura-v13-fogo-390.jpg` e `-1440.jpg`.
+
+**Site:**
+- three.js do tour **só carrega depois que a abertura termina** (antes carregava junto e disputava o celular); quem pede movimento reduzido nem baixa o three.
+- Tour 3D: **só desenha quando a câmera muda** (ou o mouse mexe); no celular sem antialias e PR 1,5; esfera 64x32 (era 96x48).
+- `.grao`: sem `mix-blend-mode` em tela cheia, opacidade 0,05, anima só `transform` e **pausa fora do topo**.
+- Sem `backdrop-filter` (botão contorno, horários, botão do dono): fundo sólido semitransparente. Eventos: o `blur(28px)` virou **imagem já desfocada** (`midia/desfocado/*.webp`, ~1 KB cada).
+
+**Medição (Playwright, 390 px, CPU 4x mais lenta, navegador sem placa de vídeo; script `referencias/mede-desempenho.js`):**
+| | Antes | Depois |
+|---|---|---|
+| Abertura: fps médio | 21 | **43,5** |
+| Abertura: quadros > 50 ms | 15 | **8** |
+| Abertura: pior quadro | 217 ms | **67 ms** |
+| Abertura: tarefas longas | 1.746 ms | **444 ms** |
+| Rolagem: fps médio | 34 | **58,8** |
+| Rolagem: quadros > 50 ms | 1 | **0** |
+- Checklist: sem rolagem lateral, sem erros, Pular 0,3 s, reduzir movimento sem abertura, tour 3D aparecendo. Link: versão 14.
