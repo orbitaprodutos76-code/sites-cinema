@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prévia frase</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&display=swap">
+<style>
+/* Só prévia de quadros parados (04/12): ?modo=anel|sobe&t=0..1 */
+html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:Anton,Impact,sans-serif}
+.palco{position:fixed;inset:0;display:grid;place-items:center}
+.modo-anel .palco{perspective:none}
+.logo{--lado:min(54vh,72vw);position:absolute;left:50%;top:46%;width:var(--lado);height:var(--lado);transform:translate(-50%,-50%)}
+.logo img{width:100%;height:100%;display:block}
+.cromo{background:linear-gradient(180deg,#fff 0%,#d9dadd 30%,#8d9096 52%,#f4f4f5 64%,#a4a6ab 82%,#5e6066 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.vermelho{background:linear-gradient(180deg,#ff4a55 0%,#e01b2c 45%,#a90f1e 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* anel */
+.anel{position:absolute;left:50%;top:46%;width:0;height:0}
+.modo-anel .logo{--lado:min(46vh,58vw)}
+.anel span{position:absolute;left:0;top:0;font-size:calc(var(--lado)*.14);line-height:1;white-space:pre;transform-origin:50% 50%}
+/* sobe */
+.frase{position:absolute;left:50%;top:calc(46% + min(54vh,72vw)/2 + 1.5vh);transform:translateX(-50%);text-align:center;line-height:1.1;perspective:600px}
+.frase .l1{display:block;white-space:nowrap;font-size:min(4.2vh,7.4vw);letter-spacing:.12em}
+.frase .l2{display:block;white-space:nowrap;font-size:min(9vh,17vw);letter-spacing:.03em}
+.frase b{display:inline-block;font-weight:400;transform-origin:50% 100%;position:relative}
+.frase .brilho{position:absolute;inset:0;background:linear-gradient(100deg,transparent 40%,rgba(255,255,255,.9) 50%,transparent 60%);mix-blend-mode:screen;-webkit-mask:linear-gradient(#000,#000);pointer-events:none}
+</style>
+</head>
+<body>
+<div class="palco">
+  <div class="logo"><img src="../midia/abertura-logo/logo-preto.webp" alt=""></div>
+</div>
+<script>
+var P=new URLSearchParams(location.search), modo=P.get('modo')||'anel', t=+(P.get('t')||1), palco=document.querySelector('.palco'), logo=document.querySelector('.logo');
+var TXT='ALÉM DE UM SIMPLES TREINO · ';
+function ease(x){return 1-Math.pow(1-x,4)}
+if(modo==='anel'){ document.documentElement.classList.add('modo-anel');
+  var lado=logo.getBoundingClientRect().width, R=Math.min(lado*.72,innerWidth*.45), anel=document.createElement('div'); anel.className='anel'; palco.appendChild(anel);
+  var letras=TXT.split(''), n=letras.length, giro=t*140;
+  letras.forEach(function(c,i){
+    var s=document.createElement('span'); s.textContent=c; s.className=(i>=17&&i<23)?'vermelho':'cromo';
+    var ang=(i/n)*360+giro, rad=ang*Math.PI/180, z=Math.cos(rad);      // z>0 = frente
+    var x=Math.sin(rad)*R, y=Math.cos(rad)*R*.22;                       // anel inclinado (achatado na vertical)
+    s.style.transform='translate(-50%,-50%) translate('+x+'px,'+(y+lado*.06)+'px) scale('+(.6+.55*(z+1)/2)+') scaleX('+(.55+.45*Math.abs(Math.cos(rad)))+')';
+    s.style.opacity=(z<0?.22+.2*(z+1):1)*Math.min(1,t*3);
+    s.style.zIndex=z<0?0:2; anel.appendChild(s);
+  });
+  logo.style.zIndex=1; anel.style.zIndex='auto';
+  // letras de trás ficam atrás da logo: duas camadas
+  var tras=anel.cloneNode(false); palco.insertBefore(tras,logo);
+  Array.prototype.slice.call(anel.children).forEach(function(s){ if(s.style.zIndex==='0') tras.appendChild(s); });
+  
+} else {
+  var f=document.createElement('div'); f.className='frase'; palco.appendChild(f); var l1=document.createElement('span'); l1.className='l1'; var l2=document.createElement('span'); l2.className='l2'; f.appendChild(l1); f.appendChild(l2);
+  'ALÉM DE UM SIMPLES TREINO'.split('').forEach(function(c,i){ var b=document.createElement('b'); b.textContent=c===' '?' ':c; b.className=i>=19?'vermelho':'cromo';
+    var k=Math.max(0,Math.min(1,(t*1.6-i*.04))), e=ease(k); b.style.transform='translateY('+(1-e)*60+'%) rotateX('+(1-e)*-95+'deg)'; b.style.opacity=Math.min(1,k*2); (i>=19?l2:l1).appendChild(b); });
+  var br=document.createElement('i'); br.className='brilho'; br.style.transform='translateX('+(-120+Math.max(0,t-.6)/.4*240)+'%)'; br.style.opacity=t>.6&&t<1?1:0; f.appendChild(br);
+}
+document.documentElement.classList.add('pronta');
+</script>
+</body>
+</html>
