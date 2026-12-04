@@ -17,6 +17,7 @@ Sites novos começam copiando `template/` (Astro). Os sites antigos, importados 
 | `body-gym/` | Body Gym Academia (Mineiros-GO) | v9: site v8 + abertura acertada para celular (30/11) · abertura isolada: https://claude.ai/artifact/SiZfdtPofuUnTWTvBvRoEq | https://claude.ai/artifact/YbigACjfUkiwTn5zf8DWVZ |
 | `body-gym-video/` | Reel do Douglas (Body Gym + PRETTO Consultoria) | versão nuvem v1: finais PRETTO e Body Gym, aguardando nota | https://claude.ai/artifact/N2zmXDJPuRB7ar9kTwRmdL |
 | `lord-lumberjack/` | Barbearia Lord Lumberjack, Mineiros-GO | Abertura aprovada · site v6 em revisão | v7 (miolo novo): https://claude.ai/artifact/HBdrVruznsgLp9kYS2qgoG |
+| `pretto/` | PRETTO Consultoria On Line (2º site do Douglas, consultoria online de treino e dieta) | Rascunho de referência (storyboard, topo PC/celular, transformação, mapa) aguardando aprovação · mostrar ao Douglas 05/12 | sem link (prints em `pretto/rascunho/`) |
 
 Peça ao Claude: *"novo site para <empresa>"*.
 | `amostra-lanchonete/` | Chapa 77 (nome inventado), amostra de lanchonete PT/EN | Em produção: falta o lanche 3D escaneado | https://claude.ai/artifact/7gMyaqK1AnkHxHzCf8tja1 |

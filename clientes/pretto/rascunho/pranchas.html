@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PRETTO · pranchas</title>
+<!-- RASCUNHO DE REFERÊNCIA (imagens estáticas para aprovação). Não é o site. -->
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:Cinzel;src:url(fonts/cinzel-400.woff2) format('woff2');font-weight:400}
+@font-face{font-family:Cinzel;src:url(fonts/cinzel-600.woff2) format('woff2');font-weight:600}
+:root{--bg:#050505;--ink:#ecebe8;--mut:#8d8a84;--gold:#c9a57a;--gold2:#e6c99c;--line:rgba(201,165,122,.28);
+--chrome:linear-gradient(180deg,#fff 0%,#c9ced4 38%,#6c737b 52%,#e9ecef 64%,#8d939a 100%)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.55 Montserrat,sans-serif}
+.chrome{background:var(--chrome);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cz{font-family:Cinzel,serif}
+.eyebrow{font:600 11px/1 Montserrat;letter-spacing:.32em;color:var(--gold);text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 28px;border-radius:2px;font:600 13px Montserrat;letter-spacing:.14em;text-transform:uppercase;text-decoration:none}
+.btn.gold{background:linear-gradient(180deg,#e6c99c,#b48d5f);color:#0a0806}
+.btn.ghost{border:1px solid rgba(255,255,255,.25);color:var(--ink)}
+.todo{position:absolute;font:600 10px Montserrat;letter-spacing:.12em;color:#0a0806;background:#e6c99c;padding:4px 8px;text-transform:uppercase}
+svg.v polygon{fill:url(#chr);stroke:rgba(255,255,255,.7);stroke-width:2}
+.board{display:none}
+/* ---------- TOPO ---------- */
+.hero{position:relative;height:900px;overflow:hidden;background:radial-gradient(70% 90% at 72% 40%,#16130f 0%,#070707 55%,#050505 100%)}
+.nav{position:absolute;inset:0 0 auto 0;display:flex;align-items:center;justify-content:space-between;padding:30px 64px;z-index:5}
+.brand{display:flex;align-items:center;gap:14px}.brand svg{width:44px}
+.brand b{font:600 22px Cinzel;letter-spacing:.12em}.brand small{display:block;font:500 9px Montserrat;letter-spacing:.34em;color:var(--gold)}
+.links{display:flex;gap:38px;font:500 12px Montserrat;letter-spacing:.16em;text-transform:uppercase;color:#bdbab4}
+.wa{height:44px;padding:0 20px;font-size:12px}
+.bigv{position:absolute;right:70px;top:150px;width:740px;opacity:.3}
+.photo{position:absolute;right:120px;bottom:0;width:600px;height:900px;background:url(img/douglas-placeholder.jpg) center 18%/cover;filter:brightness(.72) contrast(1.15);
+ -webkit-mask-image:radial-gradient(closest-side at 50% 45%,#000 55%,transparent 100%);mask-image:radial-gradient(closest-side at 50% 45%,#000 55%,transparent 100%)}
+.goldrim{position:absolute;right:120px;bottom:0;width:600px;height:900px;background:radial-gradient(40% 30% at 70% 30%,rgba(201,165,122,.22),transparent 70%);mix-blend-mode:screen}
+.copy{position:absolute;left:96px;top:250px;width:640px;z-index:4}
+.copy h1{font:400 104px/0.98 Cinzel;letter-spacing:-.01em;margin:22px 0 28px}
+.copy h1 em{font-style:normal;display:block}
+.copy p{font-size:18px;color:#bdbab4;max-width:500px;margin-bottom:38px}
+.ctas{display:flex;gap:14px}
+.sig{position:absolute;right:150px;bottom:150px;z-index:4;text-align:right}
+.sig b{font:400 30px Cinzel;letter-spacing:.06em}.sig span{display:block;font:500 11px Montserrat;letter-spacing:.28em;color:var(--gold);margin-top:6px}
+.bar{position:absolute;left:0;right:0;bottom:0;display:flex;border-top:1px solid var(--line);z-index:4;background:linear-gradient(0deg,rgba(5,5,5,.9),rgba(5,5,5,.4))}
+.bar div{flex:1;padding:24px 40px;border-right:1px solid var(--line)}.bar div:last-child{border:0}
+.bar b{display:block;font:400 26px Cinzel;color:var(--ink)}.bar span{font:500 11px Montserrat;letter-spacing:.2em;color:var(--mut);text-transform:uppercase}
+/* mobile */
+.m .hero{height:844px}
+.m .nav{padding:18px 20px}.m .links{display:none}.m .brand svg{width:32px}.m .brand b{font-size:17px}.m .wa{height:38px;padding:0 14px;font-size:11px}
+.m .bigv{width:520px;right:-70px;top:90px}
+.m .photo,.m .goldrim{right:-45px;width:480px;height:520px;top:64px;bottom:auto}
+.m .hero::after{content:"";position:absolute;left:0;right:0;top:330px;height:260px;background:linear-gradient(180deg,transparent,#050505 80%);z-index:3}
+.m .copy{left:20px;right:20px;width:auto;top:470px}
+.m .copy h1{font-size:50px;margin:12px 0 14px}.m .eyebrow{font-size:10px;letter-spacing:.22em;line-height:1.5}
+.m .copy p{font-size:15px;margin-bottom:22px}
+.m .ctas{flex-direction:column}.m .btn{justify-content:center}
+.m .sig{display:none}
+.m .bar{display:none}
+/* ---------- STORYBOARD ---------- */
+.sb{padding:56px 64px;width:1680px}
+.sb h2{font:400 34px Cinzel;margin:10px 0 34px}
+.frames{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+.fr{position:relative;aspect-ratio:9/12;background:#050505;border:1px solid #1d1b18;overflow:hidden}
+.fr .n{position:absolute;left:12px;top:10px;font:600 11px Montserrat;color:var(--gold);letter-spacing:.2em;z-index:3}
+.cap{margin-top:12px;font-size:13px;color:#bdbab4}.cap b{color:var(--ink);display:block;font-weight:600;margin-bottom:2px}
+.cut{position:absolute;height:2px;background:linear-gradient(90deg,transparent,var(--gold2),transparent);transform-origin:center}
+.cutc{position:absolute;height:3px;background:linear-gradient(90deg,transparent,#fff,transparent)}
+.sbnote{margin-top:30px;display:flex;gap:40px;font-size:13px;color:var(--mut)}.sbnote b{color:var(--gold)}
+/* ---------- TRANSFORMAÇÃO ---------- */
+.tr{position:relative;height:900px;width:1440px;overflow:hidden;background:#050505}
+.tr .head{position:absolute;left:96px;top:80px}
+.tr .head h2{font:400 54px/1.05 Cinzel;margin-top:16px;width:560px}
+.wk{position:absolute;left:96px;top:330px}
+.wk .lbl{font:500 12px Montserrat;letter-spacing:.3em;color:var(--mut)}
+.wk .num{font:400 230px/1 Cinzel}
+.rail{position:absolute;left:96px;right:96px;bottom:110px;height:1px;background:#2a2723}
+.rail i{position:absolute;left:0;top:-1px;height:3px;width:66.6%;background:linear-gradient(90deg,#8a6d48,var(--gold2))}
+.st{position:absolute;bottom:62px;transform:translateX(-50%);text-align:center;font:500 11px Montserrat;letter-spacing:.16em;color:var(--mut);text-transform:uppercase;width:170px}
+.st::before{content:"";position:absolute;left:50%;top:-41px;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:#2a2723;border:1px solid #444}
+.st.on{color:var(--ink)}.st[style*="transform:none"]::before{left:0;margin-left:-4px}.st[style*="-100%"]::before{left:auto;right:0;margin-left:0}
+.st.on::before{background:var(--gold2);border-color:var(--gold2);box-shadow:0 0 14px var(--gold)}
+.st.now{color:var(--gold2)}
+.body{position:absolute;left:560px;top:110px;width:420px;height:600px}
+.slot{position:absolute;inset:0;border:1px dashed rgba(201,165,122,.45);display:flex;align-items:flex-end;justify-content:center;padding:18px;font:500 11px Montserrat;letter-spacing:.14em;color:var(--gold);text-transform:uppercase;text-align:center;
+ background:linear-gradient(180deg,rgba(201,165,122,.05),transparent 70%)}
+.body svg{position:absolute;inset:40px 60px 60px}
+.wipe{position:absolute;top:0;bottom:0;left:55%;width:2px;background:linear-gradient(180deg,transparent,#fff,transparent);box-shadow:0 0 22px #fff}
+.ab{position:absolute;top:16px;font:600 10px Montserrat;letter-spacing:.3em;color:var(--mut)}
+.card{position:absolute;right:96px;top:170px;width:330px;border-top:1px solid var(--gold);padding-top:22px}
+.card .eyebrow{display:block;margin-bottom:14px}
+.card h3{font:400 30px/1.15 Cinzel;margin-bottom:14px}
+.card p{font-size:14px;color:#bdbab4;margin-bottom:22px}
+.met{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#1d1b18;border:1px solid #1d1b18}
+.met div{background:#080808;padding:14px 16px}.met b{display:block;font:400 26px Cinzel}.met span{font:500 10px Montserrat;letter-spacing:.16em;color:var(--mut);text-transform:uppercase}
+/* ---------- MAPA ---------- */
+.mapa{width:1440px;padding:64px 96px}
+.mapa h2{font:400 44px Cinzel;margin:12px 0 8px}.mapa .sub{color:var(--mut);margin-bottom:36px}
+.row{display:grid;grid-template-columns:60px 260px 1fr 330px;gap:26px;padding:18px 0;border-top:1px solid #1d1b18;align-items:baseline}
+.row .i{font:400 26px Cinzel;color:var(--gold)}.row h4{font:600 15px Montserrat;letter-spacing:.04em}
+.row p{font-size:14px;color:#bdbab4}.row .fx{font-size:13px;color:var(--gold2)}
+.row.k{background:linear-gradient(90deg,rgba(201,165,122,.07),transparent)}
+.legend{margin-top:26px;font-size:13px;color:var(--mut)}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<linearGradient id="chr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7f7f7"/><stop offset=".25" stop-color="#bfc4ca"/><stop offset=".45" stop-color="#fff"/><stop offset=".6" stop-color="#7c838b"/><stop offset=".8" stop-color="#dfe3e7"/><stop offset="1" stop-color="#9aa0a6"/></linearGradient>
+<symbol id="V" viewBox="-440 -4 880 590"><g fill="url(#chr)" stroke="rgba(255,255,255,.6)" stroke-width="2">
+<polygon points="-434,8 -80,0 -62,34 -416,40"/><polygon points="74,0 430,8 412,40 58,34"/>
+<polygon points="-262,34 -104,34 22,580 -14,580"/><polygon points="186,34 252,34 18,580 4,580"/></g></symbol>
+</defs></svg>
+
+<!-- ===== TOPO ===== -->
+<section class="board" id="topo"><div class="hero">
+  <nav class="nav"><div class="brand"><svg class="v" viewBox="-440 -4 880 590"><use href="#V"/></svg><div><b>PRETTO</b><small>CONSULTORIA ON LINE</small></div></div>
+  <div class="links"><span>Como funciona</span><span>Para quem é</span><span>Resultados</span><span>O Douglas</span><span>Dúvidas</span></div>
+  <a class="btn gold wa">WhatsApp</a></nav>
+  <svg class="v bigv" viewBox="-440 -4 880 590"><use href="#V"/></svg>
+  <div class="photo"></div><div class="goldrim"></div>
+  <span class="todo" style="right:140px;top:120px;z-index:6">Placeholder: quadro do reel · pedir foto de estúdio</span>
+  <div class="copy">
+    <div class="eyebrow">Consultoria online · treino e dieta sob medida</div>
+    <h1><em class="chrome">Seu corpo,</em><em class="chrome">sob medida.</em></h1>
+    <p>Treino e dieta montados pelo Douglas Pretto para a sua rotina, com acompanhamento e ajustes pelo WhatsApp. De qualquer lugar do Brasil.</p>
+    <div class="ctas"><a class="btn gold">Quero minha avaliação</a><a class="btn ghost">Como funciona</a></div>
+  </div>
+  <div class="sig"><b>Douglas Pretto</b><span>TREINADOR · FUNDADOR DA BODY GYM</span></div>
+  <div class="bar"><div><b>Desde 2019</b><span>à frente da Body Gym</span></div><div><b>Brasil todo</b><span>atendimento 100% online</span></div><div><b>Plano seu</b><span>nada de planilha pronta</span></div><div><b>Ajustes</b><span>acompanhamento contínuo*</span></div></div>
+</div></section>
+
+<!-- ===== STORYBOARD ===== -->
+<section class="board" id="storyboard"><div class="sb">
+  <div class="eyebrow">PRETTO · abertura · 2,8 s · mesma linguagem do final do reel</div>
+  <h2>O V se monta por cortes e vira o topo</h2>
+  <div class="frames">
+    <div><div class="fr"><span class="n">01 · 0,0 s</span>
+      <div class="cut" style="left:-10%;width:120%;top:38%;transform:rotate(-14deg)"></div>
+      <div class="cut" style="left:-10%;width:120%;top:58%;transform:rotate(11deg);opacity:.6"></div>
+      <div class="cut" style="left:-10%;width:120%;top:48%;transform:rotate(-3deg);opacity:.35"></div></div>
+      <p class="cap"><b>Preto total. Três cortes dourados</b>riscam a tela com som de lâmina (SFX do reel).</p></div>
+    <div><div class="fr"><span class="n">02 · 0,6 s</span>
+      <svg class="v" viewBox="-440 -4 880 590" style="position:absolute;left:12%;top:28%;width:76%;opacity:.95">
+       <polygon points="-262,34 -104,34 22,580 -14,580" transform="translate(-60,-40)"/><polygon points="186,34 252,34 18,580 4,580" transform="translate(70,60)"/></svg>
+      <div class="cutc" style="left:0;width:100%;top:50%;transform:rotate(-14deg);opacity:.5"></div></div>
+      <p class="cap"><b>Os cortes viram as hastes cromadas</b>e deslizam uma contra a outra.</p></div>
+    <div><div class="fr"><span class="n">03 · 1,2 s</span>
+      <svg class="v" viewBox="-440 -4 880 590" style="position:absolute;left:12%;top:28%;width:76%"><use href="#V"/></svg>
+      <div style="position:absolute;left:30%;top:20%;width:18%;height:60%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);mix-blend-mode:screen"></div></div>
+      <p class="cap"><b>Impacto: as serifas fecham o V.</b>Tremor curto e faixa de luz varre o cromo.</p></div>
+    <div><div class="fr"><span class="n">04 · 1,8 s</span>
+      <svg class="v" viewBox="-440 -4 880 590" style="position:absolute;left:24%;top:16%;width:52%"><use href="#V"/></svg>
+      <div class="cz chrome" style="position:absolute;left:0;right:0;top:52%;text-align:center;font-size:52px;letter-spacing:.06em;font-weight:600">PRETTO</div>
+      <div style="position:absolute;left:15%;right:15%;top:68%;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)"></div>
+      <div class="cz" style="position:absolute;left:0;right:0;top:71%;text-align:center;font-size:13px;letter-spacing:.3em;color:var(--gold)">CONSULTORIA ON LINE</div></div>
+      <p class="cap"><b>PRETTO sobe letra a letra</b>(Cinzel cromado); linha e assinatura em dourado.</p></div>
+    <div><div class="fr"><span class="n">05 · 2,8 s</span>
+      <div style="position:absolute;inset:0;background:url(img/douglas-placeholder.jpg) center 15%/cover;opacity:.75;-webkit-mask:radial-gradient(70% 55% at 60% 42%,#000 40%,transparent 100%)"></div>
+      <svg class="v" viewBox="-440 -4 880 590" style="position:absolute;left:8%;top:5%;width:12%"><use href="#V"/></svg>
+      <div class="cz" style="position:absolute;left:23%;top:5.6%;font-size:13px;letter-spacing:.12em">PRETTO</div>
+      <div class="cz chrome" style="position:absolute;left:8%;bottom:20%;font-size:34px;line-height:1">Seu corpo,<br>sob medida.</div>
+      <div style="position:absolute;left:8%;bottom:9%;width:56%;height:22px;background:linear-gradient(180deg,#e6c99c,#b48d5f)"></div></div>
+      <p class="cap"><b>O V encolhe e voa para o canto</b>(vira a logo do menu); Douglas surge do escuro, título e botão.</p></div>
+  </div>
+  <div class="sbnote"><span><b>Pular:</b> qualquer toque ou rolagem pula a abertura.</span><span><b>Reduced motion:</b> topo direto, V já no menu.</span><span><b>Celular:</b> mesma sequência, quadro em pé.</span></div>
+</div></section>
+
+<!-- ===== TRANSFORMAÇÃO ===== -->
+<section class="board" id="transformacao"><div class="tr">
+  <div class="head"><div class="eyebrow">A rolagem avança as semanas</div><h2 class="chrome">Do ponto de partida à meta.</h2></div>
+  <div class="wk"><div class="lbl">SEMANA</div><div class="num chrome">08</div></div>
+  <div class="body">
+    <div class="slot">Foto real do aluno · só com autorização</div>
+    <svg viewBox="0 0 300 500" fill="none" stroke-width="2">
+      <g stroke="#3a3631"><path d="M150 40a30 30 0 1 1 0 .1M110 100q40-20 80 0l18 120-10 70 6 190M110 100l-18 120 10 70-6 190M120 290h60" /></g>
+      <g stroke="url(#chr)"><path d="M150 40a30 30 0 1 1 0 .1M104 100q46-26 92 0l24 110-14 80 4 190M104 100l-24 110 14 80-4 190M124 290h52" /></g>
+    </svg>
+    <div class="wipe"></div><span class="ab" style="left:18px">ANTES</span><span class="ab" style="right:18px">AGORA</span>
+  </div>
+  <div class="card"><span class="eyebrow">Semana 8 · 2º ajuste</span>
+    <h3>O plano muda junto com você.</h3>
+    <p>A cada check-in o Douglas revê fotos, medidas e cargas e ajusta treino e dieta. Nada de planilha esquecida na gaveta.</p>
+    <div class="met"><div><b>— kg</b><span>peso</span></div><div><b>— cm</b><span>cintura</span></div><div><b>— kg</b><span>carga</span></div><div><b>— %</b><span>adesão</span></div></div>
+  </div>
+  <span class="todo" style="right:96px;top:560px">Números contam só com dados reais</span>
+  <div class="rail"><i></i></div>
+  <div class="st on" style="left:96px;transform:none;text-align:left">S0 · Avaliação<br>e plano</div>
+  
+  <div class="st on" style="left:calc(96px + (100% - 192px)*.333)">S4 · 1º ajuste</div>
+  <div class="st on now" style="left:calc(96px + (100% - 192px)*.666)">S8 · 2º ajuste</div>
+  <div class="st" style="left:calc(96px + (100% - 192px)*1);transform:translateX(-100%);text-align:right">S12 · Reavaliação</div><style>.st{width:150px}</style>
+</div></section>
+
+<!-- ===== MAPA ===== -->
+<section class="board" id="mapa"><div class="mapa">
+  <div class="eyebrow">PRETTO Consultoria On Line · mapa de seções</div>
+  <h2 class="chrome">Uma página, uma ideia por seção</h2>
+  <p class="sub">Preto dominante, cromo nos títulos, dourado só no que leva à ação. Fontes: Cinzel + Montserrat. Atende o Brasil todo.</p>
+  <div class="row"><span class="i">00</span><h4>Abertura</h4><p>V cromado se monta por cortes dourados, PRETTO sobe, o V voa para o menu.</p><span class="fx">Cortes → morph do V (igual ao reel)</span></div>
+  <div class="row"><span class="i">01</span><h4>Topo</h4><p>Douglas saindo do escuro, V gigante atrás, "Seu corpo, sob medida.", botão "Quero minha avaliação" + WhatsApp no menu.</p><span class="fx">Foto emerge da sombra + paralaxe leve</span></div>
+  <div class="row"><span class="i">02</span><h4>Como funciona</h4><p>Avaliação → plano sob medida (treino + dieta) → acompanhamento e ajustes.</p><span class="fx">3 passos ligados por um traço dourado que se desenha</span></div>
+  <div class="row k"><span class="i">03</span><h4>A transformação</h4><p>Seção fixa: a rolagem avança de S0 a S12, linha do tempo acende, foto/silhueta e números mudam.</p><span class="fx">Pin + linha do tempo (efeito principal)</span></div>
+  <div class="row"><span class="i">04</span><h4>Para quem é</h4><p>Quem quer emagrecer, ganhar massa, voltar a treinar ou treina sozinho e empacou. Mora longe? Funciona igual.</p><span class="fx">Palavras grandes trocando em rolo</span></div>
+  <div class="row"><span class="i">05</span><h4>Resultados reais</h4><p>Antes/depois de alunos, só com autorização escrita. Sem foto autorizada a seção não vai ao ar.</p><span class="fx">Cortina cromada de antes/depois</span></div>
+  <div class="row"><span class="i">06</span><h4>Quem é o Douglas</h4><p>Dono da Body Gym (Mineiros-GO) desde 2019. História curta, formação/certificados (confirmar).</p><span class="fx">Foto P&amp;B com assinatura dourada desenhando</span></div>
+  <div class="row"><span class="i">07</span><h4>Planos</h4><p>Sem preço no site: "consulte no WhatsApp". Mostrar o que vem incluso (confirmar).</p><span class="fx">Cartão preto com borda que acende no hover</span></div>
+  <div class="row"><span class="i">08</span><h4>Dúvidas</h4><p>Preciso de academia? Como mando fotos? Quanto tempo leva? Atende de onde?</p><span class="fx">Acordeão simples (respiro)</span></div>
+  <div class="row"><span class="i">09</span><h4>CTA final</h4><p>"Quero minha avaliação" grande, WhatsApp com mensagem pronta, @douglaspretto89.</p><span class="fx">V volta grande e o botão brilha</span></div>
+  <p class="legend">Diferente da Body Gym (preto/vermelho, Anton, energia de academia): aqui é a marca pessoal do treinador, mais silêncio e mais luxo.</p>
+</div></section>
+<script>const V=document.querySelector('#V g').outerHTML;document.querySelectorAll('use[href="#V"]').forEach(u=>u.outerHTML=V);
+const b=new URLSearchParams(location.search).get('b')||'topo';document.getElementById(b).style.display='block';if(new URLSearchParams(location.search).get('m'))document.body.classList.add('m');</script>
+</body></html>
