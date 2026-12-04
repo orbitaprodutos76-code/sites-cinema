@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PRETTO · rascunho 2</title>
+<!-- RASCUNHO 2 (imagens para aprovação, não é o site). Refs: COACHEDBY (tipo gigante), Forge (órbita), Fitbody (preto + dourado). -->
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:Cinzel;src:url(fonts/cinzel-600.woff2) format('woff2');font-weight:600}
+:root{--bg:#030303;--ink:#f4f2ee;--mut:#9a958d;--gold:#E8B44A;--gold2:#FFD27A;--red:#E5141E;
+--goldg:linear-gradient(180deg,#FFE3A3 0%,#E8B44A 45%,#9C6B1C 100%)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.5 Montserrat,sans-serif}
+.bs{font-family:'Big Shoulders Display',sans-serif;font-weight:900;text-transform:uppercase}
+.red{color:var(--red)}.gold{color:var(--gold)}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:10px;height:58px;padding:0 30px;font:700 13px Montserrat;letter-spacing:.12em;text-transform:uppercase;text-decoration:none}
+.btn.g{background:var(--goldg);color:#120c02;box-shadow:0 0 40px rgba(232,180,74,.25)}
+.btn.o{border:1.5px solid var(--red);color:var(--ink)}
+.btn .dot{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 10px var(--red)}
+.todo{position:absolute;font:600 10px Montserrat;letter-spacing:.1em;color:#120c02;background:var(--gold2);padding:4px 8px;text-transform:uppercase;z-index:9}
+.board{display:none}
+svg.v{display:block}
+/* ---------- TOPO ---------- */
+.hero{position:relative;height:900px;overflow:hidden;background:radial-gradient(50% 60% at 50% 62%,#1a1206 0%,#060504 60%,#030303 100%)}
+.nav{position:absolute;inset:0 0 auto 0;display:flex;align-items:center;justify-content:space-between;padding:26px 56px;z-index:6}
+.brand{display:flex;align-items:center;gap:12px}.brand svg{width:34px}
+.brand b{font:600 18px Cinzel;letter-spacing:.14em}.brand small{display:block;font:600 8.5px Montserrat;letter-spacing:.34em;color:var(--gold)}
+.links{display:flex;gap:34px;font:600 12px Montserrat;letter-spacing:.14em;text-transform:uppercase;color:#cfcac2}
+.nav .btn{height:44px;padding:0 20px;font-size:12px}
+.giant{position:absolute;left:0;right:0;top:78px;text-align:center;font-size:400px;line-height:.82;letter-spacing:-.01em;
+ background:var(--goldg);-webkit-background-clip:text;background-clip:text;color:transparent;z-index:1;white-space:nowrap}
+.giant.ghost{background:none;color:transparent;-webkit-text-stroke:1.5px rgba(232,180,74,.5);top:78px;z-index:3;
+ -webkit-mask-image:linear-gradient(180deg,transparent 52%,#000 53%);mask-image:linear-gradient(180deg,transparent 52%,#000 53%)}
+.doug{position:absolute;left:55%;bottom:0;transform:translateX(-50%);height:790px;z-index:2;filter:drop-shadow(0 0 60px rgba(0,0,0,.9))}
+.floor{position:absolute;left:0;right:0;bottom:0;height:260px;background:linear-gradient(0deg,#030303 25%,transparent);z-index:3}
+.redline{position:absolute;left:56px;right:56px;top:526px;height:2px;background:linear-gradient(90deg,transparent,var(--red) 20%,var(--red) 80%,transparent);z-index:1;opacity:.85}
+.left{position:absolute;left:56px;bottom:56px;z-index:4;width:480px}
+.eyebrow{font:700 12px Montserrat;letter-spacing:.3em;text-transform:uppercase;color:var(--red);display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:28px;height:2px;background:var(--red)}
+.left h1{font-size:74px;line-height:.9;margin:14px 0 18px}
+.left p{color:#c9c4bb;font-size:15px;margin-bottom:24px;max-width:400px}
+.ctas{display:flex;gap:12px}
+.right{position:absolute;right:56px;bottom:56px;z-index:4;display:flex;flex-direction:column;gap:18px;text-align:right}
+.stat b{display:block;font:900 64px/0.9 'Big Shoulders Display';color:transparent;-webkit-text-stroke:1.6px var(--gold)}
+.stat span{font:600 11px Montserrat;letter-spacing:.2em;color:var(--mut);text-transform:uppercase}
+.tag{position:absolute;z-index:5;font:700 11px Montserrat;letter-spacing:.18em;text-transform:uppercase;color:var(--ink);background:rgba(3,3,3,.75);border:1px solid rgba(232,180,74,.6);padding:9px 14px;backdrop-filter:blur(6px)}
+.tag i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--red);margin-right:8px;box-shadow:0 0 8px var(--red)}
+/* mobile */
+.m .hero{height:844px}
+.m .nav{padding:16px 18px}.m .links{display:none}.m .brand svg{width:26px}.m .brand b{font-size:15px}.m .nav .btn{height:38px;padding:0 14px;font-size:11px}
+.m .giant{font-size:136px;top:84px}
+.m .doug{height:480px;bottom:300px}
+.m .floor{bottom:280px;height:150px}
+.m .redline{left:18px;right:18px;top:186px}
+.m .left{left:18px;right:18px;width:auto;bottom:24px}
+.m .left h1{font-size:54px;margin:10px 0 12px}
+.m .left p{font-size:14px;margin-bottom:18px}
+.m .ctas{flex-direction:column}.m .btn{height:54px}
+.m .right,.m .tag{display:none}.m .todo{top:70px!important;bottom:auto!important}.m .eyebrow{letter-spacing:.18em;font-size:11px}
+.m .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:330px;background:#030303;z-index:3}
+/* ---------- ÓRBITA ---------- */
+.orb{position:relative;width:1440px;height:900px;overflow:hidden;background:#030303}
+.orb .t{position:absolute;left:96px;top:96px;width:560px}
+.orb h2{font-size:84px;line-height:.88;margin:16px 0 22px}
+.orb p{color:#c9c4bb;font-size:15px;max-width:380px;margin-bottom:26px}
+.ring{position:absolute;left:820px;top:450px;transform:translate(-50%,-50%);width:640px;height:640px;border-radius:50%;border:1.5px dashed rgba(232,180,74,.45)}
+.ring2{position:absolute;left:820px;top:450px;transform:translate(-50%,-50%);width:430px;height:430px;border-radius:50%;border:1px solid rgba(229,20,30,.55)}
+.core{position:absolute;left:820px;top:450px;transform:translate(-50%,-50%);width:330px;height:330px;border-radius:50%;overflow:hidden;
+ background:radial-gradient(circle at 50% 70%,#2a1c07,#070605 70%);border:3px solid var(--gold);box-shadow:0 0 80px rgba(232,180,74,.25)}
+.core img{position:absolute;left:50%;top:22px;width:300px;transform:translateX(-50%)}
+.node{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:10px;background:#0b0a08;border:1px solid rgba(232,180,74,.7);padding:12px 18px;font:700 12px Montserrat;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
+.node i{width:9px;height:9px;border-radius:50%;background:var(--red);box-shadow:0 0 10px var(--red)}
+.node.hot{background:var(--goldg);color:#120c02;border:0}.node.hot i{background:#120c02;box-shadow:none}
+.seals{position:absolute;left:96px;bottom:84px;display:flex;gap:0;border:1px solid rgba(232,180,74,.35)}
+.seals div{padding:16px 24px;border-right:1px solid rgba(232,180,74,.35)}.seals div:last-child{border:0}
+.seals b{display:block;font:900 34px/1 'Big Shoulders Display';color:var(--gold);text-transform:uppercase}
+.seals span{font:600 10px Montserrat;letter-spacing:.18em;color:var(--mut);text-transform:uppercase}
+.bgword{position:absolute;right:-40px;bottom:-70px;font-size:300px;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(232,180,74,.12)}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<linearGradient id="chr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7f7f7"/><stop offset=".25" stop-color="#bfc4ca"/><stop offset=".45" stop-color="#fff"/><stop offset=".6" stop-color="#7c838b"/><stop offset=".8" stop-color="#dfe3e7"/><stop offset="1" stop-color="#9aa0a6"/></linearGradient></defs></svg>
+<template id="V"><svg class="v" viewBox="-440 -4 880 590"><g fill="url(#chr)"><polygon points="-434,8 -80,0 -62,34 -416,40"/><polygon points="74,0 430,8 412,40 58,34"/><polygon points="-262,34 -104,34 22,580 -14,580"/><polygon points="186,34 252,34 18,580 4,580"/></g></svg></template>
+
+<section class="board" id="topo"><div class="hero">
+  <nav class="nav"><div class="brand"><i data-v></i><div><b>PRETTO</b><small>CONSULTORIA ON LINE</small></div></div>
+  <div class="links"><span>Como funciona</span><span>Para quem é</span><span>Resultados</span><span>O Douglas</span><span>Dúvidas</span></div>
+  <a class="btn g">WhatsApp</a></nav>
+  <div class="redline"></div>
+  <div class="giant bs">PRETTO</div>
+  <img class="doug" src="img/douglas-recorte-2.png" alt="">
+  <div class="floor"></div>
+  <span class="tag" style="left:330px;top:330px"><i></i>Treino sob medida</span>
+  <span class="tag" style="right:250px;top:430px"><i></i>Dieta sob medida</span>
+  <span class="tag" style="right:300px;top:560px"><i></i>Ajustes pelo WhatsApp</span>
+  <span class="todo" style="left:50%;transform:translateX(-50%);top:880px;top:auto;bottom:12px">Recorte do quadro do reel · trocar por foto de estúdio do Douglas</span>
+  <div class="left">
+    <div class="eyebrow">Consultoria online · Brasil todo</div>
+    <h1 class="bs">Treino e dieta<br>feitos pra <span class="red">você.</span></h1>
+    <p>O Douglas monta, acompanha e ajusta o seu plano. Você treina onde estiver.</p>
+    <div class="ctas"><a class="btn g">Quero minha avaliação</a><a class="btn o"><span class="dot"></span>Como funciona</a></div>
+  </div>
+  <div class="right">
+    <div class="stat"><b>2019</b><span>à frente da Body Gym</span></div>
+    <div class="stat"><b>100%</b><span>online, de qualquer cidade</span></div>
+  </div>
+</div></section>
+
+<section class="board" id="orbita"><div class="orb">
+  <div class="bgword bs">PRETTO</div>
+  <div class="t">
+    <div class="eyebrow">Como funciona</div>
+    <h2 class="bs">Tudo gira em<br>torno de <span class="gold">você.</span></h2>
+    <p>Um plano só seu, montado e acompanhado pelo Douglas. Sem planilha pronta, sem sumir depois da venda.</p>
+    <a class="btn g">Quero minha avaliação</a>
+  </div>
+  <div class="ring"></div><div class="ring2"></div>
+  <div class="core"><img src="img/douglas-recorte-2.png" alt=""></div>
+  <div class="node hot" style="left:820px;top:130px"><i></i>1 · Avaliação</div>
+  <div class="node" style="left:1112px;top:300px"><i></i>2 · Treino sob medida</div>
+  <div class="node" style="left:1112px;top:600px"><i></i>3 · Dieta sob medida*</div>
+  <div class="node" style="left:820px;top:770px"><i></i>4 · Ajustes</div>
+  <div class="node" style="left:540px;top:600px"><i></i>WhatsApp direto</div>
+  <div class="node" style="left:540px;top:300px"><i></i>Vídeos de execução*</div>
+  <div class="seals"><div><b>Desde 2019</b><span>Body Gym</span></div><div><b>Brasil</b><span>todo</span></div><div><b>1 a 1</b><span>com o Douglas</span></div></div>
+  <span class="todo" style="right:40px;bottom:30px">* confirmar com o Douglas (dieta: CRN?)</span>
+</div></section>
+
+<script>
+const q=new URLSearchParams(location.search);const V=document.getElementById('V').innerHTML;document.querySelectorAll('[data-v]').forEach(e=>e.outerHTML=V);
+document.getElementById(q.get('b')||'topo').style.display='block';if(q.get('m'))document.body.classList.add('m');
+</script>
+</body></html>

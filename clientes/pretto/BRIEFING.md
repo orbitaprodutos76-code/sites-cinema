@@ -12,10 +12,16 @@
 - Link de prévia: **sem link do claude.ai** (economia de crédito; prints no repositório e no PR).
 - Aguardando: aprovação do senhor → mostrar ao Douglas → só então código (regra da casa).
 
+## RASCUNHOS 1 e 2 REPROVADOS (04/12/2026) · seguir o `PLANO.md`
+- Senhor: "o resultado não está ficando como esperado, quero um site muito mais profissional"; "o rascunho não era o caminho".
+- Rascunho 2 (`rascunho/pranchas2.html`, prints `v2-*`): PRETTO gigante dourado + recorte do Douglas. Erros: recorte de quadro 720p serrilhado, pose de "explicando", dourado em degradê amarelo (brega), etiquetas flutuando (PowerPoint). **Não reaproveitar.**
+- Direção nova: preto + dourado fosco, força premium, fotos novas no sábado. Tudo no `PLANO.md`.
+
 ## 1º rascunho REPROVADO (04/12/2026)
 - Senhor: "não gostei do resultado; busque 5 referências de outros sites de consultoria para ficar FODA".
 - Referências salvas em `referencias/consultoria/` (COACHEDBY, Fitlab, Ultimate Performance, Forge, Fitbody), com o que roubar de cada uma.
-- Próximo: o senhor escolhe o que quer de cada referência → rascunho 2.
+- Escolha do senhor para o rascunho 2: **tipografia gigante (COACHEDBY)** + **órbita de serviços em volta do Douglas (Forge)** + **preto com dourado em contorno/caixa alta (Fitbody)**.
+- O que incomodou: sem impacto/pegada, foto do Douglas fraca, cores. Nova regra de cor: **"preto em quase tudo, dourado e vermelho bem fortes nos destaques"** (substitui cromo/dourado suave).
 
 ## Decisões do senhor (04/12/2026)
 - Tom: **premium sóbrio, foco no preto**. Cromo nos títulos, dourado só no que leva à ação.
