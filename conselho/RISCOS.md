@@ -28,6 +28,6 @@
 ## Risco 14: direção combinada
 O site é a porta de entrada de 2026-2027, não o negócio final. Usar o site para conquistar CLIENTES e MENSALIDADE, e migrar o valor para o que a IA não entrega sozinha:
 1. Vender resultado, não visual: Google, avaliações, botão de ligar/WhatsApp, relatório mensal de cliques (já decidido em 02/12).
-2. Especializar em nichos (academia, barbearia, comida): virar "o cara das academias", com campanhas prontas (volta, aluno; matrícula), vídeos e artes mensais (plano Lenda/Completo).
+2. Especializar em nichos (academia, barbearia, comida): virar "o cara das academias", com campanhas prontas (volta, aluno; matrícula), vídeos e artes mensais (plano Completo, R$ 797 + R$ 247/mês; o antigo "Lenda" de 27/11).
 3. Vender IA aplicada ao negócio do cliente: atendimento e agendamento no WhatsApp, o assistente do site. A onda que ameaça vira produto.
 4. O ativo que ninguém copia: a carteira de clientes, a confiança e a habilidade de vender.
