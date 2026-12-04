@@ -1,0 +1,163 @@
+{
+ "W": 1920,
+ "H": 1080,
+ "cor": "#00ff5e",
+ "cor2": "#cfe9d8",
+ "dur": 11.5,
+ "cenas": [
+  {
+   "tipo": "clipe",
+   "ini": 0,
+   "fim": 4.0,
+   "dir": "/lord-pc",
+   "src": 0.65,
+   "max": 395,
+   "cam": {
+    "de": [
+     1.0,
+     50,
+     50
+    ],
+    "para": [
+     1.1,
+     50,
+     48
+    ],
+    "ease": "power1.inOut"
+   }
+  },
+  {
+   "tipo": "clipe",
+   "ini": 4.0,
+   "fim": 4.32,
+   "dir": "/reel-3d-h",
+   "fps": 30,
+   "src": 0.22,
+   "vel": 0.72,
+   "max": 122,
+   "flash": 0.35,
+   "cam": {
+    "de": [
+     1.06,
+     50,
+     50
+    ],
+    "para": [
+     1.0,
+     50,
+     50
+    ]
+   }
+  },
+  {
+   "tipo": "clipe",
+   "ini": 4.32,
+   "fim": 5.61,
+   "dir": "/reel-3d-h",
+   "fps": 30,
+   "src": 1.62,
+   "vel": 0.5,
+   "max": 122,
+   "flash": 0.3,
+   "cam": {
+    "de": [
+     1.0,
+     50,
+     50
+    ],
+    "para": [
+     1.08,
+     50,
+     50
+    ]
+   }
+  },
+  {
+   "tipo": "clipe",
+   "ini": 5.61,
+   "fim": 8.1,
+   "dir": "/reel-3d-h",
+   "fps": 30,
+   "src": 2.47,
+   "vel": 0.6,
+   "max": 122,
+   "flash": 0.3,
+   "cam": {
+    "de": [
+     1.12,
+     50,
+     52
+    ],
+    "para": [
+     1.0,
+     50,
+     50
+    ]
+   }
+  },
+  {
+   "tipo": "clipe",
+   "ini": 8.1,
+   "fim": 9.12,
+   "dir": "/v2-lord-caps",
+   "src": 1.0,
+   "max": 167,
+   "flash": 0.2,
+   "posV": "30% 40%",
+   "cam": {
+    "de": [
+     1.9,
+     30,
+     40
+    ],
+    "para": [
+     2.15,
+     32,
+     42
+    ]
+   }
+  },
+  {
+   "tipo": "clipe",
+   "ini": 9.12,
+   "fim": 10.15,
+   "dir": "/v2-lord-carta",
+   "src": 1.1,
+   "max": 203,
+   "flash": 0.2,
+   "posV": "74% 52%",
+   "cam": {
+    "de": [
+     2.2,
+     72,
+     50
+    ],
+    "para": [
+     2.45,
+     74,
+     53
+    ]
+   }
+  },
+  {
+   "tipo": "card",
+   "ini": 10.15,
+   "fim": 11.5,
+   "kick": "Cinematic website openings · Real clients · Brazil",
+   "linhas": [
+    "INSIDE *VIDEO*"
+   ],
+   "passo": 0.12,
+   "credito": "Music: “Five Armies” Kevin MacLeod (incompetech.com) · CC BY 4.0",
+   "flash": 0.15
+  }
+ ],
+ "pretos": [
+  {
+   "em": 11.05,
+   "de": 0,
+   "para": 1,
+   "dur": 0.45
+  }
+ ]
+}

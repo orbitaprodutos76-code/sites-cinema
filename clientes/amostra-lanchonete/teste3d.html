@@ -1,0 +1,11 @@
+<!doctype html><html><body style="margin:0;background:radial-gradient(60% 60% at 50% 45%,#3a2010,#0d0805 70%)">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<canvas id="c" style="width:100vw;height:100vh;display:block"></canvas>
+<script type="module">
+import { criaCena } from './lanche3d.js';
+const Q=new URLSearchParams(location.search);
+const s=criaCena(document.getElementById('c'),{pilha:['paoBase','alface','carne','queijo','tomate','paoTopo']});
+const k=+(Q.get('k')||1), az=+(Q.get('az')||28), el=+(Q.get('el')||16);
+s.pecas.forEach((p,i)=>p.k=Math.min(1,Math.max(0,k*s.pecas.length-i)));
+s.cam.az=az; s.cam.el=el; s.posiciona(); s.render(); window.pronto=1;
+</script></body></html>

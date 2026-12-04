@@ -1,0 +1,1 @@
+{"init": "try{sessionStorage.setItem('lord-intro','1');sessionStorage.setItem('bg-abertura','1')}catch(e){}", "antes": "scrollTo(0, document.querySelector('#equipe').getBoundingClientRect().top+scrollY-520)", "rolagem": [{"de": 0.0, "ate": 2.6, "y0": "#equipe-520", "y1": "#equipe+260"}]}

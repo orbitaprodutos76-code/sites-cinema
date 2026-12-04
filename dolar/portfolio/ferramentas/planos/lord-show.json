@@ -1,0 +1,2 @@
+{"init":"try{sessionStorage.setItem('lord-intro','1')}catch(e){}",
+ "rolagem":[{"de":1.6,"ate":3.4,"y0":0,"y1":"#ambiente"},{"de":3.4,"ate":6.4,"y0":"#ambiente","y1":"#servicos"}]}

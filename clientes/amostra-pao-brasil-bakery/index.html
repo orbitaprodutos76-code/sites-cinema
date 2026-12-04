@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pão Brasil Bakery · Framingham</title>
+<meta name="description" content="Pão Brasil Bakery in Framingham, MA: Brazilian bakery, buffet and churrasco by the pound, cakes, brigadeiros and pão de queijo. Order online or call (774) 427-8389.">
+<meta property="og:title" content="Pão Brasil Bakery · A little piece of Brazil in Framingham">
+<meta property="og:description" content="Brazilian bakery, buffet and BBQ by the pound, cakes for every party. Order online or call ahead.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="img/og.jpg">
+<meta name="theme-color" content="#0d5434">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23f6b21b'/%3E%3Ctext x='32' y='43' font-size='30' font-family='Arial' font-weight='900' text-anchor='middle' fill='%232a1709'%3EPB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap">
+<link rel="preload" as="image" href="img/espeto.webp">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Bakery","name":"Pão Brasil Bakery","servesCuisine":["Brazilian","Bakery","Brazilian BBQ"],"priceRange":"$","telephone":"+1-774-427-8389","email":"info@paobrasilbakery.com","url":"https://paobrasilbakery.com","address":{"@type":"PostalAddress","streetAddress":"596 Waverly Street","addressLocality":"Framingham","addressRegion":"MA","postalCode":"01702","addressCountry":"US"},"openingHours":"Mo-Su 05:00-23:00","hasMenu":"https://paobrasilbakery.com/menu/","potentialAction":{"@type":"OrderAction","target":"https://online.skytab.com/s/paobrasilbakery"}}</script>
+<style>
+/* Pão Brasil: cores do logo (amarelo-laranja + marrom) com o verde do Brasil.
+   Base: chapa-77-en (mesmas animações aprovadas), adaptada para padaria + buffet por quilo. */
+:root{
+  --ketchup:#0d5434;  /* verde Brasil: fundo do topo e do fim */
+  --mostarda:#f6b21b; /* amarelo do logo */
+  --creme:#fff6e6;
+  --tinta:#2a1709;    /* marrom do logo */
+  --laranja:#c25a00;  /* destaque sobre creme (AA) */
+  --fonte:'Bricolage Grotesque',system-ui,sans-serif;
+  --lado:clamp(16px,4vw,48px);
+}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+html,body{background:var(--creme);color:var(--tinta);font-family:var(--fonte);overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--tinta);outline-offset:3px;border-radius:6px}
+.topo :focus-visible,.visite :focus-visible{outline-color:var(--mostarda)}
+button{font:inherit;color:inherit;cursor:pointer}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- TOPO ---------- */
+.topo{position:relative;min-height:100svh;overflow:hidden;background:var(--ketchup);color:var(--creme);display:grid;grid-template-rows:auto 1fr auto}
+.barra{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px var(--lado);position:relative;z-index:6}
+.logo{display:block;text-decoration:none}
+.logo img{height:78px;width:auto;filter:drop-shadow(0 4px 10px rgba(0,0,0,.25))}
+.nav{display:flex;gap:10px;align-items:center;font-weight:600}
+.nav a{color:inherit;text-decoration:none;padding:10px 14px;border-radius:999px;border:2px solid rgba(255,246,230,.4);font-weight:600;font-size:16px;white-space:nowrap}
+.nav .fone{background:var(--mostarda);color:var(--tinta);border-color:var(--mostarda);font-weight:800}
+.palco{position:relative;display:grid;place-items:start center}
+.gigante{font-weight:800;font-size:clamp(120px,31vw,480px);line-height:.8;letter-spacing:-.05em;text-align:center;white-space:nowrap;user-select:none;overflow:hidden;padding:.08em 0 .04em;color:var(--mostarda)}
+.gigante span{display:inline-block}
+.heroi{position:absolute;width:min(24vw,340px);left:50%;top:44%;margin:0;translate:-50% 0;z-index:3;background:#fff;padding:10px 10px 46px;border-radius:16px;box-shadow:0 30px 60px rgba(0,30,10,.45);rotate:-4deg}
+.heroi img{border-radius:10px;aspect-ratio:1;object-fit:cover;width:100%}
+.heroi small{position:absolute;bottom:12px;left:16px;font-weight:800;font-size:18px;color:var(--tinta)}
+.card{position:absolute;background:#fff;padding:8px 8px 34px;border-radius:14px;box-shadow:0 18px 40px rgba(0,30,10,.35);z-index:4;width:clamp(130px,15vw,230px)}
+.card img{border-radius:8px;aspect-ratio:4/5;object-fit:cover;width:100%}
+.card small{position:absolute;bottom:9px;left:12px;font-weight:600;font-size:14px;color:var(--tinta)}
+.c1{left:5%;top:40%;rotate:-9deg}
+.c2{right:6%;bottom:2%;rotate:7deg}
+.selo{position:absolute;left:24%;bottom:4%;width:clamp(116px,11vw,168px);aspect-ratio:1;border-radius:50%;background:var(--mostarda);color:var(--tinta);display:grid;place-items:center;text-align:center;font-weight:800;font-size:clamp(13px,1.15vw,17px);line-height:1.05;rotate:12deg;z-index:4;padding:10px}
+.selo em{font-style:normal;font-size:1.9em;display:block;letter-spacing:-.04em;line-height:.9;margin-bottom:4px}
+.rodape{display:flex;justify-content:space-between;align-items:end;gap:20px;padding:0 var(--lado) 28px;position:relative;z-index:6;flex-wrap:wrap}
+.frase{font-size:clamp(24px,2.6vw,38px);font-weight:600;line-height:1.08;max-width:17ch}
+.frase i{font-style:normal;color:var(--mostarda)}
+.acoes{display:flex;gap:12px 16px;align-items:center;flex-wrap:wrap}
+.btn{display:inline-block;background:var(--mostarda);color:var(--tinta);font-weight:800;font-size:18px;padding:18px 26px;border-radius:999px;text-decoration:none;box-shadow:0 6px 0 var(--tinta);transition:transform .25s cubic-bezier(.2,.9,.3,1.4),box-shadow .25s;border:0}
+.btn:hover{transform:translateY(-3px);box-shadow:0 9px 0 var(--tinta)}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 var(--tinta)}
+.aberto{display:flex;align-items:center;gap:8px;font-weight:600}
+.aberto::before{content:"";width:10px;height:10px;border-radius:50%;background:#7dff8a;box-shadow:0 0 0 4px rgba(125,255,138,.25)}
+.aberto.fechado::before{background:var(--mostarda);box-shadow:0 0 0 4px rgba(246,178,27,.25)}
+.ou{font-weight:600;text-decoration-thickness:2px;text-underline-offset:4px}
+
+/* ---------- LETREIRO ---------- */
+.letreiro{background:var(--tinta);color:var(--mostarda);overflow:hidden;padding:18px 0;rotate:-1.5deg;margin:-14px -10px 0;position:relative;z-index:7}
+.corre{display:flex;width:max-content;font-weight:800;font-size:clamp(26px,3.4vw,46px);letter-spacing:-.02em;white-space:nowrap}
+.corre span{padding-right:.6em}
+.corre i{font-style:normal;color:#5fd18f}
+
+/* ---------- CARDÁPIO ---------- */
+.cardapio{padding:110px var(--lado) 100px;position:relative}
+.cab{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:36px;flex-wrap:wrap}
+.cab h2,.monte h2,.visite h2,.vozes h2{font-weight:800;line-height:.85;letter-spacing:-.05em}
+.cab h2{font-size:clamp(54px,8vw,128px)}
+.cab h2 i{font-style:normal;color:var(--laranja)}
+.cab p{max-width:32ch;font-size:18px}
+.lista{list-style:none;padding:0;border-top:3px solid var(--tinta)}
+.item{position:relative;border-bottom:3px solid var(--tinta)}
+.item a{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 24px;padding:22px 12px;text-decoration:none;position:relative;z-index:1}
+.item::before{content:"";position:absolute;inset:0;background:var(--mostarda);transform:scaleY(0);transform-origin:bottom;transition:transform .45s cubic-bezier(.7,0,.2,1)}
+.item h3{font-weight:800;font-size:clamp(32px,4.6vw,72px);letter-spacing:-.04em;line-height:.95;transition:transform .45s cubic-bezier(.2,.9,.3,1)}
+.item h3 small{display:block;font-size:clamp(15px,1.3vw,19px);letter-spacing:0;font-weight:600;opacity:.7;margin-top:6px}
+.item .p{font-weight:800;font-size:clamp(22px,2.8vw,40px);font-variant-numeric:tabular-nums;text-align:right}
+.item .p small{font-size:max(15px,.5em);font-weight:600}
+.item p{grid-column:1/-1;font-size:17px;max-width:60ch;opacity:.8}
+.item .ver{display:none}
+@media (hover:hover){
+  .item:hover::before,.item:focus-within::before{transform:scaleY(1);transform-origin:top}
+  .item:hover h3,.item:focus-within h3{transform:translateX(18px)}
+}
+.obs{margin-top:18px;font-size:15px;opacity:.75}
+.previa{position:fixed;left:0;top:0;width:clamp(200px,22vw,320px);pointer-events:none;z-index:20;opacity:0;scale:.6}
+.previa .moldura{background:#fff;padding:8px;border-radius:14px;box-shadow:0 22px 50px rgba(0,0,0,.3);rotate:6deg;position:relative}
+.previa img{border-radius:8px;object-fit:cover;position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);opacity:0;transition:opacity .25s}
+.previa img.on{opacity:1}
+.previa .moldura::before{content:"";display:block;aspect-ratio:1}
+
+/* ---------- PESE SEU PRATO ---------- */
+.monte{background:var(--mostarda);display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding:100px var(--lado);position:relative;overflow:hidden}
+.prato{position:relative;display:grid;place-items:center;min-height:540px}
+.balanca{position:relative;width:min(88%,480px);aspect-ratio:1;border-radius:50%;background:#fff;box-shadow:0 30px 60px rgba(90,50,0,.35),inset 0 0 0 14px #fff,inset 0 0 0 16px rgba(42,23,9,.12);display:grid;place-items:center;overflow:hidden}
+.balanca img{width:82%;aspect-ratio:1;object-fit:cover;border-radius:50%;transform-origin:50% 50%}
+.peso{position:absolute;right:4%;bottom:8%;background:var(--tinta);color:var(--mostarda);font-weight:800;font-size:clamp(22px,2.4vw,34px);padding:12px 18px;border-radius:14px;rotate:-6deg;font-variant-numeric:tabular-nums;z-index:2}
+.monte h2{font-size:clamp(54px,7vw,112px)}
+.monte .sub{font-size:19px;margin:16px 0 26px;max-width:34ch}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px;list-style:none;padding:0}
+.chip{border:3px solid var(--tinta);border-radius:999px;padding:10px 16px;font-weight:600;font-size:17px;background:transparent;transition:background .2s,color .2s,transform .2s}
+.chip[aria-pressed="true"]{background:var(--tinta);color:var(--mostarda)}
+.chip:active{transform:scale(.94)}
+.chip small{opacity:.75;margin-left:6px;font-size:.82em}
+.lb{display:flex;align-items:center;gap:12px;margin-bottom:24px;font-weight:600;font-size:17px}
+.lb button{width:48px;height:48px;border-radius:50%;border:3px solid var(--tinta);background:transparent;font-weight:800;font-size:24px;line-height:1}
+.lb output{font-weight:800;font-size:24px;min-width:4.5ch;text-align:center;font-variant-numeric:tabular-nums}
+.placar{display:flex;gap:6px;margin-bottom:22px;height:clamp(52px,6vw,84px)}
+.placar .d{background:var(--tinta);color:var(--mostarda);font-weight:800;font-size:clamp(40px,5vw,72px);width:1.1ch;text-align:center;border-radius:10px;line-height:1.15;overflow:hidden;font-variant-numeric:tabular-nums}
+.placar .d>span{display:flex;flex-direction:column}
+.placar .d.sep{background:none;color:var(--tinta);width:auto;padding:0 4px}
+.btn2{display:inline-block;background:var(--ketchup);color:var(--creme);font-weight:800;font-size:19px;padding:18px 28px;border-radius:999px;text-decoration:none;box-shadow:0 6px 0 var(--tinta);transition:transform .25s cubic-bezier(.2,.9,.3,1.4),box-shadow .25s;border:0}
+.btn2:hover{transform:translateY(-3px);box-shadow:0 9px 0 var(--tinta)}
+
+/* ---------- VOZES ---------- */
+.vozes{padding:110px var(--lado);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px clamp(32px,6vw,100px);align-items:start}
+.vozes h2{font-size:clamp(54px,7vw,112px);position:sticky;top:40px}
+.vozes h2 i{font-style:normal;color:var(--laranja)}
+.vozes .dono{margin-top:28px;font-size:19px;max-width:32ch;line-height:1.4}
+.vozes .dono b{display:block;margin-top:10px;font-size:16px}
+.falas{list-style:none;padding:0;display:grid;gap:22px}
+.fala{background:#fff;border:3px solid var(--tinta);border-radius:22px;padding:26px 28px;box-shadow:0 8px 0 var(--tinta)}
+.fala blockquote{font-weight:600;font-size:clamp(21px,2vw,28px);line-height:1.2;letter-spacing:-.01em}
+.fala .pt{margin-top:12px;font-size:15px;opacity:.7;font-style:italic}
+.fala cite{display:block;margin-top:14px;font-style:normal;font-weight:800}
+.fala cite small{font-weight:600;opacity:.7}
+.fala:nth-child(odd){rotate:-1deg}.fala:nth-child(even){rotate:1deg}
+
+/* ---------- VISITE ---------- */
+.visite{background:var(--ketchup);color:var(--creme);padding:110px var(--lado) 60px;position:relative;overflow:hidden}
+.visite h2{font-size:clamp(70px,13vw,220px)}
+.visite h2 i{font-style:normal;color:var(--mostarda)}
+.dados{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px;margin:44px 0 48px;font-size:19px;max-width:1000px}
+.dados dt{font-weight:800;color:var(--mostarda);font-size:14px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px}
+.dados dd{margin:0;line-height:1.35}
+.visite .fot{position:absolute;right:var(--lado);top:90px;width:clamp(160px,20vw,300px);rotate:8deg;background:#fff;padding:8px 8px 34px;border-radius:14px;box-shadow:0 22px 50px rgba(0,30,10,.35)}
+.visite .fot img{border-radius:8px;aspect-ratio:4/5;object-fit:cover}
+.visite .fot small{position:absolute;bottom:9px;left:12px;font-weight:600;font-size:14px;color:var(--tinta)}
+.ordem{display:grid;grid-template-columns:minmax(0,660px) 1fr;gap:40px clamp(32px,5vw,80px);align-items:end}
+.ligue{text-decoration:none;display:block;padding-bottom:8px}
+.ligue small{display:block;font-weight:800;color:var(--mostarda);font-size:14px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px}
+.ligue b{display:block;font-weight:800;font-size:clamp(40px,4.6vw,76px);line-height:.95;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.ligue span{display:inline-block;margin-top:14px;font-weight:600;font-size:18px;border-bottom:2px solid currentColor}
+.skytab{display:inline-block;margin-top:26px;font-weight:800;font-size:18px;color:var(--mostarda)}
+.pedido{background:var(--creme);color:var(--tinta);border-radius:22px;padding:clamp(20px,3vw,32px);max-width:660px;margin:0 0 8px;box-shadow:0 22px 50px rgba(0,30,10,.3);position:relative;z-index:2}
+.pedido :focus-visible{outline-color:var(--tinta)}
+.pedido h3{font-weight:800;font-size:clamp(28px,3vw,40px);letter-spacing:-.03em;line-height:1;margin-bottom:18px}
+.campos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.campo{display:grid;gap:6px;font-weight:600;font-size:15px}
+.campo.cheio{grid-column:1/-1}
+.campo input,.campo textarea{font:inherit;font-size:17px;font-weight:400;color:var(--tinta);background:#fff;border:3px solid var(--tinta);border-radius:14px;padding:13px 14px;width:100%}
+.campo textarea{min-height:120px;resize:vertical;line-height:1.4}
+.modo{grid-column:1/-1;border:0;padding:0;display:flex;gap:10px;flex-wrap:wrap}
+.modo legend{font-weight:600;font-size:15px;margin-bottom:6px;width:100%}
+.modo label{position:relative}
+.modo input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.modo span{display:block;border:3px solid var(--tinta);border-radius:999px;padding:10px 18px;font-weight:600;transition:background .2s,color .2s}
+.modo input:checked+span{background:var(--tinta);color:var(--mostarda)}
+.modo input:focus-visible+span{outline:3px solid var(--tinta);outline-offset:3px}
+.envia{display:flex;align-items:center;gap:14px 20px;flex-wrap:wrap;margin-top:20px}
+.envia .btn{background:var(--ketchup);color:var(--creme)}
+.ok{margin-top:16px;font-weight:600;font-size:17px;line-height:1.35}
+.ok:empty{display:none}
+.pedido small.nota{display:block;margin-top:14px;font-size:13px;opacity:.7}
+footer{background:var(--tinta);color:rgba(255,246,230,.75);padding:26px var(--lado) 90px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px}
+
+/* botão flutuante */
+.flutua{position:fixed;right:16px;bottom:16px;z-index:30;background:var(--mostarda);color:var(--tinta);border:3px solid var(--tinta);font-weight:800;border-radius:999px;padding:14px 20px;text-decoration:none;box-shadow:0 10px 24px rgba(0,0,0,.25);display:flex;gap:8px;align-items:center;transition:opacity .3s,transform .3s}
+.flutua svg{width:20px;height:20px}
+.flutua .n{background:var(--tinta);color:var(--mostarda);border-radius:999px;min-width:24px;height:24px;display:grid;place-items:center;font-size:14px;padding:0 6px}
+.flutua .n:empty{display:none}
+
+@media (max-width:900px){
+  .vozes{grid-template-columns:1fr}
+  .vozes h2{position:static}
+}
+@media (max-width:760px){
+  .nav .so-desk{display:none}
+  .logo img{height:52px}
+  .palco{place-items:start center;padding-top:10px;min-height:520px}
+  .gigante{font-size:34vw}
+  .heroi{width:66vw;top:auto;bottom:4%;translate:-50% 0}
+  .c1{left:-3%;top:34%;width:112px}.c2{right:-3%;bottom:20%;width:112px}
+  .selo{left:auto;bottom:auto;right:3%;top:30%;width:100px;font-size:11px}
+  .rodape{flex-direction:column;align-items:flex-start}
+  .item .ver{display:block;grid-column:1/-1;overflow:hidden;height:0}
+  .item .ver img{width:72%;margin:14px auto 6px;border:8px solid #fff;border-radius:14px;rotate:3deg;box-shadow:0 14px 30px rgba(0,0,0,.25);aspect-ratio:4/3;object-fit:cover}
+  .item.aberto-m::before{transform:scaleY(1)}
+  .monte{grid-template-columns:1fr;padding-top:70px}
+  .prato{min-height:320px}
+  .visite .fot{position:relative;right:auto;top:auto;margin:0 0 30px auto;width:170px}
+  .campos{grid-template-columns:1fr}
+  .ordem{grid-template-columns:1fr}
+  .fala{padding:22px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+
+<header class="topo" id="top">
+  <div class="barra">
+    <a class="logo" href="#top" aria-label="Pão Brasil Bakery, home"><img src="img/logo.png" width="500" height="387" alt="Pão Brasil Bakery"></a>
+    <nav class="nav" aria-label="Main"><a href="#menu" class="so-desk">Menu</a><a href="#plate" class="so-desk">By the pound</a><a class="fone" data-tel href="#">Call (774) 427-8389</a></nav>
+  </div>
+  <div class="palco">
+    <h1 class="gigante" aria-label="Pão Brasil Bakery, Brazilian bakery and BBQ in Framingham"><span aria-hidden="true">P</span><span aria-hidden="true">Ã</span><span aria-hidden="true">O</span></h1>
+    <figure class="heroi"><img src="img/espeto.webp" width="900" height="900" alt="Brazilian churrasco on the skewer, fresh off the grill at Pão Brasil" fetchpriority="high"><small>Churrasco, off the skewer</small></figure>
+    <figure class="card c1"><img src="img/bolo-chocolate.webp" width="1000" height="1081" alt="Chocolate drip cake from the Pão Brasil bakery"><small>Bolo de chocolate</small></figure>
+    <figure class="card c2"><img src="img/brigadeiros.webp" width="900" height="900" alt="Trays of brigadeiros in the bakery case"><small>Brigadeiros</small></figure>
+    <div class="selo" aria-hidden="true"><div><em>MG</em><span>family-owned,<br>from Minas Gerais</span></div></div>
+  </div>
+  <div class="rodape">
+    <p class="frase">A little piece of <i>Brazil</i> in Framingham.</p>
+    <div class="acoes"><span class="aberto" id="agora">Open now</span><a class="btn" data-skytab href="#" target="_blank" rel="noopener">Order online</a><a class="ou" data-tel href="#">or call (774) 427-8389</a></div>
+  </div>
+</header>
+
+<main>
+  <div class="letreiro" aria-hidden="true"><div class="corre" id="corre"></div></div>
+
+  <section class="cardapio" id="menu" aria-labelledby="h-menu">
+    <div class="cab">
+      <h2 id="h-menu">Fresh from<br>the <i>oven</i></h2>
+      <p>Hover (or tap) to see it. Tap again and it goes straight into your order.</p>
+    </div>
+    <ul class="lista" id="lista"></ul>
+    <p class="obs">Prices from the Pão Brasil menu. The buffet changes daily; ask at the counter for today's cakes and sweets.</p>
+    <div class="previa" id="previa" aria-hidden="true"><div class="moldura"></div></div>
+  </section>
+
+  <section class="monte" id="plate" aria-labelledby="h-monte">
+    <div class="prato" aria-hidden="true">
+      <div class="balanca"><img id="lanche" src="img/picanha.webp" width="900" height="900" alt=""></div>
+      <div class="peso" id="pesoTag">1 lb</div>
+    </div>
+    <div>
+      <h2 id="h-monte">Weigh<br>your plate.</h2>
+      <p class="sub">Self-service, Brazilian style: you pay by the pound. Pick your plate, set the weight and see the price before you get in line.</p>
+      <ul class="chips" id="chips" aria-label="Plate type"></ul>
+      <div class="lb"><span>Weight</span><button type="button" id="menos" aria-label="Less weight">−</button><output id="lbs" aria-live="polite">1.00 lb</output><button type="button" id="mais" aria-label="More weight">+</button></div>
+      <div class="placar" id="placar" role="status" aria-live="polite"></div>
+      <button type="button" class="btn2" id="add-build">Add to order</button>
+    </div>
+  </section>
+
+  <section class="vozes" aria-labelledby="h-vozes">
+    <div>
+      <h2 id="h-vozes">Ask a<br><i>regular.</i></h2>
+      <p class="dono">“20 years offering delicious Brazilian food and dishes to the New England area. We want to give our customers the very best experience of Brazil.”<b>Delio Lopes, co-owner with Milca Lopes</b></p>
+    </div>
+    <ul class="falas" id="falas"></ul>
+  </section>
+
+  <section class="visite" id="order" aria-labelledby="h-visite">
+    <figure class="fot"><img src="img/bolo-morango.webp" width="1000" height="1083" alt="Strawberry cream cake" loading="lazy"><small>cakes for every party</small></figure>
+    <h2 id="h-visite">Come<br><i>hungry.</i></h2>
+    <dl class="dados">
+      <div><dt>Where</dt><dd>596 Waverly Street<br>Framingham, MA 01702<br><a href="https://www.google.com/maps/search/?api=1&query=P%C3%A3o+Brasil+Bakery+596+Waverly+St+Framingham+MA" target="_blank" rel="noopener">Get directions</a></dd></div>
+      <div><dt>Hours</dt><dd>Every day<br>5 am to 11 pm</dd></div>
+      <div><dt>Talk to us</dt><dd><a data-tel href="#">(774) 427-8389</a><br><a href="mailto:info@paobrasilbakery.com">info@paobrasilbakery.com</a><br>Todos falam português</dd></div>
+    </dl>
+    <div class="ordem">
+      <form class="pedido" id="form" novalidate>
+        <h3>Order ahead</h3>
+        <div class="campos">
+          <label class="campo">Name<input name="name" autocomplete="name" required></label>
+          <label class="campo">Mobile<input name="phone" type="tel" autocomplete="tel" inputmode="tel" required></label>
+          <label class="campo cheio">Your order<textarea name="order" id="itens" required placeholder="Tap an item on the menu, weigh a plate, or just type it here. Cakes: tell us the size and the day."></textarea></label>
+          <fieldset class="modo"><legend>How do you want it?</legend>
+            <label><input type="radio" name="mode" value="pickup" checked><span>Pickup</span></label>
+            <label><input type="radio" name="mode" value="cake"><span>Cake order</span></label>
+            <label><input type="radio" name="mode" value="catering"><span>Catering</span></label>
+          </fieldset>
+        </div>
+        <div class="envia"><button class="btn" type="submit">Write my order</button></div>
+        <p class="ok" id="ok" role="status" aria-live="polite"></p>
+        <small class="nota">Your order goes to Pão Brasil on WhatsApp, already written. Nothing is charged here.</small>
+      </form>
+      <div>
+        <a class="ligue" data-tel href="#"><small>Call or WhatsApp</small><b>(774)<br>427-8389</b><span>Tap to call · se preferir, fale em português</span></a>
+        <a class="skytab" data-skytab href="#" target="_blank" rel="noopener">Prefer to pay online? Order on SkyTab →</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><span>© 2026 Pão Brasil Bakery · 596 Waverly Street, Framingham, MA · (774) 427-8389</span><span>Sample redesign by Inside Video · photos and menu from paobrasilbakery.com</span></footer>
+<a class="flutua" id="flutua" href="#order" aria-label="Order now"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 7V6a5 5 0 0 1 10 0v1h3l-1 15H5L4 7h3zm2 0h6V6a3 3 0 0 0-6 0v1z"/></svg><span>Order</span><span class="n" id="conta"></span></a>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+(() => {
+/* Dados reais lidos em paobrasilbakery.com (02/12/2026). WhatsApp: número do botão "WhatsApp us" escondido no site atual. */
+const FONE = '+17744278389', ZAP = '17744278389', SKYTAB = 'https://online.skytab.com/s/paobrasilbakery';
+const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches || !window.gsap;
+const usd = v => '$' + v.toFixed(2);
+document.querySelectorAll('[data-tel]').forEach(a => a.href = 'tel:' + FONE);
+document.querySelectorAll('[data-skytab]').forEach(a => a.href = SKYTAB);
+
+const CORRE = ['Pão de queijo','Coxinha','Churrasco by the pound','Bolo de cenoura','Caldo de mocotó','Café brasileiro','Brigadeiro'];
+const MENU = [
+  { n:'Buffet & churrasco', s:'Buffet com churrasco', p:10.49, u:'/lb', f:'espeto', d:'Anything from the hot buffet plus the BBQ, off the skewer. Rice, beans, yuca, salads. Changes daily.' },
+  { n:'Marmita da Casa', s:'Classic house special', p:13.99, f:'picanha', d:'Rice, your choice of beans, pasta, one meat, fried yuca, plantains or fries, two salads and a soda or water.' },
+  { n:'Celebration cakes', s:'Bolo confeitado · 10 to 30 people', t:'order', f:'bolo-morango', d:'Strawberry, chocolate, prestígio, tres leches. Sized for 10–12, 20 or 30 people. Order a few days ahead.' },
+  { n:'Brigadeiros & docinhos', s:'Brigadeiro, beijinho, cajuzinho', t:'in the case', f:'brigadeiros-2', d:'The sweets every Brazilian party needs. By the piece or by the tray for your event.' },
+  { n:'Caldo de canjiquinha', s:'Corn & pork ribs soup', p:8.99, f:null, d:'Small $8.99 · Large $9.99. Also caldo de feijão, mocotó and chicken & yuca.' },
+  { n:'Pão francês', s:'French rolls, baked here', t:'3 for $1', f:null, d:'Or $0.35 each. Crusty outside, soft inside. With butter and a café, like back home.' }
+];
+const PRATOS = [
+  { id:'bbq', n:'Buffet + BBQ', p:10.49 },
+  { id:'buffet', n:'Buffet only', p:9.99 },
+  { id:'carne', n:'BBQ / meat only', p:15.99 },
+  { id:'salada', n:'Salads only', p:12.49 }
+];
+let prato = 'bbq', libras = 1;
+
+/* ---------- pedido ---------- */
+const itens = document.getElementById('itens'), conta = document.getElementById('conta'), flt = document.getElementById('flutua');
+let qtd = 0;
+function adiciona(linha){
+  itens.value = (itens.value.trim() ? itens.value.trim() + '\n' : '') + linha;
+  qtd++; conta.textContent = qtd; flt.setAttribute('aria-label', `Order now, ${qtd} item${qtd > 1 ? 's' : ''} added`);
+  fl(1);
+  if (!calmo) gsap.fromTo(flt, { scale:1 }, { scale:1.12, duration:.18, ease:'power2.out', yoyo:true, repeat:1 });
+}
+document.getElementById('form').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.target, ok = document.getElementById('ok');
+  const falta = [...f.querySelectorAll('[required]')].find(i => !i.value.trim());
+  if (falta){ falta.focus(); ok.textContent = 'Almost there: we need your name, mobile number and what you want.'; return; }
+  const el = f.elements, modo = { pickup:'Pickup', cake:'Cake order', catering:'Catering' }[el.mode.value];
+  const txt = `Hi Pão Brasil! ${modo} from the website:\n${el.order.value.trim()}\n\nName: ${el.name.value.trim()}\nMobile: ${el.phone.value.trim()}`;
+  ok.textContent = `Thanks, ${el.name.value.trim().split(' ')[0]}! Your order is written. `;
+  const a = document.createElement('a'); a.href = `https://wa.me/${ZAP}?text=${encodeURIComponent(txt)}`; a.target = '_blank'; a.rel = 'noopener'; a.className = 'btn'; a.style.marginTop = '12px'; a.textContent = 'Open WhatsApp and hit send';
+  ok.appendChild(document.createElement('br')); ok.appendChild(a); a.focus();
+});
+
+/* ---------- aberto / fechado (hora de Massachusetts) ---------- */
+(function horario(){
+  let h; try { const p = new Intl.DateTimeFormat('en-US', { timeZone:'America/New_York', hour:'numeric', hourCycle:'h23' }).formatToParts(new Date()); h = +p.find(x => x.type === 'hour').value; } catch (e) { h = new Date().getHours(); }
+  const ab = h >= 5 && h < 23, el = document.getElementById('agora');
+  el.classList.toggle('fechado', !ab); el.textContent = ab ? 'Open now · till 11 pm' : 'Closed now · opens 5 am';
+})();
+
+/* ---------- letreiro ---------- */
+const bloco = CORRE.map(s => `<span>${s} <i>●</i></span>`).join('');
+document.getElementById('corre').innerHTML = bloco + bloco + bloco + bloco;
+
+/* ---------- cardápio ---------- */
+const preco = m => m.p != null ? `${usd(m.p)}${m.u ? `<small>${m.u}</small>` : ''}` : `<small>${m.t}</small>`;
+const precoTxt = m => m.p != null ? usd(m.p) + (m.u || '') : m.t;
+const previa = document.getElementById('previa'), moldura = previa.querySelector('.moldura');
+MENU.forEach((m,i) => { if (!m.f) return; const im = new Image(); im.src = `img/${m.f}.webp`; im.alt = ''; im.dataset.i = i; im.loading = 'lazy'; moldura.appendChild(im); });
+const ul = document.getElementById('lista');
+MENU.forEach((m,i) => {
+  const li = document.createElement('li'); li.className = 'item'; li.dataset.i = i;
+  li.innerHTML = `<a href="#order" aria-label="Add ${m.n}, ${precoTxt(m)}, to your order"><h3>${m.n}<small>${m.s}</small></h3><span class="p">${preco(m)}</span><p>${m.d}</p>${m.f ? `<div class="ver"><img src="img/${m.f}.webp" width="900" height="900" alt="${m.n}" loading="lazy"></div>` : ''}</a>`;
+  ul.appendChild(li);
+});
+function mostra(i){ let tem = false; moldura.querySelectorAll('img').forEach(im => { const on = +im.dataset.i === i; im.classList.toggle('on', on); tem = tem || on; }); return tem; }
+if (matchMedia('(hover:hover) and (pointer:fine)').matches){
+  const qx = calmo ? null : gsap.quickTo(previa, 'x', { duration:.55, ease:'power3' }), qy = calmo ? null : gsap.quickTo(previa, 'y', { duration:.55, ease:'power3' });
+  let dentro = false;
+  const some = () => { dentro = false; if (calmo){ previa.style.opacity = 0; return; } gsap.to(previa, { opacity:0, scale:.6, duration:.3, ease:'power2.in' }); };
+  ul.addEventListener('pointermove', e => {
+    const li = e.target.closest('.item'); if (!li) return;
+    if (!mostra(+li.dataset.i)){ if (dentro) some(); return; }
+    const x = Math.min(e.clientX + 40, innerWidth - previa.offsetWidth - 16), y = e.clientY - previa.offsetHeight/2;
+    if (calmo){ previa.style.transform = `translate(${x}px,${y}px)`; previa.style.opacity = 1; previa.style.scale = 1; return; }
+    if (!dentro){ gsap.set(previa, { x, y }); gsap.to(previa, { opacity:1, scale:1, duration:.5, ease:'back.out(1.7)' }); dentro = true; }
+    qx(x); qy(y);
+  });
+  ul.addEventListener('pointerleave', some);
+}
+function abreM(li, anima = true){
+  document.querySelectorAll('.item.aberto-m').forEach(o => { if (o === li) return; o.classList.remove('aberto-m'); const v = o.querySelector('.ver'); if (!v) return; calmo || !anima ? v.style.height = '0' : gsap.to(v, { height:0, duration:.45, ease:'power3.inOut' }); });
+  li.classList.add('aberto-m'); const v = li.querySelector('.ver'); if (!v) return;
+  calmo || !anima ? v.style.height = 'auto' : gsap.fromTo(v, { height:0 }, { height:'auto', duration:.6, ease:'expo.out' });
+}
+const celular = () => matchMedia('(max-width:760px)').matches;
+if (celular()) abreM(ul.children[0], false);
+ul.addEventListener('click', e => {
+  const li = e.target.closest('.item'); if (!li) return;
+  e.preventDefault();
+  if (celular() && !li.classList.contains('aberto-m') && li.querySelector('.ver')){ abreM(li); return; }
+  const m = MENU[+li.dataset.i]; adiciona(`1× ${m.n} (${precoTxt(m)})`);
+  const p = li.querySelector('.p'), velho = p.innerHTML; p.textContent = 'Added ✓'; setTimeout(() => p.innerHTML = velho, 1200);
+});
+
+/* ---------- pese seu prato ---------- */
+const lanche = document.getElementById('lanche'), lbs = document.getElementById('lbs'), pesoTag = document.getElementById('pesoTag');
+const valor = () => Math.round(PRATOS.find(x => x.id === prato).p * libras * 100) / 100;
+const escala = () => .7 + .2 * Math.min(libras, 2.5) / 2.5;
+const FOTO = { bbq:'img/picanha.webp', buffet:'img/picanha.webp', carne:'img/espeto.webp', salada:'img/picanha.webp' }; // TODO: foto do buffet e da salada
+const chipsUl = document.getElementById('chips');
+PRATOS.forEach(g => {
+  const li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.dataset.id = g.id;
+  b.setAttribute('aria-pressed', g.id === prato); b.innerHTML = `${g.n}<small>${usd(g.p)}/lb</small>`;
+  b.addEventListener('click', () => { if (prato === g.id) return; prato = g.id; chipsUl.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c.dataset.id === prato)); troca(); total(true); });
+  li.appendChild(b); chipsUl.appendChild(li);
+});
+function pesa(d){
+  libras = Math.min(4, Math.max(.25, Math.round((libras + d) * 4) / 4));
+  lbs.textContent = libras.toFixed(2) + ' lb'; pesoTag.textContent = (libras % 1 ? libras.toFixed(2) : libras) + ' lb';
+  if (calmo) lanche.style.scale = escala();
+  else gsap.timeline().to(lanche, { scale:escala() * (d > 0 ? 1.08 : .92), duration:.12, ease:'power2.out' }).to(lanche, { scale:escala(), duration:.7, ease:'elastic.out(1,.4)' });
+  if (!calmo) gsap.fromTo(pesoTag, { y:-8 }, { y:0, duration:.5, ease:'bounce.out' });
+  total(true);
+}
+document.getElementById('mais').addEventListener('click', () => pesa(.25));
+document.getElementById('menos').addEventListener('click', () => pesa(-.25));
+function troca(){
+  if (lanche.getAttribute('src') === FOTO[prato]) return;
+  if (calmo){ lanche.src = FOTO[prato]; return; }
+  gsap.timeline().to(lanche, { rotation:180, opacity:0, duration:.3, ease:'power3.in' }).add(() => { lanche.src = FOTO[prato]; }).fromTo(lanche, { rotation:-180, opacity:0 }, { rotation:0, opacity:1, duration:.8, ease:'expo.out' });
+}
+function total(anima){ placar(document.getElementById('placar'), usd(valor()), anima); }
+function placar(el, txt, anima){
+  const velhos = el.dataset.v || ''; el.dataset.v = txt; el.innerHTML = ''; el.setAttribute('aria-label', 'Total ' + txt);
+  const digs = [...txt];
+  digs.forEach((ch,i) => {
+    const d = document.createElement('span'); d.className = /\d/.test(ch) ? 'd' : 'd sep'; d.setAttribute('aria-hidden','true');
+    if (/\d/.test(ch) && anima && !calmo){
+      const vd = [...velhos], vo = vd[i + vd.length - digs.length], de = /\d/.test(vo || '') ? +vo : 0, para = +ch, col = document.createElement('span'), seq = [];
+      let k = de; for (let n = 0; n < 10 && k !== para; n++){ seq.push(k); k = (k + 1) % 10; } seq.push(para);
+      seq.forEach(x => { const s = document.createElement('span'); s.textContent = x; col.appendChild(s); });
+      d.appendChild(col); gsap.fromTo(col, { yPercent:0 }, { yPercent:-100 * (seq.length - 1) / seq.length, duration:.5 + i * .05, ease:'power3.out' });
+    } else { const s = document.createElement('span'); s.textContent = ch; d.appendChild(s); }
+    el.appendChild(d);
+  });
+}
+total(false);
+document.getElementById('add-build').addEventListener('click', e => {
+  const g = PRATOS.find(x => x.id === prato);
+  adiciona(`1× Plate: ${g.n}, about ${libras.toFixed(2)} lb (≈ ${usd(valor())})`);
+  const b = e.currentTarget; b.textContent = 'Added ✓'; setTimeout(() => b.textContent = 'Add to order', 1200);
+});
+
+/* ---------- vozes: avaliações publicadas no site da padaria, traduzidas do português ---------- */
+const FALAS = [
+  { en:'A little piece of Brazilian food in Framingham. I really liked the place and the food, especially the churrasco.', pt:'Um pedacinho da comida brasileira em Framingham, gostei muito do ambiente e da comida (principalmente o churrasco)', n:'Matheus Miguel' },
+  { en:'Really good food, the churrasco is top and the staff are great. Without a doubt the best price for self-service.', pt:'Muito boa comida, o churrasco é top, os funcionários fazem um bom atendimento sem dúvida o melhor preço em self-service', n:'Denner De Matos' },
+  { en:'I found a really good caldo de mocotó, something almost unimaginable in Framingham. Everyone speaks Portuguese.', pt:'Encontrei um caldo de mocotó muito bom, algo quase que inimaginável em Framingham. Todos falam português.', n:'Felipe Lacerda' },
+  { en:'Coxinha, Guaraná Antarctica, churrasco, pão de queijo, Brazilian coffee! A very family-feel bakery.', pt:'coxinha, guaraná Antarctica, churrasco, caramba meu! Que delícia (…) pão de queijo! Café brasileiro! (…) uma padaria extremamente familiar', n:'Davi Feitosa' }
+];
+document.getElementById('falas').innerHTML = FALAS.map(f => `<li class="fala"><blockquote>“${f.en}”</blockquote><p class="pt" lang="pt-BR">${f.pt}</p><cite>${f.n} <small>· translated from Portuguese</small></cite></li>`).join('');
+
+/* ---------- botão flutuante ---------- */
+function fl(v){ flt.style.opacity = v; flt.style.transform = v ? 'none' : 'translateY(20px)'; flt.style.pointerEvents = v ? 'auto' : 'none'; }
+const naOrdem = () => { const r = document.getElementById('order').getBoundingClientRect(); return r.top < innerHeight * .5 && r.bottom > 0; };
+const atualizaFl = () => fl(scrollY > innerHeight * .6 && !naOrdem() ? 1 : 0);
+atualizaFl(); addEventListener('scroll', atualizaFl, { passive:true });
+
+/* ---------- movimento ---------- */
+if (calmo){ lanche.style.scale = escala(); return; }
+gsap.registerPlugin(ScrollTrigger);
+gsap.set(lanche, { scale:escala() });
+const ent = gsap.timeline({ delay:.15 });
+ent.from('.gigante span', { yPercent:105, duration:1.1, ease:'expo.out', stagger:.08 })
+   .from('.heroi', { y:() => -innerHeight * 1.1, rotation:-24, duration:1.1, ease:'bounce.out' }, .25)
+   .from('.c1', { xPercent:-160, rotation:-40, duration:1, ease:'expo.out' }, .7)
+   .from('.c2', { xPercent:160, rotation:40, duration:1, ease:'expo.out' }, .78)
+   .from('.selo', { scale:0, rotation:-180, duration:.9, ease:'back.out(2)' }, .95)
+   .from('.barra > *', { y:-20, opacity:0, duration:.8, ease:'expo.out', stagger:.08 }, .9)
+   .from('.rodape > *', { y:30, opacity:0, duration:.8, ease:'expo.out', stagger:.08 }, 1);
+gsap.to('.selo', { rotation:'+=360', duration:16, ease:'none', repeat:-1 });
+gsap.timeline({ scrollTrigger:{ trigger:'.topo', start:'top top', end:'bottom top', scrub:.6 } })
+  .to('.heroi', { yPercent:30, rotation:4, scale:1.08, ease:'none' }, 0)
+  .to('.gigante', { yPercent:-30, opacity:.4, ease:'none' }, 0)
+  .to('.c1', { yPercent:-60, rotation:-18, ease:'none' }, 0)
+  .to('.c2', { yPercent:-90, rotation:16, ease:'none' }, 0);
+const corre = gsap.to('#corre', { xPercent:-25, duration:16, ease:'none', repeat:-1 });
+ScrollTrigger.create({ onUpdate:s => { const v = Math.min(Math.abs(s.getVelocity()) / 400, 4); gsap.to(corre, { timeScale:1 + v, duration:.2, overwrite:true }); gsap.to(corre, { timeScale:1, duration:1, delay:.2 }); } });
+gsap.utils.toArray('.cab h2, .monte h2, .visite h2, .vozes h2').forEach(h => gsap.from(h, { yPercent:40, opacity:0, duration:1.1, ease:'expo.out', scrollTrigger:{ trigger:h, start:'top 88%' } }));
+gsap.from('.item', { yPercent:50, opacity:0, duration:.9, ease:'expo.out', stagger:.07, scrollTrigger:{ trigger:'#lista', start:'top 82%' } });
+/* o prato cai na balança e gira até assentar */
+gsap.from('.balanca', { y:() => -innerHeight * .7, rotation:-90, duration:1.2, ease:'bounce.out', scrollTrigger:{ trigger:'.monte', start:'top 65%' } });
+gsap.from('.peso', { scale:0, rotation:-60, duration:.8, delay:.9, ease:'back.out(2)', scrollTrigger:{ trigger:'.monte', start:'top 65%' } });
+gsap.from('.chip', { y:20, opacity:0, duration:.6, ease:'back.out(2)', stagger:.05, scrollTrigger:{ trigger:'#chips', start:'top 88%' } });
+/* as falas entram como bilhetes pregados, uma de cada lado */
+gsap.utils.toArray('.fala').forEach((f, i) => gsap.from(f, { x:i % 2 ? 120 : -120, rotation:i % 2 ? 8 : -8, opacity:0, duration:1, ease:'expo.out', scrollTrigger:{ trigger:f, start:'top 90%' } }));
+gsap.from('.visite .fot', { rotation:30, y:120, opacity:0, duration:1.1, ease:'expo.out', scrollTrigger:{ trigger:'.visite', start:'top 70%' } });
+gsap.from('.ligue', { y:40, opacity:0, duration:1, delay:.15, ease:'expo.out', scrollTrigger:{ trigger:'.ordem', start:'top 85%' } });
+gsap.from('.pedido', { y:60, opacity:0, duration:1, ease:'expo.out', scrollTrigger:{ trigger:'.pedido', start:'top 90%' } });
+})();
+</script>
+</body>
+</html>
