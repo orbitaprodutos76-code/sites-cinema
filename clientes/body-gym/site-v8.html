@@ -10,7 +10,9 @@
 /* Abertura: toca uma vez por visita; nunca com "reduzir movimento". */
 (function(){try{
   var calmo=matchMedia('(prefers-reduced-motion: reduce)').matches, visto=false;
-  try{visto=sessionStorage.getItem('bg-abertura')&&location.hash!=='#abertura'}catch(e){}
+  /* Fase de demonstração (04/12): a abertura toca TODA vez. Na entrega final, trocar UMA_VEZ para true (uma vez por visita). */
+  var UMA_VEZ=false;
+  try{visto=UMA_VEZ&&sessionStorage.getItem('bg-abertura')&&location.hash!=='#abertura'}catch(e){}
   if(calmo||visto) return;
   document.documentElement.classList.add('com-abertura');
   ['midia/abertura-logo/logo-preto.webp','midia/abertura-logo/olhos.webp'].forEach(function(h){var l=document.createElement('link');l.rel='preload';l.as='image';l.href=h;document.head.appendChild(l)});

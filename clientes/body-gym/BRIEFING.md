@@ -264,3 +264,4 @@ Fundador: Espartano por R$ 147 + R$ 97/mês, 1ª mensalidade 30 dias depois, em 
 - **O senhor NÃO quer vídeo de amostra: vai mostrar pessoalmente ao Douglas.** Não gravar.
 - Link: https://claude.ai/artifact/YbigACjfUkiwTn5zf8DWVZ (versão 12). Quadros: `referencias/abertura-v12-quadros-390.jpg`, `-1440.jpg`, `abertura-v12-no-site-390.png`; topo `topo-v12-*.png`.
 - PENDENTE: nota do senhor vendo no celular de verdade.
+- 04/12 (versão 13 do link): o senhor disse que a abertura "não aparece quando clica". Conferido no visualizador do claude.ai: ela roda; a causa era o "uma vez por visita" (a aba lembra que já tocou). **Fase de demonstração: a abertura agora toca TODA vez** (`var UMA_VEZ=false` no topo do `site-v8.html`). **Na entrega final, trocar para `true`.** Se ainda não aparecer no celular dele: conferir "Reduzir movimento" (iPhone: Ajustes › Acessibilidade › Movimento), que desliga a abertura de propósito.
