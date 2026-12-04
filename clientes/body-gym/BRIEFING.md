@@ -253,3 +253,14 @@ Fundador: Espartano por R$ 147 + R$ 97/mês, 1ª mensalidade 30 dias depois, em 
 - Testado 1440/390: sem rolagem lateral, sem erros. Prints: `referencias/topo-v11-1440.png`, `topo-v11-390.png`, quadros `abertura-v11-quadros-390.jpg`, `abertura-v11-fio-390-1440.png`.
 - Link: https://claude.ai/artifact/YbigACjfUkiwTn5zf8DWVZ (versão 11).
 - PENDENTE: nota do senhor; lista para nota 9 (v10) ainda à escolha dele.
+
+## v12 (04/12/2026, noite): abertura "frase + logo em fogo" (APROVADA em quadros pelo senhor)
+- Caminho: o senhor achou a v11 (só o fio) "bem fraca"; pediu algo marcante com a logo, "tipo materialização"; depois definiu: **antes da logo, "ALÉM DE UM SIMPLES TREINO" em tipografia cinética, fundo preto, letras brancas; depois a logo aparece em faíscas; depois o site.** TREINO em vermelho (escolha dele). Faíscas "tipo fogo mesmo" e fundo atrás da logo todo preto.
+- Roteiro (~4,5 s): ALÉM chega de perto → DE UM desliza → SIMPLES estica → TREINO (vermelho) bate grande, treme e segura → **TREINO estoura em faíscas de fogo**, que giram em redemoinho e **montam a logo em brasa** → clarão + onda de choque + tela treme → logo real sólida, olhos acendem → mergulho na logo e o topo aparece.
+- Técnica: canvas 2D (partículas saem dos pixels do TREINO e vão para os pixels da logo real) + DOM para as palavras. Sem three, sem vídeo. Roda liso até em navegador sem placa de vídeo (4,4 s em tempo real). Arquivos novos: `midia/abertura-logo/logo-preto.webp` (logo com fundo preto puro), `olhos.webp`. Protótipo com `?t=` para quadros: `abertura-materializa.html`.
+- Pular + Esc (0,3 s), uma vez por visita, reduzir movimento = sem abertura, rede ruim (3 s) = direto ao site, segurança 10 s. Sem rolagem lateral, sem erros (1440 e 390).
+- Guardadas à parte: v11 (fio) em `site-v11-abertura-fio.html`, v10 (vídeo) em `site-v10-abertura-video.html`, 3D em `abertura.html`.
+- Prévias descartadas (frase em anel 3D / letras sobem): `referencias/previa-frase*.png`. Anel ficava ilegível no celular.
+- **O senhor NÃO quer vídeo de amostra: vai mostrar pessoalmente ao Douglas.** Não gravar.
+- Link: https://claude.ai/artifact/YbigACjfUkiwTn5zf8DWVZ (versão 12). Quadros: `referencias/abertura-v12-quadros-390.jpg`, `-1440.jpg`, `abertura-v12-no-site-390.png`; topo `topo-v12-*.png`.
+- PENDENTE: nota do senhor vendo no celular de verdade.

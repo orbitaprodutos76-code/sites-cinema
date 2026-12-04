@@ -13,7 +13,7 @@
   try{visto=sessionStorage.getItem('bg-abertura')&&location.hash!=='#abertura'}catch(e){}
   if(calmo||visto) return;
   document.documentElement.classList.add('com-abertura');
-  ['midia/abertura-logo/fio.webp'].forEach(function(h){var l=document.createElement('link');l.rel='preload';l.as='image';l.href=h;document.head.appendChild(l)});
+  ['midia/abertura-logo/logo-preto.webp','midia/abertura-logo/olhos.webp'].forEach(function(h){var l=document.createElement('link');l.rel='preload';l.as='image';l.href=h;document.head.appendChild(l)});
   setTimeout(function(){document.documentElement.classList.remove('com-abertura')},12000);
 }catch(e){}})();
 </script>
@@ -84,13 +84,21 @@ a{color:inherit}
 .btn-contorno:hover{background:rgba(255,255,255,.1)}
 a:focus-visible,button:focus-visible{outline:3px solid var(--ouro);outline-offset:3px}
 
-/* ===== Abertura v11 (04/12): fio vermelho desenha o espartano, ~1,7 s, CSS + GSAP, sem three ===== */
-.abertura{position:fixed;inset:0;z-index:100;display:none;pointer-events:auto}
-.ab-porta{position:absolute;left:0;right:0;height:50.5%;background:#000;will-change:transform}
-.ab-porta.cima{top:0}.ab-porta.baixo{bottom:0}
-.ab-logo{position:absolute;left:50%;top:50%;width:min(62vh,78vw);aspect-ratio:1;margin:calc(min(62vh,78vw)/-2) 0 0 calc(min(62vh,78vw)/-2);will-change:transform}
+/* ===== Abertura v12 (04/12, aprovada em quadros): ALÉM / DE UM / SIMPLES / TREINO cinético → TREINO estoura em fogo → a logo se monta em brasa → clarão → mergulho no topo. Canvas 2D + DOM, sem three ===== */
+.abertura{position:fixed;inset:0;z-index:100;display:none;background:transparent;font-family:var(--fonte-titulo)}
+.ab-preto{position:absolute;inset:0;background:#000}
+.ab-cena{position:absolute;inset:0;will-change:transform}
+.ab-cena canvas{position:absolute;inset:0;width:100%;height:100%}
+.ab-palavra{position:absolute;left:50%;top:50%;margin:0;white-space:nowrap;text-transform:uppercase;line-height:1;color:#f4f4f5;opacity:0;will-change:transform,opacity;font-weight:400}
+.ab-alem{font-size:min(34vw,36vh);letter-spacing:.01em}
+.ab-simples{font-size:min(24vw,30vh);letter-spacing:.01em}
+.ab-deum{font-size:min(16vw,17vh);letter-spacing:.3em;padding-left:.3em}
+.ab-treino{font-size:min(28vw,34vh);letter-spacing:.01em;background:linear-gradient(180deg,#ff4a55 0%,#e01b2c 45%,#a90f1e 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ab-logo{position:absolute;left:50%;top:50%;width:var(--lado);height:var(--lado);margin:calc(var(--lado)/-2) 0 0 calc(var(--lado)/-2);will-change:transform,opacity}
 .ab-logo img{position:absolute;inset:0;width:100%;height:100%}
-.ab-fio{--a:0deg;-webkit-mask-image:conic-gradient(from 200deg,#000 var(--a),transparent calc(var(--a) + 2deg));mask-image:conic-gradient(from 200deg,#000 var(--a),transparent calc(var(--a) + 2deg))}
+.ab-solida,.ab-olhos{opacity:0}
+.ab-olhos{mix-blend-mode:screen}
+.ab-clarao{position:absolute;inset:0;opacity:0;background:radial-gradient(circle at 50% 50%,rgba(255,250,240,1) 0%,rgba(255,170,90,.6) 16%,rgba(220,30,20,.25) 38%,rgba(120,0,10,0) 68%);mix-blend-mode:screen;pointer-events:none}
 .ab-pular{position:absolute;z-index:2;right:max(20px,env(safe-area-inset-right,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 18px);cursor:pointer;font:700 11px/1 var(--fonte-texto);letter-spacing:.3em;text-transform:uppercase;color:#d6d6da;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.22);border-radius:40px;padding:12px 18px}
 .com-abertura .abertura{display:block}
 .com-abertura body{overflow:hidden}
@@ -363,9 +371,12 @@ section{position:relative}
 <!-- ABERTURA: só visual (aria-hidden); o conteúdo real está no topo logo abaixo -->
 <button class="rever-abertura" type="button" title="Só você vê este botão (modo dono)"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Rever abertura</button>
 <div class="abertura" id="abertura" aria-hidden="true">
-  <div class="ab-porta cima"></div><div class="ab-porta baixo"></div>
-  <div class="ab-logo">
-    <img class="ab-fio" src="midia/abertura-logo/fio.webp" width="952" height="952" alt="">
+  <div class="ab-preto"></div>
+  <div class="ab-cena">
+    <p class="ab-palavra ab-alem">Além</p><p class="ab-palavra ab-deum">de um</p><p class="ab-palavra ab-simples">simples</p><p class="ab-palavra ab-treino">Treino</p>
+    <canvas></canvas>
+    <div class="ab-logo"><img class="ab-solida" src="midia/abertura-logo/logo-preto.webp" width="952" height="952" alt=""><img class="ab-olhos" src="midia/abertura-logo/olhos.webp" width="952" height="952" alt=""></div>
+    <div class="ab-clarao"></div>
   </div>
   <button class="ab-pular" type="button" tabindex="-1">Pular</button>
 </div>
@@ -702,30 +713,116 @@ section{position:relative}
     return tl;
   }
 
-  /* Abertura v11 (escolha do senhor): fio de luz vermelha desenha o contorno do espartano (~1,7 s), depois some e revela o topo */
+  /* Abertura v12: frase cinética → TREINO estoura em fogo → logo em brasa → clarão → mergulho no topo (~4,5 s) */
   function abertura(){
     var A=q('#abertura'), raiz=document.documentElement;
     if(!raiz.classList.contains('com-abertura') || !A){ entraTopo(false); return; }
     try{ sessionStorage.setItem('bg-abertura','1'); }catch(e){}
     if(lenis) lenis.stop();
-    var L=q('.ab-logo',A), tl=null, topoFoi=false, acabou=false;
+    var topoFoi=false, acabou=false, rodando=true, DUR=4.5;
     function topo(){ if(topoFoi) return; topoFoi=true; entraTopo(true); }
-    function limpa(){ raiz.classList.remove('com-abertura'); A.remove(); if(lenis) lenis.start(); ScrollTrigger.refresh(); }
-    function fim(rapido){ if(acabou) return; acabou=true; if(tl) tl.kill(); topo();
-      if(rapido){ gsap.to(A,{opacity:0,duration:.35,ease:'power2.out',onComplete:limpa}); } else limpa(); }
+    function limpa(){ rodando=false; raiz.classList.remove('com-abertura'); A.remove(); if(lenis) lenis.start(); ScrollTrigger.refresh(); }
+    function fim(rapido){ if(acabou) return; acabou=true; topo(); if(rapido){ rodando=false; gsap.to(A,{opacity:0,duration:.35,ease:'power2.out',onComplete:limpa}); } else limpa(); }
     q('.ab-pular',A).addEventListener('click',function(){ fim(true); });
     addEventListener('keydown',function k(e){ if(e.key==='Escape'){ fim(true); removeEventListener('keydown',k); } });
-    setTimeout(function(){ fim(true); },8000);   // segurança: nunca prender o visitante
-    var imgs=qa('img',A).map(function(i){ return i.decode?i.decode().catch(function(){}):Promise.resolve(); });
-    var espera=setTimeout(function(){ fim(true); },2500);   // rede ruim: vai direto para o site
-    Promise.all(imgs).then(function(){ clearTimeout(espera); if(acabou) return;
-      tl=gsap.timeline({onComplete:function(){ fim(false); }});
-      // escolha do senhor (04/12): só o fio de luz vermelha desenhando o contorno do espartano; depois o preto some e o topo aparece
-      tl.to('.ab-fio',{'--a':'360deg',duration:.9,ease:'power2.inOut'},0)
-        .fromTo(L,{scale:.96},{scale:1,duration:1.3,ease:'power3.out'},0)
-        .add(topo,1.15)
-        .to(A,{opacity:0,duration:.55,ease:'power2.inOut'},1.15);
-    });
+    setTimeout(function(){ fim(true); },10000);   // segurança: nunca prender o visitante
+    var cv=q('canvas',A), ctx=cv.getContext('2d'), cena=q('.ab-cena',A), logo=q('.ab-logo',A), solida=q('.ab-solida',A), olhos=q('.ab-olhos',A), clarao=q('.ab-clarao',A), preto=q('.ab-preto',A);
+    var W={alem:q('.ab-alem',A),deum:q('.ab-deum',A),simples:q('.ab-simples',A),treino:q('.ab-treino',A)};
+    var Wd,Hd,dpr,lado,cx,cy,parts=[],brasas=[];
+  function rnd(s){ var x=Math.sin(s*127.1+311.7)*43758.5453; return x-Math.floor(x); }   // o mesmo t dá o mesmo quadro
+  var cl=function(x){return Math.max(0,Math.min(1,x))}, out4=function(x){return 1-Math.pow(1-x,4)}, out2=function(x){return 1-(1-x)*(1-x)},
+      io5=function(x){return x<.5?16*x*x*x*x*x:1-Math.pow(-2*x+2,5)/2}, in3=function(x){return x*x*x};
+  // ---- linha do tempo
+  var T={estouro:1.95, gira:2.2, clarao:3.35, olhos:3.5, mergulho:3.8};
+  function mede(){ dpr=Math.min(devicePixelRatio||1,2); Wd=innerWidth; Hd=innerHeight; cv.width=Wd*dpr; cv.height=Hd*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+    lado=Math.min(Hd*.6,Wd*.8); cx=Wd/2; cy=Hd/2; logo.style.setProperty('--lado',lado+'px'); }
+  function pontosTexto(){ // pixels do TREINO como aparecem na tela
+    var r=W.treino.getBoundingClientRect(), fs=parseFloat(getComputedStyle(W.treino).fontSize), c=document.createElement('canvas'), s=.5;
+    c.width=Math.ceil(r.width*s); c.height=Math.ceil(r.height*s); var g=c.getContext('2d'); g.font='400 '+(fs*s)+'px Anton'; g.textBaseline='top'; g.fillStyle='#fff';
+    g.letterSpacing=(fs*s*.01)+'px'; g.fillText('TREINO',0,(r.height*s-fs*s)/2+fs*s*.02);
+    var d=g.getImageData(0,0,c.width,c.height).data, pts=[];
+    for(var y=0;y<c.height;y+=1) for(var x=0;x<c.width;x+=1) if(d[(y*c.width+x)*4+3]>128) pts.push([r.left+x/s-cx, r.top+y/s-cy]);
+    return pts; }
+  function amostra(img){
+    var N=Math.min(innerWidth,innerHeight)<600?3600:6500, S=220, c=document.createElement('canvas'); c.width=c.height=S;
+    var g=c.getContext('2d'); g.drawImage(img,0,0,S,S); var d=g.getImageData(0,0,S,S).data, pts=[];
+    for(var y=0;y<S;y++) for(var x=0;x<S;x++){ var i=(y*S+x)*4, l=d[i]*.3+d[i+1]*.59+d[i+2]*.11; if(d[i+3]>200&&l>30) pts.push([x/S-.5,y/S-.5,d[i],d[i+1],d[i+2]]); }
+    var tx=pontosTexto(), passo=Math.max(1,pts.length/N); parts=[];
+    for(var k=0;k<pts.length&&parts.length<N;k+=passo){ var p=pts[Math.floor(k)], s=parts.length+1, o=tx[Math.floor(rnd(s*29)*tx.length)]||[0,0];
+      var fa=Math.atan2(o[1],o[0])+(rnd(s*31)-.5)*2.2, fv=.04+rnd(s*37)*.3;
+      parts.push({sx:o[0],sy:o[1],ex:o[0]+Math.cos(fa)*fv*Math.min(Wd,Hd),ey:o[1]+Math.sin(fa)*fv*Math.min(Wd,Hd)-rnd(s*41)*.12*Hd,
+        tx:p[0],ty:p[1],r:p[2],g:p[3],b:p[4],atraso:rnd(s*7)*.28,dur:.55+rnd(s*11)*.2,giro:2.6+rnd(s*3)*1.4,
+        tam:.9+rnd(s*13)*1.5,fa2:rnd(s*17)*6.283,fv2:.6+rnd(s*19)*1.8,faisca:rnd(s*23)<.14,fl:rnd(s*43)*6.283}); }
+    brasas=[]; for(var j=0;j<90;j++) brasas.push({x:rnd(j*5.1)-.5,y:rnd(j*9.7)-.5,v:.04+rnd(j*2.3)*.08,t:.7+rnd(j*4.4)*1.3,ph:rnd(j*7.7)});
+  }
+  function fogo(h){ // h: 1 = branco-amarelo, 0 = vermelho escuro
+    if(h>.8){ var u=(h-.8)/.2; return [255,190+50*u,90+90*u]; }
+    if(h>.45){ var u2=(h-.45)/.35; return [255,80+110*u2,20+70*u2]; }
+    var u3=h/.45; return [190+65*u3,20+60*u3,10+10*u3]; }
+  function pos(p,t){ // onde a partícula está no segundo t (relativo ao centro)
+    var u=cl((t-T.estouro)/.38), e=out4(u), x=p.sx+(p.ex-p.sx)*e, y=p.sy+(p.ey-p.sy)*e;
+    var k=cl((t-T.gira-p.atraso)/p.dur); if(k<=0) return [x,y,0];
+    var m=io5(k), a0=Math.atan2(y,x), r0=Math.hypot(x,y), a1=Math.atan2(p.ty,p.tx), r1=Math.hypot(p.tx,p.ty)*lado;
+    var a=a0+(a1+p.giro*2*Math.PI/2.6-a0)*m - p.giro*Math.sin(m*Math.PI)*.0, ang=a0+((a1-a0)+p.giro)*m, raio=r0+(r1-r0)*m+Math.sin(m*Math.PI)*lado*.12;
+    if(k>=1) return [p.tx*lado,p.ty*lado,1];
+    return [Math.cos(ang)*raio,Math.sin(ang)*raio,k]; }
+  function palavras(t){
+    function mostra(el,o,tr){ el.style.opacity=o; el.style.transform='translate(-50%,-50%) '+tr; }
+    // ALÉM: chega de perto (grande) e assenta
+    var a=cl((t-.05)/.32), aS=cl((t-.42)/.12);
+    mostra(W.alem, cl(a*3)*(1-aS), 'scale('+(1.9-.9*out4(a)+aS*.25)+') translateY('+(-aS*20)+'%)');
+    // DE UM: desliza da esquerda, sai para a direita
+    var d=cl((t-.45)/.3), dS=cl((t-.78)/.12);
+    mostra(W.deum, cl(d*3)*(1-dS), 'translateX('+((1-out4(d))*-60+in3(dS)*60)+'%)');
+    // SIMPLES: estica na horizontal
+    var s=cl((t-.86)/.32), sS=cl((t-1.22)/.1);
+    mostra(W.simples, cl(s*3)*(1-sS), 'scaleX('+(.15+.85*out4(s))+') scaleY('+(1.3-.3*out4(s)-sS*.6)+')');
+    // TREINO: bate grande, treme e segura; some quando estoura
+    var tr=cl((t-1.32)/.28), hold=t>1.6?Math.sin((t-1.6)*9)*.015:0;
+    mostra(W.treino, t<T.estouro?cl(tr*4):0, 'scale('+(2.6-1.6*out4(tr)+hold+(t>1.85?(t-1.85)*.6:0))+')');
+  }
+  function quadro(t){
+    palavras(t);
+    ctx.clearRect(0,0,Wd,Hd); ctx.globalCompositeOperation='lighter';
+    // brasas subindo no preto (calor)
+    var amb=cl((t-1.4)/.4)*(1-cl((t-T.clarao)/.4));
+    if(amb>0) brasas.forEach(function(e,j){ var vida=((t+e.ph*e.t)/e.t)%1, al=Math.sin(vida*Math.PI)*.85*amb, c=fogo(1-vida);
+      ctx.fillStyle='rgba('+c[0]+','+(c[1]|0)+','+(c[2]|0)+','+al+')'; var tm=(1.5+rnd(j)*2)*lado/300; ctx.fillRect(cx+e.x*Wd*1.1+Math.sin(t*3+j)*8, cy+e.y*Hd*.9+Hd*.2-vida*e.v*Hd*4, tm, tm); });
+    // partículas: TREINO estoura → redemoinho de fogo → pixel da logo
+    if(t>=T.estouro){
+      var depois=t-T.clarao, esc=lado/300;
+      for(var i=0;i<parts.length;i++){ var p=parts[i], q0=pos(p,t), k=q0[2], x=cx+q0[0], y=cy+q0[1];
+        var calor=t<T.gira?1:1-.5*k;               // chega ainda em brasa; o clarão revela a cor real
+        var flick=.75+.25*Math.sin(t*38+p.fl), c=fogo(Math.min(1,calor*(.15+.85*rnd(i*3))));
+        var cr=p.r+(c[0]-p.r)*calor, cg=p.g+(c[1]-p.g)*calor, cb=p.b+(c[2]-p.b)*calor, al=Math.min(1,(t-T.estouro)*8)*(calor>.2?flick:1), tm=p.tam*esc*(1+calor*.9);
+        if(depois>0){ if(p.faisca){ var vv=lado*.95*p.fv2, s2=out4(cl(depois/.9)); x+=Math.cos(p.fa2)*vv*s2; y+=Math.sin(p.fa2)*vv*s2+lado*.3*s2*s2; al=1-cl(depois/.9); var cf=fogo(1-cl(depois/.9)); cr=cf[0];cg=cf[1];cb=cf[2]; tm=2*esc; }
+          else al*=1-cl(depois/.2); }
+        if(al<=.01) continue;
+        if(k<1&&depois<=0){ for(var r2=1;r2<=3;r2++){ var qa=pos(p,t-r2*.02), cc=fogo(calor*(1-r2*.2)); ctx.globalCompositeOperation='lighter';
+          ctx.fillStyle='rgba('+cc[0]+','+(cc[1]|0)+','+(cc[2]|0)+','+(al*.32/r2)+')'; ctx.fillRect(cx+qa[0]-tm/2,cy+qa[1]-tm/2,tm,tm); } }
+        ctx.globalCompositeOperation=(calor>.3||p.faisca&&depois>0)?'lighter':'source-over';
+        ctx.fillStyle='rgba('+(cr|0)+','+(cg|0)+','+(cb|0)+','+al+')'; ctx.fillRect(x-tm/2,y-tm/2,tm,tm); }
+      // onda de choque
+      if(depois>0&&depois<.7){ var qq=out4(depois/.7); ctx.globalCompositeOperation='lighter'; ctx.strokeStyle='rgba(255,'+(120-80*qq|0)+',60,'+(1-qq)*.85+')'; ctx.lineWidth=(3+10*(1-qq))*esc;
+        ctx.beginPath(); ctx.arc(cx,cy,lado*.45+Math.hypot(Wd,Hd)*.6*qq,0,6.283); ctx.stroke(); }
+    }
+    ctx.globalCompositeOperation='source-over';
+    // camadas
+    solida.style.opacity=cl((t-T.clarao+.08)/.14);
+    clarao.style.opacity=t<T.clarao?cl((t-T.clarao+.06)/.06):1-cl((t-T.clarao)/.3);
+    var tremor=t>T.clarao&&t<T.clarao+.35?(1-(t-T.clarao)/.35):(t>1.6&&t<1.75?(1-(t-1.6)/.15)*.5:0), f=Math.floor(t*60);
+    cena.style.transform='translate('+((rnd(f)-.5)*24*tremor)+'px,'+((rnd(f+9)-.5)*24*tremor)+'px)';
+    olhos.style.opacity=t<T.olhos?0:Math.min(1,(t-T.olhos)/.12)*(.8+.2*Math.sin((t-T.olhos)*20))*(1-cl((t-T.mergulho-.05)/.3));
+    var m=cl((t-T.mergulho)/.7), mi=m*m*m;
+    logo.style.transform='scale('+(1+(t>T.clarao&&t<T.mergulho?.03*Math.sin((t-T.clarao)/(T.mergulho-T.clarao)*Math.PI):0)+mi*9)+')';
+    logo.style.opacity=1-cl((t-T.mergulho-.3)/.4);
+    preto.style.opacity=1-cl((t-T.mergulho-.12)/.55);   // o topo de verdade aparece por trás
+  }
+    var img=q('.ab-solida',A), espera=setTimeout(function(){ fim(true); },3000);   // rede ruim: vai direto para o site
+    Promise.all([img.decode?img.decode():Promise.resolve(), document.fonts&&document.fonts.load?document.fonts.load('400 100px Anton'):Promise.resolve()]).then(function(){
+      clearTimeout(espera); if(acabou) return; mede(); palavras(1.7); amostra(img);
+      var t0=performance.now(); (function laco(agora){ if(!rodando) return; var t=(agora-t0)/1000; quadro(Math.min(t,DUR)); if(t>=T.mergulho) topo(); if(t<DUR) requestAnimationFrame(laco); else fim(false); })(t0);
+    }).catch(function(){ fim(true); });
   }
   abertura();
 
