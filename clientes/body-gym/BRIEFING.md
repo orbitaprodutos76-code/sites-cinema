@@ -225,3 +225,21 @@ Fundador: Espartano por R$ 147 + R$ 97/mês, 1ª mensalidade 30 dias depois, em 
 - Pagamento combinado na entrega (relação de confiança). Pedir depoimento em vídeo (contrapartida do fundador).
 - Douglas vai mandar material (vídeo original sem legenda, logo PRETTO, fotos). Quer os 2 sites "bem animados".
 - Próximo: publicar de verdade (domínio .com.br + hospedagem), trocar abertura 3D por vídeo leve, criar a PRETTO.
+
+## v10 (04/12/2026): abertura em vídeo leve + topo sem caixa e sem ponto (missão: Douglas assina no sábado 05/12)
+- **Veredito do senhor sobre o topo (04/12):** incomodam a **caixa escura atrás do título** e o **ponto final dourado**. Pediu também uma **lista do que mudar no design para subir a nota para 9** (está na resposta da sessão e abaixo).
+- **Feito no topo:** ponto dourado removido; caixa escura era a sombra do título cortada pelo recorte das linhas (overflow) → trocada por sombra curta + halo macio atrás do bloco. A mesma caixa aparecia no título do pôr do sol e nos títulos cromo/vermelho do site todo: corrigido em todos. Bônus: o acento de "PÔR" do sol agora aparece (estava cortado pelo mesmo recorte).
+- **Abertura em vídeo:** a abertura 3D aprovada (v17) foi gravada quadro a quadro (30 fps, relógio falso, sem engasgo) e virou vídeo: `midia/abertura/abertura-pc.mp4/.webm` (1920x1080, 1,2 MB / 0,8 MB) e `abertura-cel.mp4/.webm` (720x1558 em pé, 0,5 MB). O site toca o vídeo mudo (regra de autoplay), com "Pular", Esc, fallback de 4 s se não começar e 12 s de segurança; no fim, o topo aparece por baixo como antes. **Nenhum three.js na abertura** (o three r128 do tour 360 continua). `abertura.html` fica no repositório como fonte para regravar (script `referencias/grava-abertura-video.js`).
+- OG: `midia/og.jpg` 1200x630 (WhatsApp não lê WebP). Quando tiver domínio, trocar o caminho para URL absoluta.
+- Testado (Playwright, 1440 e 390): vídeo começa em ~0,7 s, site liberado ao fim, sem rolagem lateral, reduced motion pula a abertura, sem erros, todos os 7 links de WhatsApp no número certo. Prints: `referencias/topo-v10-1440.png`, `topo-v10-390.png`, `abertura-video-390.jpg`, quadros em `abertura-video-*-quadros.jpg`.
+- **Vídeo para o Douglas no WhatsApp:** `entrega/body-gym-previa-whatsapp.mp4` (17,5 s, vertical, com o som da abertura: abertura + passeio pelas seções).
+- Link: https://claude.ai/artifact/YbigACjfUkiwTn5zf8DWVZ (versão 10).
+
+### Lista para nota 9 (proposta, aguardando o senhor escolher)
+1. **Fundo do topo no PC:** a foto é print do Instagram ampliado e fica mole em 1440. Trocar por 4-6 s do vídeo original do Douglas em loop (ele vai mandar) ou, até lá, recorte mais fechado. Maior ganho.
+2. **Topo enxuto:** a frase pequena "Você além de um simples treino" repete o título "Além do treino". Tirar a frase OU o parágrafo; ficam título, 1 linha e os botões.
+3. **"Agendar aula experimental":** ainda não confirmado com a academia. Confirmar no sábado ou trocar por "Agendar uma visita".
+4. **Evoluções:** o placar (2019 · 5.107 · 18 h) repete dados do topo e não mostra evolução nenhuma. Pedir 2-3 antes/depois autorizados ao Douglas; sem eles, fundir o placar no topo e tirar a seção.
+5. **Entrada do pôr do sol no celular:** há meio segundo de céu cinza antes do título; começar a cena já no laranja.
+6. **Contato duplicado no fim:** "Perdeu o medo" + "Venha conhecer" + rodapé repetem horário e WhatsApp; enxugar para um bloco.
+- PENDENTE: nota do senhor; Douglas: vídeo original, logo em alta, aula experimental, evoluções autorizadas, domínio.

@@ -13,7 +13,7 @@
   try{visto=sessionStorage.getItem('bg-abertura')&&location.hash!=='#abertura'}catch(e){}
   if(calmo||visto) return;
   document.documentElement.classList.add('com-abertura');
-  ['midia/body-por-do-sol.webp','midia/logo-emblema.webp'].forEach(function(h){var l=document.createElement('link');l.rel='preload';l.as='image';l.href=h;document.head.appendChild(l)});
+  var v=matchMedia('(max-aspect-ratio: 1/1)').matches?'cel':'pc', l=document.createElement('link');l.rel='preload';l.as='video';l.type='video/mp4';l.href='midia/abertura/abertura-'+v+'.mp4';document.head.appendChild(l);
   setTimeout(function(){document.documentElement.classList.remove('com-abertura')},12000);
 }catch(e){}})();
 </script>
@@ -29,7 +29,7 @@
 <link rel="icon" href="midia/favicon.png">
 <meta property="og:title" content="Body Gym Academia · Mineiros – GO">
 <meta property="og:description" content="Você além de um simples treino. Musculação, cardio com vista para o pôr do sol e uma turma que acolhe todo mundo.">
-<meta property="og:image" content="midia/body-por-do-sol.webp">
+<meta property="og:image" content="midia/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:locale" content="pt_BR">
 
 <style>
@@ -59,15 +59,15 @@ a{color:inherit}
 
 /* Tipografia */
 .titulo{margin:0;font-family:var(--fonte-titulo);font-weight:400;text-transform:uppercase;line-height:.92;letter-spacing:.005em}
-.titulo .lin{display:block;overflow:hidden;padding-top:.04em}
+.titulo .lin{display:block;overflow:hidden;padding:.12em 0 .3em;margin:-.08em 0 -.3em}
 .titulo .lin > span{display:inline-block}
 .cromo,.rubro{display:inline-block;padding:.22em .02em .12em;margin:-.22em -.02em -.12em}
 .cromo{background:linear-gradient(180deg,#ffffff 0%,#d9dadd 30%,#8d9096 52%,#f4f4f5 64%,#a4a6ab 82%,#5e6066 100%);
   -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
-  filter:drop-shadow(0 2px 0 rgba(0,0,0,.6)) drop-shadow(0 14px 22px rgba(0,0,0,.55))}
+  filter:drop-shadow(0 2px 0 rgba(0,0,0,.6)) drop-shadow(0 6px 10px rgba(0,0,0,.5))}
 .rubro{background:linear-gradient(180deg,#ff4a55 0%,#e01b2c 40%,#a90f1e 100%);
   -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
-  filter:drop-shadow(0 2px 0 rgba(60,0,6,.7)) drop-shadow(0 14px 22px rgba(0,0,0,.55))}
+  filter:drop-shadow(0 2px 0 rgba(60,0,6,.7)) drop-shadow(0 6px 10px rgba(0,0,0,.5))}
 .etiqueta{display:inline-flex;align-items:center;gap:12px;font:700 12px/1 var(--fonte-texto);letter-spacing:.32em;text-transform:uppercase;color:var(--vermelho)}
 .etiqueta::before{content:"";width:34px;height:2px;background:var(--vermelho)}
 .t-xl{font-size:clamp(64px,10vw,168px)}
@@ -86,6 +86,11 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--ouro);outline-offse
 
 /* ===== Abertura (aprovada): roda em abertura.html, por cima do site; termina no pôr do sol, igual ao fundo do topo ===== */
 .abertura{position:fixed;inset:0;z-index:100;width:100%;height:100%;border:0;display:none;background:#000}
+.abertura video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s}
+.abertura.tocando video{opacity:1}
+.ab-pular{position:absolute;z-index:2;right:max(20px,env(safe-area-inset-right,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 18px);cursor:pointer;font:700 11px/1 var(--fonte-texto);letter-spacing:.3em;text-transform:uppercase;color:#d6d6da;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.22);border-radius:40px;padding:12px 18px}
+.abertura::after{content:"";position:absolute;left:50%;top:50%;width:64px;height:1px;margin-left:-32px;background:linear-gradient(90deg,transparent,var(--ouro),transparent);opacity:.7;transition:opacity .3s}
+.abertura.tocando::after{opacity:0}
 .com-abertura .abertura{display:block}
 .com-abertura body{overflow:hidden}
 /* botão do dono: repetir a abertura (só aparece no modo dono) */
@@ -114,9 +119,11 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--ouro);outline-offse
 .topo .frase i{width:46px;height:1px;background:linear-gradient(90deg,var(--ouro),rgba(246,180,69,0))}
 .topo h1{font-size:clamp(84px,10.4vw,172px);line-height:.84}
 .topo h1 .lin{display:block;overflow:hidden;padding-top:.17em;margin-top:-.1em}
-.topo h1 .claro{color:#f4f4f5;text-shadow:0 18px 40px rgba(0,0,0,.5)}
+.topo h1 .claro{color:#f4f4f5;text-shadow:0 2px 0 rgba(0,0,0,.45)}
+.topo h1 .rubro{filter:drop-shadow(0 2px 0 rgba(60,0,6,.7))}
+/* sombra do título sem caixa: um halo macio atrás do bloco, fora do recorte das linhas */
+.topo-texto::before{content:"";position:absolute;z-index:-1;inset:-18% -26% -8% -14%;pointer-events:none;background:radial-gradient(closest-side,rgba(0,0,0,.5),rgba(0,0,0,.28) 55%,rgba(0,0,0,0))}
 .topo h1 .rubro{padding-bottom:.04em}
-.topo h1 .ponto{color:var(--ouro);-webkit-text-fill-color:var(--ouro)}
 .topo-sub{margin:26px 0 32px;max-width:44ch;color:#cfcfd4;font-size:18px;line-height:1.5}
 .topo .acoes{display:flex;gap:14px;flex-wrap:wrap}
 .topo .barra{position:absolute;top:0;left:0;right:0;z-index:6;display:flex;align-items:center;justify-content:space-between;gap:20px;
@@ -186,7 +193,7 @@ section{position:relative}
 .faixa{position:absolute;left:0;right:0;height:14%;background:#000;z-index:3}
 .faixa.cima{top:0}.faixa.baixo{bottom:0}
 .sol .texto{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-inline:var(--calha) var(--calha-d)}
-.sol h2{font-size:clamp(50px,7.6vw,132px);line-height:.95;text-shadow:0 8px 40px rgba(0,0,0,.45)}
+.sol h2{font-size:clamp(50px,7.6vw,132px);line-height:.95;text-shadow:0 2px 2px rgba(0,0,0,.5),0 4px 14px rgba(0,0,0,.4)}
 .sol h2 .ouro{color:var(--ouro)}
 .sol p{margin:22px 0 0;font-size:clamp(16px,1.4vw,20px);font-weight:500;text-shadow:0 2px 12px rgba(0,0,0,.6)}
 .sol .reais{position:absolute;right:var(--calha-d);bottom:calc(14% + 22px);z-index:4;display:flex;gap:10px;align-items:flex-end}
@@ -354,7 +361,10 @@ section{position:relative}
 
 <!-- ABERTURA: só visual (aria-hidden); o conteúdo real está no topo logo abaixo -->
 <button class="rever-abertura" type="button" title="Só você vê este botão (modo dono)"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Rever abertura</button>
-<iframe class="abertura" id="abertura" title="Abertura animada da Body Gym" aria-hidden="true" tabindex="-1" allow="autoplay"></iframe>
+<div class="abertura" id="abertura" aria-hidden="true">
+  <video muted playsinline preload="auto" disablepictureinpicture tabindex="-1"></video>
+  <button class="ab-pular" type="button" tabindex="-1">Pular</button>
+</div>
 
 <main>
   <!-- TOPO -->
@@ -380,7 +390,7 @@ section{position:relative}
       <p class="frase"><i aria-hidden="true"></i>Você além de um simples treino</p>
       <h1 class="titulo">
         <span class="lin"><span class="claro">Além do</span></span>
-        <span class="lin"><span class="rubro">Treino</span><span class="ponto" aria-hidden="true">.</span></span>
+        <span class="lin"><span class="rubro">Treino</span></span>
         <span class="so-leitor"> · Body Gym Academia em Mineiros, Goiás</span>
       </h1>
       <p class="topo-sub">Musculação, cardio de frente para o pôr do sol e uma turma que acolhe todas as idades. Desde 2019 em Mineiros.</p>
@@ -696,11 +706,17 @@ section{position:relative}
     if(lenis) lenis.stop();
     var acabou=false;
     function fim(){ if(acabou) return; acabou=true; entraTopo(true);
-      gsap.to(A,{opacity:0,duration:.7,ease:'power2.inOut',onComplete:function(){ raiz.classList.remove('com-abertura'); A.remove(); if(lenis) lenis.start(); ScrollTrigger.refresh(); }}); }
-    addEventListener('message',function(e){ if(e.source===A.contentWindow && e.data==='abertura-fim') fim(); });
+      gsap.to(A,{opacity:0,duration:.7,ease:'power2.inOut',onComplete:function(){ raiz.classList.remove('com-abertura'); V.pause(); A.remove(); if(lenis) lenis.start(); ScrollTrigger.refresh(); }}); }
+    /* Abertura em vídeo leve (gravada da abertura 3D aprovada): vertical no celular, 16:9 no PC. Sem three, sem travar. */
+    var V=q('video',A), cel=matchMedia('(max-aspect-ratio: 1/1)').matches, base='midia/abertura/abertura-'+(cel?'cel':'pc');
+    V.innerHTML='<source src="'+base+'.webm" type="video/webm"><source src="'+base+'.mp4" type="video/mp4">';
+    V.addEventListener('playing',function(){ A.classList.add('tocando'); },{once:true});
+    V.addEventListener('ended',fim); V.addEventListener('error',fim,true);
+    q('.ab-pular',A).addEventListener('click',fim);
     addEventListener('keydown',function k(e){ if(e.key==='Escape'){ fim(); removeEventListener('keydown',k); } });
-    setTimeout(fim,15000);   // segurança: nunca prender o visitante
-    A.src='abertura.html?embed=1';
+    setTimeout(function(){ if(!A.classList.contains('tocando')) fim(); },4000);   // rede ruim: vai direto para o site
+    setTimeout(fim,12000);   // segurança: nunca prender o visitante
+    V.load(); var pr=V.play(); if(pr&&pr.catch) pr.catch(fim);
   }
   abertura();
 
