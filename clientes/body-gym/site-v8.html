@@ -13,7 +13,7 @@
   try{visto=sessionStorage.getItem('bg-abertura')&&location.hash!=='#abertura'}catch(e){}
   if(calmo||visto) return;
   document.documentElement.classList.add('com-abertura');
-  var v=matchMedia('(max-aspect-ratio: 1/1)').matches?'cel':'pc', l=document.createElement('link');l.rel='preload';l.as='video';l.type='video/mp4';l.href='midia/abertura/abertura-'+v+'.mp4';document.head.appendChild(l);
+  ['midia/abertura-logo/fio.webp'].forEach(function(h){var l=document.createElement('link');l.rel='preload';l.as='image';l.href=h;document.head.appendChild(l)});
   setTimeout(function(){document.documentElement.classList.remove('com-abertura')},12000);
 }catch(e){}})();
 </script>
@@ -84,13 +84,14 @@ a{color:inherit}
 .btn-contorno:hover{background:rgba(255,255,255,.1)}
 a:focus-visible,button:focus-visible{outline:3px solid var(--ouro);outline-offset:3px}
 
-/* ===== Abertura (aprovada): roda em abertura.html, por cima do site; termina no pôr do sol, igual ao fundo do topo ===== */
-.abertura{position:fixed;inset:0;z-index:100;width:100%;height:100%;border:0;display:none;background:#000}
-.abertura video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s}
-.abertura.tocando video{opacity:1}
+/* ===== Abertura v11 (04/12): fio vermelho desenha o espartano, ~1,7 s, CSS + GSAP, sem three ===== */
+.abertura{position:fixed;inset:0;z-index:100;display:none;pointer-events:auto}
+.ab-porta{position:absolute;left:0;right:0;height:50.5%;background:#000;will-change:transform}
+.ab-porta.cima{top:0}.ab-porta.baixo{bottom:0}
+.ab-logo{position:absolute;left:50%;top:50%;width:min(62vh,78vw);aspect-ratio:1;margin:calc(min(62vh,78vw)/-2) 0 0 calc(min(62vh,78vw)/-2);will-change:transform}
+.ab-logo img{position:absolute;inset:0;width:100%;height:100%}
+.ab-fio{--a:0deg;-webkit-mask-image:conic-gradient(from 200deg,#000 var(--a),transparent calc(var(--a) + 2deg));mask-image:conic-gradient(from 200deg,#000 var(--a),transparent calc(var(--a) + 2deg))}
 .ab-pular{position:absolute;z-index:2;right:max(20px,env(safe-area-inset-right,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 18px);cursor:pointer;font:700 11px/1 var(--fonte-texto);letter-spacing:.3em;text-transform:uppercase;color:#d6d6da;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.22);border-radius:40px;padding:12px 18px}
-.abertura::after{content:"";position:absolute;left:50%;top:50%;width:64px;height:1px;margin-left:-32px;background:linear-gradient(90deg,transparent,var(--ouro),transparent);opacity:.7;transition:opacity .3s}
-.abertura.tocando::after{opacity:0}
 .com-abertura .abertura{display:block}
 .com-abertura body{overflow:hidden}
 /* botão do dono: repetir a abertura (só aparece no modo dono) */
@@ -362,7 +363,10 @@ section{position:relative}
 <!-- ABERTURA: só visual (aria-hidden); o conteúdo real está no topo logo abaixo -->
 <button class="rever-abertura" type="button" title="Só você vê este botão (modo dono)"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Rever abertura</button>
 <div class="abertura" id="abertura" aria-hidden="true">
-  <video muted playsinline preload="auto" disablepictureinpicture tabindex="-1"></video>
+  <div class="ab-porta cima"></div><div class="ab-porta baixo"></div>
+  <div class="ab-logo">
+    <img class="ab-fio" src="midia/abertura-logo/fio.webp" width="952" height="952" alt="">
+  </div>
   <button class="ab-pular" type="button" tabindex="-1">Pular</button>
 </div>
 
@@ -698,25 +702,30 @@ section{position:relative}
     return tl;
   }
 
-  /* Abertura de cinema (aprovada): abertura.html em tela cheia; ao terminar no pôr do sol, o topo (mesma foto) aparece por baixo */
+  /* Abertura v11 (escolha do senhor): fio de luz vermelha desenha o contorno do espartano (~1,7 s), depois some e revela o topo */
   function abertura(){
     var A=q('#abertura'), raiz=document.documentElement;
     if(!raiz.classList.contains('com-abertura') || !A){ entraTopo(false); return; }
     try{ sessionStorage.setItem('bg-abertura','1'); }catch(e){}
     if(lenis) lenis.stop();
-    var acabou=false;
-    function fim(){ if(acabou) return; acabou=true; entraTopo(true);
-      gsap.to(A,{opacity:0,duration:.7,ease:'power2.inOut',onComplete:function(){ raiz.classList.remove('com-abertura'); V.pause(); A.remove(); if(lenis) lenis.start(); ScrollTrigger.refresh(); }}); }
-    /* Abertura em vídeo leve (gravada da abertura 3D aprovada): vertical no celular, 16:9 no PC. Sem three, sem travar. */
-    var V=q('video',A), cel=matchMedia('(max-aspect-ratio: 1/1)').matches, base='midia/abertura/abertura-'+(cel?'cel':'pc');
-    V.innerHTML='<source src="'+base+'.webm" type="video/webm"><source src="'+base+'.mp4" type="video/mp4">';
-    V.addEventListener('playing',function(){ A.classList.add('tocando'); },{once:true});
-    V.addEventListener('ended',fim); V.addEventListener('error',fim,true);
-    q('.ab-pular',A).addEventListener('click',fim);
-    addEventListener('keydown',function k(e){ if(e.key==='Escape'){ fim(); removeEventListener('keydown',k); } });
-    setTimeout(function(){ if(!A.classList.contains('tocando')) fim(); },4000);   // rede ruim: vai direto para o site
-    setTimeout(fim,12000);   // segurança: nunca prender o visitante
-    V.load(); var pr=V.play(); if(pr&&pr.catch) pr.catch(fim);
+    var L=q('.ab-logo',A), tl=null, topoFoi=false, acabou=false;
+    function topo(){ if(topoFoi) return; topoFoi=true; entraTopo(true); }
+    function limpa(){ raiz.classList.remove('com-abertura'); A.remove(); if(lenis) lenis.start(); ScrollTrigger.refresh(); }
+    function fim(rapido){ if(acabou) return; acabou=true; if(tl) tl.kill(); topo();
+      if(rapido){ gsap.to(A,{opacity:0,duration:.35,ease:'power2.out',onComplete:limpa}); } else limpa(); }
+    q('.ab-pular',A).addEventListener('click',function(){ fim(true); });
+    addEventListener('keydown',function k(e){ if(e.key==='Escape'){ fim(true); removeEventListener('keydown',k); } });
+    setTimeout(function(){ fim(true); },8000);   // segurança: nunca prender o visitante
+    var imgs=qa('img',A).map(function(i){ return i.decode?i.decode().catch(function(){}):Promise.resolve(); });
+    var espera=setTimeout(function(){ fim(true); },2500);   // rede ruim: vai direto para o site
+    Promise.all(imgs).then(function(){ clearTimeout(espera); if(acabou) return;
+      tl=gsap.timeline({onComplete:function(){ fim(false); }});
+      // escolha do senhor (04/12): só o fio de luz vermelha desenhando o contorno do espartano; depois o preto some e o topo aparece
+      tl.to('.ab-fio',{'--a':'360deg',duration:.9,ease:'power2.inOut'},0)
+        .fromTo(L,{scale:.96},{scale:1,duration:1.3,ease:'power3.out'},0)
+        .add(topo,1.15)
+        .to(A,{opacity:0,duration:.55,ease:'power2.inOut'},1.15);
+    });
   }
   abertura();
 

@@ -73,3 +73,4 @@ Formato: data · projeto · entrega · nota · reação do senhor · o que fez a
 - 02/12 · Restaurante Brasil (EN, base chapa-77-en, buffet do dia por unidade + pedido para retirada) · estimativa com desconto **8** (abertura 7,5 · entrada 8 · design geral 8) · **aguardando nota do senhor**.
 
 - 04/12 · BG · v10 (abertura em vídeo leve + topo sem caixa escura e sem ponto dourado) · estimativa com desconto **7,5** (abertura 8,5 · entrada 8 · design geral 7) · testado 1440/390, reduced motion, sem rolagem lateral · **aguardando nota do senhor**.
+- 04/12 · BG · v11 abertura só com o fio vermelho desenhando o espartano (~1,7 s) · estimativa com desconto **7** (abertura 7 · entrada 7,5 · design geral 7) · **aguardando nota do senhor**. Lição (15): quando o senhor lista etapas numeradas, perguntar se são opções ou sequência antes de codar.

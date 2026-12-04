@@ -243,3 +243,13 @@ Fundador: Espartano por R$ 147 + R$ 97/mês, 1ª mensalidade 30 dias depois, em 
 5. **Entrada do pôr do sol no celular:** há meio segundo de céu cinza antes do título; começar a cena já no laranja.
 6. **Contato duplicado no fim:** "Perdeu o medo" + "Venha conhecer" + rodapé repetem horário e WhatsApp; enxugar para um bloco.
 - PENDENTE: nota do senhor; Douglas: vídeo original, logo em alta, aula experimental, evoluções autorizadas, domínio.
+
+## v11 (04/12/2026, noite): abertura simples só com a logo
+- Pedido do senhor: trocar a abertura por uma versão simples de logo. Ele deu 4 movimentos como **opções** e eu montei os 4 juntos (erro meu: era para perguntar). Ele escolheu **só o 1: fio de luz vermelha desenha o contorno do espartano**.
+- Feito: fio vermelho (neon) desenha em 0,9 s, num giro, o contorno do emblema (V + medalhão) e o traço vermelho do espartano (penacho, olhos, braços) → segura um instante → some em 0,55 s e o topo entra (~1,7 s no total). CSS + GSAP, sem three.js e sem vídeo. Camada gerada da logo real: `midia/abertura-logo/fio.webp` (120 KB).
+- Pular + Esc (sai em 0,3 s), uma vez por visita, reduzir movimento = sem abertura, imagem não carrega em 2,5 s = vai direto para o site, segurança de 8 s.
+- **Logo em tela cheia:** a `logo-emblema.webp` tem 952 px; nesta abertura só aparece o contorno, então não borra. Se um dia a logo inteira entrar em tela cheia, 952 px é o limite: pedir o original ao Douglas.
+- Abertura anterior (vídeo da 3D) guardada em `site-v10-abertura-video.html`; a 3D original continua em `abertura.html`.
+- Testado 1440/390: sem rolagem lateral, sem erros. Prints: `referencias/topo-v11-1440.png`, `topo-v11-390.png`, quadros `abertura-v11-quadros-390.jpg`, `abertura-v11-fio-390-1440.png`.
+- Link: https://claude.ai/artifact/YbigACjfUkiwTn5zf8DWVZ (versão 11).
+- PENDENTE: nota do senhor; lista para nota 9 (v10) ainda à escolha dele.
