@@ -1,6 +1,6 @@
 # Música da noite (playlist "Cinematic Grind")
 
-Gosto do senhor: rap geek (ouve muito; obviedades ele já conhece, tirar da bolha), rap/trap, gringa. Detesta sertanejo. Prefere lançamentos novos. Conferir se a música existe antes de indicar. Até agora a MELHOR foi "HOPE" (NF): referência de acerto. Quer ENERGIA (hype, entrada de personagem), não reflexão. Dica dada: Rustage (rap de anime em inglês).
+Gosto do senhor: rap geek (ouve muito; obviedades ele já conhece, tirar da bolha), rap/trap, gringa. Detesta sertanejo. Prefere lançamentos novos. DETESTA hit que já tocou em todo lugar (ex.: FE!N): procurar energia fora do mainstream, música menos conhecida. Conferir se a música existe antes de indicar. Até agora a MELHOR foi "HOPE" (NF): referência de acerto. Quer ENERGIA (hype, entrada de personagem), não reflexão. Dica dada: Rustage (rap de anime em inglês).
 
 | Data | Música | Por quê | Nota do senhor |
 |---|---|---|---|
@@ -10,4 +10,4 @@ Gosto do senhor: rap geek (ouve muito; obviedades ele já conhece, tirar da bolh
 | 03/12 | Hanumankind part. Kalmi, "Big Dawgs" | energia, cara de fora entrando no jogo | não gostou / nem escutou |
 | 04/12 | Eminem, "Till I Collapse" | não parar | — (fim do V3) |
 | 04/12 | NF, "MOTTO" | dia de dúvida sobre dar certo; mesma pegada da HOPE | "música ruim, credo": NF não repete o acerto da HOPE |
-| 04/12 | Travis Scott part. Playboi Carti, "FE!N" | troca após o erro: hype puro, entrada de personagem | — |
+| 04/12 | Travis Scott part. Playboi Carti, "FE!N" | troca após o erro: hype puro, entrada de personagem | "é boa, até gosto", mas batida demais: passa hoje |
