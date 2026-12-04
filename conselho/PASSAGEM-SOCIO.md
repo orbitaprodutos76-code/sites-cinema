@@ -33,3 +33,10 @@ Genos (JARVIS de compras/finanças), loja de roupa com provador (mês 3), JARVIS
 - Aqui só se pensa; execução por Agente quando o senhor pedir.
 - Fuso: EUA (Leste) = Brasília − 2h em dezembro.
 - Depois das 23h: só a música da noite e boa noite.
+
+## V4 (04/12/2026, noite)
+- Abertas 2 sessões de execução: "JARVIS Execução · Body Gym nota 9 para sábado" (branch cliente/body-gym, PR #3; abertura v12 frase + logo em fogo; diagnóstico de travamento enviado pelo senhor) e "JARVIS Execução · Rascunho PRETTO Consultoria" (branch cliente/pretto; rascunhos reprovados, virou PLANO.md, no ar ~19/12, depende de fotos do Douglas). O Sócio NÃO consegue mandar mensagem para essas sessões: o senhor cola o texto.
+- Novos: conselho/SONHOS.md (Mustang, casa da mãe, carro do pai) e conselho/RISCOS.md (20 riscos + soluções).
+- Preço honesto EUA (debatido, NÃO decidido; o senhor discorda em partes ainda não ditas): primeiros 3 a US$ 300-500 com "pague só se aprovar", US$ 49/mês, US$ 997 só após 3 depoimentos; prazo realista do R$ 10 mil/mês: 6-12 meses.
+- O senhor não quer parar de fumar: não insistir. Quer ser tratado com tom HUMANO de amigo, não de executor.
+- Voz do JARVIS continua na Geladeira (portão R$ 3.000/mês).

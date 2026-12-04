@@ -9,3 +9,4 @@ Gosto do senhor: rap geek (ouve muito; obviedades ele já conhece, tirar da bolh
 | 03/12 | J. Cole, "Love Yourz" | reflexão em dia de folga | "nada a ver comigo": NADA de música calma/filosófica |
 | 03/12 | Hanumankind part. Kalmi, "Big Dawgs" | energia, cara de fora entrando no jogo | não gostou / nem escutou |
 | 04/12 | Eminem, "Till I Collapse" | não parar | — (fim do V3) |
+| 04/12 | NF, "MOTTO" | dia de dúvida sobre dar certo; mesma pegada da HOPE, com mais energia | — |
