@@ -1,0 +1,2 @@
+{"toque":true,"init":"try{sessionStorage.setItem('lord-intro','1')}catch(e){}",
+ "rolagem":[{"de":1.0,"ate":2.8,"y0":0,"y1":"#ambiente"},{"de":3.4,"ate":5.2,"y0":"#ambiente","y1":"#servicos"},{"de":5.8,"ate":7.6,"y0":"#servicos","y1":"#club"}]}

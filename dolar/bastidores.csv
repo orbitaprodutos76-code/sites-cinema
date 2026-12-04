@@ -1,0 +1,51 @@
+n,nome,perfil_dribbble,local,site,email,linkedin,servicos_no_dribbble,preco_min_usd,preco_max_usd,dribbble_pro,status_dribbble,sinal_de_sobrecarga,canal_de_contato,status
+1,Musemind,https://dribbble.com/musemindagency,"New York City, NY",https://musemind.agency,hello@musemind.agency,https://www.linkedin.com/company/musemind-agency,11,1500,25000,sim,disponivel,11 servicos a venda ao mesmo tempo,email,a contatar
+2,VibeStyle,https://dribbble.com/vibestyleagency,"London, United Kingdom",https://vibestyleagency.com/,vibestyleagency@gmail.com,https://www.linkedin.com/company/VibeStyle,8,990,3490,sim,disponivel,8 servicos a venda ao mesmo tempo,email,a contatar
+3,Zajno,https://dribbble.com/zajno,United States,,hello@zajno.com,https://www.linkedin.com/company/zajno,6,3000,3000,sim,disponivel,6 servicos a venda ao mesmo tempo,email,a contatar
+4,Dtail Studio,https://dribbble.com/Dtailstudio,United States,http://dtailstudio.com,hi@dtailstudio.com,https://www.linkedin.com/company/dtailstudio,4,2900,2900,sim,disponivel,4 servicos a venda ao mesmo tempo,email,a contatar
+5,Dafolle,https://dribbble.com/dafolle-designer,"Paris, France",,hey@dafolle.io,,2,5000,5000,sim,disponivel,-,email,a contatar
+6,Emote Agency,https://dribbble.com/emoteagency,"Kraków, Poland",http://emote.agency,hey@emote.agency,https://www.linkedin.com/company/ui-emote,2,2280,2280,sim,disponivel,-,email,a contatar
+7,HALO LAB,https://dribbble.com/halolab,"Warsaw, Poland",http://www.halo-lab.com/drbl,inquiry@halo-lab.com,https://www.linkedin.com/company/halolabteam,2,9000,9000,sim,disponivel,-,email,a contatar
+8,Wingly,https://dribbble.com/winglyagency,"Dubai, United Arab Emirates",,,,2,999,2000,sim,ocupado,"perfil sem ""Available for work"" (agenda cheia?)",mensagem no Dribbble,a contatar
+9,Viktor Iliev | BBDirector,https://dribbble.com/BBDirector,"Chicago, IL",http://www.bbdirector.com,,,1,15000,15000,sim,disponivel,-,site,a contatar
+10,Fireart Studio,https://dribbble.com/Fireart-d,"Warsaw, Poland",,client@fireart.studio,,1,7500,7500,sim,disponivel,-,email,a contatar
+11,Fantik Studio®,https://dribbble.com/fantikstudio,United States,https://fantik.studio,hello@fantik.studio,https://www.linkedin.com/company/fantik-studio,1,9500,9500,sim,disponivel,-,email,a contatar
+12,Phenomenon Studio,https://dribbble.com/phenomenonstudio,United States,,hello@phenomenon-studio.com,https://www.linkedin.com/company/phenomenonstudio,1,12000,12000,sim,disponivel,-,email,a contatar
+13,Shahid Miah UI UX Designer,https://dribbble.com/uxshahid,United States,,,,6,1200,8000,sim,disponivel,6 servicos a venda ao mesmo tempo,mensagem no Dribbble,a contatar
+14,Wavespace - UI/UX Design Agency,https://dribbble.com/wavespaceagency,United States,,,,7,300,8000,sim,disponivel,7 servicos a venda ao mesmo tempo,mensagem no Dribbble,a contatar
+15,ideapeel,https://dribbble.com/ideapeel,"Atlanta, GA",,,,4,1500,2500,sim,disponivel,4 servicos a venda ao mesmo tempo,mensagem no Dribbble,a contatar
+16,Kazi Mohammed Erfan,https://dribbble.com/kazierfan,United States,,,,4,1295,2995,sim,disponivel,4 servicos a venda ao mesmo tempo,mensagem no Dribbble,a contatar
+17,Awe Design Studio,https://dribbble.com/awedesign_studio,Dribbble Pro,,hello@awestudio.agency,,9,500,2500,sim,disponivel,9 servicos a venda ao mesmo tempo,email,a contatar
+18,Design Monks LLC,https://dribbble.com/design_monks,United States,,,,3,1500,2500,sim,disponivel,3 servicos a venda ao mesmo tempo,mensagem no Dribbble,a contatar
+19,Trexa Lab - Design & Development Agency,https://dribbble.com/trexalab,"Sydney, Australia",,,,3,800,3000,sim,disponivel,3 servicos a venda ao mesmo tempo,mensagem no Dribbble,a contatar
+20,DIGI.CO,https://dribbble.com/01DigiCo,Poland,,,,2,1560,3290,sim,disponivel,-,mensagem no Dribbble,a contatar
+21,FocoTik UI UX,https://dribbble.com/Focotik,United States,,,,2,2500,2500,sim,disponivel,-,mensagem no Dribbble,a contatar
+22,Nadnova,https://dribbble.com/Nadnova,"London, United Kingdom",,,,2,2000,2000,sim,disponivel,-,mensagem no Dribbble,a contatar
+23,BayFi Studio®,https://dribbble.com/bayfistudio,"San Francisco, CA",,,,2,1200,3500,sim,disponivel,-,mensagem no Dribbble,a contatar
+24,FocoTik,https://dribbble.com/focotikagency,United States,,,,2,2500,2500,sim,disponivel,-,mensagem no Dribbble,a contatar
+25,Herman Tselinsky,https://dribbble.com/hermantk,"Brooklyn, NY",,,,2,1000,1000,sim,disponivel,-,mensagem no Dribbble,a contatar
+26,JUAN PABLO DEVIS,https://dribbble.com/juandevis,"Houston, TX",,,,2,1000,1000,sim,disponivel,-,mensagem no Dribbble,a contatar
+27,Qudra,https://dribbble.com/qudragency,"Dubai, United Arab Emirates",,,,2,2000,5000,sim,disponivel,-,mensagem no Dribbble,a contatar
+28,Yscale Studio,https://dribbble.com/yscalestudio,United States,,,,2,2500,2500,sim,disponivel,-,mensagem no Dribbble,a contatar
+29,Ben Lords,https://dribbble.com/Benlo,United States,,,,1,3000,3000,sim,disponivel,-,mensagem no Dribbble,a contatar
+30,Dtmotion,https://dribbble.com/Dtmotion,"New York City, NY",,,,1,3000,3000,sim,disponivel,-,mensagem no Dribbble,a contatar
+31,Funtown Studio,https://dribbble.com/FuntownStudio,"London, United Kingdom",,,,1,6700,6700,sim,disponivel,-,mensagem no Dribbble,a contatar
+32,Iconic Graphics,https://dribbble.com/IconicGraphics,"Los Angeles, CA",,,,1,5000,5000,sim,disponivel,-,mensagem no Dribbble,a contatar
+33,Jacob Di Domenico,https://dribbble.com/JacobD57,"Toronto, ON",,,,1,5000,5000,sim,disponivel,-,mensagem no Dribbble,a contatar
+34,Lynksen,https://dribbble.com/Lynksen,"Lisbon, Portugal",,,,1,5000,5000,sim,disponivel,-,mensagem no Dribbble,a contatar
+35,Masterly,https://dribbble.com/Masterlydigital,"Tallinn, Estonia",,,,1,6000,6000,sim,disponivel,-,mensagem no Dribbble,a contatar
+36,Nasir Uddin,https://dribbble.com/N_udddin,"Dubai, United Arab Emirates",,,,1,5000,5000,sim,disponivel,-,mensagem no Dribbble,a contatar
+37,Orizon: UI/UX Design Agency,https://dribbble.com/Orizon,Quebec,,,,1,15000,15000,sim,disponivel,-,mensagem no Dribbble,a contatar
+38,Shakil Ali,https://dribbble.com/Shakilali,"Austin, TX",,,,1,3000,3000,sim,disponivel,-,mensagem no Dribbble,a contatar
+39,Anastasia Golovko,https://dribbble.com/anastasia-tino,"Houston, TX",,,,1,7999,7999,sim,disponivel,-,mensagem no Dribbble,a contatar
+40,Atiqur Rahaman,https://dribbble.com/atiq31416,"Texas City, TX",,,,1,9800,9800,sim,disponivel,-,mensagem no Dribbble,a contatar
+41,Mike Taylor,https://dribbble.com/designwithmikey,"Cincinnati, OH",,,,1,2500,2500,sim,disponivel,-,mensagem no Dribbble,a contatar
+42,Escolhadigital,https://dribbble.com/escolhadigital,"London, United Kingdom",,,,1,10000,10000,sim,disponivel,-,mensagem no Dribbble,a contatar
+43,Hexagon Agency,https://dribbble.com/hxgn,"New York City, NY",,,,1,12000,12000,sim,disponivel,-,mensagem no Dribbble,a contatar
+44,Noman,https://dribbble.com/nomandigital,"Dubai, United Arab Emirates",,,,1,9800,9800,sim,disponivel,-,mensagem no Dribbble,a contatar
+45,Pixavix Studio™,https://dribbble.com/pixavixstudio,United Kingdom,,,,1,4200,4200,sim,disponivel,-,mensagem no Dribbble,a contatar
+46,Ayman Shaltoni,https://dribbble.com/shaltoni,"Abu Dhabi, United Arab Emirates",,,,1,2000,2000,sim,disponivel,-,mensagem no Dribbble,a contatar
+47,Serkan Hürsgünel,https://dribbble.com/srknhrsgnl,"Atlanta, GA",,,,1,4000,4000,sim,disponivel,-,mensagem no Dribbble,a contatar
+48,Subash Chandra,https://dribbble.com/subash_chandra,United States,,,,1,2200,2200,sim,disponivel,-,mensagem no Dribbble,a contatar
+49,Victoria,https://dribbble.com/victoria_framer,"New York City, NY",,,,1,4000,4000,sim,disponivel,-,mensagem no Dribbble,a contatar
+50,Yasmine Eady,https://dribbble.com/yasmineevestudio,"Seattle, WA",,,,1,4000,4000,sim,disponivel,-,mensagem no Dribbble,a contatar

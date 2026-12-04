@@ -1,0 +1,672 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Aresta Academia</title>
+<meta name="description" content="Academia em Jataí-GO: musculação, funcional, bike, lutas e mobilidade. Professor no salão o dia todo. Agende sua aula experimental grátis pelo WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Aresta Academia · Jataí-GO">
+<meta property="og:description" content="Chega de começar na segunda. Agende sua aula experimental grátis.">
+<meta property="og:image" content="img/og.jpg">
+<meta name="theme-color" content="#c8f031">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23c8f031'/%3E%3Cpath d='M14 50 32 12l18 38h-9l-9-20-9 20z' fill='%230d0d0c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<link rel="preload" as="image" href="img/heroi.webp" media="(min-width:761px)">
+<link rel="preload" as="image" href="img/heroi-cel.webp" media="(max-width:760px)">
+<script>try{var q=new URLSearchParams(location.search),rm=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!rm&&!q.has('estatico')&&!q.has('quadro')&&(q.has('intro')||sessionStorage.getItem('aresta-abriu')!=='1'))document.documentElement.classList.add('com-abertura')}catch(e){}</script>
+<style>
+/* VOICE  occasion: academia de bairro com cara de marca (norte: skulptfitness.nl)
+   IDEA   o cronômetro de série: 3-2-1-VAI, placas de tempo, faixa de aviso do salão
+   PICTURE foto real de treino em P&B num bloco grande, com o verde-limão por trás
+   COLOUR papel #eeede6, tinta #0d0d0c, limão #c8f031 (único destaque); fotos sempre P&B
+   TYPE   Archivo condensada 900 (títulos) + Archivo normal (texto): 1 família
+   LAYOUT PC: título gigante à esquerda, foto à direita, faixa corrida embaixo · celular: título, botões, foto */
+:root{color-scheme:light;--papel:#eeede6;--papel2:#e3e2d9;--tinta:#0d0d0c;--tinta2:#3a3a36;--cinza:#5f5f59;--lima:#c8f031;--lima2:#b4dc1c;--linha:rgba(13,13,12,.16);--raio:18px;--pad:max(5vw,16px);--sans:'Archivo',system-ui,-apple-system,'Segoe UI',Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+html.lenis{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{margin:0;background:var(--papel);color:var(--tinta);font:400 17px/1.55 var(--sans);overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--tinta);outline-offset:3px;border-radius:6px}
+.pad{padding-left:max(var(--pad),env(safe-area-inset-left,0px));padding-right:max(var(--pad),env(safe-area-inset-right,0px))}
+.cond{font-stretch:62%;font-weight:900;text-transform:uppercase;letter-spacing:-.01em;line-height:.88}
+.h2{font-stretch:62%;font-weight:900;text-transform:uppercase;font-size:clamp(48px,7.4vw,118px);line-height:.86;margin:0;letter-spacing:-.01em}
+.linha-m{display:block;overflow:hidden;padding:.16em 0 .04em;margin:-.16em 0 -.04em}
+.linha-m>span{display:block}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:0 24px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;border:2px solid var(--tinta);cursor:pointer;transition:transform .35s cubic-bezier(.2,.9,.2,1),background .25s,color .25s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn.lima{background:var(--lima);border-color:var(--lima);color:var(--tinta)}
+.btn.lima:hover{background:var(--tinta);border-color:var(--tinta);color:var(--lima)}
+.btn.tinta{background:var(--tinta);color:var(--papel)}
+.btn.tinta:hover{background:var(--lima);color:var(--tinta);border-color:var(--lima)}
+.btn.vazio{background:transparent}
+.btn.vazio:hover{background:var(--tinta);color:var(--papel)}
+.btn svg{width:20px;height:20px;flex:none}
+.sec{padding-top:clamp(72px,10vw,150px);padding-bottom:clamp(72px,10vw,150px)}
+.cab{display:flex;justify-content:space-between;align-items:flex-end;gap:24px 48px;flex-wrap:wrap;margin-bottom:clamp(32px,5vw,64px)}
+.cab p{max-width:40ch;margin:0;color:var(--tinta2);font-size:18px}
+.marca-ex{font-size:13px;color:var(--cinza)}
+
+/* ---------- abertura: cronômetro de série ---------- */
+.abre{position:fixed;inset:0;z-index:100;background:var(--lima);display:none;place-items:center;overflow:hidden}
+.com-abertura .abre{display:grid}
+.abre .num{grid-area:1/1;font-stretch:62%;font-weight:900;font-size:min(62vh,72vw);line-height:.8;color:var(--tinta);opacity:0;will-change:transform,opacity}
+.abre .vai{font-size:min(44vh,40vw)}
+.abre .anel{grid-area:1/1;width:min(78vh,92vw);height:min(78vh,92vw);transform:rotate(-90deg)}
+.abre .anel circle{fill:none;stroke:var(--tinta);stroke-width:2.2;stroke-dasharray:301.6;stroke-dashoffset:301.6}
+.abre .rot{position:absolute;left:var(--pad);bottom:calc(28px + env(safe-area-inset-bottom,0px));font-weight:600;font-size:15px}
+.abre .pular{position:absolute;right:var(--pad);bottom:calc(18px + env(safe-area-inset-bottom,0px));background:none;border:2px solid var(--tinta);border-radius:999px;min-height:44px;padding:0 18px;font-weight:700;cursor:pointer}
+.com-abertura body{overflow:hidden}
+
+/* ---------- barra ---------- */
+.barra{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:calc(14px + env(safe-area-inset-top,0px));padding-bottom:14px;transition:background .3s,box-shadow .3s}
+.barra.solida{background:rgba(238,237,230,.92);box-shadow:0 1px 0 var(--linha);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-stretch:62%;font-weight:900;font-size:30px;text-transform:uppercase;letter-spacing:.01em;line-height:1}
+.logo i{width:26px;height:26px;background:var(--lima);display:grid;place-items:center;border-radius:6px}
+.logo i svg{width:16px;height:16px}
+.menu{display:flex;align-items:center;gap:28px;font-weight:600;font-size:15px}
+.menu a{text-decoration:none}
+.menu a:not(.btn):hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.menu .btn{min-height:44px;padding:0 18px;font-size:15px}
+
+/* ---------- topo ---------- */
+.topo{position:relative;padding-top:calc(110px + env(safe-area-inset-top,0px));display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0 clamp(24px,4vw,64px);align-items:end;min-height:min(100svh,980px);padding-bottom:40px}
+.topo .txt{padding-bottom:8px}
+.status{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:15px;margin-bottom:22px;border:1.5px solid var(--linha);border-radius:999px;padding:7px 14px 7px 12px;background:var(--papel)}
+.status .bola{width:10px;height:10px;border-radius:50%;background:#9a9a92;flex:none}
+.status.aberto .bola{background:#2f9e1f;box-shadow:0 0 0 0 rgba(47,158,31,.5);animation:pulsa 2s infinite}
+@keyframes pulsa{70%{box-shadow:0 0 0 9px rgba(47,158,31,0)}100%{box-shadow:0 0 0 0 rgba(47,158,31,0)}}
+#h1{margin:0;font-size:clamp(60px,8.4vw,150px)}
+#h1 .ponto{color:var(--tinta)}
+#h1 mark{background:var(--lima);color:var(--tinta);padding:0 .06em}
+.topo .sub{max-width:40ch;font-size:clamp(17px,1.4vw,20px);color:var(--tinta2);margin:26px 0 30px}
+.acoes{display:flex;flex-wrap:wrap;gap:12px}
+.foto-topo{position:relative;height:min(74svh,700px);align-self:end}
+.foto-topo .bloco{position:absolute;inset:8% 0 -40px 18%;background:var(--lima);border-radius:var(--raio)}
+.foto-topo .moldura{position:absolute;inset:0 7% 0 0;border-radius:var(--raio);overflow:hidden;background:#222}
+.foto-topo img{width:100%;height:100%;object-fit:cover;object-position:60% 50%}
+.foto-topo .placa{position:absolute;left:-18px;bottom:28px;background:var(--tinta);color:var(--papel);border-radius:14px;padding:14px 18px;font-size:14px;line-height:1.3;max-width:220px}
+.foto-topo .placa b{display:block;font-stretch:62%;font-weight:900;font-size:40px;line-height:.9;color:var(--lima)}
+
+/* ---------- faixa corrida ---------- */
+.faixa-caixa{overflow:hidden;padding:14px 0}
+.faixa{background:var(--tinta);color:var(--papel);overflow:hidden;padding:18px 0;transform:rotate(-1.2deg);margin:14px -2vw 0;position:relative;z-index:2}
+.faixa .trilho{display:flex;width:max-content;will-change:transform}
+.faixa span{font-stretch:62%;font-weight:900;text-transform:uppercase;font-size:clamp(28px,3.2vw,46px);line-height:1;padding-right:.6em;white-space:nowrap}
+.faixa span i{font-style:normal;color:var(--lima);padding-left:.6em}
+
+/* ---------- por que ---------- */
+.porque .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,28px)}
+.card{background:var(--papel2);border-radius:var(--raio);overflow:hidden;display:flex;flex-direction:column}
+.card .img{aspect-ratio:4/3;overflow:hidden}
+.card img{width:100%;height:100%;object-fit:cover}
+.card .corpo{padding:22px 24px 26px;display:grid;gap:8px}
+.card h3{margin:0;font-stretch:62%;font-weight:900;text-transform:uppercase;font-size:clamp(30px,2.6vw,40px);line-height:.92}
+.card p{margin:0;color:var(--tinta2);font-size:16px}
+.card .n{font-weight:700;font-size:14px;color:var(--cinza)}
+.card:nth-child(2){background:var(--lima)}
+.card:nth-child(2) p,.card:nth-child(2) .n{color:var(--tinta)}
+
+/* ---------- modalidades (trilho horizontal) ---------- */
+.modal{background:var(--tinta);color:var(--papel);overflow:hidden}
+.modal .cab p{color:#c9c9c0}
+.modal .h2 em{font-style:normal;color:var(--lima)}
+.trilho-m{display:flex;gap:clamp(14px,2vw,28px);width:max-content;will-change:transform}
+.mod{width:clamp(300px,34vw,520px);flex:none}
+.mod .img{aspect-ratio:4/5;border-radius:var(--raio);overflow:hidden;position:relative;background:#1c1c1a}
+.mod img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.9,.2,1)}
+.mod:hover img{transform:scale(1.05)}
+.mod .tag{position:absolute;left:16px;top:16px;background:var(--lima);color:var(--tinta);border-radius:999px;padding:6px 12px;font-weight:700;font-size:14px}
+.mod h3{margin:18px 0 6px;font-stretch:62%;font-weight:900;text-transform:uppercase;font-size:clamp(36px,3.4vw,56px);line-height:.9}
+.mod p{margin:0 0 6px;color:#c9c9c0;font-size:16px;max-width:38ch}
+.mod .hr{font-weight:600;font-size:15px;color:var(--lima)}
+.setas{display:none;gap:10px;margin-top:20px}
+.setas button{width:48px;height:48px;border-radius:50%;border:2px solid var(--papel);background:none;cursor:pointer;display:grid;place-items:center}
+.setas svg{width:20px;height:20px}
+
+/* ---------- estrutura ---------- */
+.numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:2px solid var(--tinta);margin-bottom:clamp(28px,4vw,56px)}
+.numeros div{padding:18px 18px 0 0}
+.numeros b{display:block;font-stretch:62%;font-weight:900;font-size:clamp(56px,7vw,112px);line-height:.85;white-space:nowrap}
+.numeros div>span{font-size:15px;color:var(--tinta2)}
+.mosaico{display:grid;grid-template-columns:1.4fr 1fr 1fr;grid-template-rows:repeat(2,minmax(0,clamp(180px,22vw,320px)));gap:clamp(10px,1.4vw,18px)}
+.mosaico figure{margin:0;position:relative;border-radius:var(--raio);overflow:hidden;background:#222}
+.mosaico figure:first-child{grid-row:span 2}
+.mosaico figure:nth-child(4){grid-column:span 2}
+.mosaico img{width:100%;height:100%;object-fit:cover}
+.mosaico .cortina{position:absolute;inset:0;background:var(--lima);transform-origin:right center}
+.mosaico figcaption{position:absolute;left:12px;bottom:12px;background:var(--papel);border-radius:999px;padding:6px 12px;font-weight:600;font-size:14px}
+
+/* ---------- planos + calculadora ---------- */
+.planos{background:var(--papel2)}
+.calc{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);background:var(--papel);border-radius:var(--raio);padding:clamp(20px,3vw,40px);margin-bottom:clamp(20px,3vw,32px);border:2px solid var(--tinta)}
+.calc h3{margin:0 0 6px;font-stretch:62%;font-weight:900;text-transform:uppercase;font-size:clamp(32px,3vw,48px);line-height:.9}
+.calc .perg{font-weight:600;margin:20px 0 10px;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:46px;min-width:46px;padding:0 16px;border-radius:999px;border:2px solid var(--tinta);background:transparent;cursor:pointer;font-weight:700;font-size:16px;transition:background .2s,color .2s}
+.chip[aria-pressed=true]{background:var(--tinta);color:var(--lima)}
+.chip:hover{background:var(--lima)}
+.chip[aria-pressed=true]:hover{background:var(--tinta)}
+.resposta{background:var(--lima);border-radius:14px;padding:clamp(18px,2.4vw,30px);display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.resposta .lbl{font-weight:600;font-size:15px}
+.resposta .plano{font-stretch:62%;font-weight:900;text-transform:uppercase;font-size:clamp(44px,4.6vw,76px);line-height:.86}
+.resposta .conta{font-size:16px}
+.resposta .conta b{font-size:20px}
+.resposta .btn{align-self:flex-start}
+.cartoes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
+.plano-c{background:var(--papel);border-radius:var(--raio);padding:28px 26px;display:flex;flex-direction:column;gap:14px;border:2px solid transparent;transition:border-color .3s,transform .5s cubic-bezier(.2,.9,.2,1)}
+.plano-c.sugerido{border-color:var(--tinta);transform:translateY(-8px)}
+.plano-c .topo-c{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:32px}
+.plano-c h3{margin:0;font-stretch:62%;font-weight:900;text-transform:uppercase;font-size:38px;line-height:.9}
+.plano-c .selo{background:var(--tinta);color:var(--lima);font-weight:700;font-size:13px;border-radius:999px;padding:5px 10px;opacity:0;transition:opacity .3s;white-space:nowrap}
+.plano-c.sugerido .selo{opacity:1}
+.preco{display:flex;align-items:baseline;gap:6px;white-space:nowrap}
+.preco small{font-weight:700;font-size:18px}
+.preco b{font-stretch:62%;font-weight:900;font-size:84px;line-height:.85}
+.preco span{color:var(--cinza);font-size:15px}
+.plano-c .obs{font-size:14px;color:var(--cinza);margin:-6px 0 0}
+.plano-c ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:16px;flex:1}
+.plano-c li{display:flex;gap:10px}
+.plano-c li::before{content:'';width:16px;height:16px;flex:none;margin-top:4px;border-radius:4px;background:var(--lima);box-shadow:inset 0 0 0 2px var(--tinta)}
+.plano-c .btn{justify-content:center}
+
+/* ---------- professores ---------- */
+.profs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,28px)}
+.prof .img{aspect-ratio:3/4;border-radius:var(--raio);overflow:hidden;position:relative;background:var(--lima)}
+.prof img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.9,.2,1),opacity .5s}
+.prof:hover img{transform:scale(1.04)}
+.prof h3{margin:16px 0 2px;font-stretch:62%;font-weight:900;text-transform:uppercase;font-size:clamp(32px,2.8vw,44px);line-height:.9}
+.prof p{margin:0;color:var(--tinta2);font-size:16px}
+.prof .cref{font-size:13px;color:var(--cinza)}
+
+/* ---------- transformações ---------- */
+.transf{background:var(--tinta);color:var(--papel)}
+.transf .cab p{color:#c9c9c0}
+.antes-depois{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
+.ad{margin:0;position:relative;aspect-ratio:4/5;border-radius:var(--raio);overflow:hidden;user-select:none;touch-action:pan-y;--p:50%}
+.ad .lado{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;font-weight:600;font-size:15px}
+.ad .antes{place-items:center start;padding-left:22px;text-align:left;background:repeating-linear-gradient(135deg,#2a2a27 0 14px,#232320 14px 28px);color:#c9c9c0}
+.ad .depois{place-items:center end;padding-right:22px;text-align:right;background:repeating-linear-gradient(135deg,#d6f56c 0 14px,var(--lima) 14px 28px);color:var(--tinta);clip-path:inset(0 0 0 var(--p))}
+.ad .lado>div{max-width:40%;font-size:14px;line-height:1.3}
+.ad .rotulo{position:absolute;top:14px;font-weight:700;font-size:13px;border-radius:999px;padding:4px 10px;z-index:2}
+.ad .ra{left:14px;background:var(--papel);color:var(--tinta)}
+.ad .rd{right:14px;background:var(--tinta);color:var(--lima)}
+.ad .alca{position:absolute;top:0;bottom:0;left:var(--p);width:3px;margin-left:-1.5px;background:var(--papel);z-index:3;pointer-events:none}
+.ad .alca::after{content:'';position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:var(--papel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230d0d0c' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 6-6 6 6 6M15 6l6 6-6 6'/%3E%3C/svg%3E") center/22px no-repeat}
+.ad input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:4;margin:0}
+.ad figcaption{position:absolute;left:14px;right:14px;bottom:14px;z-index:2;background:rgba(13,13,12,.85);color:var(--papel);border-radius:12px;padding:10px 12px;font-size:14px}
+.falas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,24px);margin-top:clamp(28px,4vw,48px)}
+.falas blockquote{margin:0;border-top:2px solid var(--lima);padding-top:18px}
+.falas p{margin:0 0 12px;font-size:19px;line-height:1.45}
+.falas cite{font-style:normal;font-weight:600;font-size:15px;color:#c9c9c0}
+
+/* ---------- horários + onde ---------- */
+.onde{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+.horas{list-style:none;margin:0;padding:0;border-top:2px solid var(--tinta)}
+.horas li{display:flex;justify-content:space-between;gap:12px;padding:14px 12px;border-bottom:1px solid var(--linha);font-size:17px}
+.horas li b{font-weight:600}
+.horas li span{white-space:nowrap;font-variant-numeric:tabular-nums}
+.horas li.hoje{background:var(--lima);border-radius:10px;border-bottom-color:transparent;font-weight:700}
+.horas li.hoje b::after{content:' · hoje';font-weight:500}
+.local{background:var(--tinta);color:var(--papel);border-radius:var(--raio);padding:clamp(22px,3vw,40px);display:grid;gap:18px}
+.local h3{margin:0;font-stretch:62%;font-weight:900;text-transform:uppercase;font-size:clamp(40px,4vw,64px);line-height:.88}
+.local p{margin:0;color:#d6d6cd}
+.local .acoes .btn.vazio{border-color:var(--papel);color:var(--papel)}
+.local .acoes .btn.vazio:hover{background:var(--papel);color:var(--tinta)}
+.local svg.mapa{width:100%;height:auto;border-radius:12px;background:#1b1b19}
+.status.no-local{background:transparent;border-color:rgba(238,237,230,.3);color:var(--papel);margin:0}
+
+/* ---------- fim ---------- */
+.fim{background:var(--lima);overflow:hidden;text-align:left}
+.fim .gigante{font-stretch:62%;font-weight:900;text-transform:uppercase;font-size:clamp(120px,30vw,520px);line-height:.78;margin:0 0 .06em -.04em;white-space:nowrap;will-change:transform}
+.fim .linha{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.fim p{margin:0;font-size:clamp(20px,2vw,28px);max-width:30ch;font-weight:500;line-height:1.3}
+.rodape{background:var(--tinta);color:#c9c9c0;font-size:14px;padding-top:28px;padding-bottom:calc(28px + env(safe-area-inset-bottom,0px));display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
+.rodape a{color:var(--papel)}
+
+/* botão flutuante (celular) */
+.flutua{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;width:60px;height:60px;border-radius:50%;background:var(--tinta);color:var(--lima);display:none;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25);transform:translateY(120px);transition:transform .5s cubic-bezier(.2,.9,.2,1)}
+.flutua svg{width:28px;height:28px}
+.flutua.on{transform:none}
+
+/* estado inicial da entrada (só com JS e movimento) */
+.anima .topo .linha-m>span,.anima .topo .rev{visibility:hidden}
+
+@media (min-width:981px){
+  .modal.sec{padding-top:104px;padding-bottom:56px}
+  .modal{min-height:100vh;display:flex;flex-direction:column;justify-content:center}
+  .modal .cab{margin-bottom:28px}
+  .modal .h2{font-size:clamp(48px,6vw,96px)}
+  .mod .img{aspect-ratio:auto;height:min(44vh,440px)}
+}
+/* ---------- celular ---------- */
+@media (max-width:980px){
+  .topo{grid-template-columns:minmax(0,1fr);min-height:0;padding-top:calc(92px + env(safe-area-inset-top,0px));padding-bottom:12px}
+  .foto-topo{height:min(46svh,420px);margin-top:34px}
+  .foto-topo .moldura{right:6%}
+  .foto-topo .placa{left:12px;bottom:12px;padding:10px 14px;max-width:180px}
+  .foto-topo .placa b{font-size:30px}
+  .porque .cards,.profs,.antes-depois,.falas,.cartoes{grid-template-columns:minmax(0,1fr)}
+  .profs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .profs .prof:last-child{grid-column:span 2}
+  .profs .prof:last-child .img{aspect-ratio:16/10}
+  .calc,.onde{grid-template-columns:minmax(0,1fr)}
+  .numeros{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .numeros div{border-bottom:1px solid var(--linha);padding-bottom:14px}
+  .mosaico{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:clamp(140px,40vw,260px)}
+  .mosaico figure:first-child{grid-row:auto;grid-column:span 2}
+  .mosaico figure:nth-child(4){grid-column:span 2}
+  .modal .rolagem{overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:0 calc(-1*max(var(--pad),env(safe-area-inset-left,0px)));padding:0 max(var(--pad),env(safe-area-inset-left,0px))}
+  .modal .rolagem::-webkit-scrollbar{display:none}
+  .trilho-m{width:max-content}
+  .mod{width:78vw;scroll-snap-align:start}
+  .setas{display:flex}
+  .menu a:not(.btn){display:none}
+  .flutua{display:grid}
+  .plano-c.sugerido{transform:none}
+  .ad{aspect-ratio:5/4}
+}
+@media (max-width:560px){
+  .acoes .btn{flex:1 1 100%;justify-content:center}
+  .preco b{font-size:72px}
+  .profs{gap:12px}
+  .prof h3{font-size:28px}
+  .fim .gigante{font-size:34vw}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+  .mosaico .cortina{display:none}
+}
+</style>
+</head>
+<body>
+<div class="abre" id="abre" aria-hidden="true">
+  <svg class="anel" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48"/></svg>
+  <span class="num" data-n="3">3</span><span class="num" data-n="2">2</span><span class="num" data-n="1">1</span><span class="num vai" data-n="vai">VAI</span>
+  <span class="rot" data-c="nome">Aresta</span>
+  <button class="pular" id="pular" type="button">Pular</button>
+</div>
+
+<header class="barra pad" id="barra">
+  <a class="logo" href="#inicio" aria-label="Início"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21 12 3l9 18h-5l-4-9-4 9z" fill="#0d0d0c"/></svg></i><span data-c="nome">Aresta</span></a>
+  <nav class="menu" aria-label="Principal">
+    <a href="#modalidades">Modalidades</a><a href="#planos">Planos</a><a href="#horarios">Horários</a>
+    <a class="btn tinta" data-zap="aula" href="#" target="_blank" rel="noopener">Aula grátis</a>
+  </nav>
+</header>
+
+<main>
+<section class="topo pad" id="inicio" aria-labelledby="h1">
+  <div class="txt">
+    <div class="status rev" data-status><span class="bola"></span><span class="st-txt">Horário de funcionamento</span></div>
+    <h1 id="h1" class="cond"></h1>
+    <p class="sub rev" data-c="subtitulo"></p>
+    <div class="acoes rev">
+      <a class="btn lima" data-zap="aula" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg>Agendar aula experimental</a>
+      <a class="btn vazio" href="#planos">Ver planos e preços</a>
+    </div>
+  </div>
+  <div class="foto-topo rev" aria-hidden="false">
+    <div class="bloco"></div>
+    <div class="moldura"><picture><source media="(max-width:760px)" srcset="img/heroi-cel.webp" width="1024" height="683"><img id="heroiImg" src="img/heroi.webp" width="1400" height="934" alt="Aluno fazendo levantamento terra com a barra no chão da academia (foto provisória)" fetchpriority="high"></picture></div>
+    <div class="placa"><b data-c="placaNum">1ª aula</b><span data-c="placaTxt">por nossa conta, com professor do seu lado</span></div>
+  </div>
+</section>
+<div class="faixa-caixa"><div class="faixa" aria-hidden="true"><div class="trilho" id="faixa"></div></div></div>
+
+<section class="sec pad porque" id="porque" aria-labelledby="h-porque">
+  <div class="cab"><h2 class="h2" id="h-porque"><span class="linha-m"><span>Treino sério,</span></span><span class="linha-m"><span>sem frescura.</span></span></h2><p>Três coisas que a gente garante desde o primeiro dia, para você não desistir na terceira semana.</p></div>
+  <div class="cards" id="cards"></div>
+</section>
+
+<section class="sec modal" id="modalidades" aria-labelledby="h-mod">
+  <div class="pad"><div class="cab"><h2 class="h2" id="h-mod"><span class="linha-m"><span>Escolha seu</span></span><span class="linha-m"><span><em>jeito de suar.</em></span></span></h2><p>Todas as aulas entram no plano Completo. Arraste para ver.</p></div></div>
+  <div class="pad rolagem" id="rolagem"><div class="trilho-m" id="trilhoM"></div></div>
+  <div class="pad setas"><button type="button" id="antM" aria-label="Modalidade anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5 8 12l7 7"/></svg></button><button type="button" id="proxM" aria-label="Próxima modalidade"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m9 5 7 7-7 7"/></svg></button></div>
+</section>
+
+<section class="sec pad estrutura" id="estrutura" aria-labelledby="h-est">
+  <div class="cab"><h2 class="h2" id="h-est"><span class="linha-m"><span>Espaço para</span></span><span class="linha-m"><span>não esperar fila.</span></span></h2><p data-c="estruturaTxt"></p></div>
+  <div class="numeros" id="numeros"></div>
+  <div class="mosaico" id="mosaico"></div>
+</section>
+
+<section class="sec pad planos" id="planos" aria-labelledby="h-planos">
+  <div class="cab"><h2 class="h2" id="h-planos"><span class="linha-m"><span>Planos sem</span></span><span class="linha-m"><span>letra miúda.</span></span></h2><p>Sem taxa de matrícula e sem fidelidade no mensal. Escolha o plano e ele chega escrito no nosso WhatsApp.</p></div>
+  <div class="calc" id="calc">
+    <div>
+      <h3>Qual plano é o seu?</h3>
+      <p class="marca-ex">Responda duas perguntas e a gente sugere.</p>
+      <p class="perg" id="pq1">Quantos treinos por semana?</p>
+      <div class="chips" role="group" aria-labelledby="pq1" id="freq"></div>
+      <p class="perg" id="pq2">Seu objetivo agora</p>
+      <div class="chips" role="group" aria-labelledby="pq2" id="obj"></div>
+    </div>
+    <div class="resposta" aria-live="polite">
+      <div><div class="lbl">Sugestão para você</div><div class="plano" id="rPlano">Completo</div></div>
+      <div class="conta" id="rConta"></div>
+      <a class="btn tinta" id="rZap" href="#" target="_blank" rel="noopener">Quero esse plano</a>
+    </div>
+  </div>
+  <div class="cartoes" id="cartoes"></div>
+  <p class="marca-ex" style="margin-top:18px">Preços de exemplo.</p>
+</section>
+
+<section class="sec pad" id="professores" aria-labelledby="h-prof">
+  <div class="cab"><h2 class="h2" id="h-prof"><span class="linha-m"><span>Quem corrige</span></span><span class="linha-m"><span>sua postura.</span></span></h2><p>Professor formado no salão em todos os horários. Ninguém treina sozinho aqui.</p></div>
+  <div class="profs" id="profs"></div>
+</section>
+
+<section class="sec pad transf" id="resultados" aria-labelledby="h-tr">
+  <div class="cab"><h2 class="h2" id="h-tr"><span class="linha-m"><span>Antes e</span></span><span class="linha-m"><span>depois.</span></span></h2><p>Resultados de alunos, com autorização deles. Arraste a linha para comparar.</p></div>
+  <div class="antes-depois" id="ad"></div>
+  <div class="falas" id="falas"></div>
+</section>
+
+<section class="sec pad" id="horarios" aria-labelledby="h-hor">
+  <div class="cab"><h2 class="h2" id="h-hor"><span class="linha-m"><span>Aberto cedo,</span></span><span class="linha-m"><span>fecha tarde.</span></span></h2></div>
+  <div class="onde">
+    <ul class="horas" id="horas" aria-label="Horários de funcionamento"></ul>
+    <div class="local">
+      <div class="status no-local" data-status><span class="bola"></span><span class="st-txt">Horário</span></div>
+      <h3 data-c="enderecoCurto"></h3>
+      <p id="endereco"></p>
+      <svg class="mapa" viewBox="0 0 400 160" aria-hidden="true"><g stroke="#3a3a36" stroke-width="10" fill="none"><path d="M0 40h400M0 120h400M70 0v160M210 0v160M330 0v160"/></g><g stroke="#2a2a27" stroke-width="4"><path d="M0 80h400M140 0v160M270 0v160"/></g><circle cx="210" cy="80" r="16" fill="#c8f031"/><circle cx="210" cy="80" r="6" fill="#0d0d0c"/></svg>
+      <div class="acoes"><a class="btn lima" id="btnMapa" href="#" target="_blank" rel="noopener">Abrir no mapa</a><a class="btn vazio" data-zap="ola" href="#" target="_blank" rel="noopener">Chamar no WhatsApp</a></div>
+      <p class="marca-ex" style="color:#a9a9a0" id="zapTxt"></p>
+    </div>
+  </div>
+</section>
+
+<section class="sec fim" id="fim" aria-labelledby="h-fim">
+  <h2 class="gigante pad" id="h-fim">Bora?</h2>
+  <div class="linha pad"><p>A primeira aula é por nossa conta. Você só precisa aparecer de tênis.</p><a class="btn tinta" data-zap="aula" href="#" target="_blank" rel="noopener">Agendar aula experimental</a></div>
+</section>
+</main>
+<footer class="rodape pad"><span>© <span id="ano"></span> <span data-c="nomeCompleto"></span> · <span data-c="cidadeUf"></span></span><span><a id="insta" href="#" target="_blank" rel="noopener"></a> · Site de exemplo: nomes, fotos, preços e falas são ilustrativos.</span></footer>
+<a class="flutua" id="flutua" data-zap="aula" href="#" target="_blank" rel="noopener" aria-label="Agendar aula experimental pelo WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg></a>
+
+<script>
+/* ================================================================
+   CONFIGURAÇÃO DA ACADEMIA: troque TUDO aqui (5 minutos).
+   Itens com TODO são exemplo. Fotos ficam em img/ (veja img/LICENCAS.md).
+   ================================================================ */
+const CONFIG = {
+  nome: 'Aresta',                       // TODO nome curto (logo e abertura)
+  nomeCompleto: 'Aresta Academia',      // TODO
+  cidade: 'Jataí', uf: 'GO',            // TODO
+  whatsapp: '5564999990000',            // TODO só números, com 55 + DDD
+  whatsappVisivel: '(64) 99999-0000',   // TODO
+  instagram: 'aresta.academia',         // TODO sem @
+  enderecoCurto: 'Centro, Jataí',       // TODO bairro + cidade (título do bloco)
+  endereco: 'Rua Exemplo, 123 · Centro · Jataí-GO · estacionamento na porta', // TODO
+  mapa: 'https://www.google.com/maps/search/?api=1&query=Jata%C3%AD+GO', // TODO link do Google Maps
+  frase: ['Chega de', 'começar', 'na segunda.'],   // título do topo (3 linhas)
+  destaque: 'segunda',                             // palavra do título com fundo limão
+  subtitulo: 'Musculação, funcional, bike, lutas e mobilidade num lugar só. Professor no salão o dia inteiro e a primeira aula é por nossa conta.', // TODO
+  placaNum: '1ª aula', placaTxt: 'por nossa conta, com professor do seu lado',
+  letreiro: ['Aula experimental grátis', 'Sem taxa de matrícula', 'Professor no salão o dia todo', 'Aberto até 22h'], // TODO
+  msgAula: 'Olá! Vi o site e quero agendar minha aula experimental grátis na {nome}. Qual o melhor horário?',
+  msgOla: 'Olá! Vim pelo site da {nome}.',
+  beneficios: [ // TODO
+    { t: 'Professor no salão', d: 'Do primeiro ao último horário tem professor andando entre os aparelhos, corrigindo e ajustando a carga.', img: 'img/b-professor.webp', alt: 'Professor de costas com a camiseta escrita Personal Trainer' },
+    { t: 'Ficha que muda', d: 'Avaliação no primeiro dia e ficha nova a cada 6 semanas, pelo app. Nada de repetir o mesmo treino o ano inteiro.', img: 'img/b-horario.webp', alt: 'Aluna segurando a barra nas costas' },
+    { t: 'Aparelho sobrando', d: 'Pesos livres até 40 kg, racks e máquinas novas. Horário de pico sem fila de 20 minutos.', img: 'img/b-aparelhos.webp', alt: 'Fileira de halteres no suporte' }
+  ],
+  modalidades: [ // TODO horários reais das aulas
+    { nome: 'Musculação', d: 'Ficha individual, avaliação física e acompanhamento no salão.', hr: 'Livre, a qualquer hora', img: 'img/m-musculacao.webp', alt: 'Aluno levantando a barra acima da cabeça' },
+    { nome: 'Funcional', d: 'Circuito em grupo de 45 minutos: corda, kettlebell, peso do corpo.', hr: 'Seg a sex · 6h30, 12h10 e 19h', img: 'img/m-funcional.webp', alt: 'Aluna treinando com cordas navais' },
+    { nome: 'Bike indoor', d: 'Aula com música e luz baixa. Queima alta, impacto baixo no joelho.', hr: 'Seg, qua e sex · 7h e 20h', img: 'img/m-bike.webp', alt: 'Sala de bikes de spinning' },
+    { nome: 'Lutas', d: 'Muay thai e boxe para iniciantes, com luva e bandagem emprestadas na primeira aula.', hr: 'Ter e qui · 19h e 20h', img: 'img/m-lutas.webp', alt: 'Dois lutadores treinando muay thai' },
+    { nome: 'Mobilidade', d: 'Alongamento e coluna para quem passa o dia sentado. Ótima porta de entrada.', hr: 'Sáb · 9h', img: 'img/m-mobilidade.webp', alt: 'Mulher alongando o braço' }
+  ],
+  estruturaTxt: 'Salão de pesos, sala de aulas coletivas, área de luta e vestiários com chuveiro quente.', // TODO
+  numeros: [ { n: 900, suf: ' m²', l: 'de área de treino' }, { n: 80, suf: '+', l: 'aparelhos e estações' }, { n: 16, suf: 'h', l: 'abertos por dia' }, { n: 5, suf: '', l: 'modalidades no plano' } ], // TODO
+  fotos: [ // TODO fotos reais do espaço
+    { img: 'img/e-salao.webp', alt: 'Salão com bikes e racks', leg: 'Salão principal' },
+    { img: 'img/e-racks.webp', alt: 'Racks de agachamento', leg: 'Área de força' },
+    { img: 'img/e-pesos.webp', alt: 'Halteres em fileira', leg: 'Pesos livres' },
+    { img: 'img/e-chao.webp', alt: 'Mãos com magnésio segurando a barra', leg: 'Plataforma de levantamento' }
+  ],
+  planos: [ // TODO preços reais
+    { id: 'basico', nome: 'Básico', preco: 99, per: '/mês', obs: 'Mensal, sem fidelidade', inclui: ['Musculação livre', 'Avaliação física', 'Ficha no app'] },
+    { id: 'completo', nome: 'Completo', preco: 139, per: '/mês', obs: 'Mensal, sem fidelidade', inclui: ['Tudo do Básico', 'Todas as aulas coletivas', 'Ficha nova a cada 6 semanas'] },
+    { id: 'anual', nome: 'Anual', preco: 109, per: '/mês', obs: 'Completo no plano de 12 meses', inclui: ['Tudo do Completo', '2 semanas de férias congeladas', '1 amigo grátis por mês'] }
+  ],
+  professores: [ // TODO nomes, fotos e CREF reais
+    { nome: 'Rafael', papel: 'Musculação e hipertrofia', cref: 'CREF 000000-G/GO', img: 'img/p-1.webp', alt: 'Professor Rafael alongando o braço' },
+    { nome: 'Camila', papel: 'Funcional e emagrecimento', cref: 'CREF 000000-G/GO', img: 'img/p-2.webp', alt: 'Professora Camila com halteres' },
+    { nome: 'Diego', papel: 'Lutas e condicionamento', cref: 'CREF 000000-G/GO', img: 'img/p-3.webp', alt: 'Professor Diego treinando no cabo' }
+  ],
+  transformacoes: [ // TODO fotos de alunos com autorização por escrito
+    { nome: 'Aluna 1', txt: '−9 kg em 5 meses · funcional + musculação' },
+    { nome: 'Aluno 2', txt: '+6 kg de massa magra em 8 meses' },
+    { nome: 'Aluna 3', txt: 'Voltou a correr sem dor no joelho' }
+  ],
+  depoimentos: [ // TODO avaliações reais do Google
+    { txt: 'Comecei achando que ia desistir no primeiro mês. O professor me chamou pelo nome desde a segunda aula.', quem: 'Exemplo · aluna há 1 ano' },
+    { txt: 'Horário de pico e mesmo assim acho aparelho livre. Fui de três para cinco treinos por semana.', quem: 'Exemplo · aluno há 8 meses' },
+    { txt: 'A aula de mobilidade arrumou minhas costas. Trabalho sentado o dia todo.', quem: 'Exemplo · aluno há 4 meses' }
+  ],
+  // horários por dia da semana (0 = domingo). null = fechado. TODO
+  horarios: { 0: null, 1: ['05:30', '22:00'], 2: ['05:30', '22:00'], 3: ['05:30', '22:00'], 4: ['05:30', '22:00'], 5: ['05:30', '21:00'], 6: ['08:00', '13:00'] }
+};
+</script>
+<script>
+(() => {
+const C = CONFIG, $ = id => document.getElementById(id), Q = new URLSearchParams(location.search);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches || Q.has('estatico');
+const celular = () => matchMedia('(max-width:980px)').matches;
+const zap = msg => `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(msg.replace(/\{nome\}/g, C.nomeCompleto))}`;
+const brl = v => 'R$ ' + v.toLocaleString('pt-BR');
+
+/* ---------- textos simples ---------- */
+C.cidadeUf = `${C.cidade}-${C.uf}`;
+document.querySelectorAll('[data-c]').forEach(el => { const v = C[el.dataset.c]; if (v != null) el.textContent = v; });
+document.title = `${C.nomeCompleto} · ${C.cidadeUf}`;
+$('ano').textContent = new Date().getFullYear();
+$('endereco').textContent = C.endereco; $('btnMapa').href = C.mapa;
+$('insta').href = `https://instagram.com/${C.instagram}`; $('insta').textContent = '@' + C.instagram;
+$('zapTxt').textContent = 'WhatsApp ' + C.whatsappVisivel;
+document.querySelectorAll('[data-zap]').forEach(a => a.href = zap(a.dataset.zap === 'aula' ? C.msgAula : C.msgOla));
+
+/* título do topo em linhas com máscara */
+$('h1').innerHTML = C.frase.map(l => `<span class="linha-m"><span>${esc(l).replace(esc(C.destaque), `<mark>${esc(C.destaque)}</mark>`)}</span></span>`).join('');
+
+/* faixa corrida */
+const item = C.letreiro.map(t => `<span>${esc(t)}<i>✱</i></span>`).join('');
+$('faixa').innerHTML = item + item + item + item;
+
+/* cards */
+$('cards').innerHTML = C.beneficios.map((b, i) => `<article class="card"><div class="img"><img src="${b.img}" width="900" height="600" loading="lazy" alt="${esc(b.alt)} (foto provisória)"></div><div class="corpo"><span class="n">${i + 1} de ${C.beneficios.length}</span><h3>${esc(b.t)}</h3><p>${esc(b.d)}</p></div></article>`).join('');
+
+/* modalidades */
+$('trilhoM').innerHTML = C.modalidades.map((m, i) => `<article class="mod"><div class="img"><img src="${m.img}" width="900" height="600" loading="lazy" alt="${esc(m.alt)} (foto provisória)"><span class="tag">${String(i + 1).padStart(2, '0')}/${String(C.modalidades.length).padStart(2, '0')}</span></div><h3>${esc(m.nome)}</h3><p>${esc(m.d)}</p><div class="hr">${esc(m.hr)}</div></article>`).join('');
+const rol = $('rolagem');
+const passo = d => { const w = rol.querySelector('.mod').offsetWidth + 14; rol.scrollBy({ left: d * w, behavior: calmo ? 'auto' : 'smooth' }); };
+$('antM').onclick = () => passo(-1); $('proxM').onclick = () => passo(1);
+
+/* estrutura */
+$('numeros').innerHTML = C.numeros.map(n => `<div><b><span class="cont" data-v="${n.n}">${n.n}</span>${esc(n.suf)}</b><span>${esc(n.l)}</span></div>`).join('');
+$('mosaico').innerHTML = C.fotos.map(f => `<figure><img src="${f.img}" width="900" height="600" loading="lazy" alt="${esc(f.alt)} (foto provisória)"><div class="cortina"></div><figcaption>${esc(f.leg)}</figcaption></figure>`).join('');
+
+/* planos */
+$('cartoes').innerHTML = C.planos.map(p => `<article class="plano-c" data-id="${p.id}"><div class="topo-c"><h3>${esc(p.nome)}</h3><span class="selo">Sugerido</span></div><div class="preco"><small>R$</small><b>${p.preco}</b><span>${esc(p.per)}</span></div><p class="obs">${esc(p.obs)}</p><ul>${p.inclui.map(x => `<li>${esc(x)}</li>`).join('')}</ul><a class="btn tinta" target="_blank" rel="noopener" href="${zap(`Olá! Quero o plano ${p.nome} da {nome} (${brl(p.preco)}${p.per}). Posso agendar minha aula experimental antes?`)}">Quero o ${esc(p.nome)}</a></article>`).join('');
+
+/* calculadora: treinos por semana + objetivo -> plano */
+const FREQ = [1, 2, 3, 4, 5, 6], OBJ = [['emagrecer', 'Emagrecer', 'funcional e bike'], ['massa', 'Ganhar massa', 'musculação com ficha'], ['saude', 'Saúde e postura', 'mobilidade e musculação leve'], ['luta', 'Aprender a lutar', 'muay thai e boxe']];
+let freq = 3, obj = 'emagrecer';
+$('freq').innerHTML = FREQ.map(f => `<button type="button" class="chip" data-f="${f}" aria-pressed="${f === freq}">${f === 6 ? '6+' : f}</button>`).join('');
+$('obj').innerHTML = OBJ.map(o => `<button type="button" class="chip" data-o="${o[0]}" aria-pressed="${o[0] === obj}">${o[1]}</button>`).join('');
+const sugere = () => {
+  const precisaAula = obj !== 'massa';
+  let id = freq <= 2 && !precisaAula ? 'basico' : freq >= 4 ? 'anual' : 'completo';
+  if (freq <= 2 && precisaAula) id = 'completo';
+  const p = C.planos.find(x => x.id === id), o = OBJ.find(x => x[0] === obj);
+  const porTreino = p.preco / (freq * 4.3);
+  $('rPlano').textContent = p.nome;
+  $('rConta').innerHTML = `${freq === 6 ? '6 ou mais' : freq} treinos por semana, foco em ${esc(o[2])}.<br>Sai por <b>R$ ${porTreino.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</b> por treino.`;
+  $('rZap').href = zap(`Olá! Fiz o teste no site da {nome}: ${freq === 6 ? '6 ou mais' : freq} treinos por semana, objetivo ${o[1].toLowerCase()}. Sugeriu o plano ${p.nome} (${brl(p.preco)}${p.per}). Quero agendar a aula experimental.`);
+  document.querySelectorAll('.plano-c').forEach(c => c.classList.toggle('sugerido', c.dataset.id === id));
+};
+$('freq').onclick = e => { const b = e.target.closest('[data-f]'); if (!b) return; freq = +b.dataset.f; $('freq').querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === b)); sugere(); };
+$('obj').onclick = e => { const b = e.target.closest('[data-o]'); if (!b) return; obj = b.dataset.o; $('obj').querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === b)); sugere(); };
+sugere();
+
+/* professores */
+$('profs').innerHTML = C.professores.map(p => `<article class="prof"><div class="img"><img src="${p.img}" width="700" height="467" loading="lazy" alt="${esc(p.alt)} (foto provisória)"></div><h3>${esc(p.nome)}</h3><p>${esc(p.papel)}</p><span class="cref">${esc(p.cref)}</span></article>`).join('');
+
+/* antes e depois (arrastar) */
+$('ad').innerHTML = C.transformacoes.map((t, i) => `<figure class="ad"><div class="lado antes"><div>Foto do aluno antes</div></div><div class="lado depois"><div>Foto do aluno depois</div></div><span class="rotulo ra">Antes</span><span class="rotulo rd">Depois</span><div class="alca"></div><input type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois de ${esc(t.nome)}"><figcaption>${esc(t.txt)} · exemplo</figcaption></figure>`).join('');
+document.querySelectorAll('.ad input').forEach(r => r.addEventListener('input', () => r.parentElement.style.setProperty('--p', r.value + '%')));
+$('falas').innerHTML = C.depoimentos.map(d => `<blockquote><p>“${esc(d.txt)}”</p><cite>${esc(d.quem)}</cite></blockquote>`).join('');
+
+/* horários + aberto agora (hora de Brasília) */
+const DIAS = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
+const agoraBR = () => { const p = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Sao_Paulo', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date()); const g = t => p.find(x => x.type === t).value; return { dia: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(g('weekday')), min: +g('hour') * 60 + +g('minute') }; };
+const m = s => { const [h, mi] = s.split(':'); return +h * 60 + +mi; };
+const hfmt = s => s.replace(/^0/, '').replace(':00', 'h').replace(':', 'h');
+const hoje = agoraBR().dia;
+$('horas').innerHTML = [1, 2, 3, 4, 5, 6, 0].map(d => { const h = C.horarios[d]; return `<li class="${d === hoje ? 'hoje' : ''}"><b>${DIAS[d]}</b><span>${h ? `${hfmt(h[0])} às ${hfmt(h[1])}` : 'Fechado'}</span></li>`; }).join('');
+const status = () => {
+  const { dia, min } = agoraBR(), h = C.horarios[dia];
+  let aberto = false, txt;
+  if (h && min >= m(h[0]) && min < m(h[1])) { aberto = true; txt = `Aberto agora · até ${hfmt(h[1])}`; }
+  else {
+    let k = 0, d = dia; if (h && min < m(h[0])) { txt = `Fechado · abre hoje às ${hfmt(h[0])}`; }
+    else { do { d = (d + 1) % 7; k++; } while (!C.horarios[d] && k < 7); const nh = C.horarios[d]; txt = nh ? `Fechado · abre ${k === 1 ? 'amanhã' : DIAS[d].toLowerCase()} às ${hfmt(nh[0])}` : 'Fechado'; }
+  }
+  document.querySelectorAll('[data-status]').forEach(s => { s.classList.toggle('aberto', aberto); s.querySelector('.st-txt').textContent = txt; });
+};
+status(); setInterval(status, 60000);
+
+/* dados estruturados para o Google */
+const ld = { '@context': 'https://schema.org', '@type': 'ExerciseGym', name: C.nomeCompleto, telephone: '+' + C.whatsapp, address: { '@type': 'PostalAddress', streetAddress: C.endereco, addressLocality: C.cidade, addressRegion: C.uf, addressCountry: 'BR' }, priceRange: `${brl(Math.min(...C.planos.map(p => p.preco)))} a ${brl(Math.max(...C.planos.map(p => p.preco)))}`, openingHoursSpecification: Object.entries(C.horarios).filter(([, h]) => h).map(([d, h]) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][d], opens: h[0], closes: h[1] })) };
+const sl = document.createElement('script'); sl.type = 'application/ld+json'; sl.textContent = JSON.stringify(ld); document.head.appendChild(sl);
+
+/* barra e botão flutuante */
+const barra = $('barra'), flutua = $('flutua');
+const rolou = () => { const y = scrollY; barra.classList.toggle('solida', y > 30); flutua.classList.toggle('on', y > innerHeight * .7); };
+addEventListener('scroll', rolou, { passive: true }); rolou();
+
+/* ===================== MOVIMENTO ===================== */
+const raiz = document.documentElement;
+const fimAbertura = () => { raiz.classList.remove('com-abertura'); try { sessionStorage.setItem('aresta-abriu', '1'); } catch (e) {} };
+const estatico = () => { fimAbertura(); raiz.classList.remove('anima'); $('abre') && $('abre').remove(); document.querySelectorAll('.cortina').forEach(c => c.remove()); };
+if (calmo) { estatico(); return; }
+raiz.classList.add('anima');
+/* as bibliotecas de animação carregam depois do conteúdo (sem empurrar a página) */
+const carrega = src => new Promise((ok, erro) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = erro; document.head.appendChild(s); });
+let comecou = false;
+setTimeout(() => { if (!comecou) estatico(); }, 4000);
+carrega('https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js')
+  .then(() => carrega('https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js'))
+  .then(() => carrega('https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js').catch(() => {}))
+  .then(() => { if (raiz.classList.contains('anima')) { comecou = true; movimento(); } })
+  .catch(estatico);
+function movimento(){
+gsap.registerPlugin(ScrollTrigger);
+const lenis = window.Lenis && !celular() ? new Lenis({ lerp: .11 }) : null;
+if (lenis) { lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0); }
+document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const alvo = document.querySelector(a.getAttribute('href')); if (!alvo) return; e.preventDefault(); lenis ? lenis.scrollTo(alvo, { offset: -70, duration: 1.3 }) : alvo.scrollIntoView({ behavior: 'smooth' }); }));
+
+/* entrada do topo */
+const linhas = document.querySelectorAll('#h1 .linha-m>span');
+const entra = gsap.timeline({ paused: true, onStart: () => gsap.set('.topo .linha-m>span, .topo .rev', { visibility: 'visible' }) })
+  .from(linhas, { yPercent: 108, duration: 1.1, ease: 'expo.out', stagger: .09 }, 0)
+  .from('.foto-topo .moldura', { yPercent: 18, opacity: 0, duration: 1.2, ease: 'expo.out' }, .05)
+  .from('#heroiImg', { scale: 1.25, duration: 1.6, ease: 'expo.out' }, .05)
+  .from('.foto-topo .bloco', { xPercent: 30, opacity: 0, duration: 1.2, ease: 'expo.out' }, .15)
+  .from('.foto-topo .placa', { y: 30, opacity: 0, duration: .9, ease: 'back.out(1.6)' }, .55)
+  .from('.topo .status, .topo .sub, .topo .acoes', { y: 26, opacity: 0, duration: .9, ease: 'expo.out', stagger: .07 }, .3)
+  .from('.faixa', { yPercent: 120, duration: 1, ease: 'expo.out' }, .35)
+  .from('#barra', { y: -24, opacity: 0, duration: .8, ease: 'expo.out' }, .4);
+
+const abre = $('abre');
+if (!raiz.classList.contains('com-abertura')) { abre.remove(); entra.play(Q.has('quadro') ? 99 : 0); }
+else {
+  /* abertura: cronômetro de série 3-2-1-VAI e o painel limão sobe revelando o site (~2,1 s) */
+  const n = s => abre.querySelector(`[data-n="${s}"]`);
+  const ab = gsap.timeline({ onComplete: () => { abre.remove(); fimAbertura(); } });
+  ab.to('#abre circle', { strokeDashoffset: 0, duration: 1.35, ease: 'none' }, 0);
+  ['3', '2', '1'].forEach((s, i) => {
+    const t = i * .38;
+    ab.fromTo(n(s), { scale: 1.35, opacity: 0 }, { scale: 1, opacity: 1, duration: .22, ease: 'expo.out' }, t)
+      .to(n(s), { scale: .8, opacity: 0, duration: .14, ease: 'power2.in' }, t + .24);
+  });
+  ab.fromTo(n('vai'), { scale: 1.6, opacity: 0 }, { scale: 1, opacity: 1, duration: .28, ease: 'expo.out' }, 1.14)
+    .to('#abre .anel', { scale: 1.6, opacity: 0, duration: .5, ease: 'expo.out' }, 1.14)
+    .add(() => { raiz.classList.remove('com-abertura'); entra.play(0); }, 1.5)
+    .to(abre, { yPercent: -100, duration: .7, ease: 'power4.inOut' }, 1.42)
+    .to(n('vai'), { yPercent: 40, duration: .7, ease: 'power4.inOut' }, 1.42);
+  const pula = () => { if (ab.progress() < 1) ab.progress(1); };
+  $('pular').addEventListener('click', pula); abre.addEventListener('pointerdown', pula);
+  addEventListener('keydown', e => { if (e.key === 'Escape' || e.key === ' ' || e.key === 'Enter') pula(); }, { once: true });
+  if (Q.has('t')) ab.pause(+Q.get('t'));
+  setTimeout(pula, 4000); /* segurança: nunca prende a tela */
+}
+
+/* faixa corrida: acelera e inverte com a rolagem */
+const faixa = $('faixa'); let xs = 0, vel = 0, dir = -1, ultimoY = scrollY;
+addEventListener('scroll', () => { const d = scrollY - ultimoY; ultimoY = scrollY; vel = Math.min(Math.abs(d), 60); if (d) dir = d > 0 ? -1 : 1; }, { passive: true });
+const faixaST = ScrollTrigger.create({ trigger: '.faixa', start: 'top bottom', end: 'bottom top' });
+gsap.ticker.add((t, dt) => { if (!faixaST.isActive) return; vel *= .9; xs += dir * (1 + vel / 6) * dt * .06; const w = faixa.scrollWidth / 4; if (xs < -w) xs += w; if (xs > 0) xs -= w; faixa.style.transform = `translate3d(${xs}px,0,0)`; });
+
+/* títulos de seção sobem da máscara */
+document.querySelectorAll('.sec .h2').forEach(h => gsap.from(h.querySelectorAll('.linha-m>span'), { yPercent: 108, duration: 1.1, ease: 'expo.out', stagger: .08, scrollTrigger: { trigger: h, start: 'top 85%' } }));
+
+/* cards: entram como cartas jogadas na mesa */
+gsap.from('.card', { y: 90, rotation: (i) => [-4, 2, 5][i % 3], opacity: 0, duration: 1.1, ease: 'expo.out', stagger: .1, scrollTrigger: { trigger: '#cards', start: 'top 82%' } });
+gsap.utils.toArray('.card img').forEach(img => gsap.fromTo(img, { scale: 1.2 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: img, start: 'top bottom', end: 'bottom 40%', scrub: true } }));
+
+/* modalidades: trilho fixo que anda na horizontal (só no PC) */
+const mm = gsap.matchMedia();
+mm.add('(min-width:981px)', () => {
+  const tr = $('trilhoM');
+  const dist = () => tr.scrollWidth - innerWidth + parseFloat(getComputedStyle(rol).paddingLeft) * 2;
+  gsap.to(tr, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: '#modalidades', start: 'top top', end: () => '+=' + dist(), pin: true, scrub: .6, invalidateOnRefresh: true } });
+  gsap.utils.toArray('.mod .tag').forEach(t => gsap.from(t, { scale: 0, duration: .6, ease: 'back.out(2)', scrollTrigger: { trigger: '#modalidades', start: 'top 60%' } }));
+});
+mm.add('(max-width:980px)', () => { gsap.from('.mod', { x: 80, opacity: 0, duration: 1, ease: 'expo.out', stagger: .08, scrollTrigger: { trigger: '#rolagem', start: 'top 85%' } }); });
+
+/* estrutura: números contam e uma cortina limão sai de cima de cada foto */
+document.querySelectorAll('.cont').forEach(s => { const fim = +s.dataset.v, o = { v: 0 }; s.textContent = '0'; ScrollTrigger.create({ trigger: s, start: 'top 90%', once: true, onEnter: () => gsap.to(o, { v: fim, duration: 1.6, ease: 'expo.out', onUpdate: () => s.textContent = Math.round(o.v) }) }); });
+gsap.utils.toArray('.mosaico figure').forEach((f, i) => {
+  const tl = gsap.timeline({ scrollTrigger: { trigger: f, start: 'top 85%' } });
+  tl.to(f.querySelector('.cortina'), { scaleX: 0, duration: 1, ease: 'power4.inOut', delay: (i % 2) * .1 }).from(f.querySelector('img'), { scale: 1.3, duration: 1.4, ease: 'expo.out' }, .3).from(f.querySelector('figcaption'), { y: 20, opacity: 0, duration: .6, ease: 'expo.out' }, .7);
+});
+
+/* planos */
+gsap.from('.calc', { y: 60, opacity: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: '.calc', start: 'top 88%' } });
+gsap.from('.plano-c', { y: 80, opacity: 0, duration: 1, ease: 'expo.out', stagger: .1, scrollTrigger: { trigger: '#cartoes', start: 'top 88%' } });
+
+/* professores: foto sobe de dentro do bloco limão */
+gsap.utils.toArray('.prof').forEach((p, i) => gsap.from(p.querySelector('img'), { yPercent: 100, duration: 1.2, ease: 'expo.out', delay: i * .1, scrollTrigger: { trigger: p, start: 'top 85%' } }));
+
+/* antes e depois: a linha mostra que arrasta */
+gsap.utils.toArray('.ad').forEach((a, i) => { const o = { p: 50 }; ScrollTrigger.create({ trigger: a, start: 'top 80%', once: true, onEnter: () => gsap.timeline({ delay: i * .15 }).to(o, { p: 22, duration: .6, ease: 'power3.inOut', onUpdate: () => a.style.setProperty('--p', o.p + '%') }).to(o, { p: 50, duration: .9, ease: 'expo.out', onUpdate: () => a.style.setProperty('--p', o.p + '%') }) }); });
+gsap.from('.falas blockquote', { y: 40, opacity: 0, duration: 1, ease: 'expo.out', stagger: .1, scrollTrigger: { trigger: '#falas', start: 'top 88%' } });
+
+/* horários */
+gsap.from('#horas li', { x: -24, opacity: 0, duration: .7, ease: 'expo.out', stagger: .05, scrollTrigger: { trigger: '#horas', start: 'top 85%' } });
+gsap.from('.local', { y: 60, opacity: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: '.local', start: 'top 88%' } });
+
+/* fim: BORA? cresce de borda a borda com a rolagem */
+gsap.fromTo('.fim .gigante', { xPercent: 18, scale: .7, transformOrigin: 'left bottom' }, { xPercent: 0, scale: 1, ease: 'none', scrollTrigger: { trigger: '.fim', start: 'top bottom', end: 'top 25%', scrub: .5 } });
+
+/* o conteúdo do topo desliza mais devagar que a página (profundidade) */
+gsap.to('#heroiImg', { yPercent: 10, ease: 'none', scrollTrigger: { trigger: '.topo', start: 'top top', end: 'bottom top', scrub: true } });
+if (document.readyState === 'complete') ScrollTrigger.refresh(); else addEventListener('load', () => ScrollTrigger.refresh());
+}
+})();
+</script>
+</body>
+</html>

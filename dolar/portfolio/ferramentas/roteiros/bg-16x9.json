@@ -1,0 +1,121 @@
+{
+ "W": 1920,
+ "H": 1080,
+ "cor": "#ff2a2f",
+ "cor2": "#ffc978",
+ "dur": 19.3,
+ "cenas": [
+  {
+   "tipo": "clipe",
+   "ini": 0.0,
+   "fim": 3.27,
+   "dir": "/bg-ab",
+   "fps": 30,
+   "src": 0.0,
+   "max": 194,
+   "flash": 0,
+   "zoom": [
+    1.0,
+    1.03
+   ],
+   "vel": 0.92
+  },
+  {
+   "tipo": "card",
+   "ini": 3.27,
+   "fim": 4.3,
+   "kick": "Cinematic website",
+   "linhas": [
+    "FOR A *GYM.*"
+   ],
+   "flash": 0.12
+  },
+  {
+   "tipo": "clipe",
+   "ini": 4.3,
+   "fim": 6.7,
+   "dir": "/bg-ab",
+   "fps": 30,
+   "src": 3.1,
+   "max": 194,
+   "flash": 0.35,
+   "zoom": [
+    1.0,
+    1.02
+   ],
+   "vel": 0.8
+  },
+  {
+   "tipo": "clipe",
+   "ini": 6.7,
+   "fim": 9.47,
+   "dir": "/bg-site",
+   "src": 0.0,
+   "max": 509,
+   "flash": 0.25,
+   "zoom": [
+    1.05,
+    1.0
+   ]
+  },
+  {
+   "tipo": "card",
+   "ini": 9.47,
+   "fim": 10.52,
+   "linhas": [
+    "BUILT IN",
+    "*5 DAYS.*"
+   ],
+   "passo": 0.16,
+   "flash": 0.12
+  },
+  {
+   "tipo": "vitrine",
+   "ini": 10.52,
+   "fim": 16.72,
+   "pc": {
+    "dir": "/bg-site",
+    "src": 2.6,
+    "max": 509
+   },
+   "cel": {
+    "dir": "/bg-cel",
+    "src": 1.0,
+    "max": 509
+   },
+   "celEm": 0.52,
+   "legenda": "<b>Cinematic website</b> for a gym<i>·</i>built in 5 days",
+   "flash": 0.2
+  },
+  {
+   "tipo": "card",
+   "ini": 16.72,
+   "fim": 19.3,
+   "kick": "Cinematic websites for local businesses",
+   "linhas": [
+    "FEEL IT",
+    "*BEFORE YOU ARRIVE.*"
+   ],
+   "passo": 0.16,
+   "sub": "Delivered in <b>5 days</b> · mobile-first · built to convert",
+   "subEm": 0.9,
+   "flash": 0.12,
+   "assina": "INSIDE VIDEO",
+   "assinaSub": "Cinematic websites"
+  }
+ ],
+ "pretos": [
+  {
+   "em": 0,
+   "de": 1,
+   "para": 0,
+   "dur": 0.3
+  },
+  {
+   "em": 18.6,
+   "de": 0,
+   "para": 1,
+   "dur": 0.7
+  }
+ ]
+}
