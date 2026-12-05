@@ -40,3 +40,4 @@ Genos (JARVIS de compras/finanças), loja de roupa com provador (mês 3), JARVIS
 - Preço honesto EUA (debatido, NÃO decidido; o senhor discorda em partes ainda não ditas): primeiros 3 a US$ 300-500 com "pague só se aprovar", US$ 49/mês, US$ 997 só após 3 depoimentos; prazo realista do R$ 10 mil/mês: 6-12 meses.
 - O senhor não quer parar de fumar: não insistir. Quer ser tratado com tom HUMANO de amigo, não de executor.
 - Voz do JARVIS continua na Geladeira (portão R$ 3.000/mês).
+- 05/12 (sáb, 15h): Douglas adiou a gravação e o contrato para a semana que vem; "estamos negociando". Fim de semana de folga. Segunda 07/12: ligações (Brasil 8h30-11h30, EUA 12h-18h, ~50 + 50). Atenção ao horário real antes de aplicar a regra das 23h (o V4 errou achando que era madrugada).
