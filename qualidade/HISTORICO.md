@@ -71,3 +71,6 @@ Formato: data · projeto · entrega · nota · reação do senhor · o que fez a
 - 02/12 · Bunker Barbershop (EN, base amostra-barbearia, fotos e dados reais do site dele) · estimativa com desconto **8** (abertura 7 · entrada 8 · design geral 8,5; conteúdo real 9) · testado 1440/390, reduced motion, sem erro · **aguardando nota do senhor**. Sem link público (prints em `clientes/amostra-bunker-barbershop/prints/`).
 - 02/12 · Pão Brasil Bakery (EN, base chapa-77-en, balança do self-service por libra) · estimativa com desconto **8** (abertura 7,5 · entrada 8 · design geral 8; fotos do site de 2020 são de celular) · **aguardando nota do senhor**.
 - 02/12 · Restaurante Brasil (EN, base chapa-77-en, buffet do dia por unidade + pedido para retirada) · estimativa com desconto **8** (abertura 7,5 · entrada 8 · design geral 8) · **aguardando nota do senhor**.
+
+## Prévia Silvão Barbearia (Rio Verde-GO)
+- 07/12 · Prévia com logo e dados reais do Trinks (abertura SILVÃO em ouro cortada pela navalha; selo da logo no topo; serviços sem preço; cápsulas de ouro líquido; facilidades reais em faixas; regras da casa acendendo; unidade 2 com mapa) · estimativa com desconto **7** (abertura 7,5 · entrada 7,5 · design geral 7,5; conteúdo real 5: logo e dados reais, fotos de banco) · testado 1440/390, reduced motion, sem erro · vídeo 14,5 s + 4 prints · **aguardando nota do senhor**.
