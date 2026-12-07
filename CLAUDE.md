@@ -77,7 +77,8 @@ Antes de desenhar, use as skills `design-taste-frontend` e `gsap` quando dispon�
 ## Prospecção
 - Fluxo completo na skill `prospectar` e em `prospeccao/README.md`.
 - A chave do Google Places vem da variável `GOOGLE_PLACES_API_KEY` (ou de uma credencial da sessão). **Nunca** grave chave no repositório.
-- Leads ficam em `prospeccao/leads/<nicho>-<cidade>-<data>.csv`. Dados de contato de empresas são públicos, mas trate com bom senso (LGPD): nada de vender lista nem spam em massa.
+- Leads ficam em `prospeccao/leads/<nicho>-<cidade>-<data>.csv`.
+- **Toda lista de leads sai com o link direto do WhatsApp pronto** (`https://wa.me/<código do país><DDD/área><número>`, só dígitos: Brasil `55…`, EUA `1…`), para o senhor só tocar e escrever. Fixo sem WhatsApp vem marcado. (Pedido do senhor, 07/12/2026.) Dados de contato de empresas são públicos, mas trate com bom senso (LGPD): nada de vender lista nem spam em massa.
 
 ## Git
 - Trabalhe em branch (`cliente/<slug>`, `feat/<algo>`), abra PR em rascunho. `main` é o que está aprovado.
