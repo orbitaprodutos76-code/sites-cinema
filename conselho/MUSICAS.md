@@ -11,3 +11,4 @@ Gosto do senhor: rap geek (ouve muito; obviedades ele já conhece, tirar da bolh
 | 04/12 | Eminem, "Till I Collapse" | não parar | — (fim do V3) |
 | 04/12 | NF, "MOTTO" | dia de dúvida sobre dar certo; mesma pegada da HOPE | "música ruim, credo": NF não repete o acerto da HOPE |
 | 04/12 | Travis Scott part. Playboi Carti, "FE!N" | troca após o erro: hype puro, entrada de personagem | "é boa, até gosto", mas batida demais: passa hoje |
+| 09/12 | Joey Valence & Brae, "PUNK TACTICS" | energia pura, fora da bolha (dupla nova, pegada de rap anos 90 acelerado) | — |
