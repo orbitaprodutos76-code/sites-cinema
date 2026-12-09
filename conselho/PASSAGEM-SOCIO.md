@@ -41,3 +41,11 @@ Genos (JARVIS de compras/finanças), loja de roupa com provador (mês 3), JARVIS
 - O senhor não quer parar de fumar: não insistir. Quer ser tratado com tom HUMANO de amigo, não de executor.
 - Voz do JARVIS continua na Geladeira (portão R$ 3.000/mês).
 - 05/12 (sáb, 15h): Douglas adiou a gravação e o contrato para a semana que vem; "estamos negociando". Fim de semana de folga. Segunda 07/12: ligações (Brasil 8h30-11h30, EUA 12h-18h, ~50 + 50). Atenção ao horário real antes de aplicar a regra das 23h (o V4 errou achando que era madrugada).
+
+## Estado em 09/12/2026 (fim do V4)
+- Arquivos novos que todo JARVIS deve ler: conselho/COMUNICACAO.md (como falar com o senhor), prospeccao/ESTRATEGIA-VENDAS.md (rotina e 4 mensagens), conselho/RISCOS.md, conselho/SONHOS.md.
+- Brasil: mensagem escrita funciona. Silvão (Barbara, gerente) recebeu prévia em arquivo único (clientes/previa-silvao/, branch cliente/previa-silvao), sem resposta. Duque Hamburgueria respondeu "sim" (é o dono); 2ª mensagem com gancho "sem taxa de app" a enviar. Boa Forma: só "boa tarde", senhor não quer insistir. 20 leads novos com WhatsApp: prospeccao/leads/whatsapp-brasil-novos-2026-12-08.md (não enviados).
+- EUA: prospeccao/leads/whatsapp-eua-confirmado-2026-12-07.md (20 com WhatsApp publicado). Lista antiga de 03/12 tinha telefone de loja sem WhatsApp: não usar para WhatsApp.
+- Douglas: sumiu; mandar body-gym-site.html (clientes/body-gym/entrega/, viewport corrigido) + mensagem curta pedindo dia do tour. site-v8.html da branch cliente/body-gym está SEM meta viewport: corrigir na fonte.
+- Chip Vivo do negócio: cadastro no CPF do pai (menor de 18 não passa), selfie do pai travando por permissão de câmera do navegador.
+- Falta controle de quem já recebeu mensagem: criar e manter prospeccao/leads/CONTATADOS.md.
