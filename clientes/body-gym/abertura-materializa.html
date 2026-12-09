@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Abertura materializa</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&display=swap">
+<style>
+/* Protótipo da abertura v12 (04/12): ALÉM / DE UM / SIMPLES / TREINO cinético → TREINO estoura em faíscas de fogo → a logo se materializa → mergulho no topo.
+   Canvas 2D + DOM, sem three. ?t=1.2 congela no segundo pedido. */
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+.palco{position:fixed;inset:0;font-family:Anton,Impact,"Arial Narrow Bold",sans-serif}
+.fundo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%;opacity:0}
+.preto{position:absolute;inset:0;background:#000}
+.cena{position:absolute;inset:0;will-change:transform}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+.palavra{position:absolute;left:50%;top:50%;margin:0;white-space:nowrap;text-transform:uppercase;line-height:1;color:#f4f4f5;opacity:0;will-change:transform,opacity;font-weight:400}
+.p-alem{font-size:min(34vw,36vh);letter-spacing:.01em}
+.p-simples{font-size:min(24vw,30vh);letter-spacing:.01em}
+.p-deum{font-size:min(16vw,17vh);letter-spacing:.3em;padding-left:.3em}
+.p-treino{font-size:min(28vw,34vh);letter-spacing:.01em;background:linear-gradient(180deg,#ff4a55 0%,#e01b2c 45%,#a90f1e 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo{position:absolute;left:50%;top:50%;width:var(--lado);height:var(--lado);margin:calc(var(--lado)/-2) 0 0 calc(var(--lado)/-2);will-change:transform,opacity}
+.logo img{position:absolute;inset:0;width:100%;height:100%}
+.solida,.olhos{opacity:0}
+.olhos{mix-blend-mode:screen}
+.clarao{position:absolute;inset:0;opacity:0;background:radial-gradient(circle at 50% 50%,rgba(255,250,240,1) 0%,rgba(255,170,90,.6) 16%,rgba(220,30,20,.25) 38%,rgba(120,0,10,0) 68%);mix-blend-mode:screen;pointer-events:none}
+</style>
+</head>
+<body>
+<div class="palco">
+  <img class="fundo" src="midia/body-por-do-sol.webp" alt="">
+  <div class="preto"></div>
+  <div class="cena">
+    <p class="palavra p-alem">Além</p><p class="palavra p-deum">de um</p><p class="palavra p-simples">simples</p><p class="palavra p-treino">Treino</p>
+    <canvas id="c"></canvas>
+    <div class="logo"><img class="solida" src="midia/abertura-logo/logo-preto.webp" alt=""><img class="olhos" src="midia/abertura-logo/olhos.webp" alt=""></div>
+    <div class="clarao"></div>
+  </div>
+</div>
+<script>
+(function(){
+  var P=new URLSearchParams(location.search), PAUSA=P.has('t')?+P.get('t'):null, DUR=4.5;
+  var q=function(s){return document.querySelector(s)};
+  var cv=q('#c'), ctx=cv.getContext('2d'), cena=q('.cena'), logo=q('.logo'), solida=q('.solida'), olhos=q('.olhos'), clarao=q('.clarao'), fundo=q('.fundo'), preto=q('.preto');
+  var W={alem:q('.p-alem'),deum:q('.p-deum'),simples:q('.p-simples'),treino:q('.p-treino')};
+  var Wd,Hd,dpr,lado,cx,cy,parts=[],brasas=[];
+  function rnd(s){ var x=Math.sin(s*127.1+311.7)*43758.5453; return x-Math.floor(x); }   // o mesmo t dá o mesmo quadro
+  var cl=function(x){return Math.max(0,Math.min(1,x))}, out4=function(x){return 1-Math.pow(1-x,4)}, out2=function(x){return 1-(1-x)*(1-x)},
+      io5=function(x){return x<.5?16*x*x*x*x*x:1-Math.pow(-2*x+2,5)/2}, in3=function(x){return x*x*x};
+  // ---- linha do tempo
+  var T={estouro:1.95, gira:2.2, clarao:3.35, olhos:3.5, mergulho:3.8};
+  function mede(){ dpr=Math.min(devicePixelRatio||1,2); Wd=innerWidth; Hd=innerHeight; cv.width=Wd*dpr; cv.height=Hd*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+    lado=Math.min(Hd*.6,Wd*.8); cx=Wd/2; cy=Hd/2; logo.style.setProperty('--lado',lado+'px'); }
+  function pontosTexto(){ // pixels do TREINO como aparecem na tela
+    var r=W.treino.getBoundingClientRect(), fs=parseFloat(getComputedStyle(W.treino).fontSize), c=document.createElement('canvas'), s=.5;
+    c.width=Math.ceil(r.width*s); c.height=Math.ceil(r.height*s); var g=c.getContext('2d'); g.font='400 '+(fs*s)+'px Anton'; g.textBaseline='top'; g.fillStyle='#fff';
+    g.letterSpacing=(fs*s*.01)+'px'; g.fillText('TREINO',0,(r.height*s-fs*s)/2+fs*s*.02);
+    var d=g.getImageData(0,0,c.width,c.height).data, pts=[];
+    for(var y=0;y<c.height;y+=1) for(var x=0;x<c.width;x+=1) if(d[(y*c.width+x)*4+3]>128) pts.push([r.left+x/s-cx, r.top+y/s-cy]);
+    return pts; }
+  function amostra(img){
+    var N=Math.min(innerWidth,innerHeight)<600?3600:6500, S=220, c=document.createElement('canvas'); c.width=c.height=S;
+    var g=c.getContext('2d'); g.drawImage(img,0,0,S,S); var d=g.getImageData(0,0,S,S).data, pts=[];
+    for(var y=0;y<S;y++) for(var x=0;x<S;x++){ var i=(y*S+x)*4, l=d[i]*.3+d[i+1]*.59+d[i+2]*.11; if(d[i+3]>200&&l>30) pts.push([x/S-.5,y/S-.5,d[i],d[i+1],d[i+2]]); }
+    var tx=pontosTexto(), passo=Math.max(1,pts.length/N); parts=[];
+    for(var k=0;k<pts.length&&parts.length<N;k+=passo){ var p=pts[Math.floor(k)], s=parts.length+1, o=tx[Math.floor(rnd(s*29)*tx.length)]||[0,0];
+      var fa=Math.atan2(o[1],o[0])+(rnd(s*31)-.5)*2.2, fv=.04+rnd(s*37)*.3;
+      parts.push({sx:o[0],sy:o[1],ex:o[0]+Math.cos(fa)*fv*Math.min(Wd,Hd),ey:o[1]+Math.sin(fa)*fv*Math.min(Wd,Hd)-rnd(s*41)*.12*Hd,
+        tx:p[0],ty:p[1],r:p[2],g:p[3],b:p[4],atraso:rnd(s*7)*.28,dur:.55+rnd(s*11)*.2,giro:2.6+rnd(s*3)*1.4,
+        tam:.9+rnd(s*13)*1.5,fa2:rnd(s*17)*6.283,fv2:.6+rnd(s*19)*1.8,faisca:rnd(s*23)<.14,fl:rnd(s*43)*6.283}); }
+    brasas=[]; for(var j=0;j<90;j++) brasas.push({x:rnd(j*5.1)-.5,y:rnd(j*9.7)-.5,v:.04+rnd(j*2.3)*.08,t:.7+rnd(j*4.4)*1.3,ph:rnd(j*7.7)});
+  }
+  function fogo(h){ // h: 1 = branco-amarelo, 0 = vermelho escuro
+    if(h>.8){ var u=(h-.8)/.2; return [255,190+50*u,90+90*u]; }
+    if(h>.45){ var u2=(h-.45)/.35; return [255,80+110*u2,20+70*u2]; }
+    var u3=h/.45; return [190+65*u3,20+60*u3,10+10*u3]; }
+  function pos(p,t){ // onde a partícula está no segundo t (relativo ao centro)
+    var u=cl((t-T.estouro)/.38), e=out4(u), x=p.sx+(p.ex-p.sx)*e, y=p.sy+(p.ey-p.sy)*e;
+    var k=cl((t-T.gira-p.atraso)/p.dur); if(k<=0) return [x,y,0];
+    var m=io5(k), a0=Math.atan2(y,x), r0=Math.hypot(x,y), a1=Math.atan2(p.ty,p.tx), r1=Math.hypot(p.tx,p.ty)*lado;
+    var a=a0+(a1+p.giro*2*Math.PI/2.6-a0)*m - p.giro*Math.sin(m*Math.PI)*.0, ang=a0+((a1-a0)+p.giro)*m, raio=r0+(r1-r0)*m+Math.sin(m*Math.PI)*lado*.12;
+    if(k>=1) return [p.tx*lado,p.ty*lado,1];
+    return [Math.cos(ang)*raio,Math.sin(ang)*raio,k]; }
+  function palavras(t){
+    function mostra(el,o,tr){ el.style.opacity=o; el.style.transform='translate(-50%,-50%) '+tr; }
+    // ALÉM: chega de perto (grande) e assenta
+    var a=cl((t-.05)/.32), aS=cl((t-.42)/.12);
+    mostra(W.alem, cl(a*3)*(1-aS), 'scale('+(1.9-.9*out4(a)+aS*.25)+') translateY('+(-aS*20)+'%)');
+    // DE UM: desliza da esquerda, sai para a direita
+    var d=cl((t-.45)/.3), dS=cl((t-.78)/.12);
+    mostra(W.deum, cl(d*3)*(1-dS), 'translateX('+((1-out4(d))*-60+in3(dS)*60)+'%)');
+    // SIMPLES: estica na horizontal
+    var s=cl((t-.86)/.32), sS=cl((t-1.22)/.1);
+    mostra(W.simples, cl(s*3)*(1-sS), 'scaleX('+(.15+.85*out4(s))+') scaleY('+(1.3-.3*out4(s)-sS*.6)+')');
+    // TREINO: bate grande, treme e segura; some quando estoura
+    var tr=cl((t-1.32)/.28), hold=t>1.6?Math.sin((t-1.6)*9)*.015:0;
+    mostra(W.treino, t<T.estouro?cl(tr*4):0, 'scale('+(2.6-1.6*out4(tr)+hold+(t>1.85?(t-1.85)*.6:0))+')');
+  }
+  function quadro(t){
+    palavras(t);
+    ctx.clearRect(0,0,Wd,Hd); ctx.globalCompositeOperation='lighter';
+    // brasas subindo no preto (calor)
+    var amb=cl((t-1.4)/.4)*(1-cl((t-T.clarao)/.4));
+    if(amb>0) brasas.forEach(function(e,j){ var vida=((t+e.ph*e.t)/e.t)%1, al=Math.sin(vida*Math.PI)*.85*amb, c=fogo(1-vida);
+      ctx.fillStyle='rgba('+c[0]+','+(c[1]|0)+','+(c[2]|0)+','+al+')'; var tm=(1.5+rnd(j)*2)*lado/300; ctx.fillRect(cx+e.x*Wd*1.1+Math.sin(t*3+j)*8, cy+e.y*Hd*.9+Hd*.2-vida*e.v*Hd*4, tm, tm); });
+    // partículas: TREINO estoura → redemoinho de fogo → pixel da logo
+    if(t>=T.estouro){
+      var depois=t-T.clarao, esc=lado/300;
+      for(var i=0;i<parts.length;i++){ var p=parts[i], q0=pos(p,t), k=q0[2], x=cx+q0[0], y=cy+q0[1];
+        var calor=t<T.gira?1:1-.5*k;               // chega ainda em brasa; o clarão revela a cor real
+        var flick=.75+.25*Math.sin(t*38+p.fl), c=fogo(Math.min(1,calor*(.15+.85*rnd(i*3))));
+        var cr=p.r+(c[0]-p.r)*calor, cg=p.g+(c[1]-p.g)*calor, cb=p.b+(c[2]-p.b)*calor, al=Math.min(1,(t-T.estouro)*8)*(calor>.2?flick:1), tm=p.tam*esc*(1+calor*.9);
+        if(depois>0){ if(p.faisca){ var vv=lado*.95*p.fv2, s2=out4(cl(depois/.9)); x+=Math.cos(p.fa2)*vv*s2; y+=Math.sin(p.fa2)*vv*s2+lado*.3*s2*s2; al=1-cl(depois/.9); var cf=fogo(1-cl(depois/.9)); cr=cf[0];cg=cf[1];cb=cf[2]; tm=2*esc; }
+          else al*=1-cl(depois/.2); }
+        if(al<=.01) continue;
+        if(k<1&&depois<=0){ for(var r2=1;r2<=3;r2++){ var qa=pos(p,t-r2*.02), cc=fogo(calor*(1-r2*.2)); ctx.globalCompositeOperation='lighter';
+          ctx.fillStyle='rgba('+cc[0]+','+(cc[1]|0)+','+(cc[2]|0)+','+(al*.32/r2)+')'; ctx.fillRect(cx+qa[0]-tm/2,cy+qa[1]-tm/2,tm,tm); } }
+        ctx.globalCompositeOperation=(calor>.3||p.faisca&&depois>0)?'lighter':'source-over';
+        ctx.fillStyle='rgba('+(cr|0)+','+(cg|0)+','+(cb|0)+','+al+')'; ctx.fillRect(x-tm/2,y-tm/2,tm,tm); }
+      // onda de choque
+      if(depois>0&&depois<.7){ var qq=out4(depois/.7); ctx.globalCompositeOperation='lighter'; ctx.strokeStyle='rgba(255,'+(120-80*qq|0)+',60,'+(1-qq)*.85+')'; ctx.lineWidth=(3+10*(1-qq))*esc;
+        ctx.beginPath(); ctx.arc(cx,cy,lado*.45+Math.hypot(Wd,Hd)*.6*qq,0,6.283); ctx.stroke(); }
+    }
+    ctx.globalCompositeOperation='source-over';
+    // camadas
+    solida.style.opacity=cl((t-T.clarao+.08)/.14);
+    clarao.style.opacity=t<T.clarao?cl((t-T.clarao+.06)/.06):1-cl((t-T.clarao)/.3);
+    var tremor=t>T.clarao&&t<T.clarao+.35?(1-(t-T.clarao)/.35):(t>1.6&&t<1.75?(1-(t-1.6)/.15)*.5:0), f=Math.floor(t*60);
+    cena.style.transform='translate('+((rnd(f)-.5)*24*tremor)+'px,'+((rnd(f+9)-.5)*24*tremor)+'px)';
+    olhos.style.opacity=t<T.olhos?0:Math.min(1,(t-T.olhos)/.12)*(.8+.2*Math.sin((t-T.olhos)*20))*(1-cl((t-T.mergulho-.05)/.3));
+    var m=cl((t-T.mergulho)/.7), mi=m*m*m;
+    logo.style.transform='scale('+(1+(t>T.clarao&&t<T.mergulho?.03*Math.sin((t-T.clarao)/(T.mergulho-T.clarao)*Math.PI):0)+mi*9)+')';
+    logo.style.opacity=1-cl((t-T.mergulho-.3)/.4);
+    preto.style.opacity=1-cl((t-T.mergulho-.12)/.55); fundo.style.opacity=cl((t-T.mergulho-.05)/.5);
+    fundo.style.transform='scale('+(1.25-.25*out4(m))+')';
+  }
+  var img=new Image(); img.src='midia/abertura-logo/logo-preto.webp';
+  Promise.all([img.decode(), document.fonts.load('400 100px Anton')]).then(function(){ mede(); palavras(1.7); amostra(img);
+    if(PAUSA!==null){ quadro(PAUSA); document.documentElement.classList.add('pronta'); return; }
+    var t0=performance.now(); (function laco(agora){ var t=(agora-t0)/1000; quadro(Math.min(t,DUR)); if(t<DUR) requestAnimationFrame(laco); else document.documentElement.classList.add('fim'); })(t0);
+    document.documentElement.classList.add('pronta'); });
+  window.quadro=quadro;
+})();
+</script>
+</body>
+</html>

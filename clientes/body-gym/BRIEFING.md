@@ -225,3 +225,70 @@ Fundador: Espartano por R$ 147 + R$ 97/mês, 1ª mensalidade 30 dias depois, em 
 - Pagamento combinado na entrega (relação de confiança). Pedir depoimento em vídeo (contrapartida do fundador).
 - Douglas vai mandar material (vídeo original sem legenda, logo PRETTO, fotos). Quer os 2 sites "bem animados".
 - Próximo: publicar de verdade (domínio .com.br + hospedagem), trocar abertura 3D por vídeo leve, criar a PRETTO.
+
+## v10 (04/12/2026): abertura em vídeo leve + topo sem caixa e sem ponto (missão: Douglas assina no sábado 05/12)
+- **Veredito do senhor sobre o topo (04/12):** incomodam a **caixa escura atrás do título** e o **ponto final dourado**. Pediu também uma **lista do que mudar no design para subir a nota para 9** (está na resposta da sessão e abaixo).
+- **Feito no topo:** ponto dourado removido; caixa escura era a sombra do título cortada pelo recorte das linhas (overflow) → trocada por sombra curta + halo macio atrás do bloco. A mesma caixa aparecia no título do pôr do sol e nos títulos cromo/vermelho do site todo: corrigido em todos. Bônus: o acento de "PÔR" do sol agora aparece (estava cortado pelo mesmo recorte).
+- **Abertura em vídeo:** a abertura 3D aprovada (v17) foi gravada quadro a quadro (30 fps, relógio falso, sem engasgo) e virou vídeo: `midia/abertura/abertura-pc.mp4/.webm` (1920x1080, 1,2 MB / 0,8 MB) e `abertura-cel.mp4/.webm` (720x1558 em pé, 0,5 MB). O site toca o vídeo mudo (regra de autoplay), com "Pular", Esc, fallback de 4 s se não começar e 12 s de segurança; no fim, o topo aparece por baixo como antes. **Nenhum three.js na abertura** (o three r128 do tour 360 continua). `abertura.html` fica no repositório como fonte para regravar (script `referencias/grava-abertura-video.js`).
+- OG: `midia/og.jpg` 1200x630 (WhatsApp não lê WebP). Quando tiver domínio, trocar o caminho para URL absoluta.
+- Testado (Playwright, 1440 e 390): vídeo começa em ~0,7 s, site liberado ao fim, sem rolagem lateral, reduced motion pula a abertura, sem erros, todos os 7 links de WhatsApp no número certo. Prints: `referencias/topo-v10-1440.png`, `topo-v10-390.png`, `abertura-video-390.jpg`, quadros em `abertura-video-*-quadros.jpg`.
+- **Vídeo para o Douglas no WhatsApp:** `entrega/body-gym-previa-whatsapp.mp4` (17,5 s, vertical, com o som da abertura: abertura + passeio pelas seções).
+- Link: https://claude.ai/artifact/YbigACjfUkiwTn5zf8DWVZ (versão 10).
+
+### Lista para nota 9 (proposta, aguardando o senhor escolher)
+1. **Fundo do topo no PC:** a foto é print do Instagram ampliado e fica mole em 1440. Trocar por 4-6 s do vídeo original do Douglas em loop (ele vai mandar) ou, até lá, recorte mais fechado. Maior ganho.
+2. **Topo enxuto:** a frase pequena "Você além de um simples treino" repete o título "Além do treino". Tirar a frase OU o parágrafo; ficam título, 1 linha e os botões.
+3. **"Agendar aula experimental":** ainda não confirmado com a academia. Confirmar no sábado ou trocar por "Agendar uma visita".
+4. **Evoluções:** o placar (2019 · 5.107 · 18 h) repete dados do topo e não mostra evolução nenhuma. Pedir 2-3 antes/depois autorizados ao Douglas; sem eles, fundir o placar no topo e tirar a seção.
+5. **Entrada do pôr do sol no celular:** há meio segundo de céu cinza antes do título; começar a cena já no laranja.
+6. **Contato duplicado no fim:** "Perdeu o medo" + "Venha conhecer" + rodapé repetem horário e WhatsApp; enxugar para um bloco.
+- PENDENTE: nota do senhor; Douglas: vídeo original, logo em alta, aula experimental, evoluções autorizadas, domínio.
+
+## v11 (04/12/2026, noite): abertura simples só com a logo
+- Pedido do senhor: trocar a abertura por uma versão simples de logo. Ele deu 4 movimentos como **opções** e eu montei os 4 juntos (erro meu: era para perguntar). Ele escolheu **só o 1: fio de luz vermelha desenha o contorno do espartano**.
+- Feito: fio vermelho (neon) desenha em 0,9 s, num giro, o contorno do emblema (V + medalhão) e o traço vermelho do espartano (penacho, olhos, braços) → segura um instante → some em 0,55 s e o topo entra (~1,7 s no total). CSS + GSAP, sem three.js e sem vídeo. Camada gerada da logo real: `midia/abertura-logo/fio.webp` (120 KB).
+- Pular + Esc (sai em 0,3 s), uma vez por visita, reduzir movimento = sem abertura, imagem não carrega em 2,5 s = vai direto para o site, segurança de 8 s.
+- **Logo em tela cheia:** a `logo-emblema.webp` tem 952 px; nesta abertura só aparece o contorno, então não borra. Se um dia a logo inteira entrar em tela cheia, 952 px é o limite: pedir o original ao Douglas.
+- Abertura anterior (vídeo da 3D) guardada em `site-v10-abertura-video.html`; a 3D original continua em `abertura.html`.
+- Testado 1440/390: sem rolagem lateral, sem erros. Prints: `referencias/topo-v11-1440.png`, `topo-v11-390.png`, quadros `abertura-v11-quadros-390.jpg`, `abertura-v11-fio-390-1440.png`.
+- Link: https://claude.ai/artifact/YbigACjfUkiwTn5zf8DWVZ (versão 11).
+- PENDENTE: nota do senhor; lista para nota 9 (v10) ainda à escolha dele.
+
+## v12 (04/12/2026, noite): abertura "frase + logo em fogo" (APROVADA em quadros pelo senhor)
+- Caminho: o senhor achou a v11 (só o fio) "bem fraca"; pediu algo marcante com a logo, "tipo materialização"; depois definiu: **antes da logo, "ALÉM DE UM SIMPLES TREINO" em tipografia cinética, fundo preto, letras brancas; depois a logo aparece em faíscas; depois o site.** TREINO em vermelho (escolha dele). Faíscas "tipo fogo mesmo" e fundo atrás da logo todo preto.
+- Roteiro (~4,5 s): ALÉM chega de perto → DE UM desliza → SIMPLES estica → TREINO (vermelho) bate grande, treme e segura → **TREINO estoura em faíscas de fogo**, que giram em redemoinho e **montam a logo em brasa** → clarão + onda de choque + tela treme → logo real sólida, olhos acendem → mergulho na logo e o topo aparece.
+- Técnica: canvas 2D (partículas saem dos pixels do TREINO e vão para os pixels da logo real) + DOM para as palavras. Sem three, sem vídeo. Roda liso até em navegador sem placa de vídeo (4,4 s em tempo real). Arquivos novos: `midia/abertura-logo/logo-preto.webp` (logo com fundo preto puro), `olhos.webp`. Protótipo com `?t=` para quadros: `abertura-materializa.html`.
+- Pular + Esc (0,3 s), uma vez por visita, reduzir movimento = sem abertura, rede ruim (3 s) = direto ao site, segurança 10 s. Sem rolagem lateral, sem erros (1440 e 390).
+- Guardadas à parte: v11 (fio) em `site-v11-abertura-fio.html`, v10 (vídeo) em `site-v10-abertura-video.html`, 3D em `abertura.html`.
+- Prévias descartadas (frase em anel 3D / letras sobem): `referencias/previa-frase*.png`. Anel ficava ilegível no celular.
+- **O senhor NÃO quer vídeo de amostra: vai mostrar pessoalmente ao Douglas.** Não gravar.
+- Link: https://claude.ai/artifact/YbigACjfUkiwTn5zf8DWVZ (versão 12). Quadros: `referencias/abertura-v12-quadros-390.jpg`, `-1440.jpg`, `abertura-v12-no-site-390.png`; topo `topo-v12-*.png`.
+- PENDENTE: nota do senhor vendo no celular de verdade.
+- 04/12 (versão 13 do link): o senhor disse que a abertura "não aparece quando clica". Conferido no visualizador do claude.ai: ela roda; a causa era o "uma vez por visita" (a aba lembra que já tocou). **Fase de demonstração: a abertura agora toca TODA vez** (`var UMA_VEZ=false` no topo do `site-v8.html`). **Na entrega final, trocar para `true`.** Se ainda não aparecer no celular dele: conferir "Reduzir movimento" (iPhone: Ajustes › Acessibilidade › Movimento), que desliga a abertura de propósito.
+
+## v13 (04/12/2026, noite): diagnóstico do Sócio aplicado (abertura travando + site travando), sem perder visual
+**Abertura (fogo de verdade, mais leve):**
+- Partículas desenhadas com **sprites de brilho prontos** (16 tons: branco-amarelo → laranja → vermelho → 4 de fumaça) via `drawImage` + `globalAlpha`; nada de `rgba()` por partícula.
+- **Um lote por mistura**: fumaça em `source-over`, todo o fogo em `lighter`.
+- Sem os 3 rastros por partícula: **motion blur** apagando só parte do quadro anterior (`destination-out`, independente do fps).
+- **Cara de fogo**: empuxo (sobe), turbulência leve, tremulação, tamanho cresce e encolhe, cor esfria de branco-amarelo a vermelho e vira fumaça; brasas subindo atrás das palavras; no clarão as **faíscas sobem em arco** e caem; brilho suave numa cópia a 1/4 da resolução, desfocada, por baixo.
+- 2.500 partículas no celular, 5.000 no PC; canvas com DPR no máximo 1,5.
+- Corrigido: brasas nasciam paradas no centro (tracinho horizontal).
+- Quadros: `referencias/abertura-v13-fogo-390.jpg` e `-1440.jpg`.
+
+**Site:**
+- three.js do tour **só carrega depois que a abertura termina** (antes carregava junto e disputava o celular); quem pede movimento reduzido nem baixa o three.
+- Tour 3D: **só desenha quando a câmera muda** (ou o mouse mexe); no celular sem antialias e PR 1,5; esfera 64x32 (era 96x48).
+- `.grao`: sem `mix-blend-mode` em tela cheia, opacidade 0,05, anima só `transform` e **pausa fora do topo**.
+- Sem `backdrop-filter` (botão contorno, horários, botão do dono): fundo sólido semitransparente. Eventos: o `blur(28px)` virou **imagem já desfocada** (`midia/desfocado/*.webp`, ~1 KB cada).
+
+**Medição (Playwright, 390 px, CPU 4x mais lenta, navegador sem placa de vídeo; script `referencias/mede-desempenho.js`):**
+| | Antes | Depois |
+|---|---|---|
+| Abertura: fps médio | 21 | **43,5** |
+| Abertura: quadros > 50 ms | 15 | **8** |
+| Abertura: pior quadro | 217 ms | **67 ms** |
+| Abertura: tarefas longas | 1.746 ms | **444 ms** |
+| Rolagem: fps médio | 34 | **58,8** |
+| Rolagem: quadros > 50 ms | 1 | **0** |
+- Checklist: sem rolagem lateral, sem erros, Pular 0,3 s, reduzir movimento sem abertura, tour 3D aparecendo. Link: versão 14.
