@@ -29,3 +29,6 @@ Gere a mensagem personalizada de cada um a partir de `prospeccao/abordagem.md`. 
 ## Cuidados
 - Só dados públicos de empresas. Nada de raspar dados pessoais nem disparo em massa.
 - Faça commit do CSV em `prospeccao/leads/`.
+
+## Regra do senhor (07/12/2026)
+Toda lista entregue traz o link direto do WhatsApp de cada negócio (`https://wa.me/<país><número>`, só dígitos) e a mensagem de abertura pronta. Telefone fixo sem WhatsApp vem marcado para ligação.

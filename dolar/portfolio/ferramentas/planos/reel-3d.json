@@ -1,0 +1,1 @@
+{"fps": 30, "rolagem": [], "antes": "var s=document.createElement('style'); s.textContent='.pular,.som{visibility:hidden!important}'; document.head.appendChild(s)", "pula": 0.5}

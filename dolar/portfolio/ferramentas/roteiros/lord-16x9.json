@@ -1,0 +1,111 @@
+{
+ "W": 1920,
+ "H": 1080,
+ "cor": "#00ff5e",
+ "cor2": "#b8ffd2",
+ "dur": 18.1,
+ "cenas": [
+  {
+   "tipo": "card",
+   "ini": 0,
+   "fim": 1.4,
+   "kick": "A local barbershop · Brazil",
+   "linhas": []
+  },
+  {
+   "tipo": "clipe",
+   "ini": 1.4,
+   "fim": 4.76,
+   "dir": "/lord-pc",
+   "src": 0.0,
+   "flash": 0.35,
+   "zoom": [
+    1.0,
+    1.03
+   ]
+  },
+  {
+   "tipo": "card",
+   "ini": 4.76,
+   "fim": 6.08,
+   "kick": "Cinematic website",
+   "linhas": [
+    "NOT A *TEMPLATE.*"
+   ],
+   "flash": 0.12
+  },
+  {
+   "tipo": "clipe",
+   "ini": 6.08,
+   "fim": 8.75,
+   "dir": "/lord-pc",
+   "src": 4.3,
+   "flash": 0.3,
+   "zoom": [
+    1.02,
+    1.0
+   ],
+   "vel": 0.86,
+   "max": 395
+  },
+  {
+   "tipo": "card",
+   "ini": 8.75,
+   "fim": 10.1,
+   "linhas": [
+    "BUILT IN",
+    "*5 DAYS.*"
+   ],
+   "passo": 0.18,
+   "flash": 0.12
+  },
+  {
+   "tipo": "vitrine",
+   "ini": 10.1,
+   "fim": 15.42,
+   "pc": {
+    "dir": "/lord-show",
+    "src": 0.6,
+    "max": 389
+   },
+   "cel": {
+    "dir": "/lord-cel",
+    "src": 0.0,
+    "max": 509
+   },
+   "celEm": 0.67,
+   "legenda": "<b>Cinematic website</b> for a barbershop<i>·</i>built in 5 days",
+   "flash": 0.2
+  },
+  {
+   "tipo": "card",
+   "ini": 15.42,
+   "fim": 18.1,
+   "kick": "Cinematic websites for local businesses",
+   "linhas": [
+    "MAKE THEM",
+    "*REMEMBER.*"
+   ],
+   "passo": 0.2,
+   "sub": "Delivered in <b>5 days</b> · mobile-first · built to convert",
+   "subEm": 0.9,
+   "flash": 0.12,
+   "assina": "INSIDE VIDEO",
+   "assinaSub": "Cinematic websites"
+  }
+ ],
+ "pretos": [
+  {
+   "em": 0,
+   "de": 1,
+   "para": 0,
+   "dur": 0.6
+  },
+  {
+   "em": 17.4,
+   "de": 0,
+   "para": 1,
+   "dur": 0.7
+  }
+ ]
+}

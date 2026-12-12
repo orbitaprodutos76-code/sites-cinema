@@ -1,0 +1,2 @@
+{"toque":true,"init":"try{sessionStorage.setItem('bg-abertura','1')}catch(e){}","antes":"window.lenis&&window.lenis.start()",
+ "rolagem":[{"de":1.0,"ate":2.8,"y0":0,"y1":"#estrutura"},{"de":3.4,"ate":5.2,"y0":"#estrutura","y1":"#por-do-sol"},{"de":5.8,"ate":7.6,"y0":"#por-do-sol","y1":"#comunidade"}]}
