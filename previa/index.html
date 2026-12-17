@@ -106,21 +106,21 @@ window.CS = {
   --ease:cubic-bezier(.16,1,.3,1); --ease-io:cubic-bezier(.76,0,.24,1);
   --pad:clamp(22px,6vw,72px);
   --barh:max(0px, min(17vh, calc((100vh - 100vw / 2.39) / 2)));
-  --hero-pos:50% 22%; --hero-pos-d:50% 28%;
+  --hero-pos:50% 22%; --hero-pos-d:50% 28%; --ab-pos-d:50% 30%;
 }
 html[data-nicho="dentista"]{
   --bg:#070C15; --bg-rgb:7,12,21; --fg:#F4F8FF; --fg-rgb:244,248,255;
   --muted:rgba(244,248,255,.74); --line:rgba(244,248,255,.14);
   --acc:#9CC9FF; --acc-rgb:156,201,255; --acc2:#F4F8FF; --ink:#06101E;
   --serif:'Fraunces', 'Times New Roman', serif; --tscale:.94; --tweight:300;
-  --hero-pos:50% 30%; --hero-pos-d:50% 30%;
+  --hero-pos:50% 24%; --hero-pos-d:50% 30%; --ab-pos-d:50% 50%;
 }
 html[data-nicho="pet"]{
   --bg:#0E0A07; --bg-rgb:14,10,7; --fg:#F8EEE2; --fg-rgb:248,238,226;
   --muted:rgba(248,238,226,.76); --line:rgba(248,238,226,.14);
   --acc:#F0A75A; --acc-rgb:240,167,90; --acc2:#E7C08A; --ink:#1A0F05;
   --serif:'Fraunces', 'Times New Roman', serif; --tscale:.94; --tweight:300;
-  --hero-pos:52% 50%; --hero-pos-d:30% 50%;
+  --hero-pos:52% 50%; --hero-pos-d:6% 50%; --ab-pos-d:50% 42%;
 }
 
 /* ===================== Base ===================== */
@@ -174,7 +174,7 @@ h1,h2,h3,p{margin:0}
 .ab-nome{margin-top:18px;font-family:var(--serif);font-weight:var(--tweight);line-height:1.04;letter-spacing:-.01em;color:var(--fg);overflow-wrap:anywhere;text-shadow:0 2px 30px rgba(0,0,0,.45)}
 .ab-nome .pal{display:inline-block;white-space:nowrap}
 .ab-nome .le{display:inline-block;opacity:0;filter:blur(12px);transform:translateY(.18em);transition:opacity .9s var(--ease),filter .9s var(--ease),transform .9s var(--ease)}
-.ab-flash{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 50% 50%, rgba(var(--acc-rgb),.55), rgba(255,255,255,.08) 70%);transition:opacity .45s ease}
+.ab-flash{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 50% 50%, rgba(var(--acc-rgb),.5), rgba(var(--acc-rgb),.16) 55%, rgba(var(--bg-rgb),.9) 100%);transition:opacity .45s ease}
 .abertura.s-img .ab-media{opacity:1}
 .abertura.s-img .ab-media img{transform:scale(1.05)}
 .abertura.s-luz .ab-luz{animation:luzEntra 2.2s cubic-bezier(.33,0,.2,1) forwards}
@@ -183,8 +183,10 @@ h1,h2,h3,p{margin:0}
 @keyframes reflexo{0%{opacity:0;transform:translateX(-70%)}20%{opacity:1}100%{opacity:0;transform:translateX(70%)}}
 .abertura.s-kicker .ab-kicker{opacity:1;transform:none}
 .abertura.s-nome .ab-nome .le{opacity:1;filter:blur(0);transform:none}
-.abertura.s-fim{opacity:0;transition:opacity .7s ease .18s}
-.abertura.s-fim .ab-flash{opacity:1}
+.abertura.s-fim{opacity:0;transition:opacity .65s ease .3s}
+.abertura.s-fim .ab-flash{opacity:1;transition:opacity .3s ease}
+.abertura.s-fim .ab-media{opacity:0;transition:opacity .4s ease}
+.abertura.s-fim .ab-texto{opacity:0;transform:translateY(-50%) scale(1.03);transition:opacity .45s ease,transform .8s var(--ease)}
 .pular{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(var(--barh) + 14px);z-index:91;display:none;
   font:500 11px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:rgba(var(--fg-rgb),.7);
   background:rgba(0,0,0,.35);border:1px solid rgba(var(--fg-rgb),.2);border-radius:999px;padding:11px 16px 11px 18px;cursor:pointer;opacity:0;transition:opacity .6s ease}
@@ -353,6 +355,7 @@ html[data-nicho="dentista"] .serv h3, html[data-nicho="pet"] .serv h3{font-weigh
   .hero{align-items:center}
   .hero-media{left:auto;width:62vw;-webkit-mask-image:linear-gradient(to right, transparent 0%, #000 42%);mask-image:linear-gradient(to right, transparent 0%, #000 42%)}
   .hero-par img{object-position:var(--hero-pos-d)}
+  .ab-media img{object-position:var(--ab-pos-d)}
   .hero-sombra{background:linear-gradient(to right, rgb(var(--bg-rgb)) 0%, rgba(var(--bg-rgb),.85) 36%, rgba(var(--bg-rgb),0) 62%),linear-gradient(to top, rgba(var(--bg-rgb),.9) 0%, rgba(var(--bg-rgb),0) 30%),linear-gradient(to bottom, rgba(var(--bg-rgb),.6) 0%, rgba(var(--bg-rgb),0) 22%)}
   .hero-in{padding:120px var(--pad) 96px;max-width:min(52vw,760px);box-sizing:content-box}
   .hero h1{font-size:calc(clamp(56px,6.1vw,108px) * var(--tscale))}
@@ -826,6 +829,10 @@ html[data-nicho="dentista"] .serv h3, html[data-nicho="pet"] .serv h3{font-weigh
       el.appendChild(pal);
       if (wi < arr.length - 1) el.appendChild(doc.createTextNode(' '));
     });
+    ajustaNome();
+  }
+  function ajustaNome() {
+    var el = $('abNome'); if (!el || !el.firstChild) return;
     // Ajusta o tamanho para caber em até 2 linhas
     var area = el.parentNode.getBoundingClientRect().width || innerWidth * .8;
     var fs = Math.min(innerWidth < 900 ? innerWidth * .16 : 132, 150);
@@ -853,6 +860,8 @@ html[data-nicho="dentista"] .serv h3, html[data-nicho="pet"] .serv h3{font-weigh
         depois(600, function () { ab.classList.add('s-img', 's-luz'); poeira.alvo(.6); });
         depois(800, function () { pular.classList.add('on'); });
         if (C.glint) depois(1350, function () { ab.classList.add('s-reflexo'); });
+        if (doc.fonts && doc.fonts.addEventListener) doc.fonts.addEventListener('loadingdone', function () { if (!site) ajustaNome(); });
+        depois(1900, ajustaNome);
         depois(2000, function () { ab.classList.add('s-kicker'); poeira.alvo(.85); });
         depois(2200, function () { ab.classList.add('s-nome'); });
         depois(3200, function () { abreSite(false); });
