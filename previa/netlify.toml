@@ -1,0 +1,18 @@
+# Prévia cinematográfica — Cinematic Sites
+# Na Netlify: base directory = previa, publish directory = previa
+[build]
+  publish = "."
+
+# Imagens: cache longo (para trocar uma foto, troque também o nome do arquivo)
+[[headers]]
+  for = "/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Todas as páginas: fora do Google e com cabeçalhos básicos de segurança
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
