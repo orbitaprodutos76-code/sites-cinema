@@ -21,6 +21,7 @@
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;600&display=swap"></noscript>
 <style>
 :root{
+  --verde:#0D4A32;
   --g0:#0E0F11; --g1:#16181C; --g2:#1E2126; --g3:#2A2E35;
   --lar:#FF7A00; --ama:#FFC400; --bra:#F5F5F2; --suave:#B9BCB6; --ver:#22C55E;
   --f-t:"Barlow Condensed","Arial Narrow","Roboto Condensed",sans-serif;
@@ -184,20 +185,7 @@ section{position:relative}
 .fim-sec a svg{color:var(--lar)}
 
 /* serviços: parágrafo com fotos no lugar das palavras */
-.servicos h2{max-width:12ch}
 .frase{font:600 1.5rem/1.32 var(--f-c);letter-spacing:-.01em;margin-top:48px;max-width:24ch}
-.pedidos{display:grid;gap:12px;margin-top:48px}
-.pedidos .btn{justify-content:space-between;font-size:1.3rem}
-.tambem{margin-top:120px}
-.tambem h3{font:700 1.15rem/1 var(--f-t);letter-spacing:.04em;color:var(--suave);margin-bottom:8px}
-.linhas{list-style:none;margin:0;padding:0}
-.linha{display:grid;grid-template-columns:44px 1fr auto;gap:4px 14px;align-items:center;padding:22px 0}
-.linha + .linha{border-top:2px solid var(--g2)}
-.linha svg{grid-row:span 2;width:40px;height:40px;color:var(--ama)}
-.linha b{font:800 1.45rem/1 var(--f-t);text-transform:uppercase}
-.linha span{grid-column:2;color:var(--suave);font-size:.98rem;line-height:1.35}
-.linha a{grid-column:3;grid-row:1 / span 2;display:inline-flex;align-items:center;gap:6px;min-height:48px;padding:0 4px;font:700 1.2rem/1 var(--f-t);color:var(--lar);text-decoration:none}
-.linha a:hover{text-decoration:underline;text-underline-offset:4px}
 
 /* como funciona: um verbo por vez */
 .verbos{position:relative}
@@ -214,15 +202,6 @@ section{position:relative}
 .painel .km small{display:block;font:700 14px/1 var(--f-t)}
 
 /* números dentro da frase */
-.numeros{padding:170px 0}
-.numeros .grade{display:grid;gap:40px;align-items:center}
-.numeros h2 span{color:var(--ama);font-variant-numeric:tabular-nums}
-.numeros .frase{max-width:30ch;font-weight:400;color:var(--suave)}
-.numeros .frase b{color:var(--bra);font-weight:600;white-space:nowrap}
-.placas-grandes{display:flex;gap:12px;flex-wrap:wrap}
-.placas-grandes .placa strong{font-size:clamp(3.6rem,16vw,7rem)}
-.placa.escura{background:var(--g2);color:var(--bra);box-shadow:inset 0 0 0 3px var(--g2),inset 0 0 0 5.5px var(--g3)}
-.placa.escura strong{color:var(--ama)}
 
 /* frota: faixa reta de fotos em duotone */
 .frota h2{max-width:12ch}
@@ -238,9 +217,9 @@ section{position:relative}
 .mapa-cerrado .via{fill:none;stroke:var(--g3);stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
 .mapa-cerrado .via-c{fill:none;stroke:var(--ama);stroke-width:1.6;stroke-dasharray:7 9;stroke-linecap:round;opacity:.8}
 .mapa-cerrado .raio{fill:rgba(255,122,0,.07);stroke:var(--lar);stroke-width:2;stroke-dasharray:3 7}
-.mapa-cerrado .cid circle{fill:var(--bra);transition:transform .4s var(--ease);transform-box:fill-box;transform-origin:center}
+.mapa-cerrado .cid circle:not(.halo){fill:var(--bra);transition:transform .4s var(--ease);transform-box:fill-box;transform-origin:center}
 .mapa-cerrado .cid text{font:700 17px var(--f-t);fill:var(--bra);text-transform:uppercase;letter-spacing:.02em}
-.mapa-cerrado .cid.acesa-c circle{fill:var(--lar);transform:scale(1.6)}
+.mapa-cerrado .cid.acesa-c circle:not(.halo){fill:var(--lar);transform:scale(1.6)}
 .mapa-cerrado .cid.acesa-c text{fill:var(--lar)}
 .mapa-cerrado .goi{fill:var(--g2)}
 .mapa-cerrado .rot{font:800 13px var(--f-t);fill:var(--lar);letter-spacing:.08em}
@@ -253,23 +232,8 @@ section{position:relative}
 @media (hover:hover) and (pointer:fine){.tabela li a:hover span:first-child{color:var(--ama)}}
 
 /* pagamento */
-.pagamento{background:var(--g1)}
-.pagamento .grade{display:grid;gap:30px}
-.formas{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:18px 12px}
-.formas li{display:flex;align-items:center;gap:12px;font:800 1.6rem/1 var(--f-t);text-transform:uppercase}
-.formas svg{flex:none;color:var(--ama);width:38px;height:38px}
-.formas li.seg{grid-column:1/-1;background:var(--bra);color:var(--g0);padding:16px;border-radius:var(--r)}
-.formas li.seg svg{color:var(--g0)}
 
 /* avaliações de exemplo */
-.selo{display:inline-block;background:var(--ama);color:var(--g0);font:700 .95rem/1 var(--f-c);padding:8px 11px;border-radius:4px;margin-top:18px}
-.aval{display:grid;gap:20px;margin-top:64px}
-.aval figure{margin:0;background:var(--g1);border-radius:var(--r);padding:24px 22px 20px;position:relative}
-.aval figure::after{content:"EXEMPLO";position:absolute;top:14px;right:14px;background:var(--ama);color:var(--g0);font:800 .8rem/1 var(--f-t);letter-spacing:.08em;padding:5px 7px;border-radius:3px}
-.aval .est{color:var(--ama);line-height:0}
-.aval .est svg{overflow:visible}
-.aval blockquote{margin:10px 0 14px;font-size:1.12rem;line-height:1.45}
-.aval figcaption{color:var(--suave);font-size:.95rem}
 
 /* perguntas */
 .faq .lista{margin-top:64px}
@@ -284,9 +248,6 @@ section{position:relative}
 /* rodapé: convite sobre o nome cortado */
 footer{position:relative;background:var(--lar);color:var(--g0);overflow:hidden;overflow:clip;padding:120px 0 0}
 footer .convite{font-size:clamp(3.2rem,13vw,7.6rem);line-height:.88;letter-spacing:-.03em}
-.rod-acoes{display:grid;gap:10px;margin-top:26px;max-width:520px}
-.rod-acoes .btn-wa{background:var(--g0);color:var(--bra)}
-.rod-acoes .btn-wa svg{color:var(--ver)}
 .rod-info{display:grid;gap:22px;margin-top:44px}
 .rod-info p{font-size:1.02rem;line-height:1.5}
 .rod-info b{font:800 1.3rem/1 var(--f-t);text-transform:uppercase;display:block;margin-bottom:6px}
@@ -326,32 +287,133 @@ footer .convite{font-size:clamp(3.2rem,13vw,7.6rem);line-height:.88;letter-spaci
   .farol{width:150%}
   .sec{padding:240px 0}
   .marco{top:44px}
-  .servicos .grade{display:grid;grid-template-columns:1.15fr .85fr;gap:72px;align-items:start}
   .frase{font-size:2.25rem;max-width:22ch}
-  .pedidos{grid-template-columns:1fr;max-width:420px}
-  .tambem{margin-top:0}
   .painel{height:100svh}
   .painel .canto{left:var(--m);right:auto;bottom:var(--m);max-width:520px;border-radius:var(--r);padding:22px 24px}
   .painel .km{top:110px;left:var(--m)}
-  .numeros .grade{grid-template-columns:1.2fr .8fr;gap:72px}
-  .numeros .frase{font-size:2.1rem}
-  .placas-grandes{flex-direction:column;align-items:flex-start}
   .fotos{grid-template-columns:1fr 1fr;gap:24px}
   .onde .grade{grid-template-columns:5fr 7fr;gap:72px;align-items:start}
   .onde .mapa-box{position:sticky;top:120px}
   .tabela{max-width:440px}
-  .pagamento .grade{grid-template-columns:1fr 1fr;gap:72px;align-items:center}
-  .formas{grid-template-columns:1fr 1fr}
-  .formas li{font-size:2.1rem}
-  .aval{grid-template-columns:repeat(3,1fr);gap:18px}
   .faq .lista{margin-left:33%;max-width:800px}
   .faq summary{font-size:1.5rem}
   footer{padding-top:200px}
   footer .grade{display:grid;grid-template-columns:7fr 5fr;gap:60px;align-items:start}
-  .rod-acoes{max-width:560px}
   .rod-info{margin-top:0}
   .pista{display:block;position:fixed;left:18px;top:0;bottom:0;width:6px;z-index:3;pointer-events:none;overflow:hidden;opacity:.55}
   .pista i{position:absolute;left:0;right:0;top:-80px;height:calc(100% + 160px);background:repeating-linear-gradient(180deg,var(--ama) 0 34px,transparent 34px 80px);will-change:transform}
+}
+
+
+/* ======== linguagem de placa: tudo abaixo do topo ======== */
+.sinal{background:var(--verde);color:var(--bra);border-radius:10px;box-shadow:inset 0 0 0 4px var(--verde),inset 0 0 0 6.5px var(--bra)}
+.sub{margin-top:24px;color:var(--suave);max-width:36ch;font-size:1.1rem}
+/* brilho de farol que passa pela placa quando ela aparece */
+.luz-passa{position:relative;overflow:hidden}
+.luz-passa::after{content:"";position:absolute;top:-10%;bottom:-10%;left:0;width:40%;pointer-events:none;opacity:0;transform:translateX(-140%) skewX(-16deg);
+  background:linear-gradient(100deg,rgba(255,226,180,0),rgba(255,226,180,.35),rgba(255,226,180,0))}
+.js .luz-passa.in::after,.js .in .luz-passa::after{animation:passa 1.3s .2s var(--ease-io) forwards}
+@keyframes passa{15%{opacity:1}85%{opacity:1}to{transform:translateX(360%) skewX(-16deg);opacity:0}}
+
+/* serviços: placas de saída */
+.placas-serv{display:grid;gap:14px;margin-top:56px}
+.serv{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto 1fr auto;min-height:190px;padding:22px 24px 20px;text-decoration:none;transition:transform .2s var(--ease)}
+.serv .ic{width:46px;height:46px}
+.serv .sa{width:38px;height:38px;justify-self:end;transition:transform .25s var(--ease)}
+.serv b{grid-column:1/-1;align-self:end;font:800 clamp(2.6rem,11vw,3.4rem)/.9 var(--f-t);text-transform:uppercase;margin-top:18px}
+.serv .cta{grid-column:1/-1;margin-top:12px;padding-top:12px;border-top:2px solid rgba(245,245,242,.35);font:600 1rem/1.2 var(--f-c)}
+.serv:active{transform:scale(.98)}
+@media (hover:hover) and (pointer:fine){.serv:hover{transform:translateY(-4px)}.serv:hover .sa{transform:translate(4px,-4px)}}
+.tambem{margin-top:72px}
+.tambem h3{font:700 1.15rem/1 var(--f-t);letter-spacing:.04em;color:var(--suave);margin-bottom:16px}
+.mini{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mini a{display:flex;flex-direction:column;gap:14px;min-height:118px;padding:18px;border-radius:10px;text-decoration:none;background:var(--g1);
+  box-shadow:inset 0 0 0 4px var(--g1),inset 0 0 0 5.5px rgba(245,245,242,.4)}
+.mini svg{width:40px;height:40px;color:var(--ama)}
+.mini b{font:800 1.4rem/1 var(--f-t);text-transform:uppercase;margin-top:auto}
+@media (hover:hover) and (pointer:fine){.mini a:hover{background:var(--g2);box-shadow:inset 0 0 0 4px var(--g2),inset 0 0 0 5.5px var(--ama)}}
+
+/* números: painel de quilometragem de rodovia */
+.numeros .wrap{display:grid;gap:48px}
+.painel-km{position:relative;padding:14px 26px 10px;max-width:720px}
+.painel-km div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px 0}
+.painel-km div + div{border-top:2px solid rgba(245,245,242,.4)}
+.painel-km span.r{font:600 1.05rem/1.2 var(--f-c)}
+.painel-km b{font:800 clamp(2.6rem,12vw,4.4rem)/.9 var(--f-t);font-variant-numeric:tabular-nums;white-space:nowrap}
+.painel-km b em{font-style:normal;font-size:.5em;margin-left:4px}
+.postes{display:flex;justify-content:space-around;max-width:720px;height:70px;margin-top:-2px}
+.postes i{width:12px;background:linear-gradient(90deg,#1E2126,#2A2E35 50%,#16181C)}
+
+/* frota: luz de farol nas fotos */
+.fotos{display:grid;gap:18px;margin-top:56px}
+.fotos figure{margin:0}
+.fotos .moldura{position:relative;overflow:hidden;border-radius:4px}
+.fotos img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block}
+.fotos .moldura::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
+  background:radial-gradient(60% 55% at 12% 78%,rgba(255,232,190,.28),rgba(255,232,190,0) 70%),radial-gradient(120% 90% at 50% 50%,rgba(0,0,0,0) 55%,rgba(0,0,0,.55))}
+.fotos figcaption{display:inline-block;margin-top:10px;padding:5px 8px;border-radius:4px;font:600 .85rem/1 var(--f-c);color:var(--suave);box-shadow:inset 0 0 0 1.5px var(--g3)}
+
+/* mapa com luzes de cidade */
+.mapa-cerrado .halo{fill:url(#luz-cid);opacity:.55;transition:opacity .5s ease,transform .6s var(--ease);transform-box:fill-box;transform-origin:center}
+.mapa-cerrado .cid.acesa-c .halo{opacity:1;transform:scale(1.35)}
+.mapa-cerrado .ceu{fill:#090b10}
+
+/* pagamento: cabines de pedágio */
+.pagamento{background:var(--g1)}
+.pagamento .wrap{display:grid;gap:48px}
+.cabines{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.cabines li{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;aspect-ratio:1;background:var(--bra);color:var(--g0);border-radius:8px;
+  box-shadow:inset 0 0 0 3px var(--bra),inset 0 0 0 5.5px var(--g0);font:800 1.05rem/1 var(--f-t);text-transform:uppercase;text-align:center}
+.cabines svg{width:clamp(28px,8vw,48px);height:clamp(28px,8vw,48px)}
+.seg{display:flex;align-items:center;gap:14px;margin-top:10px;padding:20px 22px;border-radius:8px;background:var(--lar);color:var(--g0);
+  box-shadow:inset 0 0 0 3px var(--lar),inset 0 0 0 5.5px var(--g0);font:800 1.6rem/1 var(--f-t);text-transform:uppercase}
+.seg svg{width:40px;height:40px;flex:none}
+
+/* avaliações de exemplo */
+.obra{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:9px 14px 9px 12px;border-radius:4px;background:var(--lar);color:var(--g0);font:700 .95rem/1.2 var(--f-c)}
+.obra::before{content:"";width:22px;height:14px;flex:none;background:repeating-linear-gradient(135deg,var(--g0) 0 4px,transparent 4px 8px)}
+.aval{display:grid;gap:16px;margin-top:48px}
+.aval figure{margin:0;padding:26px 24px 22px;border-radius:10px;background:var(--g1);box-shadow:inset 0 0 0 4px var(--g1),inset 0 0 0 5.5px rgba(245,245,242,.28);display:flex;flex-direction:column}
+.aval .est{color:var(--ama);line-height:0;display:flex;justify-content:space-between;align-items:center}
+.aval .est small{font:600 .9rem/1 var(--f-c);color:var(--suave);line-height:1}
+.aval .est svg{overflow:visible}
+.aval blockquote{margin:18px 0 22px;font:600 1.3rem/1.35 var(--f-c);letter-spacing:-.01em}
+.aval figcaption{margin-top:auto;padding-top:14px;border-top:2px solid var(--g2);color:var(--suave);font-size:.95rem}
+
+/* perguntas: cada uma com placa de atenção */
+.faq summary{justify-content:flex-start}
+.faq summary::before{content:"?";flex:none;display:grid;place-items:center;width:34px;height:34px;background:var(--ama);color:var(--g0);font:800 1.2rem/1 var(--f-t);
+  clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.faq summary svg{margin-left:auto}
+.faq details{box-shadow:inset 0 -2px 0 var(--g2);border-radius:0;margin:0}
+.faq details[open]{background:none}
+.faq details p{padding:0 0 22px 50px}
+
+/* rodapé: placa de saída */
+.rod-acoes{display:grid;gap:12px;margin-top:30px;max-width:560px}
+.saida{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 14px;padding:22px 24px;text-decoration:none;min-height:120px}
+.saida small{font:700 1.05rem/1 var(--f-t);text-transform:uppercase;letter-spacing:.04em;grid-column:1}
+.saida b{font:800 clamp(2.2rem,10vw,3.4rem)/.9 var(--f-t);white-space:nowrap;grid-column:1}
+.saida svg{grid-column:2;grid-row:1/span 2;width:44px;height:44px}
+.rod-acoes .btn-wa{background:var(--g0);color:var(--bra)}
+.rod-acoes .btn-wa svg{color:var(--ver)}
+
+@media (min-width:900px){
+  .placas-serv{grid-template-columns:repeat(3,1fr);gap:18px}
+  .serv{min-height:250px;padding:28px 30px 24px}
+  .serv b{font-size:3.6rem}
+  .mini{grid-template-columns:repeat(4,1fr);gap:16px}
+  .tambem .fim-sec{margin-top:40px}
+  .numeros .wrap{grid-template-columns:5fr 7fr;align-items:end;gap:72px}
+  .painel-km{padding:18px 36px 14px}
+  .painel-km span.r{font-size:1.2rem}
+  .painel-km b{font-size:4.6rem}
+  .fotos{grid-template-columns:1fr 1fr;gap:24px}
+  .pagamento .wrap{grid-template-columns:5fr 7fr;align-items:center;gap:72px}
+  .cabines{gap:14px}
+  .cabines li{font-size:1.35rem}
+  .aval{grid-template-columns:repeat(3,1fr);gap:18px}
+  .saida{padding:26px 30px}
 }
 
 /* ---------- movimento reduzido ---------- */
@@ -362,7 +424,7 @@ footer .convite{font-size:clamp(3.2rem,13vw,7.6rem);line-height:.88;letter-spaci
   .ponto::after,.lampada{animation:none}
   .js [data-rv],.js .marco,.js .faixa,.js .acesa{opacity:1!important;transition:none!important}
   .js [data-rv],.js .marco,.js .faixa{transform:none!important}
-    .acesa::after{display:none}
+    .acesa::after,.luz-passa::after{display:none}
   .btn,.faq summary svg{transition:none}
   .pista{display:none!important}
 }
@@ -383,6 +445,10 @@ footer .convite{font-size:clamp(3.2rem,13vw,7.6rem);line-height:.88;letter-spaci
   <symbol id="i-baixo" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18.5v-2l4-3.5h11l5 3.5h3v2z"/><circle cx="10" cy="19.5" r="1.8"/><circle cx="22" cy="19.5" r="1.8"/><path d="M2 27l10-3h18"/></g></symbol>
   <symbol id="i-van" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 22V8h17l7 7v7h-2M14 22h4M3 22h2"/><path d="M20 8v7h7M9 8v7"/><circle cx="9.5" cy="23" r="2.5"/><circle cx="22" cy="23" r="2.5"/></g></symbol>
   <symbol id="i-est" viewBox="0 0 22 20"><path fill="currentColor" d="M10 1l2.7 5.6 6.1.8-4.4 4.3 1 6.1L10 14.9l-5.4 2.9 1-6.1L1.2 7.4l6.1-.8z"/></symbol>
+  <symbol id="i-reboque" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 21V12h6l3 4v5M11 18h19l-2-3H11"/><circle cx="7" cy="23" r="2.5"/><circle cx="24" cy="23" r="2.5"/><path d="M13 15l3-4h6l3 4"/></g></symbol>
+  <symbol id="i-bateria" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="24" height="16" rx="2"/><path d="M8 10V7h5v3M19 10V7h5v3M9 18h5M11.5 15.5v5M18 18h5"/></g></symbol>
+  <symbol id="i-pneu" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="16" cy="16" r="12"/><circle cx="16" cy="16" r="5"/><path d="M16 4v7M16 21v7M4 16h7M21 16h7"/></g></symbol>
+  <symbol id="i-saida" viewBox="0 0 32 32"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M8 24L24 8M11 8h13v13"/></symbol>
   <symbol id="i-pix" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M16 3l13 13-13 13L3 16z"/><path d="M9 10l7 7 7-7M9 22l7-7 7 7"/></g></symbol>
   <symbol id="i-cartao" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="26" height="18" rx="2"/><path d="M3 12h26M7 20h6"/></g></symbol>
   <symbol id="i-dinheiro" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="26" height="16" rx="2"/><circle cx="16" cy="16" r="4"/></g></symbol>
@@ -473,23 +539,21 @@ footer .convite{font-size:clamp(3.2rem,13vw,7.6rem);line-height:.88;letter-spaci
 
 <section class="sec servicos" id="servicos" aria-labelledby="t-serv">
   <div class="marco" aria-hidden="true">KM<b>1</b></div>
-  <div class="wrap grade">
-    <div>
-      <h2 id="t-serv" class="acesa">O que resolvemos</h2>
-      <p class="frase" data-rv>Reboque, bateria e pneu, onde você estiver.</p>
-      <div class="pedidos" data-rv>
-        <a class="btn btn-sec" data-servico="Reboque" href="https://wa.me/5562900000000?text=Preciso%20de%20guincho%20(reboque)!%20Estou%20em%3A%20">Pedir reboque<svg width="22" height="22" aria-hidden="true"><use href="#i-seta"/></svg></a>
-        <a class="btn btn-sec" data-servico="Carga de bateria" href="https://wa.me/5562900000000?text=Preciso%20de%20guincho%20(carga%20de%20bateria)!%20Estou%20em%3A%20">Pedir carga de bateria<svg width="22" height="22" aria-hidden="true"><use href="#i-seta"/></svg></a>
-        <a class="btn btn-sec" data-servico="Troca de pneu" href="https://wa.me/5562900000000?text=Preciso%20de%20guincho%20(troca%20de%20pneu)!%20Estou%20em%3A%20">Pedir troca de pneu<svg width="22" height="22" aria-hidden="true"><use href="#i-seta"/></svg></a>
-      </div>
+  <div class="wrap">
+    <h2 id="t-serv" class="acesa">O que resolvemos</h2>
+    <p class="sub" data-rv>Escolha a saída. O WhatsApp já abre com o pedido.</p>
+    <div class="placas-serv">
+        <a class="sinal serv luz-passa" data-rv data-servico="Reboque" href="https://wa.me/5562900000000?text=Preciso%20de%20guincho%20(reboque)!%20Estou%20em%3A%20"><svg class="ic" aria-hidden="true"><use href="#i-reboque"/></svg><svg class="sa" aria-hidden="true"><use href="#i-saida"/></svg><b>Reboque</b><span class="cta">Pedir pelo WhatsApp</span></a>
+        <a class="sinal serv luz-passa" data-rv data-servico="Bateria" href="https://wa.me/5562900000000?text=Preciso%20de%20guincho%20(carga%20de%20bateria)!%20Estou%20em%3A%20"><svg class="ic" aria-hidden="true"><use href="#i-bateria"/></svg><svg class="sa" aria-hidden="true"><use href="#i-saida"/></svg><b>Bateria</b><span class="cta">Pedir pelo WhatsApp</span></a>
+        <a class="sinal serv luz-passa" data-rv data-servico="Pneu" href="https://wa.me/5562900000000?text=Preciso%20de%20guincho%20(troca%20de%20pneu)!%20Estou%20em%3A%20"><svg class="ic" aria-hidden="true"><use href="#i-pneu"/></svg><svg class="sa" aria-hidden="true"><use href="#i-saida"/></svg><b>Pneu</b><span class="cta">Pedir pelo WhatsApp</span></a>
     </div>
     <div class="tambem" data-rv>
       <h3>Também atendemos</h3>
-      <ul class="linhas">
-        <li class="linha"><svg aria-hidden="true"><use href="#i-pane"/></svg><b>Pane seca</b><a data-servico="Pane seca" href="https://wa.me/5562900000000?text=Preciso%20de%20guincho%20(pane%20seca)!%20Estou%20em%3A%20">Pedir<svg width="18" height="18" aria-hidden="true"><use href="#i-seta"/></svg></a></li>
-        <li class="linha"><svg aria-hidden="true"><use href="#i-moto"/></svg><b>Moto</b><a data-servico="Moto" href="https://wa.me/5562900000000?text=Preciso%20de%20guincho%20(moto)!%20Estou%20em%3A%20">Pedir<svg width="18" height="18" aria-hidden="true"><use href="#i-seta"/></svg></a></li>
-        <li class="linha"><svg aria-hidden="true"><use href="#i-baixo"/></svg><b>Carro rebaixado</b><a data-servico="Carro rebaixado" href="https://wa.me/5562900000000?text=Preciso%20de%20guincho%20(carro%20rebaixado)!%20Estou%20em%3A%20">Pedir<svg width="18" height="18" aria-hidden="true"><use href="#i-seta"/></svg></a></li>
-        <li class="linha"><svg aria-hidden="true"><use href="#i-van"/></svg><b>Utilitário e van</b><a data-servico="Utilitário e van" href="https://wa.me/5562900000000?text=Preciso%20de%20guincho%20(utilit%C3%A1rio%20e%20van)!%20Estou%20em%3A%20">Pedir<svg width="18" height="18" aria-hidden="true"><use href="#i-seta"/></svg></a></li>
+      <ul class="mini">
+        <li><a data-servico="Pane seca" href="https://wa.me/5562900000000?text=Preciso%20de%20guincho%20(pane%20seca)!%20Estou%20em%3A%20"><svg aria-hidden="true"><use href="#i-pane"/></svg><b>Pane seca</b></a></li>
+        <li><a data-servico="Moto" href="https://wa.me/5562900000000?text=Preciso%20de%20guincho%20(moto)!%20Estou%20em%3A%20"><svg aria-hidden="true"><use href="#i-moto"/></svg><b>Moto</b></a></li>
+        <li><a data-servico="Rebaixado" href="https://wa.me/5562900000000?text=Preciso%20de%20guincho%20(carro%20rebaixado)!%20Estou%20em%3A%20"><svg aria-hidden="true"><use href="#i-baixo"/></svg><b>Rebaixado</b></a></li>
+        <li><a data-servico="Van e utilitário" href="https://wa.me/5562900000000?text=Preciso%20de%20guincho%20(van%20e%20utilit%C3%A1rio)!%20Estou%20em%3A%20"><svg aria-hidden="true"><use href="#i-van"/></svg><b>Van e utilitário</b></a></li>
       </ul>
       <div class="fim-sec"><a data-link="tel" href="tel:+5562900000000"><svg width="22" height="22" aria-hidden="true"><use href="#i-fone"/></svg><span data-e="telefone">(62) 90000-0000</span></a></div>
     </div>
@@ -518,26 +582,46 @@ footer .convite{font-size:clamp(3.2rem,13vw,7.6rem);line-height:.88;letter-spaci
   </div>
 </section>
 
-<section class="sec frota" id="frota" aria-labelledby="t-frota">
+<section class="sec numeros" id="numeros" aria-labelledby="t-num">
   <div class="marco" aria-hidden="true">KM<b>2</b></div>
+  <div class="wrap">
+    <div>
+      <h2 id="t-num" class="acesa">Nossa quilometragem</h2>
+      <p class="sub" data-rv>Os números da estrada, sem enfeite.</p>
+    </div>
+    <div data-rv>
+      <div class="sinal painel-km luz-passa">
+        <div><span class="r">Veículos levados</span><b>+<span data-conta="atendimentos">5.000</span></b></div>
+        <div><span class="r">Anos na estrada</span><b><span data-conta="anos">10</span><em>anos</em></b></div>
+        <div><span class="r">Chegada em até</span><b><span data-e="minutos">30</span><em>min</em></b></div>
+        <div><span class="r">Atendimento</span><b>24<em>h</em></b></div>
+      </div>
+      <div class="postes" aria-hidden="true"><i></i><i></i></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec frota" id="frota" aria-labelledby="t-frota">
+  <div class="marco" aria-hidden="true">KM<b>3</b></div>
   <div class="wrap">
     <h2 id="t-frota" class="acesa">Guincho plataforma</h2>
     <p class="sub" data-rv>O carro sobe inteiro e viaja preso pelas rodas.</p>
     <div class="fotos">
-      <figure data-rv><img src="img/frota-1.webp" width="600" height="450" loading="lazy" decoding="async" alt="Guincho plataforma levando um carro preso pelas rodas"><figcaption>Foto ilustrativa</figcaption></figure>
-      <figure data-rv><img src="img/frota-2.webp" width="600" height="450" loading="lazy" decoding="async" alt="Guincho com a plataforma inclinada até o chão, pronta para o carro subir"><figcaption>Foto ilustrativa</figcaption></figure>
+      <figure data-rv class="luz-passa-fig"><div class="moldura luz-passa"><img src="img/frota-1.webp" width="600" height="450" loading="lazy" decoding="async" alt="Guincho plataforma levando um carro preso pelas rodas"></div><figcaption>Foto ilustrativa</figcaption></figure>
+      <figure data-rv class="luz-passa-fig"><div class="moldura luz-passa"><img src="img/frota-2.webp" width="600" height="450" loading="lazy" decoding="async" alt="Guincho com a plataforma inclinada até o chão, pronta para o carro subir"></div><figcaption>Foto ilustrativa</figcaption></figure>
     </div>
   </div>
 </section>
 
 <section class="sec onde" id="onde" aria-labelledby="t-onde">
-  <div class="marco" aria-hidden="true">KM<b>3</b></div>
+  <div class="marco" aria-hidden="true">KM<b>4</b></div>
   <div class="wrap">
     <h2 id="t-onde" class="acesa">Onde a gente chega</h2>
     <div class="grade">
       <div class="mapa-box" data-rv>
         <svg class="mapa-cerrado" viewBox="0 0 440 520" role="img" aria-labelledby="mapa-t">
           <title id="mapa-t">Mapa simplificado da Grande Goiânia com as cidades atendidas</title>
+          <defs><radialGradient id="luz-cid"><stop offset="0" stop-color="#FFB25A" stop-opacity=".95"/><stop offset=".35" stop-color="#FF7A00" stop-opacity=".35"/><stop offset="1" stop-color="#FF7A00" stop-opacity="0"/></radialGradient></defs>
           <circle class="raio" cx="252" cy="252" r="208"/>
           <text class="rot" x="252" y="36" text-anchor="middle">ATÉ 30 MIN</text>
           <path class="goi" d="M206 214 Q236 196 276 204 Q306 214 304 248 Q300 282 270 292 Q232 298 210 280 Q192 254 206 214 Z"/>
@@ -547,13 +631,13 @@ footer .convite{font-size:clamp(3.2rem,13vw,7.6rem);line-height:.88;letter-spaci
           <path class="via" d="M300 258 L371 266 L440 270"/><path class="via-c" d="M300 258 L371 266 L440 270"/>
           <path class="via" d="M285 0 L280 63 L262 206"/><path class="via-c" d="M285 0 L280 63 L262 206"/>
           <text class="br" x="300" y="150">BR-153</text><text class="br" x="20" y="214">GO-060</text>
-          <g class="cid"><circle cx="252" cy="250" r="9"/><text x="252" y="230" text-anchor="middle" font-size="22">Goiânia</text></g>
-          <g class="cid"><circle cx="266" cy="350" r="6"/><text x="282" y="356">Aparecida</text></g>
-          <g class="cid"><circle cx="371" cy="266" r="6"/><text x="371" y="296" text-anchor="middle">Senador Canedo</text></g>
-          <g class="cid"><circle cx="91" cy="231" r="6"/><text x="91" y="261" text-anchor="middle">Trindade</text></g>
-          <g class="cid"><circle cx="133" cy="119" r="6"/><text x="147" y="124">Goianira</text></g>
-          <g class="cid"><circle cx="280" cy="63" r="6"/><text x="294" y="69">Nerópolis</text></g>
-          <g class="cid"><circle cx="273" cy="448" r="6"/><text x="289" y="454">Hidrolândia</text></g>
+          <g class="cid"><circle class="halo" cx="252" cy="250" r="70"/><circle cx="252" cy="250" r="9"/><text x="252" y="230" text-anchor="middle" font-size="22">Goiânia</text></g>
+          <g class="cid"><circle class="halo" cx="266" cy="350" r="34"/><circle cx="266" cy="350" r="6"/><text x="282" y="356">Aparecida</text></g>
+          <g class="cid"><circle class="halo" cx="371" cy="266" r="34"/><circle cx="371" cy="266" r="6"/><text x="371" y="296" text-anchor="middle">Senador Canedo</text></g>
+          <g class="cid"><circle class="halo" cx="91" cy="231" r="34"/><circle cx="91" cy="231" r="6"/><text x="91" y="261" text-anchor="middle">Trindade</text></g>
+          <g class="cid"><circle class="halo" cx="133" cy="119" r="34"/><circle cx="133" cy="119" r="6"/><text x="147" y="124">Goianira</text></g>
+          <g class="cid"><circle class="halo" cx="280" cy="63" r="34"/><circle cx="280" cy="63" r="6"/><text x="294" y="69">Nerópolis</text></g>
+          <g class="cid"><circle class="halo" cx="273" cy="448" r="34"/><circle cx="273" cy="448" r="6"/><text x="289" y="454">Hidrolândia</text></g>
         </svg>
       </div>
       <div>
@@ -573,21 +657,40 @@ footer .convite{font-size:clamp(3.2rem,13vw,7.6rem);line-height:.88;letter-spaci
   </div>
 </section>
 
+<section class="sec pagamento" id="pagamento" aria-labelledby="t-pag">
+  <div class="marco" aria-hidden="true">KM<b>5</b></div>
+  <div class="wrap">
+    <div>
+      <h2 id="t-pag" class="acesa">Pagamento</h2>
+      <p class="sub" data-rv>O preço sai na ligação, antes de sairmos.</p>
+    </div>
+    <div data-rv>
+      <ul class="cabines">
+        <li><svg aria-hidden="true"><use href="#i-pix"/></svg>Pix</li>
+        <li><svg aria-hidden="true"><use href="#i-cartao"/></svg>Crédito</li>
+        <li><svg aria-hidden="true"><use href="#i-cartao"/></svg>Débito</li>
+        <li><svg aria-hidden="true"><use href="#i-dinheiro"/></svg>Dinheiro</li>
+      </ul>
+      <p class="seg" id="pag-seg"><svg aria-hidden="true"><use href="#i-escudo"/></svg>Atendemos seguradoras</p>
+    </div>
+  </div>
+</section>
+
 <section class="sec avaliacoes" id="avaliacoes" aria-labelledby="t-ava">
-  <div class="marco" aria-hidden="true">KM<b>4</b></div>
+  <div class="marco" aria-hidden="true">KM<b>6</b></div>
   <div class="wrap">
     <h2 id="t-ava" class="acesa">Quem já chamou</h2>
-    <p class="selo">Exemplo</p>
+    <p class="obra">Exemplo: aqui entram avaliações reais do Google</p>
     <div class="aval">
-      <figure data-rv><p class="est" role="img" aria-label="5 de 5 estrelas"><svg width="110" height="20" viewBox="0 0 110 20" aria-hidden="true"><use href="#i-est"/><use href="#i-est" x="22"/><use href="#i-est" x="44"/><use href="#i-est" x="66"/><use href="#i-est" x="88"/></svg></p><blockquote>Aqui entra uma avaliação real do Google.</blockquote><figcaption>Nome do cliente · Google</figcaption></figure>
-      <figure data-rv><p class="est" role="img" aria-label="5 de 5 estrelas"><svg width="110" height="20" viewBox="0 0 110 20" aria-hidden="true"><use href="#i-est"/><use href="#i-est" x="22"/><use href="#i-est" x="44"/><use href="#i-est" x="66"/><use href="#i-est" x="88"/></svg></p><blockquote>Aqui entra uma avaliação real do Google.</blockquote><figcaption>Nome do cliente · Google</figcaption></figure>
-      <figure data-rv><p class="est" role="img" aria-label="5 de 5 estrelas"><svg width="110" height="20" viewBox="0 0 110 20" aria-hidden="true"><use href="#i-est"/><use href="#i-est" x="22"/><use href="#i-est" x="44"/><use href="#i-est" x="66"/><use href="#i-est" x="88"/></svg></p><blockquote>Aqui entra uma avaliação real do Google.</blockquote><figcaption>Nome do cliente · Google</figcaption></figure>
+      <figure data-rv class="luz-passa"><p class="est" role="img" aria-label="5 de 5 estrelas"><svg width="110" height="20" viewBox="0 0 110 20" aria-hidden="true"><use href="#i-est" width="22" height="20"/><use href="#i-est" x="22" width="22" height="20"/><use href="#i-est" x="44" width="22" height="20"/><use href="#i-est" x="66" width="22" height="20"/><use href="#i-est" x="88" width="22" height="20"/></svg><small>Google</small></p><blockquote>Aqui entra uma avaliação real do Google.</blockquote><figcaption>Nome do cliente</figcaption></figure>
+      <figure data-rv class="luz-passa"><p class="est" role="img" aria-label="5 de 5 estrelas"><svg width="110" height="20" viewBox="0 0 110 20" aria-hidden="true"><use href="#i-est" width="22" height="20"/><use href="#i-est" x="22" width="22" height="20"/><use href="#i-est" x="44" width="22" height="20"/><use href="#i-est" x="66" width="22" height="20"/><use href="#i-est" x="88" width="22" height="20"/></svg><small>Google</small></p><blockquote>Aqui entra uma avaliação real do Google.</blockquote><figcaption>Nome do cliente</figcaption></figure>
+      <figure data-rv class="luz-passa"><p class="est" role="img" aria-label="5 de 5 estrelas"><svg width="110" height="20" viewBox="0 0 110 20" aria-hidden="true"><use href="#i-est" width="22" height="20"/><use href="#i-est" x="22" width="22" height="20"/><use href="#i-est" x="44" width="22" height="20"/><use href="#i-est" x="66" width="22" height="20"/><use href="#i-est" x="88" width="22" height="20"/></svg><small>Google</small></p><blockquote>Aqui entra uma avaliação real do Google.</blockquote><figcaption>Nome do cliente</figcaption></figure>
     </div>
   </div>
 </section>
 
 <section class="sec faq" id="perguntas" aria-labelledby="t-faq">
-  <div class="marco" aria-hidden="true">KM<b>5</b></div>
+  <div class="marco" aria-hidden="true">KM<b>7</b></div>
   <div class="wrap">
     <h2 id="t-faq" class="acesa">Perguntas frequentes</h2>
     <div class="lista">
@@ -605,7 +708,7 @@ footer .convite{font-size:clamp(3.2rem,13vw,7.6rem);line-height:.88;letter-spaci
     <div>
       <h2 class="convite" id="t-rod">Liga pra gente.</h2>
       <div class="rod-acoes">
-        <a class="btn btn-esc btn-gigante" data-link="tel" href="tel:+5562900000000"><svg width="30" height="30" aria-hidden="true"><use href="#i-fone"/></svg>Ligar agora <small data-e="telefone">(62) 90000-0000</small></a>
+        <a class="sinal saida luz-passa" data-rv data-link="tel" href="tel:+5562900000000"><small>Ligue agora · 24h</small><b data-e="telefone">(62) 90000-0000</b><svg aria-hidden="true"><use href="#i-saida"/></svg></a>
         <a class="btn btn-wa" data-link="wa" href="https://wa.me/5562900000000?text=Preciso%20de%20guincho!%20Estou%20em%3A%20"><svg width="24" height="24" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
       </div>
     </div>
@@ -668,7 +771,7 @@ const lista=(ul,itens,suf)=>{if(!ul||!Array.isArray(itens))return;ul.textContent
 lista($("#lista-bairros"),E.bairros,", "+E.cidade);
 lista($("#lista-cidades"),[E.cidade].concat(E.cidades||[]),"");
 
-if(!E.seguradoras){$("#faq-seg").textContent="Não. Aceitamos Pix, cartão e dinheiro.";}
+if(!E.seguradoras){const ps=$("#pag-seg");if(ps)ps.remove();$("#faq-seg").textContent="Não. Aceitamos Pix, cartão e dinheiro.";}
 
 /* dados estruturados (schema.org não tem um tipo só para guincho; AutomotiveBusiness é o mais próximo) */
 const ld={"@context":"https://schema.org","@type":"AutomotiveBusiness",additionalType:"https://www.wikidata.org/wiki/Q1365063",
