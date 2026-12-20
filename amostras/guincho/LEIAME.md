@@ -37,7 +37,7 @@ Cuidados:
 - **Logo:** o losango laranja com gancho (`#i-gancho`) é da marca fictícia. Troque pelo logo do cliente.
 - **Mapa estilizado** ("Onde a gente chega"): é um desenho simplificado da Grande Goiânia, não um mapa exato. Para outra cidade, redesenhe ou apague o `svg.mapa-cerrado`.
 - **Mapa do rodapé:** mostra só a cidade. Com o endereço real do cliente, troque o `q=` do `iframe` pelo endereço.
-- **Fotos:** todas são ilustrativas. O ideal é trocar por fotos do guincho do cliente, de preferência à noite (WebP, até 120 KB, mesmo nome de arquivo em `img/`). Não achamos foto livre de guincho brasileiro, por isso os caminhões são estrangeiros com nomes borrados.
+- **Fotos:** todas são ilustrativas. O ideal é trocar por fotos do guincho do cliente, de preferência à noite (WebP, até 120 KB, mesmo nome de arquivo em `img/`). Não achamos foto livre de guincho brasileiro, por isso as fotos são estrangeiras, tratadas em duotone e com nomes borrados.
 
 ## Como publicar (só o dono da conta Netlify)
 
@@ -50,27 +50,28 @@ Cuidados:
 
 ## O que tem na página
 
-Hero de noite com chuva na Avenida Araguaia: "Guincho [giroflex] 24h em Goiânia", placa "Chegamos em até 30 MIN", o guincho chegando de faróis acesos, botão gigante Ligar agora e Enviar minha localização. Depois, versão enxuta, como uma estrada com placas de KM 1 a 4: serviços (3 em destaque + lista curta), Chame / Chegamos / Pronto em tela cheia, mapa com as cidades (cada uma abre o WhatsApp), avaliações de exemplo, 3 perguntas e rodapé laranja. Os bairros não aparecem na tela, mas seguem no `EMPRESA` e vão para o Google.
+Linguagem única: sinalização de estrada à noite.
 
+- **Topo:** cena noturna 100% em código (céu, cidade ao longe com luzes desfocadas, asfalto molhado com reflexos e faixa amarela), chuva em canvas, a placa verde refletiva **24H** com o brilho do giroflex passando, a placa "Chegamos em até 30 MIN" na beira da estrada e um guincho plataforma em silhueta (com carro em cima) que chega devagar de longe em cerca de 7,5 s, só com faróis, lanterna e giroflex acesos. Botão grande Ligar agora e Enviar minha localização.
+- **Seções (placas KM 1 a 5):** serviços (3 botões + lista curta), Chame / Chegamos / Pronto em tela cheia com fotos em duotone, frota (2 fotos retas em duotone), mapa com as cidades (cada uma abre o WhatsApp), avaliações de exemplo, 3 perguntas e rodapé laranja.
 - **Barra fixa no celular** com LIGAR e WHATSAPP, visível o tempo todo, inclusive durante a abertura.
 - **Enviar minha localização:** pede a posição ao navegador (até 8 s) e abre o WhatsApp com o link do Google Maps. Se a pessoa negar, mostra como mandar a localização pelo próprio WhatsApp e abre a conversa com a mensagem pronta.
-- **Abertura de 1,2 s** (giroflex, faixas da estrada, a foto assentando e o guincho entrando), uma vez por sessão, com botão "Pular". Toque, rolagem ou tecla também pulam. Com "reduzir movimento" ligado no celular, não há abertura nem varredura.
+- **Abertura de 1,2 s** (varredura do giroflex e faixas da estrada), uma vez por sessão, com botão "Pular". Toque, rolagem ou tecla também pulam. Com "reduzir movimento" ligado, não há abertura, chegada do caminhão nem brilhos.
 - **Chuva em canvas:** leve, começa depois que a página carrega, pausa fora da tela e com a aba escondida.
 
 ## Créditos das fotos
 
-Fotos ilustrativas, não da empresa. Foram recortadas, escurecidas e tiveram nomes de empresas borrados, por isso seguem a mesma licença (CC BY-SA). O crédito também está, resumido, no rodapé da página.
+Fotos ilustrativas, não da empresa. Foram recortadas, convertidas para duotone (grafite e laranja) e tiveram nomes e placas borrados, por isso as CC BY-SA seguem a mesma licença. O crédito também está, resumido, no rodapé da página.
 
 | Arquivo | Original | Autor | Licença |
 |---|---|---|---|
-| `img/hero-celular.webp`, `img/hero-computador.webp` | [Avenida Araguaia à noite](https://commons.wikimedia.org/w/index.php?curid=127422178) | Fronteira | CC BY-SA 4.0 |
 | `img/passo-1*.webp` | [Rua 9 à noite, Oeste, Goiânia](https://commons.wikimedia.org/wiki/File:Rua_9_%C3%A0_noite,_Oeste,_Goi%C3%A2nia,_maio_de_2024.jpg) | Fronteira | CC BY-SA 4.0 |
-| `img/passo-2*.webp`, `img/servico-reboque.webp` | [JAF tow truck in Ebisu](https://commons.wikimedia.org/wiki/File:JAF_tow_truck_in_Ebisu.jpg) | Syced | CC0 |
+| `img/passo-2*.webp` | [JAF tow truck in Ebisu](https://commons.wikimedia.org/wiki/File:JAF_tow_truck_in_Ebisu.jpg) | Syced | CC0 |
 | `img/passo-3*.webp` | [Bergingstruck met auto](https://commons.wikimedia.org/w/index.php?curid=747302) | não indicado no Commons | CC BY-SA 3.0 |
-| `img/servico-bateria.webp` | [Commuter waits as her car battery is charged (NARA)](https://commons.wikimedia.org/wiki/File:COMMUTER_WAITS_AS_HER_CAR_BATTERY_IS_CHARGED._SHERIDAN_ROAD_IN_ROGERS_PARK_-_NARA_-_551927.jpg) | Paul Sequeira | domínio público |
-| `img/servico-pneu.webp` | [Flat Tire](https://commons.wikimedia.org/wiki/File:Flat_Tire_(4189258588).jpg) | Justin Morgan | CC BY-SA 2.0 |
+| `img/frota-1.webp` | [Flatbed tow trucks in Germany 01](https://commons.wikimedia.org/wiki/File:Flatbed_tow_trucks_in_Germany_Towing_Tow_trucks_in_Germany_01.jpg) | Arths-at | CC BY-SA 4.0 |
+| `img/frota-2.webp` | [Bergingstruck](https://commons.wikimedia.org/w/index.php?curid=747299) | não indicado no Commons | CC BY-SA 3.0 |
 
-A chuva, a silhueta do guincho, o mapa, os ícones, o logo e a `og.jpg` foram feitos em código para esta amostra.
+A cena do topo, a silhueta do guincho, a chuva, o mapa, os ícones, o logo e a `og.jpg` (captura da própria cena) foram feitos em código para esta amostra.
 
 ## Pasta `_capturas/`
 
