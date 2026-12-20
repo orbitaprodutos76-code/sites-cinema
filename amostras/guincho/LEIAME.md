@@ -20,7 +20,7 @@ const EMPRESA = {
   atendimentos: 5000,            // veículos atendidos
   endereco: "[ENDEREÇO]",
   seguradoras: true,             // false esconde "Atendemos seguradoras"
-  bairros: [ ... ],              // linhas de "Onde a gente chega"; cada uma abre o WhatsApp com o bairro
+  bairros: [ ... ],              // não aparecem na tela; vão para o Google (descrição local)
   cidades: [ ... ]               // cidades vizinhas: mesma lista e entram no Google (areaServed)
 };
 ```
@@ -50,7 +50,7 @@ Cuidados:
 
 ## O que tem na página
 
-Hero de noite com chuva na Avenida Araguaia: "Guincho [giroflex] 24h em Goiânia", placa "Chegamos em até 30 MIN", o guincho chegando de faróis acesos, botão gigante Ligar agora e Enviar minha localização. Depois, como uma estrada com placas de KM: serviços (3 em destaque + lista), Chame / Chegamos / Pronto em tela cheia, números, frota, mapa com bairros que já abrem o WhatsApp, pagamento, avaliações de exemplo, perguntas e rodapé laranja.
+Hero de noite com chuva na Avenida Araguaia: "Guincho [giroflex] 24h em Goiânia", placa "Chegamos em até 30 MIN", o guincho chegando de faróis acesos, botão gigante Ligar agora e Enviar minha localização. Depois, versão enxuta, como uma estrada com placas de KM 1 a 4: serviços (3 em destaque + lista curta), Chame / Chegamos / Pronto em tela cheia, mapa com as cidades (cada uma abre o WhatsApp), avaliações de exemplo, 3 perguntas e rodapé laranja. Os bairros não aparecem na tela, mas seguem no `EMPRESA` e vão para o Google.
 
 - **Barra fixa no celular** com LIGAR e WHATSAPP, visível o tempo todo, inclusive durante a abertura.
 - **Enviar minha localização:** pede a posição ao navegador (até 8 s) e abre o WhatsApp com o link do Google Maps. Se a pessoa negar, mostra como mandar a localização pelo próprio WhatsApp e abre a conversa com a mensagem pronta.
@@ -59,7 +59,7 @@ Hero de noite com chuva na Avenida Araguaia: "Guincho [giroflex] 24h em Goiânia
 
 ## Créditos das fotos
 
-Fotos ilustrativas, não da empresa. Foram recortadas, escurecidas e tiveram nomes de empresas borrados, por isso seguem a mesma licença (CC BY-SA). O crédito também está no rodapé da página.
+Fotos ilustrativas, não da empresa. Foram recortadas, escurecidas e tiveram nomes de empresas borrados, por isso seguem a mesma licença (CC BY-SA). O crédito também está, resumido, no rodapé da página.
 
 | Arquivo | Original | Autor | Licença |
 |---|---|---|---|
@@ -69,8 +69,6 @@ Fotos ilustrativas, não da empresa. Foram recortadas, escurecidas e tiveram nom
 | `img/passo-3*.webp` | [Bergingstruck met auto](https://commons.wikimedia.org/w/index.php?curid=747302) | não indicado no Commons | CC BY-SA 3.0 |
 | `img/servico-bateria.webp` | [Commuter waits as her car battery is charged (NARA)](https://commons.wikimedia.org/wiki/File:COMMUTER_WAITS_AS_HER_CAR_BATTERY_IS_CHARGED._SHERIDAN_ROAD_IN_ROGERS_PARK_-_NARA_-_551927.jpg) | Paul Sequeira | domínio público |
 | `img/servico-pneu.webp` | [Flat Tire](https://commons.wikimedia.org/wiki/File:Flat_Tire_(4189258588).jpg) | Justin Morgan | CC BY-SA 2.0 |
-| `img/frota-1.webp` | [Flatbed tow trucks in Germany 01](https://commons.wikimedia.org/wiki/File:Flatbed_tow_trucks_in_Germany_Towing_Tow_trucks_in_Germany_01.jpg) | Arths-at | CC BY-SA 4.0 |
-| `img/frota-2.webp` | [Bergingstruck](https://commons.wikimedia.org/w/index.php?curid=747299) | não indicado no Commons | CC BY-SA 3.0 |
 
 A chuva, a silhueta do guincho, o mapa, os ícones, o logo e a `og.jpg` foram feitos em código para esta amostra.
 
