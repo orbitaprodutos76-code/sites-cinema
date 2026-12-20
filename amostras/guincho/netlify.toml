@@ -1,0 +1,31 @@
+# Amostra de site de guincho 24h · Cinematic Sites
+# Na Netlify: base directory = amostras/guincho · publish directory = amostras/guincho
+# Não há etapa de build: é um HTML só.
+
+[build]
+  publish = "."
+  command = ""
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "geolocation=(self), camera=(), microphone=()"
+
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+# As capturas de tela são do teste, não do site.
+[[redirects]]
+  from = "/_capturas/*"
+  to = "/"
+  status = 302
+  force = true
