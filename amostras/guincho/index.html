@@ -3,18 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Guincho 24h em Goiânia | [NOME DO GUINCHO]</title>
-<meta name="description" content="Guincho 24h em Goiânia e região. Chegamos em até 30 minutos. Reboque em plataforma, pane seca, bateria, pneu, moto e carro rebaixado. Ligue ou chame no WhatsApp.">
+<title>Guincho 24h em Goiânia | Reboque Cerrado</title>
+<meta name="description" content="Guincho 24h em Goiânia e região, em até 30 minutos: reboque na plataforma, bateria, pneu, pane seca e moto. Ligue ou mande sua localização no WhatsApp.">
 <meta name="theme-color" content="#0E0F11">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:title" content="Guincho 24h em Goiânia | [NOME DO GUINCHO]">
+<meta property="og:title" content="Guincho 24h em Goiânia | Reboque Cerrado">
 <meta property="og:description" content="Atendendo agora. Chegamos em até 30 minutos em Goiânia e região. Ligue ou mande sua localização pelo WhatsApp.">
 <meta property="og:image" content="og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230E0F11'/%3E%3Cpath d='M16 4l12 12-12 12L4 16z' fill='%23FF7A00'/%3E%3Cpath d='M16 10v8m0 4v1' stroke='%230E0F11' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230E0F11'/%3E%3Cpath d='M16 3l13 13-13 13L3 16z' fill='%23FF7A00'/%3E%3Cpath d='M16 9v7.5a3.2 3.2 0 1 1-3.2 3.2' fill='none' stroke='%230E0F11' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="img/hero-celular.webp" media="(max-width: 899px)" fetchpriority="high">
+<link rel="preload" as="image" href="img/hero-computador.webp" media="(min-width: 900px)" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;600&display=swap" media="print" onload="this.media='all'">
@@ -22,282 +24,360 @@
 <style>
 :root{
   --g0:#0E0F11; --g1:#16181C; --g2:#1E2126; --g3:#2A2E35;
-  --lar:#FF7A00; --lar-forte:#FF8A1F; --ama:#FFC400; --bra:#F5F5F2; --bra2:#C9CBC6; --ver:#22C55E;
-  --f-t:"Barlow Condensed","Arial Narrow",Impact,sans-serif;
+  --lar:#FF7A00; --ama:#FFC400; --bra:#F5F5F2; --suave:#B9BCB6; --ver:#22C55E;
+  --f-t:"Barlow Condensed","Arial Narrow","Roboto Condensed",sans-serif;
   --f-c:"Barlow",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --ease:cubic-bezier(.23,1,.32,1);
-  --m:20px; --max:1240px; --bar:56px;
+  --ease:cubic-bezier(.23,1,.32,1); --ease-io:cubic-bezier(.77,0,.175,1);
+  --m:20px; --max:1320px; --bar:58px; --r:8px;
   --safe:env(safe-area-inset-bottom,0px);
 }
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:72px}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:72px}
 body{margin:0;background:var(--g0);color:var(--bra);font:400 17px/1.55 var(--f-c);overflow-x:hidden;
-  padding-bottom:calc(var(--bar) + var(--safe));-webkit-font-smoothing:antialiased}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.05;background-image:var(--ruido,none)}
+  padding-bottom:calc(var(--bar) + 12px + var(--safe));-webkit-font-smoothing:antialiased}
 img{max-width:100%;height:auto;display:block}
 a{color:inherit}
-h1,h2,h3{font-family:var(--f-t);font-weight:800;line-height:.95;letter-spacing:-.01em;margin:0;text-transform:uppercase}
-h2{font-size:clamp(2.6rem,8vw,5.2rem)}
-h3{font-size:1.65rem;line-height:1}
+h1,h2,h3{font-family:var(--f-t);font-weight:800;letter-spacing:-.02em;margin:0;text-transform:uppercase}
+h2{font-size:clamp(2.75rem,11vw,6.25rem);line-height:.92}
 p{margin:0}
 :focus-visible{outline:3px solid var(--ama);outline-offset:3px;border-radius:4px}
 .sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.pular-conteudo{position:fixed;left:12px;top:-60px;z-index:100;background:var(--ama);color:var(--g0);padding:12px 16px;font-weight:600;border-radius:6px;text-decoration:none}
+.pular-conteudo{position:fixed;left:12px;top:-80px;z-index:100;background:var(--ama);color:var(--g0);padding:12px 16px;font-weight:600;border-radius:6px;text-decoration:none}
 .pular-conteudo:focus{top:12px}
 .wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 var(--m)}
 
-/* ---------- topo ---------- */
-.topo{position:fixed;top:0;left:0;right:0;z-index:50;height:56px;display:flex;align-items:center;background:rgba(14,15,17,.92);}
-.topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
+/* ---------- marca ---------- */
 .marca{display:flex;align-items:center;gap:10px;text-decoration:none;min-width:0}
 .marca svg{flex:none}
-.marca b{font:800 1.25rem/1 var(--f-t);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.marca small{display:block;font:600 .8rem/1 var(--f-c);color:var(--bra2);margin-top:3px}
-.topo-fone{font:700 1.15rem/1 var(--f-t);text-decoration:none;color:var(--bra);display:flex;align-items:center;gap:6px;min-height:48px;padding:0 4px;white-space:nowrap}
+.marca b{display:block;font:800 1.3rem/.9 var(--f-t);text-transform:uppercase;letter-spacing:-.01em;white-space:nowrap}
+.marca small{display:block;font:600 .8rem/1 var(--f-c);color:var(--suave);margin-top:4px}
+
+/* ---------- topo ---------- */
+.topo{position:fixed;top:0;left:0;right:0;z-index:50;height:58px;display:flex;align-items:center;background:rgba(14,15,17,.88)}
+.topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.topo-fone{font:700 1.2rem/1 var(--f-t);text-decoration:none;display:flex;align-items:center;gap:7px;min-height:48px;white-space:nowrap}
 .topo-fone svg{color:var(--lar)}
-.topo-acoes{display:none;gap:12px}
-.marcadagua{position:fixed;z-index:60;top:62px;right:10px;font:600 .72rem/1 var(--f-c);letter-spacing:.02em;padding:6px 9px;border-radius:4px;background:#000;color:var(--bra);opacity:.7;pointer-events:none}
+.topo-acoes{display:none;gap:10px}
+.marcadagua{position:fixed;z-index:60;top:64px;right:10px;font:600 13px/1 var(--f-c);padding:6px 9px;border-radius:4px;background:#000;color:var(--bra);opacity:.7;pointer-events:none}
 
 /* ---------- botões ---------- */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 22px;border-radius:8px;border:0;
-  font:800 1.3rem/1 var(--f-t);text-transform:uppercase;letter-spacing:.02em;text-decoration:none;cursor:pointer;
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 22px;border-radius:var(--r);border:0;
+  font:700 1.4rem/1 var(--f-t);letter-spacing:.01em;text-decoration:none;cursor:pointer;
   transition:transform 160ms var(--ease),background-color 160ms ease;-webkit-tap-highlight-color:transparent}
 .btn:active{transform:scale(.97)}
 .btn svg{flex:none}
 .btn-lig{background:var(--lar);color:var(--g0)}
 .btn-wa{background:var(--ver);color:var(--g0)}
-.btn-loc{background:var(--g3);color:var(--bra)}
-.btn-loc svg{color:var(--lar)}
+.btn-esc{background:var(--g0);color:var(--bra)}
+.btn-sec{background:var(--g3);color:var(--bra)}
+.btn-sec svg{color:var(--lar)}
 @media (hover:hover) and (pointer:fine){
-  .btn-lig:hover{background:var(--lar-forte)}
-  .btn-wa:hover{background:#34D46F}
-  .btn-loc:hover{background:#363B43}
+  .btn-lig:hover{background:#FF8C26}.btn-wa:hover{background:#34D46F}.btn-sec:hover{background:#363B43}.btn-esc:hover{background:#26292F}
 }
-.btn small{font:600 1rem/1 var(--f-c);text-transform:none;letter-spacing:0}
-
-/* barra fixa do celular */
-.barra{position:fixed;left:0;right:0;bottom:0;z-index:55;display:grid;grid-template-columns:1fr 1fr;gap:6px;
-  padding:6px 6px calc(6px + var(--safe));background:var(--g0)}
-.barra .btn{min-height:var(--bar);font-size:1.45rem;border-radius:8px;padding:0 8px}
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:55;display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:6px 6px calc(6px + var(--safe));background:var(--g0)}
+.barra .btn{min-height:var(--bar);font-size:1.55rem;padding:0 8px}
 
 /* ---------- abertura ---------- */
 .abertura{position:fixed;inset:0;z-index:40;pointer-events:none;overflow:hidden;background:var(--g0);
-  animation:abre-sai .3s .9s var(--ease) forwards}
-.abertura .feixe{position:absolute;left:50%;top:-30vh;width:240vmax;height:240vmax;margin-left:-120vmax;margin-top:-120vmax;
-  background:conic-gradient(from 0deg at 50% 50%,transparent 0deg,transparent 160deg,rgba(255,122,0,0) 158deg,rgba(255,138,31,.75) 180deg,rgba(255,122,0,0) 202deg,transparent 210deg);
+  animation:obturador .32s .9s var(--ease-io) forwards}
+.abertura .feixe{position:absolute;left:50%;top:-34vh;width:240vmax;height:240vmax;margin:-120vmax 0 0 -120vmax;
+  background:conic-gradient(from 0deg at 50% 50%,transparent 0deg 156deg,rgba(255,122,0,0) 158deg,rgba(255,146,40,.8) 180deg,rgba(255,122,0,0) 202deg,transparent 204deg 360deg);
   transform:rotate(70deg);opacity:0;animation:varre .3s .3s cubic-bezier(.45,0,.55,1) 2 both}
-.abertura .estrada{position:absolute;left:50%;bottom:-10vh;width:70vmax;height:140vh;margin-left:-35vmax;perspective:420px;opacity:0;animation:estrada-in .6s .3s ease-out both}
+.abertura .estrada{position:absolute;left:50%;bottom:-10vh;width:70vmax;height:140vh;margin-left:-35vmax;perspective:420px}
 .abertura .estrada i{position:absolute;inset:0;transform:rotateX(66deg);transform-origin:50% 100%;overflow:hidden}
 .abertura .estrada i::before{content:"";position:absolute;left:calc(50% - 7px);width:14px;top:-100%;height:300%;
   background:repeating-linear-gradient(to top,var(--ama) 0 90px,transparent 90px 180px);animation:corre .6s .3s linear both}
-.abertura .estrada i::after{content:"";position:absolute;left:8%;right:8%;top:0;bottom:0;border-left:6px solid rgba(245,245,242,.35);border-right:6px solid rgba(245,245,242,.35)}
-.pular{position:fixed;z-index:61;right:12px;bottom:calc(var(--bar) + var(--safe) + 22px);pointer-events:auto;background:rgba(0,0,0,.6);color:var(--bra);
-  border:0;border-radius:6px;font:600 .95rem/1 var(--f-c);padding:12px 16px;min-height:44px;cursor:pointer;animation:abre-sai .3s .9s forwards}
+.pular{position:fixed;z-index:61;right:12px;top:100px;pointer-events:auto;background:rgba(0,0,0,.65);color:var(--bra);border:0;border-radius:6px;
+  font:600 .95rem/1 var(--f-c);padding:12px 16px;min-height:44px;cursor:pointer;animation:some .2s 1s forwards}
 @keyframes varre{0%{transform:rotate(70deg);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:rotate(-70deg);opacity:0}}
 @keyframes corre{from{transform:translateY(0)}to{transform:translateY(-540px)}}
-@keyframes estrada-in{from{opacity:0}to{opacity:1}}
-@keyframes abre-sai{to{opacity:0;visibility:hidden}}
-.sem-abertura .abertura,.sem-abertura .pular{display:none}
+@keyframes obturador{to{transform:translateY(-101%)}}
+@keyframes some{to{opacity:0;visibility:hidden}}
 
 /* ---------- hero ---------- */
-.hero{position:relative;min-height:100svh;padding:96px 0 28px;display:flex;align-items:flex-start;overflow:hidden;overflow:clip;isolation:isolate}
-.hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
-.hero .giro{position:absolute;left:50%;top:-30%;width:200vmax;height:200vmax;margin-left:-100vmax;margin-top:-100vmax;z-index:-1;pointer-events:none;opacity:0;
-  background:conic-gradient(from 0deg at 50% 50%,transparent 0deg 160deg,rgba(255,122,0,.6) 180deg,transparent 200deg 360deg);
-  will-change:transform,opacity;animation:giro 2.4s 1.2s cubic-bezier(.45,0,.55,1) infinite}
-.sem-abertura .hero .giro{animation-delay:.2s}
-@keyframes giro{0%{transform:rotate(70deg);opacity:0}12%{opacity:.24}48%{opacity:.24}60%{transform:rotate(-70deg);opacity:0}100%{transform:rotate(-70deg);opacity:0}}
-.hero .veu{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(14,15,17,.55) 0%,rgba(14,15,17,.15) 45%,rgba(14,15,17,.75) 100%)}
-.hero-grid{display:grid;gap:18px;width:100%}
-.ao-vivo{display:inline-flex;align-items:center;gap:10px;padding:8px 12px 8px 10px;border-radius:4px;background:rgba(0,0,0,.55);font:700 1rem/1 var(--f-t);letter-spacing:.08em;text-transform:uppercase;justify-self:start}
-.ao-vivo .ponto{position:relative;width:12px;height:12px;border-radius:50%;background:var(--ver)}
-.ao-vivo .ponto::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--ver);animation:pulsa 1.6s ease-out infinite}
+.hero{position:relative;height:100svh;min-height:640px;overflow:hidden;overflow:clip;isolation:isolate;display:flex;flex-direction:column}
+.hero-foto{position:absolute;inset:0;z-index:-4}
+.hero-foto img{width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.abrindo .hero-foto img{transform:scale(1.12);animation:assenta 1.4s .6s var(--ease) forwards}
+@keyframes assenta{to{transform:scale(1)}}
+.hero .veu{position:absolute;inset:0;z-index:-3;background:linear-gradient(180deg,rgba(14,15,17,.88) 0%,rgba(14,15,17,.55) 34%,rgba(14,15,17,.05) 55%,rgba(14,15,17,.2) 72%,rgba(14,15,17,.92) 100%)}
+#chuva{position:absolute;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}
+.hero-topo{padding-top:92px;text-align:center}
+.ao-vivo{display:inline-flex;align-items:center;gap:10px;padding:8px 13px 8px 11px;border-radius:4px;background:rgba(0,0,0,.6);font:700 1.05rem/1 var(--f-t);letter-spacing:.06em;text-transform:uppercase}
+.ponto{position:relative;width:12px;height:12px;border-radius:50%;background:var(--ver);flex:none}
+.ponto::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--ver);animation:pulsa 1.6s ease-out infinite}
 @keyframes pulsa{from{transform:scale(1);opacity:.7}to{transform:scale(2.6);opacity:0}}
-.ao-vivo span:last-child{color:var(--bra2);letter-spacing:.02em;font-family:var(--f-c);font-weight:600;font-size:.85rem;text-transform:none}
-.hero h1{font-size:clamp(3.4rem,15.5vw,9.6rem);line-height:.88;letter-spacing:-.015em}
-.hero h1 .l{display:block;overflow:hidden;white-space:nowrap;padding-bottom:.04em;margin-bottom:-.04em}
+.hero h1{font-size:clamp(2.9rem,12.2vw,8.4rem);line-height:.92;letter-spacing:-.03em;margin-top:18px}
+.hero h1 .l{display:block;overflow:hidden;white-space:nowrap;padding:.03em 0 .05em;margin:-.03em 0 -.05em}
 .hero h1 .p{display:inline-block}
-.abrindo .hero h1 .p{transform:translateY(110%);animation:sobe .55s var(--ease) forwards}
-.hero h1 .ama{color:var(--ama)}
-@keyframes sobe{to{transform:translateY(0)}}
-.apoio{font-size:1.06rem;max-width:34ch;color:var(--bra);min-height:4.65em}
-.placa-linha{display:flex;gap:10px;align-items:stretch}
-.placa{background:var(--bra);color:var(--g0);border-radius:8px;padding:10px 14px 8px;box-shadow:inset 0 0 0 3px var(--g0),inset 0 0 0 5px var(--bra);display:flex;flex-direction:column;justify-content:center}
+.abrindo .hero h1 .p{transform:translateY(112%);animation:sobe .6s var(--ease) forwards}
+@keyframes sobe{to{transform:none}}
+/* o giroflex dentro da frase */
+.slot{display:inline-block;width:1.7em;height:.78em;vertical-align:-.02em;border-radius:.16em;background:#050506;position:relative;overflow:hidden;margin:0 .02em}
+.slot .luz{position:absolute;left:50%;top:50%;width:.36em;height:.36em;margin:-.18em 0 0 -.18em;border-radius:50%;background:var(--lar)}
+.slot .halo{position:absolute;left:50%;top:50%;width:3.4em;height:3.4em;margin:-1.7em 0 0 -1.7em;
+  background:conic-gradient(from 0deg,transparent 0deg 140deg,rgba(255,140,30,.95) 180deg,transparent 220deg 360deg);animation:gira 1.2s linear infinite}
+.slot .vidro{position:absolute;left:50%;bottom:.12em;width:.9em;height:.08em;margin-left:-.45em;border-radius:.04em;background:var(--g3)}
+@keyframes gira{to{transform:rotate(360deg)}}
+.horizonte{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:18px}
+.horizonte .apoio{font-size:1.06rem;max-width:30ch;color:var(--bra)}
+.placa{display:inline-flex;flex-direction:column;background:var(--bra);color:var(--g0);border-radius:var(--r);padding:9px 16px 7px;box-shadow:inset 0 0 0 3px var(--bra),inset 0 0 0 5.5px var(--g0)}
 .placa small{font:700 .95rem/1 var(--f-t);text-transform:uppercase;letter-spacing:.06em}
-.placa strong{font:800 3.3rem/.85 var(--f-t);letter-spacing:-.01em;display:flex;align-items:baseline;gap:6px}
-.placa strong em{font-style:normal;font-size:.5em}
-.placa.escura{background:var(--g2);color:var(--bra);box-shadow:inset 0 0 0 3px var(--g0),inset 0 0 0 5px var(--g3)}
-.placa.escura strong{color:var(--ama)}
-.acoes{display:grid;gap:12px;margin-top:4px}
-.acoes .btn{width:100%}
-.loc-status{min-height:1.4em;font-size:.95rem;color:var(--bra2)}
+.placa strong{font:800 3.2rem/.86 var(--f-t);letter-spacing:-.01em;display:flex;align-items:baseline;gap:6px}
+.placa strong em{font-style:normal;font-size:.48em}
+.hero-acao{margin-top:auto;padding-bottom:calc(var(--bar) + 16px + var(--safe));display:grid;gap:4px;position:relative;z-index:2}
+.btn-gigante{min-height:68px;font-size:1.85rem;width:100%;flex-direction:row}
+.btn-gigante small{font:600 1.05rem/1 var(--f-c);opacity:.9}
+.loc{display:flex;align-items:center;justify-content:center;gap:9px;min-height:52px;width:100%;border:0;background:none;color:var(--bra);font:600 1.02rem/1.2 var(--f-c);cursor:pointer;text-decoration:underline;text-underline-offset:5px;text-decoration-color:rgba(245,245,242,.45);border-radius:6px}
+.loc svg{color:var(--lar);flex:none}
+.loc[disabled]{opacity:.7;cursor:progress}
+.loc-status{min-height:1.3em;font-size:.95rem;color:var(--suave);text-align:center}
 .loc-status.ok{color:var(--ver)}
 .loc-dica{display:none;background:var(--g2);border-left:4px solid var(--ama);padding:12px 14px;border-radius:4px;font-size:.98rem}
 .loc-dica.mostra{display:block}
+/* o guincho chegando */
+.caminhao{position:absolute;z-index:-1;right:-6vw;bottom:30%;width:min(72vw,560px);pointer-events:none}
+.caminhao svg{width:100%;height:auto;display:block;overflow:visible}
+.abrindo .caminhao{transform:translateX(75vw);animation:chega 1.1s .55s var(--ease) forwards}
+@keyframes chega{to{transform:none}}
+.farol{position:absolute;left:3%;top:63%;width:120%;height:70%;transform-origin:100% 0;transform:translate(-100%,-10%);
+  background:linear-gradient(270deg,rgba(255,240,200,.55),rgba(255,240,200,0) 85%);clip-path:polygon(100% 0,100% 18%,0 100%,0 -10%);opacity:.75}
+.abrindo .farol{opacity:0;animation:acende .4s 1.15s ease-out forwards}
+@keyframes acende{to{opacity:.75}}
+.reflexo{position:absolute;left:-40%;top:96%;width:110%;height:22%;background:radial-gradient(closest-side,rgba(255,236,190,.28),transparent);opacity:.9}
+.giro{position:absolute;left:50.5%;top:6%;width:240vmax;height:240vmax;margin:-120vmax 0 0 -120vmax;opacity:0;
+  background:conic-gradient(from 0deg at 50% 50%,transparent 0deg 158deg,rgba(255,122,0,.55) 180deg,transparent 202deg 360deg);
+  animation:giro 2.4s 1.4s cubic-bezier(.45,0,.55,1) infinite}
+.sem-abertura .giro{animation-delay:.3s}
+@keyframes giro{0%{transform:rotate(80deg);opacity:0}10%{opacity:.22}50%{opacity:.22}62%{transform:rotate(-80deg);opacity:0}100%{transform:rotate(-80deg);opacity:0}}
+.lampada{animation:pisca 1.2s steps(2,jump-none) infinite}
+@keyframes pisca{50%{opacity:.35}}
 
-/* ---------- seções ---------- */
-main{position:relative;z-index:2}
-section{position:relative;padding:72px 0}
-.sec-cab{display:grid;gap:14px;margin-bottom:34px}
-.sec-cab p{max-width:46ch;color:var(--bra2);font-size:1.05rem}
-.faixa{height:6px;width:100%;margin:0;border:0;transform-origin:left center;
-  background:repeating-linear-gradient(90deg,var(--ama) 0 38px,transparent 38px 66px)}
+/* ---------- seções: grade comum ---------- */
+main{position:relative}
+section{position:relative}
+.sec{padding:96px 0}
+.acesa{position:relative;overflow:hidden;padding-bottom:.04em}
+.js .acesa{opacity:.3;transition:opacity .9s ease}
+.js .acesa.in{opacity:1}
+.acesa::after{content:"";position:absolute;top:0;bottom:0;left:0;width:35%;transform:translateX(-140%) skewX(-18deg);
+  background:linear-gradient(90deg,transparent,rgba(255,220,150,.55),transparent);pointer-events:none}
+.js .acesa.in::after{animation:farolada 1.1s .15s var(--ease-io) forwards}
+@keyframes farolada{80%{opacity:1}to{transform:translateX(420%) skewX(-18deg);opacity:0}}
+.marco{position:absolute;right:var(--m);top:28px;width:44px;padding:8px 0 10px;border-radius:22px 22px 4px 4px;background:var(--bra);color:var(--g0);text-align:center;font:800 .95rem/1 var(--f-t)}
+.marco b{display:block;font-size:1.35rem}
+.js .marco{opacity:0;transform:translateX(30px)}
+.js .marco.in{opacity:1;transform:none;transition:opacity .5s ease,transform .7s var(--ease)}
+.js [data-rv]{opacity:0;transform:translateY(26px);transition:opacity .6s ease,transform .8s var(--ease)}
+.js [data-rv].in{opacity:1;transform:none}
+.faixa{height:6px;width:100%;transform-origin:left center;background:repeating-linear-gradient(90deg,var(--ama) 0 38px,transparent 38px 66px)}
 .js .faixa{transform:scaleX(0);transition:transform 1.1s var(--ease)}
-.js .faixa.in{transform:scaleX(1)}
-.fim-sec{margin-top:38px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;font-size:1rem;color:var(--bra2)}
-.fim-sec a{font:800 1.5rem/1 var(--f-t);color:var(--bra);text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:48px}
+.js .faixa.in{transform:none}
+.fim-sec{margin-top:40px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;color:var(--suave)}
+.fim-sec a{font:800 1.55rem/1 var(--f-t);color:var(--bra);text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:48px}
 .fim-sec a svg{color:var(--lar)}
-.fim-sec a.wa svg{color:var(--ver)}
 
-/* serviços */
-.servicos{background:var(--g1)}
-.lista-serv{list-style:none;margin:0;padding:0;display:grid;gap:0}
-.serv{display:grid;grid-template-columns:64px 1fr;gap:6px 16px;padding:20px 0;align-items:start}
-.serv + .serv{background:linear-gradient(var(--g3),var(--g3)) top/100% 2px no-repeat}
-.serv .pl{grid-row:span 3;width:64px;height:64px;border-radius:10px;background:var(--bra);color:var(--g0);display:grid;place-items:center;box-shadow:inset 0 0 0 3px var(--bra),inset 0 0 0 5px var(--g0)}
-.serv .pl svg{width:40px;height:40px}
-.serv h3{font-size:1.7rem}
-.serv p{color:var(--bra2);font-size:1rem}
-.serv a{justify-self:start;display:inline-flex;align-items:center;gap:6px;min-height:44px;font:800 1.15rem/1 var(--f-t);text-transform:uppercase;letter-spacing:.03em;color:var(--lar);text-decoration:none}
-.serv a:hover{text-decoration:underline;text-underline-offset:4px}
-.js .serv .pl svg{opacity:0;transform:translateY(-8px) rotate(-8deg);transition:opacity .4s ease,transform .6s var(--ease)}
-.js .serv.in .pl svg{opacity:1;transform:none}
-.serv.destaque .pl{background:var(--lar)}
+/* serviços: parágrafo com fotos no lugar das palavras */
+.servicos h2{max-width:12ch}
+.frase{font:600 1.5rem/1.28 var(--f-c);letter-spacing:-.01em;margin-top:34px;max-width:24ch}
+.foto-palavra{display:inline-block;width:1.6em;height:1em;vertical-align:-.16em;border-radius:.16em;overflow:hidden;background:var(--g3)}
+.foto-palavra img{width:100%;height:100%;object-fit:cover}
+.pedidos{display:grid;gap:10px;margin-top:30px}
+.pedidos .btn{justify-content:space-between;font-size:1.3rem}
+.tambem{margin-top:64px}
+.tambem h3{font:700 1.15rem/1 var(--f-t);letter-spacing:.04em;color:var(--suave);margin-bottom:8px}
+.linhas{list-style:none;margin:0;padding:0}
+.linha{display:grid;grid-template-columns:44px 1fr auto;gap:2px 14px;align-items:center;padding:16px 0}
+.linha + .linha{border-top:2px solid var(--g2)}
+.linha svg{grid-row:span 2;width:40px;height:40px;color:var(--ama)}
+.linha b{font:800 1.45rem/1 var(--f-t);text-transform:uppercase}
+.linha span{grid-column:2;color:var(--suave);font-size:.98rem;line-height:1.35}
+.linha a{grid-column:3;grid-row:1 / span 2;display:inline-flex;align-items:center;gap:6px;min-height:48px;padding:0 4px;font:700 1.2rem/1 var(--f-t);color:var(--lar);text-decoration:none}
+.linha a:hover{text-decoration:underline;text-underline-offset:4px}
 
-/* como funciona */
-.passos{list-style:none;margin:0;padding:0;position:relative;display:grid;gap:34px}
-.passos::before{content:"";position:absolute;left:31px;top:20px;bottom:20px;width:6px;background:repeating-linear-gradient(180deg,var(--ama) 0 26px,transparent 26px 46px)}
-.passo{position:relative;padding-left:88px;min-height:68px}
-.passo .km{position:absolute;left:0;top:0;width:68px;height:68px;border-radius:8px;background:var(--g0);display:grid;place-items:center;text-align:center;box-shadow:inset 0 0 0 3px var(--g3)}
-.passo .km b{font:800 1.5rem/.9 var(--f-t);display:block}
-.passo .km small{font:700 .8rem/1 var(--f-t);letter-spacing:.06em;color:var(--bra2);text-transform:uppercase}
-.passo:last-child .km{background:var(--ver);color:var(--g0);box-shadow:none}
-.passo h3{font-size:2.1rem;margin-bottom:8px}
-.passo p{max-width:44ch}
-.passo .alerta{margin-top:12px;background:var(--g2);border-radius:6px;padding:12px 14px;font-size:.98rem;color:var(--bra);max-width:44ch}
-.passo .alerta b{color:var(--ama)}
+/* como funciona: um verbo por vez */
+.verbos{position:relative}
+.painel{position:relative;height:92svh;min-height:560px;overflow:hidden;overflow:clip}
+.painel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.painel::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(14,15,17,.5)}
+.painel .fixo{position:absolute;left:0;right:0;top:0;bottom:30%;text-align:center;display:flex;align-items:center;justify-content:center}
+.painel h3{font-size:clamp(4.8rem,24vw,18rem);line-height:.85;letter-spacing:-.03em;color:var(--bra);white-space:nowrap}
+.painel .canto{position:absolute;left:0;right:0;bottom:0;padding:22px var(--m) 26px;background:rgba(14,15,17,.86)}
+.painel .canto p{max-width:42ch;font-size:1.02rem}
+.painel .canto .dica{margin-top:10px;color:var(--suave);font-size:.95rem}
+.painel .canto .dica b{color:var(--ama)}
+.painel .km{position:absolute;top:24px;left:var(--m);background:var(--bra);color:var(--g0);border-radius:6px;padding:8px 12px 6px;font:800 1.5rem/.9 var(--f-t);text-transform:uppercase}
+.painel .km small{display:block;font:700 14px/1 var(--f-t)}
+.painel:last-child .km{background:var(--ver)}
 
-/* números */
-.numeros{background:var(--g1)}
-.nums{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.num{background:var(--g0);border-radius:10px;padding:18px 16px 16px;box-shadow:inset 0 0 0 3px var(--g0),inset 0 0 0 5px var(--g3)}
-.num b{display:block;font:800 clamp(3.2rem,13vw,6.4rem)/.85 var(--f-t);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.num > span{display:block;margin-top:8px;font:700 1.1rem/1.1 var(--f-t);text-transform:uppercase;letter-spacing:.04em;color:var(--bra2)}
-.num.lar{background:var(--lar);color:var(--g0);box-shadow:none}
-.num.lar > span{color:var(--g0)}
+/* números dentro da frase */
+.numeros{padding:110px 0}
+.numeros .grade{display:grid;gap:40px;align-items:center}
+.numeros h2 span{color:var(--ama);font-variant-numeric:tabular-nums}
+.numeros .frase{max-width:30ch;font-weight:400;color:var(--suave)}
+.numeros .frase b{color:var(--bra);font-weight:600;white-space:nowrap}
+.placas-grandes{display:flex;gap:12px;flex-wrap:wrap}
+.placas-grandes .placa strong{font-size:clamp(3.6rem,16vw,7rem)}
+.placa.escura{background:var(--g2);color:var(--bra);box-shadow:inset 0 0 0 3px var(--g2),inset 0 0 0 5.5px var(--g3)}
+.placa.escura strong{color:var(--ama)}
 
-/* frota */
-.fotos{display:grid;gap:10px}
-.fotos figure{margin:0;position:relative;background:var(--g2);border-radius:6px;overflow:hidden}
-.fotos img{width:100%;height:100%;object-fit:cover;aspect-ratio:16/9}
-.fotos figcaption{position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.72);color:var(--bra);font-size:.8rem;padding:5px 8px;border-radius:3px}
-.js .fotos figure img{transform:scale(1.08);transition:transform 1.4s var(--ease)}
-.js .fotos figure.in img{transform:scale(1)}
+/* frota: fotos jogadas sobre o título */
+.frota{background:var(--g1);height:100svh;min-height:640px;max-height:980px;overflow:hidden;overflow:clip;padding-top:96px}
+.frota h2{font-size:clamp(3.4rem,16vw,15rem);line-height:.84;text-align:center;letter-spacing:-.03em;color:var(--lar)}
+.frota h2 span{display:block;color:var(--bra)}
+.foto-solta{position:absolute;width:56vw;max-width:420px;margin:0;background:var(--bra);padding:7px 7px 26px;border-radius:3px;transition:transform .2s var(--ease)}
+.foto-solta img{aspect-ratio:4/3;object-fit:cover;width:100%;height:auto}
+.foto-solta figcaption{position:absolute;left:9px;bottom:5px;color:var(--g0);font:600 .82rem/1.2 var(--f-c)}
+.foto-solta.f1{left:5%;top:42%;transform:rotate(-6deg)}
+.foto-solta.f2{right:5%;top:60%;transform:rotate(5deg)}
+.js .foto-solta.f1:not(.in){transform:translate(-30px,40px) rotate(-14deg);opacity:0}
+.js .foto-solta.f2:not(.in){transform:translate(30px,40px) rotate(12deg);opacity:0}
+.js .foto-solta{transition:transform .9s var(--ease),opacity .5s ease}
+@media (hover:hover) and (pointer:fine){.foto-solta:hover{transform:rotate(0) scale(1.02)!important;z-index:3;transition:transform .2s var(--ease)}}
+.frota .legenda{position:absolute;left:var(--m);bottom:24px;max-width:36ch;font-size:.95rem;color:var(--suave)}
 
-/* onde atendemos */
-.cidades-txt{font:800 1.5rem/1.1 var(--f-t);text-transform:uppercase;margin-bottom:16px}
-.cidades-txt span{color:var(--ama)}
-.bairros{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.bairros li{background:var(--bra);color:var(--g0);font:700 1.05rem/1 var(--f-t);text-transform:uppercase;letter-spacing:.03em;padding:9px 11px 8px;border-radius:5px;box-shadow:inset 0 0 0 2px var(--bra),inset 0 0 0 4px var(--g0)}
-.bairros li.cid{background:var(--g3);color:var(--bra);box-shadow:inset 0 0 0 2px var(--g3),inset 0 0 0 4px var(--ama)}
-.nao-achou{margin-top:22px;max-width:46ch}
+/* onde atendemos: mapa e tabela */
+.onde h2{max-width:11ch}
+.onde .grade{display:grid;gap:40px;margin-top:40px}
+.mapa-cerrado{width:100%;max-width:460px;height:auto;display:block}
+.mapa-cerrado .via{fill:none;stroke:var(--g3);stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+.mapa-cerrado .via-c{fill:none;stroke:var(--ama);stroke-width:1.6;stroke-dasharray:7 9;stroke-linecap:round;opacity:.8}
+.mapa-cerrado .raio{fill:rgba(255,122,0,.07);stroke:var(--lar);stroke-width:2;stroke-dasharray:3 7}
+.mapa-cerrado .cid circle{fill:var(--bra);transition:transform .4s var(--ease);transform-box:fill-box;transform-origin:center}
+.mapa-cerrado .cid text{font:700 17px var(--f-t);fill:var(--bra);text-transform:uppercase;letter-spacing:.02em}
+.mapa-cerrado .cid.acesa-c circle{fill:var(--lar);transform:scale(1.6)}
+.mapa-cerrado .cid.acesa-c text{fill:var(--lar)}
+.mapa-cerrado .goi{fill:var(--g2)}
+.mapa-cerrado .rot{font:800 13px var(--f-t);fill:var(--lar);letter-spacing:.08em}
+.mapa-cerrado .br{font:700 12px var(--f-c);fill:var(--suave)}
+.tabela h3{font:700 1.15rem/1 var(--f-t);letter-spacing:.04em;color:var(--suave);margin:0 0 6px}
+.tabela ul{list-style:none;margin:0 0 30px;padding:0}
+.tabela li a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;padding:6px 0;text-decoration:none;font-size:1.06rem}
+.tabela li a span:last-child{color:var(--lar);font:700 1.05rem/1 var(--f-t);white-space:nowrap;display:inline-flex;gap:4px;align-items:center}
+.tabela li + li a{border-top:2px solid var(--g2)}
+@media (hover:hover) and (pointer:fine){.tabela li a:hover span:first-child{color:var(--ama)}}
 
 /* pagamento */
 .pagamento{background:var(--g1)}
-.pags{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.pags li{display:flex;align-items:center;gap:12px;background:var(--g0);border-radius:8px;padding:16px 14px;font:800 1.35rem/1 var(--f-t);text-transform:uppercase}
-.pags li svg{flex:none;color:var(--ama)}
-.pags li.seg{grid-column:1/-1;background:var(--bra);color:var(--g0)}
-.pags li.seg svg{color:var(--g0)}
+.pagamento .grade{display:grid;gap:30px}
+.formas{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:18px 12px}
+.formas li{display:flex;align-items:center;gap:12px;font:800 1.6rem/1 var(--f-t);text-transform:uppercase}
+.formas svg{flex:none;color:var(--ama);width:38px;height:38px}
+.formas li.seg{grid-column:1/-1;background:var(--bra);color:var(--g0);padding:16px;border-radius:var(--r)}
+.formas li.seg svg{color:var(--g0)}
 
-/* avaliações */
-.caixas{display:grid;gap:12px}
-.caixa{border:3px dashed var(--g3);border-radius:10px;min-height:150px;display:grid;place-items:center;text-align:center;padding:18px;color:var(--bra2)}
-.caixa b{display:block;font:800 1.6rem/1 var(--f-t);text-transform:uppercase;color:var(--bra);margin-bottom:6px}
-.aviso-amostra{display:inline-block;background:var(--ama);color:var(--g0);font-weight:600;padding:6px 10px;border-radius:4px;font-size:.95rem}
+/* avaliações de exemplo */
+.selo{display:inline-block;background:var(--ama);color:var(--g0);font:700 .95rem/1 var(--f-c);padding:8px 11px;border-radius:4px;margin-top:18px}
+.aval{display:grid;gap:14px;margin-top:40px}
+.aval figure{margin:0;background:var(--g1);border-radius:var(--r);padding:24px 22px 20px;position:relative}
+.aval figure::after{content:"EXEMPLO";position:absolute;top:14px;right:14px;background:var(--ama);color:var(--g0);font:800 .8rem/1 var(--f-t);letter-spacing:.08em;padding:5px 7px;border-radius:3px}
+.aval .est{color:var(--ama);line-height:0}
+.aval .est svg{overflow:visible}
+.aval blockquote{margin:10px 0 14px;font-size:1.12rem;line-height:1.45}
+.aval figcaption{color:var(--suave);font-size:.95rem}
 
-/* faq */
-.faq{background:var(--g1)}
-.faq details{background:var(--g0);border-radius:8px;margin-bottom:10px}
-.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 16px;min-height:60px;font:800 1.45rem/1.05 var(--f-t);text-transform:uppercase}
+/* perguntas */
+.faq .lista{margin-top:40px}
+.faq details{border-radius:var(--r);margin:0 -14px}
+.faq details[open]{background:var(--g1)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 14px;min-height:64px;font:700 1.35rem/1.15 var(--f-c);letter-spacing:-.01em}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary svg{flex:none;color:var(--lar);transition:transform .25s var(--ease)}
-.faq details[open] summary svg{transform:rotate(45deg)}
-.faq details p{padding:0 16px 18px;max-width:60ch}
+.faq details[open] summary svg{transform:rotate(180deg)}
+.faq details p{padding:0 14px 20px;max-width:52ch;font-size:1.02rem}
 
-/* rodapé */
-footer{position:relative;z-index:2;background:var(--g0);padding:64px 0 40px}
-.rod-grid{display:grid;gap:28px}
-.rod-nome{font:800 clamp(2.8rem,12vw,7rem)/.9 var(--f-t);text-transform:uppercase;letter-spacing:-.01em}
-.rod-fone{font:800 2.2rem/1 var(--f-t);color:var(--lar);text-decoration:none;display:inline-flex;min-height:48px;align-items:center}
-.rod-info p{margin-bottom:8px}
-.rod-info .aberto{display:flex;align-items:center;gap:10px;font-weight:600}
-.mapa{border-radius:8px;overflow:hidden;background:var(--g2);aspect-ratio:4/3}
-.mapa iframe{width:100%;height:100%;border:0;display:block;filter:grayscale(1) invert(.9) contrast(.9)}
-.creditos{margin-top:36px;font-size:.82rem;color:#9a9d98;line-height:1.5}
-.creditos a{color:#b9bbb6}
-.assina{margin-top:14px;font-size:.9rem;color:var(--bra2)}
+/* rodapé: convite sobre o nome cortado */
+footer{position:relative;background:var(--lar);color:var(--g0);overflow:hidden;overflow:clip;padding:72px 0 0}
+footer .convite{font-size:clamp(3.2rem,13vw,7.6rem);line-height:.88;letter-spacing:-.03em}
+.rod-acoes{display:grid;gap:10px;margin-top:26px;max-width:520px}
+.rod-acoes .btn-wa{background:var(--g0);color:var(--bra)}
+.rod-acoes .btn-wa svg{color:var(--ver)}
+.rod-info{display:grid;gap:22px;margin-top:44px}
+.rod-info p{font-size:1.02rem;line-height:1.5}
+.rod-info b{font:800 1.3rem/1 var(--f-t);text-transform:uppercase;display:block;margin-bottom:6px}
+.mapa{border-radius:var(--r);overflow:hidden;background:var(--g0);aspect-ratio:16/10;max-width:520px}
+.mapa iframe{width:100%;height:100%;border:0;display:block;filter:grayscale(1) contrast(1.05)}
+.legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 30px;margin-top:44px;font-size:.88rem;line-height:1.5}
+.legal p{max-width:68ch}
+.legal a{color:var(--g0)}
+.nome-cortado{font:800 clamp(5rem,30vw,26rem)/.78 var(--f-t);text-transform:uppercase;letter-spacing:-.04em;white-space:nowrap;margin:18px 0 0 -.04em;transform:translateY(24%);color:var(--g0)}
 
-/* entradas */
-.js [data-rv]{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .8s var(--ease)}
-.js [data-rv].in{opacity:1;transform:none}
+/* pista lateral (computador) */
+.pista{display:none}
 
 /* ---------- computador ---------- */
 @media (min-width:900px){
-  :root{--m:40px}
+  :root{--m:48px}
   body{padding-bottom:0;font-size:18px}
   .barra{display:none}
   .topo{height:76px}
   .topo-acoes{display:flex}
-  .topo-acoes .btn{min-height:52px;font-size:1.2rem;padding:0 20px}
-  .topo-fone{font-size:1.7rem}
-  .marcadagua{top:88px;right:var(--m)}
+  .topo-acoes .btn{min-height:52px;font-size:1.25rem;padding:0 20px}
+  .topo-fone{font-size:1.75rem}
+  .marca b{font-size:1.55rem}
+  .marcadagua{top:86px;right:var(--m)}
   html{scroll-padding-top:90px}
-  .hero{padding:130px 0 60px;align-items:center}
-  .hero-grid{grid-template-columns:1.25fr .75fr;align-items:end;gap:28px 56px}
-  .hero-grid > *{grid-column:1}
-  .hero-grid > h1{grid-column:1 / -1}
-  .hero-grid .placa-linha{grid-column:2;grid-row:3 / span 3;align-self:start;justify-self:end}
-  .placa{padding:18px 22px 14px}
-  .placa strong{font-size:6.4rem}
-  .apoio{font-size:1.3rem;max-width:40ch}
-  .acoes{grid-template-columns:auto auto;justify-content:start}
-  .acoes .btn{width:auto;min-height:64px;font-size:1.45rem}
-  .acoes .btn-loc{grid-column:1/-1;justify-self:start}
-  section{padding:120px 0}
-  .bairros li{font-size:1.3rem;padding:11px 14px 10px}
-  .sec-cab{grid-template-columns:1fr 1fr;align-items:end;gap:40px;margin-bottom:56px}
-  .lista-serv{grid-template-columns:1fr 1fr;column-gap:56px}
-  .serv:nth-child(2){background:none}
-  .serv{padding:26px 0}
-  .passos{grid-template-columns:repeat(3,1fr);gap:40px}
-  .passos::before{left:34px;right:34px;top:31px;bottom:auto;width:auto;height:6px;background:repeating-linear-gradient(90deg,var(--ama) 0 34px,transparent 34px 60px)}
-  .passo{padding-left:0;padding-top:96px}
-  .nums{grid-template-columns:repeat(4,1fr);gap:14px}
-  .num{padding:26px 22px 22px}
-  .fotos{grid-template-columns:1.4fr 1fr;grid-template-rows:1fr 1fr}
-  .fotos figure:first-child{grid-row:span 2}
-  .fotos figure:first-child img{aspect-ratio:auto}
-  .onde .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
-  .onde .sec-cab{grid-template-columns:1fr;margin:0}
-  .pags{grid-template-columns:repeat(4,1fr)}
-  .pags li{padding:26px 18px;font-size:1.6rem}
-  .caixas{grid-template-columns:repeat(3,1fr)}
-  .faq .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:start}
-  .faq .sec-cab{grid-template-columns:1fr;margin:0}
-  .rod-grid{grid-template-columns:1.1fr .9fr;align-items:end}
+  .hero{min-height:720px}
+  .hero .veu{background:linear-gradient(180deg,rgba(14,15,17,.9) 0%,rgba(14,15,17,.72) 45%,rgba(14,15,17,.35) 66%,rgba(14,15,17,.25) 78%,rgba(14,15,17,.92) 100%)}
+  .hero-topo{padding-top:128px}
+  .hero h1{margin-top:22px}
+  .horizonte{flex-direction:row;justify-content:center;align-items:center;gap:28px;margin-top:26px}
+  .horizonte .apoio{text-align:right;font-size:1.25rem;max-width:30ch;}
+  .hero-acao{grid-template-columns:auto auto;padding-bottom:56px!important;justify-content:center;align-items:center;gap:14px 28px;padding-bottom:56px}
+  .btn-gigante{width:auto;padding:0 34px;min-height:72px}
+  .loc{width:auto;padding:0 6px}
+  .hero-acao .loc-status,.hero-acao .loc-dica{grid-column:1/-1}
+  .caminhao{right:4vw;bottom:20%;width:min(34vw,560px)}
+  .farol{width:160%}
+  .sec{padding:150px 0}
+  .marco{top:44px}
+  .servicos .grade{display:grid;grid-template-columns:1.15fr .85fr;gap:72px;align-items:start}
+  .frase{font-size:2.25rem;max-width:22ch}
+  .pedidos{grid-template-columns:1fr;max-width:420px}
+  .tambem{margin-top:0}
+  .painel{height:100svh}
+  .painel .canto{left:var(--m);right:auto;bottom:var(--m);max-width:520px;border-radius:var(--r);padding:22px 24px}
+  .painel .km{top:110px;left:var(--m)}
+  .numeros .grade{grid-template-columns:1.2fr .8fr;gap:72px}
+  .numeros .frase{font-size:2.1rem}
+  .placas-grandes{flex-direction:column;align-items:flex-start}
+  .frota{padding-top:120px}
+  .frota h2{font-size:clamp(5rem,11vw,11rem)}
+  .frota h2 span{display:inline;margin-left:.2em}
+  .foto-solta{width:26vw}
+  .foto-solta.f1{left:16%;top:38%}
+  .foto-solta.f2{right:16%;top:46%}
+  .frota .legenda{left:auto;right:var(--m);bottom:40px}
+  .onde .grade{grid-template-columns:5fr 7fr;gap:72px;align-items:start}
+  .onde .mapa-box{position:sticky;top:120px}
+  .tabela{display:grid;grid-template-columns:1fr 1fr;gap:0 48px}
+  .pagamento .grade{grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+  .formas{grid-template-columns:1fr 1fr}
+  .formas li{font-size:2.1rem}
+  .aval{grid-template-columns:repeat(3,1fr);gap:18px}
+  .faq .lista{margin-left:33%;max-width:800px}
+  .faq summary{font-size:1.5rem}
+  footer{padding-top:110px}
+  footer .grade{display:grid;grid-template-columns:7fr 5fr;gap:60px;align-items:start}
+  .rod-acoes{max-width:560px}
+  .rod-info{margin-top:0}
+  .pista{display:block;position:fixed;left:18px;top:0;bottom:0;width:6px;z-index:3;pointer-events:none;overflow:hidden;opacity:.55}
+  .pista i{position:absolute;left:0;right:0;top:-80px;height:calc(100% + 160px);background:repeating-linear-gradient(180deg,var(--ama) 0 34px,transparent 34px 80px);will-change:transform}
 }
-@media (min-width:900px){ .hero h1{font-size:min(9.4rem,10vw)} }
 
 /* ---------- movimento reduzido ---------- */
 @media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .abertura,.pular,.hero .giro{display:none!important}
-  .abrindo .hero h1 .p{transform:none;animation:none}
-  .ao-vivo .ponto::after{animation:none;opacity:0}
-  .js [data-rv],.js .serv .pl svg,.js .fotos figure img{opacity:1!important;transform:none!important;transition:none!important}
-  .js .faixa{transform:none!important;transition:none!important}
-  .btn,.faq summary svg{transition:none}
+  .abertura,.pular,.giro{display:none!important}
+  .abrindo .hero h1 .p,.abrindo .hero-foto img,.abrindo .caminhao,.abrindo .farol{transform:none;animation:none;opacity:.75}
+  .abrindo .hero-foto img,.abrindo .caminhao{opacity:1}
+  .slot .halo{animation:none;transform:rotate(180deg)}
+  .ponto::after,.lampada{animation:none}
+  .js [data-rv],.js .marco,.js .faixa,.js .acesa,.js .foto-solta:not(.in){opacity:1!important;transition:none!important}
+  .js [data-rv],.js .marco,.js .faixa{transform:none!important}
+  .js .foto-solta.f1:not(.in){transform:rotate(-7deg)}.js .foto-solta.f2:not(.in){transform:rotate(5deg)}
+  .acesa::after{display:none}
+  .btn,.faq summary svg,.foto-solta{transition:none}
+  .pista{display:none!important}
 }
 </style>
 </head>
@@ -309,27 +389,26 @@ footer{position:relative;z-index:2;background:var(--g0);padding:64px 0 40px}
   <symbol id="i-wa" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.3z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 8.5c0 3.5 2.6 6.5 6.5 6.5l1-1.6-2-1-1 1c-1.2-.5-2.2-1.5-2.8-2.8l1-1-1-2z"/></symbol>
   <symbol id="i-pino" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="2.2"/></symbol>
   <symbol id="i-seta" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12h13M13 6l6 6-6 6"/></symbol>
-  <symbol id="i-mais" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" d="M12 4v16M4 12h16"/></symbol>
-  <symbol id="i-reboque" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 22h19M21 22v-8h5l3 4.5V22h-2"/><path d="M6 17l2.5-3.5h7L18 17v2H5.5z"/><circle cx="8" cy="24.5" r="2.5"/><circle cx="24" cy="24.5" r="2.5"/><path d="M23 14v3h4"/></g></symbol>
+  <symbol id="i-desce" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-gancho" viewBox="0 0 32 32"><path d="M16 3l13 13-13 13L3 16z" fill="#FF7A00"/><path d="M16 8.5v8a3.4 3.4 0 1 1-3.4 3.4" fill="none" stroke="#0E0F11" stroke-width="2.6" stroke-linecap="round"/><circle cx="16" cy="8" r="1.6" fill="#0E0F11"/></symbol>
   <symbol id="i-pane" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 28V6.5A1.5 1.5 0 0 1 7.5 5h9A1.5 1.5 0 0 1 18 6.5V28M4 28h16"/><path d="M9 9h6v5H9z"/><path d="M18 14h3a2 2 0 0 1 2 2v6a2 2 0 0 0 4 0V11l-4-4"/></g></symbol>
-  <symbol id="i-bateria" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="10" width="26" height="16" rx="2"/><path d="M8 10V7h4v3M20 10V7h4v3M8 18h5M10.5 15.5v5M19 18h5"/></g></symbol>
-  <symbol id="i-pneu" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="12"/><circle cx="16" cy="16" r="5"/><path d="M16 4v2M16 26v2M4 16h2M26 16h2M7.5 7.5l1.4 1.4M23.1 23.1l1.4 1.4M7.5 24.5l1.4-1.4M23.1 8.9l1.4-1.4"/></g></symbol>
   <symbol id="i-moto" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="21" r="4.5"/><circle cx="25" cy="21" r="4.5"/><path d="M7 21l5-7h7l6 7M12 14l-2-4H7M19 14l2.5-5H25"/></g></symbol>
   <symbol id="i-baixo" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18.5v-2l4-3.5h11l5 3.5h3v2z"/><circle cx="10" cy="19.5" r="1.8"/><circle cx="22" cy="19.5" r="1.8"/><path d="M2 27l10-3h18"/></g></symbol>
   <symbol id="i-van" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 22V8h17l7 7v7h-2M14 22h4M3 22h2"/><path d="M20 8v7h7M9 8v7"/><circle cx="9.5" cy="23" r="2.5"/><circle cx="22" cy="23" r="2.5"/></g></symbol>
-  <symbol id="i-pix" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M16 3l13 13-13 13L3 16z"/><path d="M9 10l7 7 7-7M9 22l7-7 7 7"/></g></symbol>
-  <symbol id="i-cartao" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="26" height="18" rx="2"/><path d="M3 12h26M7 20h6"/></g></symbol>
-  <symbol id="i-dinheiro" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="26" height="16" rx="2"/><circle cx="16" cy="16" r="4"/><path d="M7 12v0M25 20v0"/></g></symbol>
-  <symbol id="i-escudo" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3l11 4v8c0 7-5 12-11 14C10 27 5 22 5 15V7z"/><path d="M11 16l4 4 7-8"/></g></symbol>
+  <symbol id="i-est" viewBox="0 0 22 20"><path fill="currentColor" d="M10 1l2.7 5.6 6.1.8-4.4 4.3 1 6.1L10 14.9l-5.4 2.9 1-6.1L1.2 7.4l6.1-.8z"/></symbol>
+  <symbol id="i-pix" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M16 3l13 13-13 13L3 16z"/><path d="M9 10l7 7 7-7M9 22l7-7 7 7"/></g></symbol>
+  <symbol id="i-cartao" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="26" height="18" rx="2"/><path d="M3 12h26M7 20h6"/></g></symbol>
+  <symbol id="i-dinheiro" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="26" height="16" rx="2"/><circle cx="16" cy="16" r="4"/></g></symbol>
+  <symbol id="i-escudo" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3l11 4v8c0 7-5 12-11 14C10 27 5 22 5 15V7z"/><path d="M11 16l4 4 7-8"/></g></symbol>
 </svg>
 
 <header class="topo">
   <div class="wrap">
     <a class="marca" href="#topo">
-      <svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2l14 14-14 14L2 16z" fill="#FF7A00"/><use href="#i-reboque" x="7" y="7" width="18" height="18" color="#0E0F11"/></svg>
-      <span><b data-e="nome">[NOME DO GUINCHO]</b><small>Guincho 24h · <span data-e="cidade">Goiânia</span></small></span>
+      <svg width="36" height="36" aria-hidden="true"><use href="#i-gancho"/></svg>
+      <span><b data-e="nome">Reboque Cerrado</b><small>Guincho 24h · <span data-e="cidade">Goiânia</span></small></span>
     </a>
-    <a class="topo-fone" data-link="tel" href="tel:+5562900000000" aria-label="Ligar para (62) 90000-0000"><svg width="22" height="22" aria-hidden="true"><use href="#i-fone"/></svg><span data-e="telefone">(62) 90000-0000</span></a>
+    <a class="topo-fone" data-link="tel" href="tel:+5562900000000"><svg width="22" height="22" aria-hidden="true"><use href="#i-fone"/></svg><span data-e="telefone">(62) 90000-0000</span></a>
     <div class="topo-acoes">
       <a class="btn btn-lig" data-link="tel" href="tel:+5562900000000"><svg width="22" height="22" aria-hidden="true"><use href="#i-fone"/></svg>Ligar</a>
       <a class="btn btn-wa" data-link="wa" href="https://wa.me/5562900000000?text=Preciso%20de%20guincho!%20Estou%20em%3A%20"><svg width="22" height="22" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
@@ -337,6 +416,7 @@ footer{position:relative;z-index:2;background:var(--g0);padding:64px 0 40px}
   </div>
 </header>
 <div class="marcadagua" aria-hidden="true">AMOSTRA · Cinematic Sites</div>
+<div class="pista" aria-hidden="true"><i></i></div>
 
 <nav class="barra" aria-label="Chamar o guincho">
   <a class="btn btn-lig" data-link="tel" href="tel:+5562900000000"><svg width="26" height="26" aria-hidden="true"><use href="#i-fone"/></svg>Ligar</a>
@@ -345,184 +425,228 @@ footer{position:relative;z-index:2;background:var(--g0);padding:64px 0 40px}
 
 <main id="conteudo">
 <section class="hero" id="topo" aria-labelledby="titulo">
-  <canvas id="estrada" aria-hidden="true"></canvas>
+  <picture class="hero-foto">
+    <source media="(min-width: 900px)" srcset="img/hero-computador.webp" width="1360" height="850">
+    <img src="img/hero-celular.webp" width="720" height="960" fetchpriority="high" decoding="async" alt="Avenida Araguaia, no Centro de Goiânia, à noite, com o asfalto molhado de chuva">
+  </picture>
   <div class="veu" aria-hidden="true"></div>
-  <div class="giro" aria-hidden="true"></div>
-  <div class="wrap">
-    <div class="hero-grid">
-      <p class="ao-vivo" role="status"><span class="ponto" aria-hidden="true"></span><span>Atendendo agora</span><span>· <span data-e="cidade">Goiânia</span> e região</span></p>
-      <h1 id="titulo"><span class="l"><span class="p">Guincho</span> <span class="p ama">24h</span></span><span class="l"><span class="p">em</span> <span class="p" data-e="cidade">Goiânia</span></span></h1>
-      <p class="apoio">Carro parado? Fique em lugar seguro e chame. Levamos seu veículo na plataforma, de dia ou de madrugada.</p>
-      <div class="placa-linha">
-        <div class="placa"><small>Chegamos em até</small><strong><span data-e="minutos">30</span><em>MIN</em></strong></div>
-        <div class="placa escura"><small>Aberto</small><strong>24H</strong></div>
-      </div>
-      <div class="acoes">
-        <a class="btn btn-lig" data-link="tel" href="tel:+5562900000000"><svg width="26" height="26" aria-hidden="true"><use href="#i-fone"/></svg>Ligar <small data-e="telefone">(62) 90000-0000</small></a>
-        <a class="btn btn-wa" data-link="wa" href="https://wa.me/5562900000000?text=Preciso%20de%20guincho!%20Estou%20em%3A%20"><svg width="26" height="26" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
-        <button class="btn btn-loc" type="button" id="btn-loc"><svg width="26" height="26" aria-hidden="true"><use href="#i-pino"/></svg>Enviar minha localização</button>
-      </div>
-      <p class="loc-status" id="loc-status" aria-live="polite"></p>
-      <p class="loc-dica" id="loc-dica">Não deu para pegar sua localização. No WhatsApp, toque no clipe (ou no +), escolha <b>Localização</b> e depois <b>Enviar localização atual</b>.</p>
+  <canvas id="chuva" aria-hidden="true"></canvas>
+  <div class="caminhao" aria-hidden="true">
+    <div class="farol"></div><div class="reflexo"></div>
+    <div class="giro"></div>
+    <svg viewBox="0 0 420 150">
+      <path d="M392 104 H118 V90 H382 Z" fill="#0A0B0D"/>
+      <path d="M118 104 H380 L408 116 V122 H118 Z" fill="#08090B"/>
+      <path d="M18 122 V84 Q18 66 34 61 L60 42 Q66 37 76 37 H118 V122 Z" fill="#08090B"/>
+      <path d="M38 68 L62 49 H100 V72 H38 Z" fill="#1A1D22"/>
+      <path d="M34 61 L60 42 Q66 37 76 37 H118" fill="none" stroke="#FF7A00" stroke-opacity=".45" stroke-width="2"/>
+      <path d="M118 90 H382 L392 104" fill="none" stroke="#FFC400" stroke-opacity=".5" stroke-width="2" stroke-dasharray="10 8"/>
+      <rect x="68" y="30" width="44" height="7" rx="2" fill="#FF7A00" class="lampada"/>
+      <rect x="18" y="98" width="9" height="8" rx="2" fill="#FFF3C4"/>
+      <g fill="#050506"><circle cx="72" cy="122" r="19"/><circle cx="276" cy="122" r="19"/><circle cx="322" cy="122" r="19"/></g>
+      <g fill="#2A2E35"><circle cx="72" cy="122" r="7"/><circle cx="276" cy="122" r="7"/><circle cx="322" cy="122" r="7"/></g>
+    </svg>
+  </div>
+  <div class="wrap hero-topo">
+    <p class="ao-vivo" role="status"><span class="ponto" aria-hidden="true"></span>Atendendo agora</p>
+    <h1 id="titulo"><span class="l"><span class="p">Guincho</span> <span class="p slot" aria-hidden="true"><span class="halo"></span><span class="luz"></span><span class="vidro"></span></span> <span class="p">24h</span></span><span class="l"><span class="p">em</span> <span class="p" data-e="cidade">Goiânia</span></span></h1>
+    <div class="horizonte">
+      <p class="apoio">Carro parado? Fique em lugar seguro. A gente leva na plataforma, de dia ou de madrugada.</p>
+      <p class="placa"><small>Chegamos em até</small><strong><span data-e="minutos">30</span><em>MIN</em></strong></p>
     </div>
   </div>
-</section>
-
-<section class="servicos" id="servicos" aria-labelledby="t-serv">
-  <div class="wrap">
-    <div class="sec-cab">
-      <h2 id="t-serv" data-rv>O que a gente resolve</h2>
-      <p data-rv>Toque no serviço e o WhatsApp já abre com o pedido escrito. Só falta dizer onde você está.</p>
-    </div>
-    <ul class="lista-serv">
-      <li class="serv destaque"><span class="pl"><svg aria-hidden="true"><use href="#i-reboque"/></svg></span><h3>Reboque</h3><p>Levamos seu carro na plataforma até a oficina, a concessionária ou a sua casa.</p><a data-servico="Reboque" href="https://wa.me/5562900000000?text=Preciso%20de%20guincho%20(reboque)!%20Estou%20em%3A%20">Pedir agora <svg width="18" height="18" aria-hidden="true"><use href="#i-seta"/></svg></a></li>
-      <li class="serv"><span class="pl"><svg aria-hidden="true"><use href="#i-pane"/></svg></span><h3>Pane seca</h3><p>Acabou o combustível no caminho? A gente resolve onde você está.</p><a data-servico="Pane seca" href="https://wa.me/5562900000000?text=Preciso%20de%20guincho%20(pane%20seca)!%20Estou%20em%3A%20">Pedir agora <svg width="18" height="18" aria-hidden="true"><use href="#i-seta"/></svg></a></li>
-      <li class="serv"><span class="pl"><svg aria-hidden="true"><use href="#i-bateria"/></svg></span><h3>Carga de bateria</h3><p>Carro não pega? Damos a partida com carga na hora.</p><a data-servico="Carga de bateria" href="https://wa.me/5562900000000?text=Preciso%20de%20guincho%20(carga%20de%20bateria)!%20Estou%20em%3A%20">Pedir agora <svg width="18" height="18" aria-hidden="true"><use href="#i-seta"/></svg></a></li>
-      <li class="serv"><span class="pl"><svg aria-hidden="true"><use href="#i-pneu"/></svg></span><h3>Troca de pneu</h3><p>Pneu furado sem estepe ou sem ferramenta? Trocamos para você.</p><a data-servico="Troca de pneu" href="https://wa.me/5562900000000?text=Preciso%20de%20guincho%20(troca%20de%20pneu)!%20Estou%20em%3A%20">Pedir agora <svg width="18" height="18" aria-hidden="true"><use href="#i-seta"/></svg></a></li>
-      <li class="serv"><span class="pl"><svg aria-hidden="true"><use href="#i-moto"/></svg></span><h3>Moto</h3><p>Transporte de moto bem amarrada, de pé, sem arranhar.</p><a data-servico="Moto" href="https://wa.me/5562900000000?text=Preciso%20de%20guincho%20(moto)!%20Estou%20em%3A%20">Pedir agora <svg width="18" height="18" aria-hidden="true"><use href="#i-seta"/></svg></a></li>
-      <li class="serv"><span class="pl"><svg aria-hidden="true"><use href="#i-baixo"/></svg></span><h3>Carro rebaixado</h3><p>Plataforma com rampa baixa: o carro sobe sem raspar o para-choque.</p><a data-servico="Carro rebaixado" href="https://wa.me/5562900000000?text=Preciso%20de%20guincho%20(carro%20rebaixado)!%20Estou%20em%3A%20">Pedir agora <svg width="18" height="18" aria-hidden="true"><use href="#i-seta"/></svg></a></li>
-      <li class="serv"><span class="pl"><svg aria-hidden="true"><use href="#i-van"/></svg></span><h3>Utilitário e van</h3><p>Picapes, vans e utilitários leves, com o mesmo cuidado.</p><a data-servico="Utilitário e van" href="https://wa.me/5562900000000?text=Preciso%20de%20guincho%20(utilit%C3%A1rio%20e%20van)!%20Estou%20em%3A%20">Pedir agora <svg width="18" height="18" aria-hidden="true"><use href="#i-seta"/></svg></a></li>
-    </ul>
-    <div class="fim-sec"><span>Pressa? Ligue direto:</span><a data-link="tel" href="tel:+5562900000000"><svg width="22" height="22" aria-hidden="true"><use href="#i-fone"/></svg><span data-e="telefone">(62) 90000-0000</span></a></div>
+  <div class="wrap hero-acao">
+    <a class="btn btn-lig btn-gigante" data-link="tel" href="tel:+5562900000000"><svg width="30" height="30" aria-hidden="true"><use href="#i-fone"/></svg>Ligar agora <small data-e="telefone">(62) 90000-0000</small></a>
+    <button class="loc" type="button" id="btn-loc"><svg width="22" height="22" aria-hidden="true"><use href="#i-pino"/></svg>Enviar minha localização pelo WhatsApp</button>
+    <p class="loc-status" id="loc-status" aria-live="polite"></p>
+    <p class="loc-dica" id="loc-dica">Não deu para pegar sua localização. No WhatsApp, toque no clipe (ou no +), escolha <b>Localização</b> e depois <b>Enviar localização atual</b>.</p>
   </div>
 </section>
 <div class="faixa" aria-hidden="true"></div>
 
-<section class="como" id="como" aria-labelledby="t-como">
-  <div class="wrap">
-    <div class="sec-cab">
-      <h2 id="t-como" data-rv>Como funciona</h2>
-      <p data-rv>Três paradas, do seu chamado até o carro guardado.</p>
+<section class="sec servicos" id="servicos" aria-labelledby="t-serv">
+  <div class="marco" aria-hidden="true">KM<b>1</b></div>
+  <div class="wrap grade">
+    <div>
+      <h2 id="t-serv" class="acesa">O que resolvemos</h2>
+      <p class="frase" data-rv>Rebocamos na plataforma <span class="foto-palavra"><img src="img/servico-reboque.webp" width="400" height="210" loading="lazy" decoding="async" alt="Caminhão-guincho iluminado, à noite"></span>, damos carga na bateria <span class="foto-palavra"><img src="img/servico-bateria.webp" width="400" height="210" loading="lazy" decoding="async" alt="Carro recebendo carga de bateria com cabos"></span> e trocamos o pneu <span class="foto-palavra"><img src="img/servico-pneu.webp" width="400" height="210" loading="lazy" decoding="async" alt="Pneu de carro murcho na calçada"></span> onde você estiver.</p>
+      <div class="pedidos" data-rv>
+        <a class="btn btn-sec" data-servico="Reboque" href="https://wa.me/5562900000000?text=Preciso%20de%20guincho%20(reboque)!%20Estou%20em%3A%20">Pedir reboque<svg width="22" height="22" aria-hidden="true"><use href="#i-seta"/></svg></a>
+        <a class="btn btn-sec" data-servico="Carga de bateria" href="https://wa.me/5562900000000?text=Preciso%20de%20guincho%20(carga%20de%20bateria)!%20Estou%20em%3A%20">Pedir carga de bateria<svg width="22" height="22" aria-hidden="true"><use href="#i-seta"/></svg></a>
+        <a class="btn btn-sec" data-servico="Troca de pneu" href="https://wa.me/5562900000000?text=Preciso%20de%20guincho%20(troca%20de%20pneu)!%20Estou%20em%3A%20">Pedir troca de pneu<svg width="22" height="22" aria-hidden="true"><use href="#i-seta"/></svg></a>
+      </div>
     </div>
-    <ol class="passos">
-      <li class="passo" data-rv><span class="km" aria-hidden="true"><span><b>0</b><small>min</small></span></span><h3>Você chama</h3><p>Ligue ou mande sua localização pelo WhatsApp. O preço sai na hora, antes de sairmos.</p><p class="alerta"><b>Enquanto espera:</b> pisca-alerta ligado, triângulo bem atrás do carro e você fora da pista.</p></li>
-      <li class="passo" data-rv><span class="km" aria-hidden="true"><span><b data-e="minutos">30</b><small>min</small></span></span><h3>A gente chega</h3><p>Em até <span data-e="minutos">30</span> minutos em <span data-e="cidade">Goiânia</span> e região, com o guincho certo para o seu veículo.</p></li>
-      <li class="passo" data-rv><span class="km" aria-hidden="true"><span><b>OK</b></span></span><h3>Seu carro em segurança</h3><p>Carro preso na plataforma e entregue onde você escolher: oficina, concessionária ou casa.</p></li>
-    </ol>
-    <div class="fim-sec"><span>Pronto para chamar?</span><a data-link="tel" href="tel:+5562900000000"><svg width="22" height="22" aria-hidden="true"><use href="#i-fone"/></svg><span data-e="telefone">(62) 90000-0000</span></a></div>
+    <div class="tambem" data-rv>
+      <h3>Também atendemos</h3>
+      <ul class="linhas">
+        <li class="linha"><svg aria-hidden="true"><use href="#i-pane"/></svg><b>Pane seca</b><span>Acabou o combustível no caminho.</span><a data-servico="Pane seca" href="https://wa.me/5562900000000?text=Preciso%20de%20guincho%20(pane%20seca)!%20Estou%20em%3A%20">Pedir<svg width="18" height="18" aria-hidden="true"><use href="#i-seta"/></svg></a></li>
+        <li class="linha"><svg aria-hidden="true"><use href="#i-moto"/></svg><b>Moto</b><span>Levada de pé, bem amarrada, sem arranhar.</span><a data-servico="Moto" href="https://wa.me/5562900000000?text=Preciso%20de%20guincho%20(moto)!%20Estou%20em%3A%20">Pedir<svg width="18" height="18" aria-hidden="true"><use href="#i-seta"/></svg></a></li>
+        <li class="linha"><svg aria-hidden="true"><use href="#i-baixo"/></svg><b>Carro rebaixado</b><span>Rampa baixa: sobe sem raspar o para-choque.</span><a data-servico="Carro rebaixado" href="https://wa.me/5562900000000?text=Preciso%20de%20guincho%20(carro%20rebaixado)!%20Estou%20em%3A%20">Pedir<svg width="18" height="18" aria-hidden="true"><use href="#i-seta"/></svg></a></li>
+        <li class="linha"><svg aria-hidden="true"><use href="#i-van"/></svg><b>Utilitário e van</b><span>Picapes, vans e utilitários leves.</span><a data-servico="Utilitário e van" href="https://wa.me/5562900000000?text=Preciso%20de%20guincho%20(utilit%C3%A1rio%20e%20van)!%20Estou%20em%3A%20">Pedir<svg width="18" height="18" aria-hidden="true"><use href="#i-seta"/></svg></a></li>
+      </ul>
+      <div class="fim-sec"><span>Pressa? Ligue direto:</span><a data-link="tel" href="tel:+5562900000000"><svg width="22" height="22" aria-hidden="true"><use href="#i-fone"/></svg><span data-e="telefone">(62) 90000-0000</span></a></div>
+    </div>
+  </div>
+</section>
+
+<section class="verbos" id="como" aria-labelledby="t-como">
+  <h2 class="sr" id="t-como">Como funciona</h2>
+  <div class="painel">
+    <img src="img/passo-1-celular.webp" srcset="img/passo-1-celular.webp 600w, img/passo-1.webp 960w" sizes="(min-width: 900px) 100vw, 60vw" width="600" height="500" loading="lazy" decoding="async" alt="Rua 9, no Setor Oeste de Goiânia, à noite">
+    <p class="km"><small>Minuto</small>0</p>
+    <div class="fixo"><h3>Chame</h3></div>
+    <div class="canto"><p>Ligue ou mande sua localização pelo WhatsApp. O preço sai na hora, antes de sairmos.</p><p class="dica"><b>Enquanto espera:</b> pisca-alerta ligado, triângulo bem atrás do carro e você fora da pista.</p></div>
+  </div>
+  <div class="painel">
+    <img src="img/passo-2-celular.webp" srcset="img/passo-2-celular.webp 600w, img/passo-2.webp 960w" sizes="(min-width: 900px) 100vw, 60vw" width="600" height="500" loading="lazy" decoding="async" alt="Caminhão-guincho com as luzes acesas parado na rua, à noite">
+    <p class="km"><small>Até</small><span data-e="minutos">30</span> min</p>
+    <div class="fixo"><h3>Chegamos</h3></div>
+    <div class="canto"><p>Em até <span data-e="minutos">30</span> minutos em <span data-e="cidade">Goiânia</span> e região, com o guincho certo para o seu veículo.</p></div>
+  </div>
+  <div class="painel">
+    <img src="img/passo-3-celular.webp" srcset="img/passo-3-celular.webp 600w, img/passo-3.webp 960w" sizes="(min-width: 900px) 100vw, 60vw" width="600" height="450" loading="lazy" decoding="async" alt="Carro prata preso em cima de um guincho plataforma">
+    <p class="km"><small>Entregue</small>OK</p>
+    <div class="fixo"><h3>Pronto</h3></div>
+    <div class="canto"><p>Carro preso na plataforma e entregue onde você escolher: oficina, concessionária ou casa.</p></div>
   </div>
 </section>
 
 <section class="numeros" id="numeros" aria-labelledby="t-num">
-  <div class="wrap">
-    <div class="sec-cab">
-      <h2 id="t-num" data-rv>Quilometragem</h2>
-      <p data-rv>Estrada rodada em <span data-e="cidade">Goiânia</span>, de dia e de madrugada.</p>
+  <div class="marco" aria-hidden="true">KM<b>2</b></div>
+  <div class="wrap grade">
+    <div>
+      <h2 id="t-num" class="acesa">+<span data-conta="atendimentos">5.000</span> veículos levados</h2>
+      <p class="frase" data-rv>Há <b><span data-conta="anos">10</span>&nbsp;anos</b> na estrada em <span data-e="cidade">Goiânia</span> e região, chegando em até <b><span data-e="minutos">30</span>&nbsp;minutos</b>, <b>24&nbsp;horas</b> por dia.</p>
     </div>
-    <div class="nums">
-      <div class="num" data-rv><b><span data-conta="anos">10</span></b><span>anos de estrada</span></div>
-      <div class="num" data-rv><b>+<span data-conta="atendimentos">5.000</span></b><span>veículos atendidos</span></div>
-      <div class="num lar" data-rv><b><span data-e="minutos">30</span> min</b><span>para chegar, no máximo</span></div>
-      <div class="num" data-rv><b>24h</b><span>todos os dias, feriado também</span></div>
+    <div class="placas-grandes" data-rv>
+      <p class="placa"><small>Chegamos em até</small><strong><span data-e="minutos">30</span><em>MIN</em></strong></p>
+      <p class="placa escura"><small>Aberto</small><strong>24H</strong></p>
     </div>
-    <div class="fim-sec"><span>Atendimento agora:</span><a data-link="tel" href="tel:+5562900000000"><svg width="22" height="22" aria-hidden="true"><use href="#i-fone"/></svg><span data-e="telefone">(62) 90000-0000</span></a></div>
   </div>
 </section>
 
 <section class="frota" id="frota" aria-labelledby="t-frota">
+  <h2 id="t-frota">Guincho<span>plataforma</span></h2>
+  <figure class="foto-solta f1"><img src="img/frota-1.webp" width="600" height="450" loading="lazy" decoding="async" alt="Guincho plataforma levando um carro branco preso pelas rodas"><figcaption>Foto ilustrativa</figcaption></figure>
+  <figure class="foto-solta f2"><img src="img/frota-2.webp" width="600" height="450" loading="lazy" decoding="async" alt="Guincho com a plataforma inclinada até o chão, pronta para o carro subir"><figcaption>Foto ilustrativa</figcaption></figure>
+  <p class="legenda">O carro sobe inteiro e viaja preso pelas rodas, sem arrastar no chão.</p>
+</section>
+
+<section class="sec onde" id="onde" aria-labelledby="t-onde">
+  <div class="marco" aria-hidden="true">KM<b>3</b></div>
   <div class="wrap">
-    <div class="sec-cab">
-      <h2 id="t-frota" data-rv>Guincho plataforma</h2>
-      <p data-rv>O carro sobe inteiro na plataforma e viaja preso pelas rodas, sem arrastar no chão.</p>
+    <h2 id="t-onde" class="acesa">Onde a gente chega</h2>
+    <div class="grade">
+      <div class="mapa-box" data-rv>
+        <svg class="mapa-cerrado" viewBox="0 0 440 520" role="img" aria-labelledby="mapa-t">
+          <title id="mapa-t">Mapa simplificado da Grande Goiânia com as cidades atendidas</title>
+          <circle class="raio" cx="252" cy="252" r="208"/>
+          <text class="rot" x="252" y="36" text-anchor="middle">ATÉ 30 MIN</text>
+          <path class="goi" d="M206 214 Q236 196 276 204 Q306 214 304 248 Q300 282 270 292 Q232 298 210 280 Q192 254 206 214 Z"/>
+          <path class="via" d="M330 0 L292 196 L276 300 L273 448 L268 520"/><path class="via-c" d="M330 0 L292 196 L276 300 L273 448 L268 520"/>
+          <path class="via" d="M0 222 L91 231 L210 246"/><path class="via-c" d="M0 222 L91 231 L210 246"/>
+          <path class="via" d="M60 40 L133 119 L222 222"/><path class="via-c" d="M60 40 L133 119 L222 222"/>
+          <path class="via" d="M300 258 L371 266 L440 270"/><path class="via-c" d="M300 258 L371 266 L440 270"/>
+          <path class="via" d="M285 0 L280 63 L262 206"/><path class="via-c" d="M285 0 L280 63 L262 206"/>
+          <text class="br" x="300" y="150">BR-153</text><text class="br" x="20" y="214">GO-060</text>
+          <g class="cid"><circle cx="252" cy="250" r="9"/><text x="252" y="230" text-anchor="middle" font-size="22">Goiânia</text></g>
+          <g class="cid"><circle cx="266" cy="350" r="6"/><text x="282" y="356">Aparecida</text></g>
+          <g class="cid"><circle cx="371" cy="266" r="6"/><text x="371" y="296" text-anchor="middle">Senador Canedo</text></g>
+          <g class="cid"><circle cx="91" cy="231" r="6"/><text x="91" y="261" text-anchor="middle">Trindade</text></g>
+          <g class="cid"><circle cx="133" cy="119" r="6"/><text x="147" y="124">Goianira</text></g>
+          <g class="cid"><circle cx="280" cy="63" r="6"/><text x="294" y="69">Nerópolis</text></g>
+          <g class="cid"><circle cx="273" cy="448" r="6"/><text x="289" y="454">Hidrolândia</text></g>
+        </svg>
+      </div>
+      <div>
+        <div class="tabela" id="tabela" data-rv>
+          <div><h3>Bairros de Goiânia</h3><ul id="lista-bairros">
+            <li><a href="https://wa.me/5562900000000?text=Preciso%20de%20guincho!%20Estou%20em%3A%20Setor%20Bueno"><span>Setor Bueno</span><span>Chamar<svg width="16" height="16" aria-hidden="true"><use href="#i-seta"/></svg></span></a></li>
+            <li><a href="https://wa.me/5562900000000?text=Preciso%20de%20guincho!%20Estou%20em%3A%20Setor%20Marista"><span>Setor Marista</span><span>Chamar<svg width="16" height="16" aria-hidden="true"><use href="#i-seta"/></svg></span></a></li>
+            <li><a href="https://wa.me/5562900000000?text=Preciso%20de%20guincho!%20Estou%20em%3A%20Jardim%20Goi%C3%A1s"><span>Jardim Goiás</span><span>Chamar<svg width="16" height="16" aria-hidden="true"><use href="#i-seta"/></svg></span></a></li>
+          </ul></div>
+          <div><h3>Cidades vizinhas</h3><ul id="lista-cidades">
+            <li><a href="https://wa.me/5562900000000?text=Preciso%20de%20guincho!%20Estou%20em%3A%20Aparecida%20de%20Goi%C3%A2nia"><span>Aparecida de Goiânia</span><span>Chamar<svg width="16" height="16" aria-hidden="true"><use href="#i-seta"/></svg></span></a></li>
+          </ul></div>
+        </div>
+        <p data-rv>Seu bairro não está na lista? Ligue mesmo assim: se der para chegar, a gente vai.</p>
+        <div class="fim-sec"><a data-link="tel" href="tel:+5562900000000"><svg width="22" height="22" aria-hidden="true"><use href="#i-fone"/></svg><span data-e="telefone">(62) 90000-0000</span></a></div>
+      </div>
     </div>
-    <div class="fotos">
-      <figure data-rv><img src="img/frota-1.webp" width="900" height="506" loading="lazy" decoding="async" alt="Guincho plataforma levando um carro branco preso pelas rodas"><figcaption>Foto ilustrativa</figcaption></figure>
-      <figure data-rv><img src="img/frota-2.webp" width="900" height="507" loading="lazy" decoding="async" alt="Guincho com a plataforma inclinada até o chão, pronta para o carro subir"><figcaption>Foto ilustrativa</figcaption></figure>
-      <figure data-rv><img src="img/frota-3.webp" width="900" height="507" loading="lazy" decoding="async" alt="Carro prata sendo levado em cima de um guincho plataforma amarelo"><figcaption>Foto ilustrativa</figcaption></figure>
-    </div>
-    <div class="fim-sec"><span>Precisa da plataforma?</span><a data-link="tel" href="tel:+5562900000000"><svg width="22" height="22" aria-hidden="true"><use href="#i-fone"/></svg><span data-e="telefone">(62) 90000-0000</span></a></div>
   </div>
 </section>
-<div class="faixa" aria-hidden="true"></div>
 
-<section class="onde" id="onde" aria-labelledby="t-onde">
-  <div class="wrap">
-    <div class="sec-cab">
-      <h2 id="t-onde" data-rv>Onde atendemos</h2>
-      <p class="cidades-txt" data-rv><span data-e="cidade">Goiânia</span> e cidades vizinhas</p>
-      <p data-rv>Guincho 24 horas nos bairros de <span data-e="cidade">Goiânia</span> e na região metropolitana.</p>
-    </div>
+<section class="sec pagamento" id="pagamento" aria-labelledby="t-pag">
+  <div class="marco" aria-hidden="true">KM<b>4</b></div>
+  <div class="wrap grade">
     <div>
-      <ul class="bairros" id="bairros" aria-label="Bairros e cidades atendidos">
-        <li>Setor Bueno</li><li>Setor Marista</li><li>Setor Oeste</li><li>Setor Central</li><li>Jardim Goiás</li><li>Setor Sul</li><li>Campinas</li><li>Jardim América</li><li>Parque Amazônia</li><li>Setor Pedro Ludovico</li><li>Vila Nova</li><li>Setor Universitário</li><li>Jardim Novo Mundo</li><li>Setor Faiçalville</li><li class="cid">Aparecida de Goiânia</li><li class="cid">Senador Canedo</li><li class="cid">Trindade</li><li class="cid">Goianira</li><li class="cid">Hidrolândia</li><li class="cid">Nerópolis</li>
-      </ul>
-      <p class="nao-achou">Seu bairro não está na lista? Ligue mesmo assim: se der para chegar, a gente vai.</p>
-      <div class="fim-sec"><a data-link="tel" href="tel:+5562900000000"><svg width="22" height="22" aria-hidden="true"><use href="#i-fone"/></svg><span data-e="telefone">(62) 90000-0000</span></a></div>
+      <h2 id="t-pag" class="acesa">Pagamento</h2>
+      <p class="frase" data-rv>O preço sai na ligação, antes de sairmos. Você paga do jeito que for melhor.</p>
     </div>
-  </div>
-</section>
-
-<section class="pagamento" id="pagamento" aria-labelledby="t-pag">
-  <div class="wrap">
-    <div class="sec-cab">
-      <h2 id="t-pag" data-rv>Formas de pagamento</h2>
-      <p data-rv>Você fica sabendo do preço na ligação e paga do jeito que for melhor.</p>
-    </div>
-    <ul class="pags">
-      <li data-rv><svg width="34" height="34" aria-hidden="true"><use href="#i-pix"/></svg>Pix</li>
-      <li data-rv><svg width="34" height="34" aria-hidden="true"><use href="#i-cartao"/></svg>Crédito</li>
-      <li data-rv><svg width="34" height="34" aria-hidden="true"><use href="#i-cartao"/></svg>Débito</li>
-      <li data-rv><svg width="34" height="34" aria-hidden="true"><use href="#i-dinheiro"/></svg>Dinheiro</li>
-      <li class="seg" id="pag-seg" data-rv><svg width="34" height="34" aria-hidden="true"><use href="#i-escudo"/></svg>Atendemos seguradoras</li>
+    <ul class="formas" data-rv>
+      <li><svg aria-hidden="true"><use href="#i-pix"/></svg>Pix</li>
+      <li><svg aria-hidden="true"><use href="#i-cartao"/></svg>Crédito</li>
+      <li><svg aria-hidden="true"><use href="#i-cartao"/></svg>Débito</li>
+      <li><svg aria-hidden="true"><use href="#i-dinheiro"/></svg>Dinheiro</li>
+      <li class="seg" id="pag-seg"><svg aria-hidden="true"><use href="#i-escudo"/></svg>Atendemos seguradoras</li>
     </ul>
-    <div class="fim-sec"><span>Pergunte o preço:</span><a data-link="tel" href="tel:+5562900000000"><svg width="22" height="22" aria-hidden="true"><use href="#i-fone"/></svg><span data-e="telefone">(62) 90000-0000</span></a></div>
   </div>
 </section>
 
-<section class="avaliacoes" id="avaliacoes" aria-labelledby="t-ava">
+<section class="sec avaliacoes" id="avaliacoes" aria-labelledby="t-ava">
+  <div class="marco" aria-hidden="true">KM<b>5</b></div>
   <div class="wrap">
-    <div class="sec-cab">
-      <h2 id="t-ava" data-rv>Quem já chamou</h2>
-      <p data-rv><span class="aviso-amostra">Espaço para avaliações reais do Google</span></p>
+    <h2 id="t-ava" class="acesa">Quem já chamou</h2>
+    <p class="selo">Exemplo de como ficam as avaliações reais do Google</p>
+    <div class="aval">
+      <figure data-rv><p class="est" role="img" aria-label="5 de 5 estrelas"><svg width="110" height="20" viewBox="0 0 110 20" aria-hidden="true"><use href="#i-est"/><use href="#i-est" x="22"/><use href="#i-est" x="44"/><use href="#i-est" x="66"/><use href="#i-est" x="88"/></svg></p><blockquote>Texto de exemplo. Aqui entra uma avaliação real do Google, como a de quem ficou parado de madrugada e foi atendido.</blockquote><figcaption>Nome do cliente · Google</figcaption></figure>
+      <figure data-rv><p class="est" role="img" aria-label="5 de 5 estrelas"><svg width="110" height="20" viewBox="0 0 110 20" aria-hidden="true"><use href="#i-est"/><use href="#i-est" x="22"/><use href="#i-est" x="44"/><use href="#i-est" x="66"/><use href="#i-est" x="88"/></svg></p><blockquote>Texto de exemplo. Uma segunda avaliação real, de preferência falando do tempo de chegada e do cuidado com o carro.</blockquote><figcaption>Nome do cliente · Google</figcaption></figure>
+      <figure data-rv><p class="est" role="img" aria-label="5 de 5 estrelas"><svg width="110" height="20" viewBox="0 0 110 20" aria-hidden="true"><use href="#i-est"/><use href="#i-est" x="22"/><use href="#i-est" x="44"/><use href="#i-est" x="66"/><use href="#i-est" x="88"/></svg></p><blockquote>Texto de exemplo. Uma terceira avaliação real, por exemplo de quem precisou levar o carro rebaixado ou a moto.</blockquote><figcaption>Nome do cliente · Google</figcaption></figure>
     </div>
-    <div class="caixas">
-      <div class="caixa"><div><b>Cole aqui</b>Avaliação real do Google nº 1</div></div>
-      <div class="caixa"><div><b>Cole aqui</b>Avaliação real do Google nº 2</div></div>
-      <div class="caixa"><div><b>Cole aqui</b>Avaliação real do Google nº 3</div></div>
-    </div>
-    <div class="fim-sec"><a data-link="tel" href="tel:+5562900000000"><svg width="22" height="22" aria-hidden="true"><use href="#i-fone"/></svg><span data-e="telefone">(62) 90000-0000</span></a></div>
   </div>
 </section>
 
-<section class="faq" id="perguntas" aria-labelledby="t-faq">
+<section class="sec faq" id="perguntas" aria-labelledby="t-faq">
+  <div class="marco" aria-hidden="true">KM<b>6</b></div>
   <div class="wrap">
-    <div class="sec-cab">
-      <h2 id="t-faq" data-rv>Perguntas frequentes</h2>
-      <p data-rv>Ainda com dúvida? Ligue: quem atende é quem vai até você.</p>
-    </div>
-    <div>
-      <details><summary>Quanto custa?<svg width="24" height="24" aria-hidden="true"><use href="#i-mais"/></svg></summary><p>Depende da distância e do tipo de veículo. Ligue e o preço sai na hora, antes de sairmos. Sem surpresa no final.</p></details>
-      <details><summary>Atende de madrugada?<svg width="24" height="24" aria-hidden="true"><use href="#i-mais"/></svg></summary><p>Sim. Atendemos 24 horas, todos os dias, inclusive fins de semana e feriados.</p></details>
-      <details><summary>Leva até a minha oficina?<svg width="24" height="24" aria-hidden="true"><use href="#i-mais"/></svg></summary><p>Levamos para a oficina, a concessionária, a sua casa ou outro endereço que você escolher, em <span data-e="cidade">Goiânia</span> e região.</p></details>
-      <details><summary>Atende seguradora?<svg width="24" height="24" aria-hidden="true"><use href="#i-mais"/></svg></summary><p id="faq-seg">Sim. Se o seu seguro cobre guincho, avise na ligação e a gente combina com a seguradora.</p></details>
-      <div class="fim-sec"><a data-link="tel" href="tel:+5562900000000"><svg width="22" height="22" aria-hidden="true"><use href="#i-fone"/></svg><span data-e="telefone">(62) 90000-0000</span></a><a class="wa" data-link="wa" href="https://wa.me/5562900000000?text=Preciso%20de%20guincho!%20Estou%20em%3A%20"><svg width="22" height="22" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a></div>
+    <h2 id="t-faq" class="acesa">Perguntas frequentes</h2>
+    <div class="lista">
+      <details><summary>Quanto custa?<svg width="24" height="24" aria-hidden="true"><use href="#i-desce"/></svg></summary><p>Depende da distância e do tipo de veículo. Ligue e o preço sai na hora, antes de sairmos. Sem surpresa no final.</p></details>
+      <details><summary>Atende de madrugada?<svg width="24" height="24" aria-hidden="true"><use href="#i-desce"/></svg></summary><p>Sim. Atendemos 24 horas, todos os dias, inclusive fins de semana e feriados.</p></details>
+      <details><summary>Leva até a minha oficina?<svg width="24" height="24" aria-hidden="true"><use href="#i-desce"/></svg></summary><p>Levamos para a oficina, a concessionária, a sua casa ou outro endereço que você escolher, em <span data-e="cidade">Goiânia</span> e região.</p></details>
+      <details><summary>Atende seguradora?<svg width="24" height="24" aria-hidden="true"><use href="#i-desce"/></svg></summary><p id="faq-seg">Sim. Se o seu seguro cobre guincho, avise na ligação e a gente combina com a seguradora.</p></details>
+      <details><summary>Leva para outra cidade?<svg width="24" height="24" aria-hidden="true"><use href="#i-desce"/></svg></summary><p>Sim. Diga o destino na ligação e combinamos o preço antes de sair.</p></details>
+      <div class="fim-sec"><span>Outra dúvida?</span><a data-link="tel" href="tel:+5562900000000"><svg width="22" height="22" aria-hidden="true"><use href="#i-fone"/></svg><span data-e="telefone">(62) 90000-0000</span></a></div>
     </div>
   </div>
 </section>
 </main>
 
 <footer aria-labelledby="t-rod">
-  <div class="faixa" aria-hidden="true" style="position:absolute;top:0;left:0"></div>
-  <div class="wrap">
-    <div class="rod-grid">
-      <div class="rod-info">
-        <h2 class="rod-nome" id="t-rod" data-e="nome">[NOME DO GUINCHO]</h2>
-        <a class="rod-fone" data-link="tel" href="tel:+5562900000000" data-e="telefone">(62) 90000-0000</a>
-        <p class="aberto"><span class="ponto" aria-hidden="true" style="width:12px;height:12px;border-radius:50%;background:#22C55E;display:inline-block"></span>Aberto 24 horas, todos os dias</p>
-        <p data-e="endereco">[ENDEREÇO]</p>
-        <p><span data-e="cidade">Goiânia</span> · GO</p>
+  <div class="wrap grade">
+    <div>
+      <h2 class="convite" id="t-rod">Liga pra gente.</h2>
+      <div class="rod-acoes">
+        <a class="btn btn-esc btn-gigante" data-link="tel" href="tel:+5562900000000"><svg width="30" height="30" aria-hidden="true"><use href="#i-fone"/></svg>Ligar agora <small data-e="telefone">(62) 90000-0000</small></a>
+        <a class="btn btn-wa" data-link="wa" href="https://wa.me/5562900000000?text=Preciso%20de%20guincho!%20Estou%20em%3A%20"><svg width="24" height="24" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
       </div>
+    </div>
+    <div class="rod-info">
+      <p><b>Aberto 24 horas, todos os dias</b><span data-e="endereco">[ENDEREÇO]</span><br><span data-e="cidade">Goiânia</span> · GO</p>
       <div class="mapa"><iframe title="Mapa de Goiânia" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Goi%C3%A2nia%2C%20GO&amp;z=11&amp;hl=pt-BR&amp;output=embed"></iframe></div>
     </div>
-    <p class="creditos">Fotos ilustrativas, não da empresa; recortadas, escurecidas e com nomes de empresas borrados, e por isso compartilhadas sob a mesma licença: <a href="https://commons.wikimedia.org/wiki/File:Flatbed_tow_trucks_in_Germany_Towing_Tow_trucks_in_Germany_01.jpg">“Flatbed tow trucks in Germany 01”</a>, de Arths-at, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt_BR">CC BY-SA 4.0</a>; <a href="https://commons.wikimedia.org/w/index.php?curid=747299">“Bergingstruck (tow truck)”</a> e <a href="https://commons.wikimedia.org/w/index.php?curid=747302">“Bergingstruck met auto”</a>, autor não indicado no Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.pt_BR">CC BY-SA 3.0</a>.</p>
-    <p class="assina">© <span id="ano">2026</span> <span data-e="nome">[NOME DO GUINCHO]</span> · Site por Cinematic Sites</p>
   </div>
+  <div class="wrap legal">
+    <p>Fotos ilustrativas, que não são da empresa (editadas: recorte, cor e nomes de empresas borrados; as CC BY-SA seguem a mesma licença). <a href="https://commons.wikimedia.org/w/index.php?curid=127422178">Avenida Araguaia</a> e <a href="https://commons.wikimedia.org/wiki/File:Rua_9_%C3%A0_noite,_Oeste,_Goi%C3%A2nia,_maio_de_2024.jpg">Rua 9</a>, de Fronteira, CC BY-SA 4.0; <a href="https://commons.wikimedia.org/wiki/File:JAF_tow_truck_in_Ebisu.jpg">guincho à noite</a>, de Syced, CC0; <a href="https://commons.wikimedia.org/wiki/File:COMMUTER_WAITS_AS_HER_CAR_BATTERY_IS_CHARGED._SHERIDAN_ROAD_IN_ROGERS_PARK_-_NARA_-_551927.jpg">bateria</a>, de Paul Sequeira, domínio público; <a href="https://commons.wikimedia.org/wiki/File:Flat_Tire_(4189258588).jpg">pneu</a>, de Justin Morgan, CC BY-SA 2.0; <a href="https://commons.wikimedia.org/wiki/File:Flatbed_tow_trucks_in_Germany_Towing_Tow_trucks_in_Germany_01.jpg">plataforma</a>, de Arths-at, CC BY-SA 4.0; <a href="https://commons.wikimedia.org/w/index.php?curid=747299">plataforma inclinada</a> e <a href="https://commons.wikimedia.org/w/index.php?curid=747302">carro na plataforma</a>, autor não indicado, CC BY-SA 3.0. Tudo via Wikimedia Commons.</p>
+    <p>© <span id="ano">2026</span> <span data-e="nome">Reboque Cerrado</span> · Site por Cinematic Sites</p>
+  </div>
+  <p class="nome-cortado" aria-hidden="true" data-e="nome">Reboque Cerrado</p>
 </footer>
 
 <script>
 /* ======== DADOS DA EMPRESA: troque aqui e a página inteira muda ======== */
 const EMPRESA = {
-  nome: "[NOME DO GUINCHO]",
+  nome: "Reboque Cerrado",          // marca fictícia da amostra
   cidade: "Goiânia",
   uf: "GO",
   telefone: "(62) 90000-0000",      // como aparece na tela (número falso de propósito)
@@ -532,57 +656,52 @@ const EMPRESA = {
   atendimentos: 5000,               // veículos atendidos
   endereco: "[ENDEREÇO]",
   seguradoras: true,                // false esconde "Atendemos seguradoras"
-  bairros: ["Setor Bueno","Setor Marista","Setor Oeste","Setor Central","Jardim Goiás","Setor Sul","Campinas","Jardim América","Parque Amazônia","Setor Pedro Ludovico","Vila Nova","Setor Universitário","Jardim Novo Mundo","Setor Faiçalville","Aparecida de Goiânia","Senador Canedo","Trindade","Goianira","Hidrolândia","Nerópolis"],
-  cidades: ["Goiânia","Aparecida de Goiânia","Senador Canedo","Trindade","Goianira","Hidrolândia","Nerópolis"]
+  bairros: ["Setor Bueno","Setor Marista","Setor Oeste","Setor Central","Jardim Goiás","Setor Sul","Campinas","Jardim América","Parque Amazônia","Setor Pedro Ludovico","Vila Nova","Setor Universitário","Jardim Novo Mundo","Setor Faiçalville"],
+  cidades: ["Aparecida de Goiânia","Senador Canedo","Trindade","Goianira","Hidrolândia","Nerópolis"]
 };
 /* ===================================================================== */
 (function(){
 "use strict";
-const doc=document.documentElement;
-doc.classList.add("js");
-const E=EMPRESA, $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+const doc=document.documentElement;doc.classList.add("js");
+const E=EMPRESA,$=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>Array.from(r.querySelectorAll(s));
 const reduz=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const fmt=n=>Number(n).toLocaleString("pt-BR");
 const MSG="Preciso de guincho! Estou em: ";
 const telHref="tel:+55"+String(E.telefone).replace(/\D/g,"");
 const wa=t=>"https://wa.me/"+String(E.whatsapp).replace(/\D/g,"")+"?text="+encodeURIComponent(t);
+const seta='<svg width="16" height="16" aria-hidden="true"><use href="#i-seta"/></svg>';
 
-/* textos */
+/* textos e links */
 const vals={nome:E.nome,cidade:E.cidade,telefone:E.telefone,minutos:E.minutos,endereco:E.endereco};
 $$("[data-e]").forEach(el=>{const v=vals[el.dataset.e];if(v!==undefined&&v!==null)el.textContent=v;});
-$$("[data-link=tel]").forEach(a=>{a.href=telHref;if(a.hasAttribute("aria-label"))a.setAttribute("aria-label","Ligar para "+E.telefone);});
+$$("[data-link=tel]").forEach(a=>{a.href=telHref;});
 $$("[data-link=wa]").forEach(a=>{a.href=wa(MSG);});
-$$("[data-servico]").forEach(a=>{a.href=wa("Preciso de guincho ("+a.dataset.servico.toLowerCase()+")! Estou em: ");a.setAttribute("aria-label","Pedir agora: "+a.dataset.servico.toLowerCase()+" pelo WhatsApp");});
+$$("[data-servico]").forEach(a=>{const s=a.dataset.servico.toLowerCase();a.href=wa("Preciso de guincho ("+s+")! Estou em: ");a.setAttribute("aria-label",a.textContent.trim()+": "+s+" pelo WhatsApp");});
 $$("[data-conta]").forEach(el=>{el.textContent=fmt(E[el.dataset.conta]);});
 $("#ano").textContent=new Date().getFullYear();
 document.title="Guincho 24h em "+E.cidade+" | "+E.nome;
-const setMeta=(sel,v)=>{const m=$(sel);if(m)m.setAttribute("content",v);};
-setMeta('meta[property="og:title"]',document.title);
-setMeta('meta[name="description"]',"Guincho 24h em "+E.cidade+" e região. Chegamos em até "+E.minutos+" minutos. Reboque em plataforma, pane seca, bateria, pneu, moto e carro rebaixado. Ligue: "+E.telefone+".");
+const meta=(s,v)=>{const m=$(s);if(m)m.setAttribute("content",v);};
+meta('meta[property="og:title"]',document.title);
+meta('meta[name="description"]',"Guincho 24h em "+E.cidade+" e região, em até "+E.minutos+" minutos: reboque na plataforma, bateria, pneu, pane seca e moto. Ligue "+E.telefone+".");
 
-/* bairros */
-const ul=$("#bairros");
-if(ul&&Array.isArray(E.bairros)){ul.textContent="";E.bairros.forEach(b=>{const li=document.createElement("li");li.textContent=b;if((E.cidades||[]).includes(b))li.className="cid";ul.appendChild(li);});}
+/* bairros e cidades: lista de verdade, cada linha já chama o guincho para aquele lugar */
+const lista=(ul,itens,suf)=>{if(!ul||!Array.isArray(itens))return;ul.textContent="";itens.forEach(n=>{const li=document.createElement("li"),a=document.createElement("a");
+  a.href=wa(MSG+n+suf);a.innerHTML='<span></span><span>Chamar'+seta+'</span>';a.firstChild.textContent=n;a.setAttribute("aria-label","Chamar guincho em "+n+" pelo WhatsApp");li.appendChild(a);ul.appendChild(li);});};
+lista($("#lista-bairros"),E.bairros,", "+E.cidade);
+lista($("#lista-cidades"),E.cidades,"");
 
-/* seguradoras */
 if(!E.seguradoras){$("#pag-seg").remove();$("#faq-seg").textContent="No momento, não. O atendimento é particular, com o preço combinado antes de sairmos.";}
 
-/* dados estruturados */
+/* dados estruturados (schema.org não tem um tipo só para guincho; AutomotiveBusiness é o mais próximo) */
 const ld={"@context":"https://schema.org","@type":"AutomotiveBusiness",additionalType:"https://www.wikidata.org/wiki/Q1365063",
   name:E.nome,description:"Guincho 24 horas em "+E.cidade+" e região: reboque em plataforma, pane seca, carga de bateria, troca de pneu, moto, carro rebaixado, utilitário e van.",
-  telephone:"+55"+String(E.telefone).replace(/\D/g,""),url:location.href.split("#")[0],
+  telephone:"+55"+String(E.telefone).replace(/\D/g,""),url:location.href.split("#")[0],image:new URL("og.jpg",location.href).href,
   address:{"@type":"PostalAddress",streetAddress:E.endereco,addressLocality:E.cidade,addressRegion:E.uf||"GO",addressCountry:"BR"},
-  areaServed:(E.cidades||[E.cidade]).map(c=>({"@type":"City",name:c})),
-  openingHours:"Mo-Su 00:00-23:59",
-  paymentAccepted:"Pix, cartão de crédito, cartão de débito, dinheiro"};
+  areaServed:[E.cidade].concat(E.cidades||[]).map(c=>({"@type":"City",name:c})),
+  openingHours:"Mo-Su 00:00-23:59",paymentAccepted:"Pix, cartão de crédito, cartão de débito, dinheiro"};
 const s=document.createElement("script");s.type="application/ld+json";s.id="ld";s.textContent=JSON.stringify(ld);document.head.appendChild(s);
 
-/* ruído do asfalto */
-try{const c=document.createElement("canvas");c.width=c.height=64;const x=c.getContext("2d"),d=x.createImageData(64,64);
-  for(let i=0;i<d.data.length;i+=4){const v=Math.random()*255|0;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255;}
-  x.putImageData(d,0,0);document.body.style.setProperty("--ruido","url("+c.toDataURL()+")");}catch(e){}
-
-/* abertura: uma vez por sessão, nunca bloqueia */
+/* abertura: 1,2 s, uma vez por sessão, nunca bloqueia nada */
 let viu=false;try{viu=sessionStorage.getItem("abertura")==="1";sessionStorage.setItem("abertura","1");}catch(e){}
 if(reduz||viu){doc.classList.add("sem-abertura");}
 else{
@@ -590,72 +709,63 @@ else{
   const ab=document.createElement("div");ab.className="abertura";ab.setAttribute("aria-hidden","true");
   ab.innerHTML='<div class="estrada"><i></i></div><div class="feixe"></div>';
   const pb=document.createElement("button");pb.type="button";pb.className="pular";pb.textContent="Pular";
-  document.body.appendChild(ab);document.body.appendChild(pb);
-  $$(".hero h1 .p").forEach((p,i)=>{p.style.animationDelay=(0.82+i*0.07)+"s";});
-  let feito=false;
-  const fim=()=>{if(feito)return;feito=true;ab.remove();pb.remove();$$(".hero h1 .p").forEach(p=>{p.style.animation="none";p.style.transform="none";});
-    ["pointerdown","wheel","touchstart","keydown","scroll"].forEach(t=>removeEventListener(t,fim,true));};
+  document.body.append(ab,pb);
+  $$(".hero h1 .p").forEach((p,i)=>{p.style.animationDelay=(0.86+i*0.07)+"s";});
+  let feito=false;const evs=["pointerdown","wheel","touchstart","keydown"];
+  const fim=()=>{if(feito)return;feito=true;ab.remove();pb.remove();doc.classList.remove("abrindo");doc.classList.add("sem-abertura");evs.forEach(t=>removeEventListener(t,fim,true));};
   pb.addEventListener("click",fim);
-  ["pointerdown","wheel","touchstart","keydown","scroll"].forEach(t=>addEventListener(t,fim,{capture:true,passive:true,once:true}));
-  setTimeout(()=>{if(!feito){feito=true;ab.remove();pb.remove();}},1300);
+  evs.forEach(t=>addEventListener(t,fim,{capture:true,passive:true}));
+  setTimeout(()=>{if(!feito){ab.remove();pb.remove();evs.forEach(t=>removeEventListener(t,fim,true));feito=true;}},1300);
 }
 
-/* estrada em canvas: fundo pré-desenhado, só as faixas e os reflexos se mexem */
-const cv=$("#estrada"),ctx=cv.getContext("2d"),fundo=document.createElement("canvas"),fx=fundo.getContext("2d");
-let W=0,H=0,dpr=1,vx=0,vy=0,t0=performance.now(),rodando=false,visivel=true,pronto=false,raf=0,ult=0;
-const luzes=[[-0.55,"255,150,60"],[0.32,"245,245,242"],[0.62,"255,122,0"]].map(([k,c])=>{const o=document.createElement("canvas");o.width=4;o.height=64;
-  const x=o.getContext("2d"),g=x.createLinearGradient(0,0,0,64);g.addColorStop(0,"rgba("+c+",0)");g.addColorStop(.5,"rgba("+c+",.16)");g.addColorStop(1,"rgba("+c+",0)");x.fillStyle=g;x.fillRect(0,0,4,64);return [k,o];});
-function tam(){const r=cv.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,W<600?1.25:1.5);W=r.width;H=r.height;
-  cv.width=fundo.width=W*dpr|0;cv.height=fundo.height=H*dpr|0;ctx.setTransform(dpr,0,0,dpr,0,0);fx.setTransform(dpr,0,0,dpr,0,0);
-  const larg=W>=900;vx=larg?W*0.68:W*0.5;vy=larg?H*0.42:H*0.40;
-  fx.fillStyle="#0E0F11";fx.fillRect(0,0,W,H);
-  let g=fx.createLinearGradient(0,0,0,vy);g.addColorStop(0,"#0B0C0E");g.addColorStop(1,"#1B1712");fx.fillStyle=g;fx.fillRect(0,0,W,vy);
-  g=fx.createRadialGradient(vx,vy,0,vx,vy,W*0.6);g.addColorStop(0,"rgba(255,140,40,.20)");g.addColorStop(1,"rgba(255,140,40,0)");fx.fillStyle=g;fx.fillRect(0,0,W,H);
-  fx.beginPath();fx.moveTo(vx-6,vy);fx.lineTo(vx+6,vy);fx.lineTo(vx+W*1.1,H);fx.lineTo(vx-W*1.1,H);fx.closePath();
-  g=fx.createLinearGradient(0,vy,0,H);g.addColorStop(0,"#121316");g.addColorStop(1,"#1A1C20");fx.fillStyle=g;fx.fill();
-  fx.strokeStyle="rgba(245,245,242,.22)";fx.lineWidth=2;
-  fx.beginPath();fx.moveTo(vx-3,vy);fx.lineTo(vx-W*0.75,H);fx.moveTo(vx+3,vy);fx.lineTo(vx+W*0.75,H);fx.stroke();}
-function quadro(t){
-  ctx.drawImage(fundo,0,0,W,H);
-  const y0=vy+(H-vy)*0.15;
-  luzes.forEach(([k,o],i)=>{ctx.globalAlpha=0.7+0.3*Math.sin(t*0.0011+i*2);ctx.drawImage(o,vx+k*W*0.8-W*0.025,y0,W*0.05,H-y0);});
-  ctx.globalAlpha=1;
-  const vel=reduz?0:t*0.00012,N=9,f=(vel*N)%1;
-  ctx.fillStyle="rgba(255,196,0,.75)";ctx.beginPath();
-  for(let i=0;i<N;i++){const z=(i+f)/N,a=Math.pow(z,2.2),b=Math.pow(Math.min(z+0.045,1),2.2);
-    const y1=vy+(H-vy)*a,y2=vy+(H-vy)*b,w1=1+a*14,w2=1+b*14;
-    ctx.moveTo(vx-w1/2,y1);ctx.lineTo(vx+w1/2,y1);ctx.lineTo(vx+w2/2,y2);ctx.lineTo(vx-w2/2,y2);ctx.closePath();}
-  ctx.fill();
-}
-function loop(t){raf=0;if(!rodando)return;if(t-ult>32){ult=t;quadro(t-t0);}raf=requestAnimationFrame(loop);}
+/* chuva fina em canvas: leve, pausa fora da tela e com a aba escondida */
+const cv=$("#chuva"),ctx=cv.getContext("2d");
+let W=0,H=0,gotas=[],rodando=false,visivel=true,pronto=false,raf=0,ult=0;
+function tam(){const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.5);W=r.width;H=r.height;cv.width=W*d|0;cv.height=H*d|0;ctx.setTransform(d,0,0,d,0,0);
+  const n=Math.round(Math.min(170,W*H/5200));gotas=Array.from({length:n},()=>nova(true));}
+function nova(qualquer){const z=Math.random();return{x:Math.random()*(W+80)-40,y:qualquer?Math.random()*H:-30,l:8+z*18,v:7+z*11,a:.12+z*.26};}
+function quadro(){ctx.clearRect(0,0,W,H);ctx.lineWidth=1;ctx.strokeStyle="rgb(205,214,228)";
+  for(let k=0;k<3;k++){ctx.globalAlpha=[.16,.26,.38][k];ctx.beginPath();
+    for(let i=k;i<gotas.length;i+=3){const g=gotas[i];ctx.moveTo(g.x,g.y);ctx.lineTo(g.x-g.l*.22,g.y+g.l);g.y+=g.v;g.x-=g.v*.22;if(g.y>H||g.x<-40)gotas[i]=nova(false);}
+    ctx.stroke();}
+  ctx.globalAlpha=1;}
+function loop(t){raf=0;if(!rodando)return;if(t-ult>30){ult=t;quadro();}raf=requestAnimationFrame(loop);}
 function liga(){if(reduz||!pronto||rodando||!visivel||document.hidden)return;rodando=true;raf=requestAnimationFrame(loop);}
 function desliga(){rodando=false;if(raf)cancelAnimationFrame(raf);raf=0;}
-tam();quadro(0);
-let rz=0;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{tam();quadro(performance.now()-t0);},120);},{passive:true});
-if("IntersectionObserver"in window){new IntersectionObserver(es=>{visivel=es[0].isIntersecting;visivel?liga():desliga();}).observe(cv);}
+let rz=0;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(tam,150);},{passive:true});
+if("IntersectionObserver"in window)new IntersectionObserver(es=>{visivel=es[0].isIntersecting;visivel?liga():desliga();}).observe(cv);
 document.addEventListener("visibilitychange",()=>{document.hidden?desliga():liga();});
-/* o movimento contínuo só começa depois que a página carregou: nada disputa com o botão de ligar */
-const comeca=()=>setTimeout(()=>{pronto=true;liga();},900);
+const comeca=()=>setTimeout(()=>{tam();pronto=true;liga();},700);
 document.readyState==="complete"?comeca():addEventListener("load",comeca,{once:true});
 
-/* entradas e contadores */
+/* entradas, placas que acendem no farol, contadores */
 const conta=el=>{const alvo=Number(E[el.dataset.conta])||0;if(reduz){el.textContent=fmt(alvo);return;}
-  const ini=performance.now(),dur=1300;el.textContent="0";
+  const ini=performance.now(),dur=1400;el.textContent="0";
   const p=t=>{const k=Math.min((t-ini)/dur,1),e=1-Math.pow(1-k,4);el.textContent=fmt(Math.round(alvo*e));if(k<1)requestAnimationFrame(p);};requestAnimationFrame(p);};
-const alvos=$$("[data-rv],.serv,.faixa,.fotos figure");
+const alvos=$$("[data-rv],.acesa,.marco,.faixa,.foto-solta,.linha");
 if("IntersectionObserver"in window&&!reduz){
   const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const el=en.target;
     const irm=el.parentElement?Array.from(el.parentElement.children).filter(c=>alvos.includes(c)):[];
-    const i=Math.max(0,irm.indexOf(el));el.style.transitionDelay=Math.min(i*70,350)+"ms";
-    el.classList.add("in");$$("[data-conta]",el).forEach(conta);io.unobserve(el);}),{rootMargin:"0px 0px -8% 0px"});
+    el.style.transitionDelay=Math.min(Math.max(0,irm.indexOf(el))*80,400)+"ms";
+    el.classList.add("in");$$("[data-conta]",el).forEach(conta);io.unobserve(el);}),{rootMargin:"0px 0px -10% 0px"});
   alvos.forEach(el=>io.observe(el));
-}else{alvos.forEach(el=>el.classList.add("in"));}
+}else alvos.forEach(el=>el.classList.add("in"));
+
+/* mapa: uma cidade acesa por vez */
+const cids=$$(".mapa-cerrado .cid");let ci=0;
+if(cids.length&&!reduz){let tm=0;const mapa=$(".mapa-cerrado");
+  const passo=()=>{cids.forEach(c=>c.classList.remove("acesa-c"));cids[ci%cids.length].classList.add("acesa-c");ci++;};
+  new IntersectionObserver(es=>{if(es[0].isIntersecting){if(!tm){passo();tm=setInterval(passo,1600);}}else{clearInterval(tm);tm=0;}}).observe(mapa);}
+
+/* pista lateral (computador): as faixas andam com a rolagem */
+const pista=$(".pista i");
+if(pista&&!reduz){let pend=false;addEventListener("scroll",()=>{if(pend)return;pend=true;requestAnimationFrame(()=>{pista.style.transform="translateY("+(-(scrollY*0.6)%80)+"px)";pend=false;});},{passive:true});}
 
 /* enviar localização */
 const bl=$("#btn-loc"),st=$("#loc-status"),dica=$("#loc-dica");
 window.__abrir=window.__abrir||(u=>{location.href=u;});
 function falhou(){st.textContent="";dica.classList.add("mostra");bl.disabled=false;
-  const r=dica.getBoundingClientRect();if(r.bottom>innerHeight-80)scrollTo({top:scrollY+r.top-innerHeight/2,behavior:reduz?"auto":"smooth"});
+  const r=dica.getBoundingClientRect();if(r.bottom>innerHeight-90)scrollTo({top:scrollY+r.top-innerHeight/2,behavior:reduz?"auto":"smooth"});
   setTimeout(()=>window.__abrir(wa(MSG)),1800);}
 bl.addEventListener("click",()=>{
   dica.classList.remove("mostra");
