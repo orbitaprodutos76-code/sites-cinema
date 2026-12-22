@@ -21,7 +21,7 @@ const EMPRESA = {
   corApoio: '#0B1226',
   fotos: {
     abertura: 'img/abertura', chegada: 'img/chegada', resgate: 'img/resgate',
-    estrada: 'img/estrada', casa: 'img/casa',
+    estrada: 'img/estrada', cinta: 'img/cinta', casa: 'img/casa',
     bateria: '', pneu: '', moto: '' // ex.: 'img/bateria.jpg'
   }
 };
@@ -50,7 +50,7 @@ const icone = {
   zap: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.200Zm4.500-6.100c-.2-.1-1.500-.700-1.700-.800-.2-.1-.4-.1-.6.1l-.8 1c-.1.200-.3.200-.500.100a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.2-.4.700-1.300.1-.2 0-.3 0-.500l-.800-1.800c-.2-.500-.4-.400-.6-.400h-.5c-.2 0-.5.1-.7.300-.8.800-1.100 1.800-1 2.800.2 1.300.9 2.500 1.700 3.500a10.500 10.500 0 0 0 4.200 3.300c1.900.7 2.600.7 3.500.5.700-.1 1.700-.700 1.900-1.400.2-.6.2-1.200.2-1.300-.1-.1-.3-.2-.5-.300Z"/></svg>',
   pino: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7.500 7.500 0 0 0-7.500 7.500C4.500 15 12 22 12 22s7.500-7 7.500-12.500A7.500 7.500 0 0 0 12 2Zm0 10.200a2.700 2.700 0 1 1 0-5.400 2.700 2.700 0 0 1 0 5.400Z"/></svg>'
 };
-const LARGA = '(min-width:900px) and (min-aspect-ratio:1/1)';
+const LARGA = '(min-width:700px) and (min-aspect-ratio:1/1)';
 const botaoLigar = (E, txt = 'Ligar agora') => `<a class="botao ligar" href="${tel(E)}">${icone.fone}<span>${txt}</span></a>`;
 const botaoZap = (E, msg = PEDIDO) => `<a class="botao zap" href="${zap(E, msg)}" target="_blank" rel="noopener">${icone.zap}<span>WhatsApp</span></a>`;
 const botaoLocal = E => `<a class="botao local" data-local href="${zap(E, PEDIDO + ' Estou em: ')}" target="_blank" rel="noopener">${icone.pino}<span aria-live="polite">Enviar minha localização</span></a>`;
@@ -65,19 +65,19 @@ const SERVICOS = {
 };
 
 const MOLDES = {
-  cabeca: E => {
+  cabeca: (E, site = '') => {
     const t = `${E.nome} em ${E.cidade}, ${E.uf}: guincho 24 horas`;
     const d = `Carro parou em ${E.cidade} ou região? Guincho 24 horas, preço combinado antes de sair. Ligue ${E.telefone} ou chame no WhatsApp.`;
     const ld = { '@context': 'https://schema.org', '@type': 'AutomotiveBusiness', name: E.nome, telephone: E.telefone, areaServed: E.cidades.length ? E.cidades : [E.cidade], openingHours: 'Mo-Su 00:00-23:59', address: { '@type': 'PostalAddress', ...(E.endereco && { streetAddress: E.endereco }), addressLocality: E.cidade, addressRegion: E.uf, addressCountry: 'BR' } };
     return `<title>${esc(t)}</title>
 <meta name="description" content="${esc(d)}">
 <meta property="og:type" content="website"><meta property="og:locale" content="pt_BR">
-<meta property="og:title" content="${esc(t)}"><meta property="og:description" content="${esc(d)}"><meta property="og:image" content="img/og.jpg">
+<meta property="og:title" content="${esc(t)}"><meta property="og:description" content="${esc(d)}"><meta property="og:image" content="${site}img/og.jpg">${site ? `<meta property="og:url" content="${site}"><link rel="canonical" href="${site}">` : ''}
 <meta name="theme-color" content="#05163a">${FALSO.test(E.telefone) ? '\n<meta name="robots" content="noindex">' : ''}
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>`;
   },
   cores: E => `<style>:root{--cor:${E.corPrincipal};--sobre-cor:${tintaSobre(E.corPrincipal)};--apoio:${E.corApoio};--sobre-apoio:${tintaSobre(E.corApoio)};--anel:${contraste(E.corPrincipal, '#05163a') < 3 ? 'rgba(255,255,255,.5)' : 'transparent'}}</style>`,
-  topo: E => `<header class="topo${E.nome.length + E.cidade.length > 24 ? ' longo' : ''}">${marca(E)}<nav aria-label="Principal">${E.servicos.length ? '<a href="#servicos">Serviços</a>' : ''}${E.cidades.length ? '<a href="#onde">Onde atende</a>' : ''}<a href="#duvidas">Dúvidas</a></nav><span>${esc(E.cidade)}, ${esc(E.uf)}</span></header>`,
+  topo: E => `<header class="topo${E.nome.length + E.cidade.length > 24 ? ' longo' : ''}">${marca(E)}<nav aria-label="Principal">${E.servicos.length ? '<a href="#servicos">Serviços</a>' : ''}${E.cidades.length ? '<a href="#onde">Onde atende</a>' : ''}<a href="#duvidas">Dúvidas</a></nav><span>${esc(E.cidade)}, ${esc(E.uf)}</span><a class="disca" href="${tel(E)}">${icone.fone}${esc(E.telefone)}</a></header>`,
   chamada: E => `<h1><span style="--d:.55s">Parou?</span> <span style="--d:.8s">A gente</span> <span style="--d:1.05s">busca.</span></h1><p>Guincho 24 horas em ${esc(E.cidade)} e região. Preço combinado antes de sair.</p>`,
   palco: E => { const f = E.fotos.abertura; return `<div class="palco" data-fx="${f}"><picture><source media="${LARGA}" srcset="${f}-g.avif" type="image/avif" width="1920" height="1080"><source media="${LARGA}" srcset="${f}-g.webp" type="image/webp" width="1920" height="1080"><source srcset="${f}-m.avif" type="image/avif"><img src="${f}-m.webp" width="1080" height="1350" fetchpriority="high" alt="Guincho plataforma branco com o giroflex aceso, parado no asfalto molhado à noite"></picture><div class="escuro"></div></div>`; },
   acoes: E => `<div class="acoes">${botaoLigar(E)}${botaoZap(E)}${botaoLocal(E)}</div>`,
@@ -96,18 +96,19 @@ const MOLDES = {
 
   servicos: E => !E.servicos.length ? '' : `<section class="servicos" id="servicos"><h2>O que aconteceu?</h2>
 <ul class="letreiro">${E.servicos.map(s => { const v = typeof s === 'string' ? { foto: E.fotos[s], ...SERVICOS[s] } : s; return `
-<li><a href="${zap(E, v.pedido)}" target="_blank" rel="noopener">${v.foto ? `<img src="${esc(v.foto)}" alt="" loading="lazy" width="1200" height="750">` : ''}<span class="letra">${esc(v.nome)}</span><small>${esc(v.frase)}</small><span class="pedir">${icone.zap}</span></a></li>`; }).join('')}
+<li><a href="${zap(E, v.pedido)}" target="_blank" rel="noopener">${v.foto ? `<img src="${esc(v.foto)}" alt="" loading="lazy" width="1200" height="750">` : ''}<span class="letra">${esc(v.nome)}</span><small>${esc(v.frase)}</small><span class="pedir">${icone.zap}Chamar</span></a></li>`; }).join('')}
 </ul></section>`,
 
-  estrada: E => { const f = E.fotos.estrada; return `<section class="estrada"><div class="cena"><div class="fala"><h2>O preço vem antes da viagem.</h2><p>A gente combina o valor com você. Só depois o guincho sai.</p></div>
+  estrada: E => { const f = E.fotos.estrada; return `<section class="estrada"><div class="cena"><div class="fala"><h2>O preço vem antes da viagem.</h2><p>Você diz onde está e para onde o carro vai. A gente responde com o valor fechado.</p></div>
 <div class="trilho" data-camadas="${f}">${foto(f, { p: [640, 800], g: [1920, 1280] }, 'Guincho rodando na estrada ao nascer do sol, com o carro preso na plataforma')}</div></div></section>`; },
 
   onde: E => {
-    const b = [];
-    if (E.cidades.length) b.push(`<div><h2>Onde a gente busca</h2><p class="letra nomes">${esc(lista(E.cidades))}.</p><a class="vai" href="${zap(E, 'Olá! Vocês atendem na minha cidade? Estou em: ')}" target="_blank" rel="noopener">Está em outro lugar? Pergunte</a></div>`);
-    if (E.pagamentos.length) b.push(`<div class="paga"><h2>Como você paga</h2><p class="letra nomes">${esc(lista(E.pagamentos, 'ou').replace(/^./, c => c.toUpperCase()))}.</p>${E.seguradoras.length ? `<p style="margin-top:18px">Atende também pelo seguro: ${esc(lista(E.seguradoras))}.</p>` : ''}</div>`);
-    if (E.avaliacoes.length) b.push(`<div><h2>Quem já chamou</h2><div class="falas">${E.avaliacoes.map(a => `<blockquote>${esc(a.texto)}<cite>${esc(a.nome)}</cite></blockquote>`).join('')}</div></div>`);
-    return `<section class="onde" id="onde">${b.join('\n')}</section>`;
+    const b = [], li = v => v.map(x => `<li>${esc(x)}</li>`).join('');
+    if (E.cidades.length) b.push(`<div><h2>Onde a gente busca</h2><ul class="nomes cidades">${li(E.cidades)}</ul><a class="vai" href="${zap(E, 'Olá! Vocês atendem na minha cidade? Estou em: ')}" target="_blank" rel="noopener">Está em outro lugar? Pergunte</a></div>`);
+    if (E.fotos.cinta && E.cidades.length) b.push(`<figure class="cinta"><picture><source srcset="${E.fotos.cinta}.avif" type="image/avif"><img src="${E.fotos.cinta}.webp" width="1000" height="800" loading="lazy" decoding="async" alt="Roda do carro presa na plataforma por uma cinta laranja"></picture></figure>`);
+    if (E.pagamentos.length) b.push(`<div class="paga"><h2>Como você paga</h2><div><ul class="nomes">${li(E.pagamentos.map(p => p.replace(/^./, c => c.toUpperCase())))}</ul>${E.seguradoras.length ? `<p style="margin-top:18px">Atende também pelo seguro: ${esc(lista(E.seguradoras))}.</p>` : ''}</div></div>`);
+    if (E.avaliacoes.length) b.push(`<div class="disse"><h2>Quem já chamou</h2><div class="falas">${E.avaliacoes.map(a => `<blockquote>${esc(a.texto)}<cite>${esc(a.nome)}</cite></blockquote>`).join('')}</div></div>`);
+    return b.length ? `<section class="onde" id="onde">${b.join('\n')}</section>` : '';
   },
 
   duvidas: E => {
@@ -117,15 +118,15 @@ const MOLDES = {
       ['Tenho seguro. Posso chamar?', E.seguradoras.length ? `Pode. A gente atende ${lista(E.seguradoras)}. Diga qual é o seu seguro quando chamar.` : 'Pode. Antes, confira com a sua seguradora se ela cobre ou devolve o valor, porque isso muda de um plano para outro.'],
       E.pagamentos.length && ['Como eu pago?', `Com ${lista(E.pagamentos, 'ou')}. Você combina a forma quando chamar.`]
     ].filter(Boolean);
-    return `<section class="duvidas" id="duvidas"><h2>Dúvidas</h2><div>${q.map(([p, r], i) => `<details${i ? '' : ' open'}><summary>${p}</summary><p>${esc(r)}</p></details>`).join('')}</div></section>`;
+    return `<section class="duvidas" id="duvidas"><div><h2>Dúvidas</h2><a class="vai" href="${zap(E, 'Olá! Tenho uma dúvida: ')}" target="_blank" rel="noopener">Outra pergunta? Chame no WhatsApp</a></div><div>${q.map(([p, r], i) => `<details${i ? '' : ' open'}><summary>${p}</summary><p>${esc(r)}</p></details>`).join('')}</div></section>`;
   },
 
   casa: E => { const f = E.fotos.casa; return `<section class="casa" id="contato"><div class="fim"><h2>Pronto. Em casa.</h2><a class="fone letra" href="${tel(E)}">${esc(E.telefone)}</a><div class="acoes">${botaoLigar(E)}${botaoZap(E)}${botaoLocal(E)}</div></div>
 <figure>${foto(f, { p: [640, 640], g: [1920, 1280] }, 'Carro entregue na porta de casa, com o guincho atrás, numa rua tranquila de manhã')}</figure></section>`; },
 
-  rodape: E => `<footer><div>${marca(E)}<p>Guincho 24 horas em ${esc(E.cidade)}, ${esc(E.uf)}</p>${E.endereco ? `<p>${esc(E.endereco)}</p>` : ''}</div><p class="assina">Site por Cinematic Sites</p></footer>`,
+  rodape: E => `<footer><div>${marca(E)}<a class="tel" href="${tel(E)}">${esc(E.telefone)}</a><p>Guincho em ${esc(E.cidade)}, ${esc(E.uf)}. 24 horas, todos os dias.</p>${E.endereco ? `<p>${esc(E.endereco)}</p>` : ''}</div><p class="assina">Site por Cinematic Sites</p></footer>`,
 
-  barra: E => `<div class="barra" role="group" aria-label="Chamar o guincho">${botaoLigar(E, 'Ligar')}${botaoZap(E)}</div>`
+  barra: E => `<div class="barra" role="group" aria-label="Chamar o guincho">${botaoLigar(E, `<span class="c">Ligar</span><span class="n">${esc(E.telefone)}</span>`)}${botaoZap(E)}</div>`
 };
 
 const digital = E => { let h = 5381; for (const c of JSON.stringify(E)) h = (h * 33 ^ c.charCodeAt(0)) >>> 0; return h.toString(36); };
@@ -162,16 +163,19 @@ function iniciar() {
     };
     document.readyState === 'complete' ? pronta() : addEventListener('load', pronta);
     new IntersectionObserver(([e]) => { palco.classList.toggle('dorme', !e.isIntersecting); }).observe(palco);
-    if (CSS.supports('mask-image', 'none') || CSS.supports('-webkit-mask-image', 'none')) cinema();
+    if (CSS.supports('mask-image', 'none') || CSS.supports('-webkit-mask-image', 'none')) try { cinema(); } catch (e) { raiz.className = 'js leve'; }
   }
   localizacao();
+  const barra = $('.barra'), naTela = new Set();
+  const vigia = new IntersectionObserver(es => { for (const e of es) naTela[e.isIntersecting ? 'add' : 'delete'](e.target); barra.classList.toggle('some', naTela.size > 0); });
+  for (const e of $$('.acoes,footer')) vigia.observe(e);
 
   /* ---- viagem da noite ao dia: só mexe em transform e opacity ---- */
   function cinema() {
     raiz.classList.add('vivo');
     const larga = matchMedia(LARGA), faixa = (v, a, b) => Math.min(1, Math.max(0, (v - a) / (b - a))), suave = t => t * t * (3 - 2 * t), sai = t => 1 - (1 - t) ** 3;
     const novo = (cls, src) => { const e = document.createElement(src ? 'img' : 'div'); if (cls) e.className = cls; if (src) { e.alt = ''; e.decoding = 'async'; e.src = src; } return e; };
-    const [azul, alba, manha] = $$('.ceu i'), indo = $('.indo'), chega = $('.chega'), carro = $('.carro-chega'), perto = $('img', carro);
+    const [azul, brasa, alba, manha] = $$('.ceu i'), indo = $('.indo'), chega = $('.chega'), carro = $('.carro-chega'), perto = $('img', carro);
     const resgate = $('.resgate'), estrada = $('.estrada'), tR = $('.trilho', resgate), tE = $('.trilho', estrada), fala = $('.fala');
     const c = {};
 
@@ -184,49 +188,48 @@ function iniciar() {
     };
     perto1(chega, () => { const l = novo('luzes', E.fotos.abertura + '-m-luzes.avif'); c.luz = l; const fx = novo('feixe'); fx.append(novo('', E.fotos.abertura + '-m-ambar.avif')); c.fx = fx; carro.append(fx, l); pinta(); });
     new IntersectionObserver(([e]) => chega.classList.toggle('dorme', !e.isIntersecting)).observe(chega);
-    perto1(resgate, () => { monta(tR, [['fundo', larga.matches ? '-fundo-g.avif' : '-fundo.avif'], ['chao', larga.matches && '-chao-g.avif'], ['meio', '-meio.avif'], ['carro', '-carro.avif'], ['frente', '-frente.avif']].filter(x => x[1])); tR.append(c.brilho = novo('c-brilho')); });
+    perto1(resgate, () => { monta(tR, [['fundo', '-fundo.avif'], ['meio', larga.matches ? '-meio-g.avif' : '-meio.avif'], ['carro', larga.matches ? '-carro-g.avif' : '-carro.avif'], ['frente', '-frente.avif']]); tR.append(c.brilho = novo('c-brilho')); });
     perto1(estrada, () => { monta(tE, [['noite', '-noite.avif'], ['dia', larga.matches ? '-g.avif' : '-m.avif']]); c.solar = novo('trilho solar'); c.solar.append(c.sol = novo('sol')); tE.after(c.solar); pinta(); });
     if (!larga.matches) for (const s of $$('.casa source:not([media])')) s.srcset = s.srcset.replace('-p.', '-m.');
 
     let m = {}, pedido = 0;
-    const mede = () => { const y = scrollY, r = e => { const b = e.getBoundingClientRect(); return { y: b.top + y, h: b.height, w: b.width }; }; m = { vw: raiz.clientWidth, vh: innerHeight, ch: r(chega), re: r(resgate), es: r(estrada), wR: tR.offsetWidth, wE: tE.offsetWidth, L: larga.matches }; pinta(); };
+    const mede = () => { const y = scrollY, r = e => { const b = e.getBoundingClientRect(); return { y: b.top + y, h: b.height, w: b.width }; }; m = { vw: raiz.clientWidth, vh: innerHeight, ch: r(chega), re: r(resgate), es: r(estrada), se: r($('.servicos') || estrada), wR: tR.offsetWidth, wE: tE.offsetWidth, L: larga.matches }; pinta(); };
     const pinta = () => {
       pedido = 0; if (!m.vh) return;
       const y = scrollY, { vw, vh, L } = m, T = (e, t) => { if (e) e.style.transform = t; }, O = (e, o) => { if (e) e.style.opacity = o; };
       /* cena 2: as luzes surgem longe e chegam */
       const a = faixa(y + vh, m.ch.y + m.ch.h * .25, m.ch.y + m.ch.h * .5 + vh * (L ? .5 : .56)), k = suave(a);
-      T(carro, `translate3d(${(1 - k) * (L ? 6 : 13)}%,${(1 - k) * -4}%,0) scale(${.12 + .88 * k ** 1.7})`);
+      T(carro, `translate3d(${(1 - k) * (L ? 14 : 9)}%,${(1 - k) * -3}%,0) scale(${.16 + .84 * k ** 1.7})`);
       O(perto, suave(faixa(a, .62, .98))); O(c.fx, faixa(a, .3, .8)); O(c.luz, faixa(a, .02, .2) * (1 - .8 * faixa(a, .9, 1)));
       /* cena 3: câmera no trilho, carro subindo */
-      const p = faixa(y, m.re.y - vh * .35, m.re.y + m.re.h - vh * 1.12), q = suave(p), sobra = m.wR - vw;
-      const u = suave(faixa(p, .1, .86));
+      const p = faixa(y, m.re.y - vh * .35, m.re.y + m.re.h - vh * 1.1), q = suave(p);
+      const u = suave(faixa(p, .06, .9));
       if (y + vh > m.re.y - vh && y < m.re.y + m.re.h) {
-        T(tR, L ? `scale(${1.07 - .07 * q})` : `translate3d(${-sobra * (1 - q)}px,0,0)`);
-        const lento = L ? 3.6 : sobra / m.wR * 52;
-        T(c.fundo, `translate3d(${(1 - q) * lento / (L ? 2 : 1)}%,0,0) scale(1.02)`);
-        T(c.carro, `translate3d(${(1 - u) * 15.5}%,${(1 - u) * 10.8}%,0) scale(${1.045 - .045 * u})`);
-        T(c.frente, `translate3d(${q * (L ? 16 : 34)}%,${q * 7}%,0) scale(${1.02 + q * .12})`);
+        T(tR, L ? `scale(${1.13 - .13 * q})` : `translate3d(${(-10 + 10 * q) / 100 * vw - (m.wR - vw) / 2 * q}px,0,0) scale(${1.18 - .18 * q})`);
+        T(c.fundo, `translate3d(${(1 - q) * 4}%,0,0) scale(${1.09 - .06 * q})`);
+        T(c.carro, `translate3d(${(1 - u) * 23.6}%,${(1 - u) * 16.4}%,0) scale(${1.045 - .045 * u})`);
+        T(c.frente, L ? `translate3d(${q * 62}%,${q * 26}%,0) scale(${1.1 + q * .2})` : `translate3d(${q * 44}%,${q * 12}%,0) scale(${1.05 + q * .16})`);
       }
       /* cena 4: o sol nasce */
-      const s = faixa(y, m.es.y - vh * .3, m.es.y + m.es.h - vh * 1.95), dia = suave(faixa(s, .2, .62)), clarao = suave(faixa(s, .7, .97));
+      const s = faixa(y, m.es.y - vh * .3, m.es.y + m.es.h - vh * 1.95), dia = suave(faixa(s, .14, .53)), clarao = suave(faixa(s, .56, .78));
       if (y + vh > m.es.y - vh && y < m.es.y + m.es.h) {
-        const pan = suave(faixa(s, .04, .72)), falta = m.wE - vw;
+        const pan = suave(faixa(s, .04, .64)), falta = m.wE - vw;
         const mv = (L ? `translate3d(${-falta * .5 - vw * .02 * pan}px,0,0) scale(${1.02 + .06 * pan})` : `translate3d(${-falta * (.115 + .80 * pan)}px,0,0)`);
         T(tE, mv); T(c.solar, mv);
         if (c.dia) { c.dia.style.setProperty('opacity', dia, 'important'); }
         O(tE, 1 - clarao);
         T(c.sol, `scale(${.2 + (L ? .55 : 1.1) * dia + 7 * clarao})`); O(c.sol, dia * .9); O(c.solar, 1 - faixa(clarao, .55, 1));
-        O(fala, 1 - faixa(s, .58, .7));
+        O(fala, 1 - faixa(s, .5, .62));
       }
       const b = suave(faixa(y + vh, m.re.y - vh * .1, m.re.y + vh * .9));
-      O(azul, b); O(alba, Math.max(.0, dia)); O(manha, clarao);
+      O(azul, b); O(brasa, suave(faixa(y + vh, m.se.y + vh * .5, m.se.y + m.se.h + vh * .2))); O(alba, Math.max(.0, dia)); O(manha, clarao);
     };
     const pede = () => { pedido = pedido || requestAnimationFrame(pinta); };
     addEventListener('scroll', pede, { passive: true });
     addEventListener('resize', mede); new ResizeObserver(mede).observe($('.resto'));
     mede();
 
-    const alvos = $$('.indo h2,.passos li,.servicos h2,.letreiro li,.onde>div>*,.duvidas h2,.duvidas details,.fim>*');
+    const alvos = $$('.indo h2,.passos li,.servicos h2,.letreiro li,.onde>div:not(.paga)>*,.paga>*,.cinta,.duvidas h2,.duvidas .vai,.duvidas details,.fim>*');
     const olho = new IntersectionObserver(es => { let n = 0; for (const e of es) if (e.isIntersecting) { e.target.style.setProperty('--d', n++ * .08 + 's'); e.target.classList.add('visto'); olho.unobserve(e.target); } }, { rootMargin: '0px 0px -8% 0px' });
     for (const e of alvos) { e.classList.add('surge'); olho.observe(e); }
   }
@@ -234,21 +237,25 @@ function iniciar() {
   /* ---- localização: vai só para a mensagem, nada é guardado ---- */
   function localizacao() {
     for (const b of $$('[data-local]')) {
-      const txt = $('span', b), rotulo = txt.textContent, vazio = b.href; let ocupado = 0, pronto = 0;
+      const txt = $('span', b), rotulo = txt.textContent, vazio = b.href; let ocupado = 0, pronto = 0, relogio, volta;
+      const diz = (t, m = '') => { txt.textContent = t; if (m) { const s = document.createElement('small'); s.textContent = m; txt.append(s); } };
+      const zera = () => { ocupado = 0; b.classList.remove('busca'); clearTimeout(relogio); };
+      const depois = t => { clearTimeout(volta); volta = setTimeout(() => { pronto = 0; b.href = vazio; diz(rotulo); }, t); };
       b.addEventListener('click', ev => {
         if (pronto || !isSecureContext || !navigator.geolocation) return;   // vira link comum
-        ev.preventDefault(); if (ocupado) return;
-        ocupado = 1; txt.textContent = 'Achando você...'; let fim = 0;
+        if (ocupado) { zera(); ocupado = 0; diz('Escreva onde você está'); depois(9000); return; }   // segundo toque: abre já, sem a posição
+        ev.preventDefault(); clearTimeout(volta);
+        const vez = ocupado = {}; diz('Achando você...', 'ou toque de novo para abrir já'); b.classList.add('busca');
         const abre = (url, achou) => {
-          b.href = url; pronto = 1; ocupado = 0;
-          const j = fim ? 1 : window.open(url, '_blank'); fim = 1;
-          if (j && j !== 1) { j.opener = null; txt.textContent = rotulo; pronto = 0; b.href = vazio; }
-          else txt.textContent = achou ? 'Achei você. Abrir WhatsApp' : 'Abrir WhatsApp e dizer onde estou';
+          if (ocupado !== vez) return; zera(); b.href = url;
+          const j = window.open(url, '_blank');
+          if (j) { j.opener = null; b.href = vazio; diz(achou ? rotulo : 'Escreva onde você está'); depois(9000); }
+          else { pronto = 1; achou ? diz('Achei você. Abrir WhatsApp') : diz('Abrir WhatsApp', 'e escrever onde estou'); }
         };
-        const relogio = setTimeout(() => abre(vazio, false), 8000);
+        relogio = setTimeout(() => abre(vazio, false), 8000);
         navigator.geolocation.getCurrentPosition(
-          g => { clearTimeout(relogio); abre(zap(E, `${PEDIDO} Minha localização: https://maps.google.com/?q=${g.coords.latitude.toFixed(6)},${g.coords.longitude.toFixed(6)}`), true); },
-          () => { clearTimeout(relogio); if (!fim) abre(vazio, false); },
+          g => abre(zap(E, `${PEDIDO} Minha localização: https://maps.google.com/?q=${g.coords.latitude.toFixed(6)},${g.coords.longitude.toFixed(6)}`), true),
+          () => abre(vazio, false),
           { enableHighAccuracy: true, timeout: 7800, maximumAge: 30000 });
       });
     }
