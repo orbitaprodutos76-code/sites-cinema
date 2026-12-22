@@ -21,7 +21,7 @@ const EMPRESA = {
   corApoio: '#0B1226',
   fotos: {
     abertura: 'img/abertura', chegada: 'img/chegada', resgate: 'img/resgate',
-    estrada: 'img/estrada', cinta: 'img/cinta', casa: 'img/casa',
+    estrada: 'img/estrada', detalhe: 'img/detalhe', casa: 'img/casa',
     bateria: '', pneu: '', moto: '' // ex.: 'img/bateria.jpg'
   }
 };
@@ -78,13 +78,13 @@ const MOLDES = {
   },
   cores: E => `<style>:root{--cor:${E.corPrincipal};--sobre-cor:${tintaSobre(E.corPrincipal)};--apoio:${E.corApoio};--sobre-apoio:${tintaSobre(E.corApoio)};--anel:${contraste(E.corPrincipal, '#05163a') < 3 ? 'rgba(255,255,255,.5)' : 'transparent'}}</style>`,
   topo: E => `<header class="topo${E.nome.length + E.cidade.length > 24 ? ' longo' : ''}">${marca(E)}<nav aria-label="Principal">${E.servicos.length ? '<a href="#servicos">Serviços</a>' : ''}${E.cidades.length ? '<a href="#onde">Onde atende</a>' : ''}<a href="#duvidas">Dúvidas</a></nav><span>${esc(E.cidade)}, ${esc(E.uf)}</span><a class="disca" href="${tel(E)}">${icone.fone}${esc(E.telefone)}</a></header>`,
-  chamada: E => `<h1><span style="--d:.55s">Parou?</span> <span style="--d:.8s">A gente</span> <span style="--d:1.05s">busca.</span></h1><p>Guincho 24 horas em ${esc(E.cidade)} e região. Preço combinado antes de sair.</p>`,
+  chamada: E => `<h1><span style="--d:.55s">Parou?</span> <span style="--d:.8s">A gente</span> <span style="--d:1.05s">busca.</span></h1><p>Guincho 24 horas em ${esc(E.cidade)} e região. <span>Preço combinado antes de sair.</span></p>`,
   palco: E => { const f = E.fotos.abertura; return `<div class="palco" data-fx="${f}"><picture><source media="${LARGA}" srcset="${f}-g.avif" type="image/avif" width="1920" height="1080"><source media="${LARGA}" srcset="${f}-g.webp" type="image/webp" width="1920" height="1080"><source srcset="${f}-m.avif" type="image/avif"><img src="${f}-m.webp" width="1080" height="1350" fetchpriority="high" alt="Guincho plataforma branco com o giroflex aceso, parado no asfalto molhado à noite"></picture><div class="escuro"></div></div>`; },
   acoes: E => `<div class="acoes">${botaoLigar(E)}${botaoZap(E)}${botaoLocal(E)}</div>`,
 
   indo: E => { const f = E.fotos.abertura; return `<section class="indo" id="como">
-<h2>Chamou, a gente vai.</h2>
-<div class="chega"><div class="carro-chega"><picture><source srcset="${f}-m.avif" type="image/avif"><img src="${f}-m.webp" width="1080" height="1350" loading="lazy" alt="O guincho chegando de perto, com os faróis e as luzes âmbar refletidos no asfalto molhado"></picture></div></div>
+<h2>Chamou, a&nbsp;gente vai.</h2>
+<div class="chega"><div class="carro-chega"><picture><source media="${LARGA}" srcset="${f}-x.avif" type="image/avif"><source srcset="${f}-m.avif" type="image/avif"><img src="${f}-m.webp" width="1080" height="1350" loading="lazy" alt="O guincho chegando de perto, com os faróis e as luzes âmbar refletidos no asfalto molhado"></picture></div></div>
 <ol class="passos">
 <li><h3>Você chama</h3><p>Ligue ou mande mensagem. Se não souber onde está, envie a localização.</p></li>
 <li><h3>A gente combina o preço</h3><p>Você sabe o valor antes de o guincho sair.</p></li>
@@ -105,7 +105,7 @@ const MOLDES = {
   onde: E => {
     const b = [], li = v => v.map(x => `<li>${esc(x)}</li>`).join('');
     if (E.cidades.length) b.push(`<div><h2>Onde a gente busca</h2><ul class="nomes cidades">${li(E.cidades)}</ul><a class="vai" href="${zap(E, 'Olá! Vocês atendem na minha cidade? Estou em: ')}" target="_blank" rel="noopener">Está em outro lugar? Pergunte</a></div>`);
-    if (E.fotos.cinta && E.cidades.length) b.push(`<figure class="cinta"><picture><source srcset="${E.fotos.cinta}.avif" type="image/avif"><img src="${E.fotos.cinta}.webp" width="1000" height="800" loading="lazy" decoding="async" alt="Roda do carro presa na plataforma por uma cinta laranja"></picture></figure>`);
+    if (E.fotos.detalhe && E.cidades.length) b.push(`<figure class="cinta"><picture><source srcset="${E.fotos.detalhe}.avif" type="image/avif"><img src="${E.fotos.detalhe}.webp" width="900" height="1038" loading="lazy" decoding="async" alt="Carro preso na plataforma do guincho com cintas laranja, com o sol nascendo atrás dos morros"></picture></figure>`);
     if (E.pagamentos.length) b.push(`<div class="paga"><h2>Como você paga</h2><div><ul class="nomes">${li(E.pagamentos.map(p => p.replace(/^./, c => c.toUpperCase())))}</ul>${E.seguradoras.length ? `<p style="margin-top:18px">Atende também pelo seguro: ${esc(lista(E.seguradoras))}.</p>` : ''}</div></div>`);
     if (E.avaliacoes.length) b.push(`<div class="disse"><h2>Quem já chamou</h2><div class="falas">${E.avaliacoes.map(a => `<blockquote>${esc(a.texto)}<cite>${esc(a.nome)}</cite></blockquote>`).join('')}</div></div>`);
     return b.length ? `<section class="onde" id="onde">${b.join('\n')}</section>` : '';
@@ -126,7 +126,7 @@ const MOLDES = {
 
   rodape: E => `<footer><div>${marca(E)}<a class="tel" href="${tel(E)}">${esc(E.telefone)}</a><p>Guincho em ${esc(E.cidade)}, ${esc(E.uf)}. 24 horas, todos os dias.</p>${E.endereco ? `<p>${esc(E.endereco)}</p>` : ''}</div><p class="assina">Site por Cinematic Sites</p></footer>`,
 
-  barra: E => `<div class="barra" role="group" aria-label="Chamar o guincho">${botaoLigar(E, `<span class="c">Ligar</span><span class="n">${esc(E.telefone)}</span>`)}${botaoZap(E)}</div>`
+  barra: E => `<div class="barra" role="group" aria-label="Chamar o guincho">${botaoLigar(E, 'Ligar')}${botaoZap(E)}</div>`
 };
 
 const digital = E => { let h = 5381; for (const c of JSON.stringify(E)) h = (h * 33 ^ c.charCodeAt(0)) >>> 0; return h.toString(36); };
@@ -176,7 +176,7 @@ function iniciar() {
     const larga = matchMedia(LARGA), faixa = (v, a, b) => Math.min(1, Math.max(0, (v - a) / (b - a))), suave = t => t * t * (3 - 2 * t), sai = t => 1 - (1 - t) ** 3;
     const novo = (cls, src) => { const e = document.createElement(src ? 'img' : 'div'); if (cls) e.className = cls; if (src) { e.alt = ''; e.decoding = 'async'; e.src = src; } return e; };
     const [azul, brasa, alba, manha] = $$('.ceu i'), indo = $('.indo'), chega = $('.chega'), carro = $('.carro-chega'), perto = $('img', carro);
-    const resgate = $('.resgate'), estrada = $('.estrada'), tR = $('.trilho', resgate), tE = $('.trilho', estrada), fala = $('.fala');
+    const resgate = $('.resgate'), estrada = $('.estrada'), tR = $('.trilho', resgate), tE = $('.trilho', estrada), cenaE = $('.cena', estrada);
     const c = {};
 
     /* camadas entram quando a pessoa chega perto */
@@ -211,16 +211,16 @@ function iniciar() {
         T(c.frente, L ? `translate3d(${q * 62}%,${q * 26}%,0) scale(${1.1 + q * .2})` : `translate3d(${q * 44}%,${q * 12}%,0) scale(${1.05 + q * .16})`);
       }
       /* cena 4: o sol nasce */
-      const s = faixa(y, m.es.y - vh * .3, m.es.y + m.es.h - vh * 1.95), dia = suave(faixa(s, .14, .53)), clarao = suave(faixa(s, .56, .78));
+      const fimE = m.es.y + m.es.h - vh, s = faixa(y, m.es.y - vh * .3, fimE), dia = suave(faixa(s, .16, .7)), fim = suave(faixa(y, fimE - vh * .3, fimE + vh * .12));
       if (y + vh > m.es.y - vh && y < m.es.y + m.es.h) {
-        const pan = suave(faixa(s, .04, .64)), falta = m.wE - vw;
-        const mv = (L ? `translate3d(${-falta * .5 - vw * .02 * pan}px,0,0) scale(${1.02 + .06 * pan})` : `translate3d(${-falta * (.115 + .80 * pan)}px,0,0)`);
+        const pan = suave(faixa(s, .04, .95)), falta = m.wE - vw;
+        const mv = L ? `translate3d(${-falta * .5 - vw * .02 * pan}px,0,0) scale(${1.02 + .06 * pan})` : `translate3d(${-falta * (.34 + .2 * pan)}px,0,0) scale(${1.1 - .1 * pan})`;
         T(tE, mv); T(c.solar, mv);
-        if (c.dia) { c.dia.style.setProperty('opacity', dia, 'important'); }
-        O(tE, 1 - clarao);
-        T(c.sol, `scale(${.2 + (L ? .55 : 1.1) * dia + 7 * clarao})`); O(c.sol, dia * .9); O(c.solar, 1 - faixa(clarao, .55, 1));
-        O(fala, 1 - faixa(s, .5, .62));
+        if (c.dia) c.dia.style.setProperty('opacity', dia, 'important');
+        T(c.sol, `scale(${.2 + (L ? .55 : .8) * dia + .25 * fim})`); O(c.sol, dia * .9);
+        cenaE.style.setProperty('--fim', fim);
       }
+      const clarao = suave(faixa(y, fimE + vh * .36, fimE + vh * .62));
       const b = suave(faixa(y + vh, m.re.y - vh * .1, m.re.y + vh * .9));
       O(azul, b); O(brasa, suave(faixa(y + vh, m.se.y + vh * .5, m.se.y + m.se.h + vh * .2))); O(alba, Math.max(.0, dia)); O(manha, clarao);
     };

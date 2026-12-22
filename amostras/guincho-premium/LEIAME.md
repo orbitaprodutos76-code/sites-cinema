@@ -34,7 +34,7 @@ Se a cor do cliente for verde, prefira um tom escuro em `corPrincipal`, para nã
 
 - `bateria`, `pneu`, `moto`: coloque o caminho da imagem (deitada, 1200x750, até 80 KB) e ela entra na lista de serviços.
 - As cinco cenas são conjuntos de arquivos feitos sob medida. O valor em `fotos` é o começo do nome (`img/resgate` usa `img/resgate-p.avif`, `-m.avif` e assim por diante). As camadas de luz e de profundidade (`-luzes`, `-ambar`, `-fundo`, `-meio`, `-carro`, `-frente`, `-noite`) foram recortadas destas fotos. Trocar uma foto de cena exige refazer as camadas dela.
-- `cinta` é um recorte da foto da estrada, ao lado das cidades. Vazio, some.
+- `detalhe` é um recorte da foto da estrada, ao lado das cidades. Vazio, some.
 - Originais em `img/originais/`. Não precisam ir para o ar.
 
 ## Como a página se comporta
