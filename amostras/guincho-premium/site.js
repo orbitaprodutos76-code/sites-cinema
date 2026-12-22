@@ -20,7 +20,7 @@ const EMPRESA = {
   corPrincipal: '#FFB400',
   corApoio: '#0B1226',
   fotos: {
-    abertura: 'img/abertura', chegada: 'img/chegada', resgate: 'img/resgate',
+    abertura: 'img/abertura', resgate: 'img/resgate',
     estrada: 'img/estrada', detalhe: 'img/detalhe', casa: 'img/casa',
     bateria: '', pneu: '', moto: '' // ex.: 'img/bateria.jpg'
   }
@@ -61,7 +61,7 @@ const SERVICOS = {
   reboque: { nome: 'Reboque', frase: 'Quebrou, bateu ou não anda mais.', pedido: 'Olá! Preciso de reboque. Meu carro não anda. Estou em: ' },
   bateria: { nome: 'Bateria', frase: 'O carro não liga de jeito nenhum.', pedido: 'Olá! Meu carro não liga, acho que é a bateria. Estou em: ' },
   pneu: { nome: 'Pneu', frase: 'Furou e você não consegue trocar.', pedido: 'Olá! Furou o pneu do meu carro e preciso de ajuda. Estou em: ' },
-  moto: { nome: 'Moto', frase: 'Ela vai em cima do guincho, não rodando.', pedido: 'Olá! Preciso de guincho para uma moto. Estou em: ' }
+  moto: { nome: 'Moto', frase: 'Não liga ou caiu. Vai em cima do guincho.', pedido: 'Olá! Preciso de guincho para uma moto. Estou em: ' }
 };
 
 const MOLDES = {
@@ -87,7 +87,7 @@ const MOLDES = {
 <div class="chega"><div class="carro-chega"><picture><source media="${LARGA}" srcset="${f}-x.avif" type="image/avif"><source srcset="${f}-m.avif" type="image/avif"><img src="${f}-m.webp" width="1080" height="1350" loading="lazy" alt="O guincho chegando de perto, com os faróis e as luzes âmbar refletidos no asfalto molhado"></picture></div></div>
 <ol class="passos">
 <li><h3>Você chama</h3><p>Ligue ou mande mensagem. Se não souber onde está, envie a localização.</p></li>
-<li><h3>A gente combina o preço</h3><p>Você sabe o valor antes de o guincho sair.</p></li>
+<li><h3>A gente combina o preço</h3><p>Você aprova o valor antes da saída.</p></li>
 <li><h3>Seu carro sai dali</h3><p>${E.minutos ? `O guincho chega em cerca de ${esc(E.minutos)} minutos e leva` : 'O guincho leva'} para casa, para a oficina ou para onde você pedir.</p></li>
 </ol></section>`; },
 
@@ -106,19 +106,19 @@ const MOLDES = {
     const b = [], li = v => v.map(x => `<li>${esc(x)}</li>`).join('');
     if (E.cidades.length) b.push(`<div><h2>Onde a gente busca</h2><ul class="nomes cidades">${li(E.cidades)}</ul><a class="vai" href="${zap(E, 'Olá! Vocês atendem na minha cidade? Estou em: ')}" target="_blank" rel="noopener">Está em outro lugar? Pergunte</a></div>`);
     if (E.fotos.detalhe && E.cidades.length) b.push(`<figure class="cinta"><picture><source srcset="${E.fotos.detalhe}.avif" type="image/avif"><img src="${E.fotos.detalhe}.webp" width="900" height="1038" loading="lazy" decoding="async" alt="Carro preso na plataforma do guincho com cintas laranja, com o sol nascendo atrás dos morros"></picture></figure>`);
-    if (E.pagamentos.length) b.push(`<div class="paga"><h2>Como você paga</h2><div><ul class="nomes">${li(E.pagamentos.map(p => p.replace(/^./, c => c.toUpperCase())))}</ul>${E.seguradoras.length ? `<p style="margin-top:18px">Atende também pelo seguro: ${esc(lista(E.seguradoras))}.</p>` : ''}</div></div>`);
+    if (E.pagamentos.length) b.push(`<div class="paga"><h2>Como você paga</h2><ul class="nomes">${li(E.pagamentos.map(p => p.replace(/^./, c => c.toUpperCase())))}${E.seguradoras.length ? `<li class="seguro">Atende também pelo seguro: ${esc(lista(E.seguradoras))}.</li>` : ''}</ul></div>`);
     if (E.avaliacoes.length) b.push(`<div class="disse"><h2>Quem já chamou</h2><div class="falas">${E.avaliacoes.map(a => `<blockquote>${esc(a.texto)}<cite>${esc(a.nome)}</cite></blockquote>`).join('')}</div></div>`);
     return b.length ? `<section class="onde" id="onde">${b.join('\n')}</section>` : '';
   },
 
   duvidas: E => {
     const q = [
-      ['Quanto custa?', 'Depende da distância e do tipo de carro. A gente passa o valor na conversa, antes de o guincho sair. Você só aceita se quiser.'],
+      ['Quanto custa?', 'Depende da distância e do tipo de carro. A gente passa o valor na conversa e só sai se você aceitar.'],
       ['Atende de madrugada?', 'Sim. São 24 horas, todos os dias, também no fim de semana e no feriado.'],
       ['Tenho seguro. Posso chamar?', E.seguradoras.length ? `Pode. A gente atende ${lista(E.seguradoras)}. Diga qual é o seu seguro quando chamar.` : 'Pode. Antes, confira com a sua seguradora se ela cobre ou devolve o valor, porque isso muda de um plano para outro.'],
       E.pagamentos.length && ['Como eu pago?', `Com ${lista(E.pagamentos, 'ou')}. Você combina a forma quando chamar.`]
     ].filter(Boolean);
-    return `<section class="duvidas" id="duvidas"><div><h2>Dúvidas</h2><a class="vai" href="${zap(E, 'Olá! Tenho uma dúvida: ')}" target="_blank" rel="noopener">Outra pergunta? Chame no WhatsApp</a></div><div>${q.map(([p, r], i) => `<details${i ? '' : ' open'}><summary>${p}</summary><p>${esc(r)}</p></details>`).join('')}</div></section>`;
+    return `<section class="duvidas" id="duvidas"><h2>Dúvidas</h2><div class="perguntas">${q.map(([p, r], i) => `<details${i ? '' : ' open'}><summary>${p}</summary><p>${esc(r)}</p></details>`).join('')}</div><a class="vai" href="${zap(E, 'Olá! Tenho uma dúvida: ')}" target="_blank" rel="noopener">Outra pergunta? Chame no WhatsApp</a></section>`;
   },
 
   casa: E => { const f = E.fotos.casa; return `<section class="casa" id="contato"><div class="fim"><h2>Pronto. Em casa.</h2><a class="fone letra" href="${tel(E)}">${esc(E.telefone)}</a><div class="acoes">${botaoLigar(E)}${botaoZap(E)}${botaoLocal(E)}</div></div>
@@ -167,7 +167,7 @@ function iniciar() {
   }
   localizacao();
   const barra = $('.barra'), naTela = new Set();
-  const vigia = new IntersectionObserver(es => { for (const e of es) naTela[e.isIntersecting ? 'add' : 'delete'](e.target); barra.classList.toggle('some', naTela.size > 0); });
+  const vigia = new IntersectionObserver(es => { for (const e of es) naTela[e.isIntersecting ? 'add' : 'delete'](e.target); barra.classList.toggle('some', naTela.size > 0); }, { rootMargin: '-84px 0px 0px' });
   for (const e of $$('.acoes,footer')) vigia.observe(e);
 
   /* ---- viagem da noite ao dia: só mexe em transform e opacity ---- */
@@ -199,8 +199,8 @@ function iniciar() {
       const y = scrollY, { vw, vh, L } = m, T = (e, t) => { if (e) e.style.transform = t; }, O = (e, o) => { if (e) e.style.opacity = o; };
       /* cena 2: as luzes surgem longe e chegam */
       const a = faixa(y + vh, m.ch.y + m.ch.h * .25, m.ch.y + m.ch.h * .5 + vh * (L ? .5 : .56)), k = suave(a);
-      T(carro, `translate3d(${(1 - k) * (L ? 14 : 9)}%,${(1 - k) * -3}%,0) scale(${.16 + .84 * k ** 1.7})`);
-      O(perto, suave(faixa(a, .62, .98))); O(c.fx, faixa(a, .3, .8)); O(c.luz, faixa(a, .02, .2) * (1 - .8 * faixa(a, .9, 1)));
+      T(carro, `translate3d(${(1 - k) * (L ? 14 : 9)}%,${(1 - k) * -3}%,0) scale(${.3 + .7 * k ** 1.5})`);
+      O(perto, suave(faixa(a, .2, .78))); O(c.fx, faixa(a, .3, .8)); O(c.luz, faixa(a, .02, .2) * (1 - .8 * faixa(a, .9, 1)));
       /* cena 3: câmera no trilho, carro subindo */
       const p = faixa(y, m.re.y - vh * .35, m.re.y + m.re.h - vh * 1.1), q = suave(p);
       const u = suave(faixa(p, .06, .9));
@@ -214,10 +214,10 @@ function iniciar() {
       const fimE = m.es.y + m.es.h - vh, s = faixa(y, m.es.y - vh * .3, fimE), dia = suave(faixa(s, .16, .7)), fim = suave(faixa(y, fimE - vh * .3, fimE + vh * .12));
       if (y + vh > m.es.y - vh && y < m.es.y + m.es.h) {
         const pan = suave(faixa(s, .04, .95)), falta = m.wE - vw;
-        const mv = L ? `translate3d(${-falta * .5 - vw * .02 * pan}px,0,0) scale(${1.02 + .06 * pan})` : `translate3d(${-falta * (.34 + .2 * pan)}px,0,0) scale(${1.1 - .1 * pan})`;
+        const mv = L ? `translate3d(${-falta * .5 - vw * .02 * pan}px,0,0) scale(${1.02 + .06 * pan})` : `translate3d(${-falta * (.24 + .06 * pan)}px,0,0) scale(${1.06 - .06 * pan})`;
         T(tE, mv); T(c.solar, mv);
         if (c.dia) c.dia.style.setProperty('opacity', dia, 'important');
-        T(c.sol, `scale(${.2 + (L ? .55 : .8) * dia + .25 * fim})`); O(c.sol, dia * .9);
+        T(c.sol, `scale(${.2 + (L ? .55 : .8) * dia + .25 * fim})`); O(c.sol, dia * dia * .9);
         cenaE.style.setProperty('--fim', fim);
       }
       const clarao = suave(faixa(y, fimE + vh * .36, fimE + vh * .62));
@@ -249,7 +249,7 @@ function iniciar() {
         const abre = (url, achou) => {
           if (ocupado !== vez) return; zera(); b.href = url;
           const j = window.open(url, '_blank');
-          if (j) { j.opener = null; b.href = vazio; diz(achou ? rotulo : 'Escreva onde você está'); depois(9000); }
+          if (j) { j.opener = null; b.href = vazio; achou ? diz(rotulo) : diz('Escreva onde você está', 'a localização não veio'); depois(9000); }
           else { pronto = 1; achou ? diz('Achei você. Abrir WhatsApp') : diz('Abrir WhatsApp', 'e escrever onde estou'); }
         };
         relogio = setTimeout(() => abre(vazio, false), 8000);
