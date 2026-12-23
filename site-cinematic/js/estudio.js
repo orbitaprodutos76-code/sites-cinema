@@ -2,9 +2,9 @@
 import * as T from '../vendor/three.js';
 import { Costura, V, lugar, tubo, cabo, refletor, camera as camaraDeCinema, trilho, painel, texMadeira, texRuido, contorno, pernas } from './objetos.js';
 import { CENAS, materialFoto } from './foto.js';
-import { trilha, passaSuave, mistura, dado } from './util.js';
+import { trilha, passaSuave, mistura, dado, faixa } from './util.js';
 
-const RAD = Math.PI / 180, QUENTE = new T.Color(1, .72, .4);
+const VEM = new T.Vector3(), RAD = Math.PI / 180, QUENTE = new T.Color(1, .72, .4);
 
 /* Onde fica cada coisa. O celular vê uma fatia estreita, então o cenário dele é outro. */
 const PLANTA = {
@@ -12,9 +12,9 @@ const PLANTA = {
     foto: 'g', fov: 30, tela: .36, D: V(0, 1.3, 0), painel: [V(3.05, 1.975, -11), -14],
     recuo: { pos: V(.46, -.06, 1.62), ndc: [-.47, .1] },
     refletores: [
-      { pos: V(-2.05, 2.3, -5.4), alvo: V(.1, .5, -.4), escala: 1.15, i: 1 },
+      { pos: V(-2.01, 2.78, -5.4), alvo: V(.1, .5, -.4), escala: 1.15, i: 1 },
       { pos: V(.62, 3.2, -7.4), alvo: V(.35, 0, -2.6), escala: 1.1, pendurado: 4.1, i: .9 },
-      { pos: V(2.72, 2.2, -4.1), alvo: V(-.5, .2, -.5), escala: 1.1, i: .85 }
+      { pos: V(2.34, 3.22, -7.13), alvo: V(1.5, 0, -2.7), escala: 1.1, pendurado: 4.1, i: .85 }       // no alto, acima do painel: acende à vista e não tapa a foto
     ],
     luzPainel: { pos: V(-1.75, 3, -7.1), alvo: V(3.1, 2, -11), escala: 1.2, i: 1 },
     camera: { pos: V(-.3, 0, -3), alvo: V(3, 0, -11) }, trilho: [V(.95, 0, -1.7), V(1.75, 0, -7.6)],
@@ -24,13 +24,13 @@ const PLANTA = {
     foto: 'm', fov: 44, tela: .21, D: V(0, 1.34, 0), painel: [V(.95, 2.425, -9.6), -9],
     recuo: { pos: V(.1, -.1, .78), ndc: [-.04, .46] },
     refletores: [
-      { pos: V(-.8, 1.95, -3.9), alvo: V(.15, .4, -.2), escala: 1.05, i: 1 },
-      { pos: V(-.46, 2.86, -4.3), alvo: V(.3, 0, -1.6), escala: 1, pendurado: 4.2, i: .9 },
-      { pos: V(1.02, 1.95, -2.9), alvo: V(-.3, .3, -.3), escala: 1, i: .8 }
+      { pos: V(-1.06, 1.84, -3.85), alvo: V(.15, .4, -.2), escala: 1.05, i: 1 },
+      { pos: V(-.74, 2.8, -4.4), alvo: V(.3, 0, -1.6), escala: 1, pendurado: 5.7, i: .9 },
+      { pos: V(.12, 1.68, -1.5), alvo: V(.06, 1.1, .9), escala: .56, pendurado: 5.7, i: .4 }
     ],
-    luzPainel: { pos: V(-1.65, 3.1, -6.4), alvo: V(.9, 2.4, -9.6), escala: 1.2, i: 1 },
+    luzPainel: { pos: V(-2.35, 3.5, -6.2), alvo: V(.9, 2.4, -9.6), escala: 1.2, i: 1 },
     camera: { pos: V(-.34, 0, -2.7), alvo: V(.9, 0, -9.6) }, trilho: [V(.4, 0, -1.3), V(.72, 0, -6.6)],
-    meio: [V(.5, 1.24, -1.5), 1.6, 4]
+    inteiro: [V(.66, 1.3, 1.05), -1.4, 4.6]                                             // o painel de ponta a ponta no quadro, antes do mergulho
   }
 };
 
@@ -51,7 +51,7 @@ export class Estudio {
     this.r.setPixelRatio(this.nitidez); this.r.setSize(w, h, false);
     if (tipo !== this.tipo) { this.tipo = tipo; this.P = PLANTA[tipo]; this.monta(); }
     this.cam.aspect = a; this.cam.updateProjectionMatrix();
-    if (this.a !== a) { this.a = a; this.aparelho(); this.roteiro(); }
+    if (this.a !== a || this.hv !== h) { this.a = a; this.hv = h; this.aparelho(); this.roteiro(); }
     const e = this.toque ? .32 : .42; this.alvo.setSize(Math.max(64, w * e | 0), Math.max(64, h * e | 0));
     this.uf.janela.value = h * this.nitidez;
     this.pagina.style.width = this.pagina.style.height = '';
@@ -65,13 +65,14 @@ export class Estudio {
 
     const mPreto = new T.MeshStandardMaterial({ color: 0x1b1917, roughness: .52, metalness: .15 }), mFerro = new T.MeshStandardMaterial({ color: 0x8d8983, roughness: .36, metalness: .55 });
     const mMadeira = new T.MeshStandardMaterial({ map: this.madeira, roughness: .82, metalness: 0 });
+    const mDormente = new T.MeshStandardMaterial({ map: this.madeira, color: 0x8f6f55, roughness: .9, metalness: 0 });      // madeira pisada e escura
     this.mats = { mPreto, mFerro, mMadeira };
-    const preto = new Costura(), ferro = new Costura(), madeira = new Costura();
+    const preto = new Costura(), ferro = new Costura(), madeira = new Costura(), solto = new Costura(), soltoFerro = new Costura();
 
     /* refletores */
     const todos = [...P.refletores, P.luzPainel];
-    this.luzes = todos.map(o => {
-      const b = refletor(preto, ferro, o), s = new T.SpotLight(0xffd3a0, 0, 0, .42, .75, 1.6);
+    this.luzes = todos.map((o, k) => {
+      const perto = this.P.foto === 'm' && (k === 1 || k === 2), b = refletor(perto ? solto : preto, perto ? soltoFerro : ferro, o), s = new T.SpotLight(0xffd3a0, 0, 0, k === 3 ? .66 : .42, k === 3 ? .95 : .75, 1.6);
       s.position.copy(b.boca); s.target.position.copy(o.alvo); C.add(s, s.target);
       return { ...b, i: o.i, spot: s, alvo: o.alvo };
     });
@@ -92,7 +93,7 @@ export class Estudio {
     this.painelMedida = { L, A }; g.updateMatrixWorld(true);
     if (this.fotos[P.foto]) this.vesteFoto();
 
-    C.add(preto.malha(mPreto), ferro.malha(mFerro), madeira.malha(mMadeira));
+    this.solto = this.P.foto === 'm' ? [solto.malha(mPreto), soltoFerro.malha(mFerro)] : []; C.add(preto.malha(mPreto), ferro.malha(mFerro), madeira.malha(mDormente), ...this.solto);
     this.chao(C); this.nevoa(C); this.poeira(C); this.lente(C);
     this.gAparelho = new T.Group(); this.gAparelho.position.copy(P.D); C.add(this.gAparelho);
     if (this.nomeArte) this.poeNome(this.nomeArte);
@@ -101,12 +102,12 @@ export class Estudio {
   /* chão preto encerado: reflexo borrado mais a poça de luz de cada refletor */
   chao(C) {
     const n = this.luzes.length;
-    const u = this.uc = { tReflexo: { value: this.alvo.texture }, tRuido: { value: this.ruido }, mE: { value: this.matEspelho }, lp: { value: this.luzes.map(l => l.boca) }, ld: { value: this.luzes.map(l => l.dir) }, li: { value: this.luzes.map(() => 0) }, painel: { value: 0 }, centro: { value: this.P.painel[0] }, solo: { value: 0 } };
+    const u = this.uc = { tReflexo: { value: this.alvo.texture }, tRuido: { value: this.ruido }, mE: { value: this.matEspelho }, lp: { value: this.luzes.map(l => l.boca) }, ld: { value: this.luzes.map(l => l.dir) }, li: { value: this.luzes.map(() => 0) }, tela: { value: V(0, 1, 0) }, luzTela: { value: 0 }, painel: { value: 0 }, centro: { value: this.P.painel[0] }, solo: { value: 0 } };
     this.mChao = new T.Mesh(new T.PlaneGeometry(60, 60), new T.ShaderMaterial({
       uniforms: u,
       vertexShader: `uniform mat4 mE; varying vec4 e; varying vec3 m; void main(){ vec4 w = modelMatrix * vec4(position, 1.); m = w.xyz; e = mE * w; gl_Position = projectionMatrix * viewMatrix * w; }`,
       fragmentShader: `
-        precision highp float; uniform sampler2D tReflexo, tRuido; uniform vec3 lp[${n}], ld[${n}], centro; uniform float li[${n}], painel, solo; varying vec4 e; varying vec3 m;
+        precision highp float; uniform sampler2D tReflexo, tRuido; uniform vec3 lp[${n}], ld[${n}], centro, tela; uniform float li[${n}], painel, solo, luzTela; varying vec4 e; varying vec3 m;
         void main(){
           vec3 V = cameraPosition - m; float d = length(V); V /= d;
           float cimento = texture2D(tRuido, m.xz * .22).r, fino = texture2D(tRuido, m.xz * 1.9 + .3).g, gasto = smoothstep(.36, .66, cimento);
@@ -122,7 +123,8 @@ export class Estudio {
             vec3 h = normalize(V - p / x); poca += vec3(1., .7, .4) * li[i] * pow(max(h.y, 0.), mix(420., 90., gasto)) * smoothstep(.86, .97, a) * .5;
           }
           vec3 base = vec3(.052, .048, .044) * (.45 + 1.1 * cimento) * (.7 + .6 * fino);
-          vec3 c = base * (poca * 5. + solo) + r * fres + poca * .012;
+          vec3 gt = m - tela; float dt = dot(gt.xz, gt.xz);
+          vec3 c = base * (poca * 5. + solo + vec3(.66, .8, 1.) * luzTela * 1.5 / (1. + dt * .55)) + r * fres + poca * .012;
           c = mix(c, vec3(.02, .0165, .013) * (.3 + solo * 4.), smoothstep(7., 24., d) * .8);
           gl_FragColor = vec4(c + (texture2D(tRuido, gl_FragCoord.xy / 256.).b - .5) / 150., 1.);
         }`
@@ -164,9 +166,9 @@ export class Estudio {
       /* a boca: vidro com anéis e o halo em volta */
       const disco = new T.Mesh(new T.PlaneGeometry(1, 1), new T.ShaderMaterial({
         uniforms: l.uv = { forca: { value: 0 } }, vertexShader: `varying vec2 u; varying float f; void main(){ u = uv * 2. - 1.; vec4 q = modelViewMatrix * vec4(position, 1.); f = max(0., dot(normalize(normalMatrix * vec3(0., 0., 1.)), normalize(-q.xyz))); gl_Position = projectionMatrix * q; }`,
-        fragmentShader: `precision highp float; uniform float forca; varying vec2 u; varying float f; void main(){ float r = length(u); if (r > 1.) discard; float fio = fwidth(r * 7.), anel = 1. - .2 * smoothstep(.55, .98, fract(r * 7.)) * smoothstep(.6, .1, fio) * smoothstep(.15, .5, r); float q = exp(-r * r * 2.2);
-          vec3 c = mix(vec3(.9, .42, .12), vec3(1., .93, .78), clamp(q * 1.25 * f + .1, 0., 1.)) * (.32 + 1.3 * q) * anel; gl_FragColor = vec4(vec3(.018, .016, .015) + c * forca * (.35 + .75 * f), 1.); }`
-      })); disco.scale.setScalar(l.raio * 2); disco.position.copy(l.boca); disco.quaternion.copy(l.q); C.add(disco);
+        fragmentShader: `precision highp float; uniform float forca; varying vec2 u; varying float f; void main(){ float r = length(u); if (r > 1.) discard; float fio = fwidth(r * 7.), anel = 1. - .1 * smoothstep(.55, .98, fract(r * 7.)) * smoothstep(.6, .1, fio) * smoothstep(.15, .5, r); float q = exp(-r * r * 2.6), n = clamp(exp(-r * r * 5.5) * 1.5 * (.25 + f), 0., 1.);
+          vec3 c = mix(vec3(1., .53, .2), vec3(1., .94, .82), n) * min(1.05, .4 + 1.05 * q) * anel * min(1., forca * 1.25) * (.55 + .45 * f); gl_FragColor = vec4(vec3(.018, .016, .015) + c, 1.); }`
+      })); disco.scale.setScalar(l.raio * 2); disco.position.copy(l.boca); disco.quaternion.copy(l.q); C.add(disco); if (this.P.foto === 'm' && (k === 1 || k === 2)) this.solto.push(disco);
     });
   }
   lente(C) {
@@ -174,7 +176,7 @@ export class Estudio {
       l.uh = { forca: { value: 0 }, giz: { value: 1 } };
       const h = new T.Mesh(new T.PlaneGeometry(2, 2), new T.ShaderMaterial({
         ...this.soma, uniforms: l.uh, vertexShader: `varying vec2 u; void main(){ u = position.xy; vec4 c = viewMatrix * modelMatrix * vec4(0., 0., 0., 1.); c.xy += position.xy * ${(l.raio * 5.4).toFixed(3)}; c.z += .12; gl_Position = projectionMatrix * c; }`,
-        fragmentShader: `precision highp float; uniform float forca; varying vec2 u; void main(){ float r = length(u), g = exp(-r * r * 22.) * .55 + exp(-r * 5.2) * .3 * smoothstep(1., .55, r); gl_FragColor = vec4(vec3(1., .66, .33) * g * forca, 0.); }`
+        fragmentShader: `precision highp float; uniform float forca; varying vec2 u; void main(){ float r = length(u), g = exp(-r * r * 17.) * .3 + exp(-r * 4.2) * .5 * smoothstep(1., .5, r); gl_FragColor = vec4(vec3(1., .5, .19) * g * forca, 0.); }`
       })); h.position.copy(l.boca); h.frustumCulled = false; h.renderOrder = 5; C.add(h);
     });
     /* sombra das bordas e grão de filme, numa passada só. Onde a página aparece, o buraco é preto e nada muda. */
@@ -182,7 +184,7 @@ export class Estudio {
     this.grao = new T.Mesh(new T.PlaneGeometry(2, 2), new T.ShaderMaterial({
       uniforms: this.ug, transparent: true, depthTest: false, depthWrite: false, blending: T.CustomBlending, blendEquation: T.AddEquation, blendSrc: T.ZeroFactor, blendDst: T.SrcColorFactor, blendSrcAlpha: T.ZeroFactor, blendDstAlpha: T.OneFactor,
       vertexShader: `varying vec2 u; void main(){ u = position.xy; gl_Position = vec4(position.xy, 0., 1.); }`,
-      fragmentShader: `precision highp float; uniform sampler2D tRuido; uniform vec2 salto; uniform float forca; varying vec2 u; void main(){ float g = texture2D(tRuido, gl_FragCoord.xy / 256. + salto).b; float v = 1. - .42 * smoothstep(.55, 1.55, length(u)); gl_FragColor = vec4(vec3(mix(1., v * (1. - .1 * g), forca)), 1.); }`
+      fragmentShader: `precision highp float; uniform sampler2D tRuido; uniform vec2 salto; uniform float forca; varying vec2 u; void main(){ float g = texture2D(tRuido, gl_FragCoord.xy / 256. + salto).b; float v = 1. - .42 * smoothstep(.55, 1.55, length(u)); gl_FragColor = vec4(vec3(mix(1., v * (1. - .065 * g), forca)), 1.); }`
     })); this.grao.frustumCulled = false; this.grao.renderOrder = 99; C.add(this.grao);
   }
   /* poeira que só aparece quando cruza um feixe */
@@ -235,16 +237,23 @@ export class Estudio {
       const pe = new Costura(); pernas(pe, V(0, 0, -h * .27), .6, .46, .012, .5); preto.mais(pe.malha().geometry, lugar(V(0, -D.y, 0)));
       preto.mais(cabo([V(.05, -h * .2, -h * .16), V(.09, -h * 1.1, -h * .2), V(.03, -D.y * .7, -h * .3), V(.12, .012 - D.y, -.2), V(.5, .012 - D.y, -.7), V(.3, .012 - D.y, -1.6), V(-.6, .012 - D.y, -2.8)], .006, 60));
     }
-    const mVidro = this.mats.mVidro ||= new T.MeshStandardMaterial({ color: 0x050505, roughness: .16, metalness: 0 });
+    const mVidro = this.mats.mVidro ||= new T.MeshStandardMaterial({ color: 0x050505, roughness: .6, metalness: 0 });
     const quadro = borda.malha(cel ? mVidro : this.mats.mPreto), corpo3 = ferro.malha(this.mats.mFerro); g.add(preto.malha(this.mats.mPreto), corpo3, quadro);
     quadro.renderOrder = 3; corpo3.renderOrder = 4;
+
+    /* o contorno do aparelho pega um fio de luz desde o começo do recuo: sem ele a tela parece um retângulo solto */
+    const Wf = cel ? w + h * .022 : w + h * .052, Hf = cel ? h * 1.098 : h * 1.076, df = cel ? h * .009 : h * .012, Rf = cel ? w * .15 : h * .02, ef = h * (cel ? .0055 : .0046), aro = contorno(Wf, Hf, Rf); aro.holes.push(contorno(Wf - 2 * ef, Hf - 2 * ef, Math.max(Rf - ef, .0001), T.Path));
+    this.uFio ||= { forca: { value: 0 }, meia: { value: new T.Vector2() } }; this.uFio.meia.value.set(Wf / 2, Hf / 2);
+    const fio = new T.Mesh(new T.ShapeGeometry(aro, 16), new T.ShaderMaterial({ ...this.soma, side: T.DoubleSide, uniforms: this.uFio, vertexShader: `uniform vec2 meia; varying vec2 u; void main(){ u = position.xy / meia; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`,
+      fragmentShader: `precision highp float; uniform float forca; varying vec2 u; void main(){ float cima = smoothstep(-.2, 1.05, u.y), lado = smoothstep(-1., 1., u.x); gl_FragColor = vec4(mix(vec3(.5, .58, .72), vec3(1., .74, .46), cima * .8) * (.12 + .75 * cima * (.45 + .55 * lado) + .2 * lado) * forca, 0.); }` }));
+    fio.position.set(0, cel ? df : -h * .012, frente + h * .0012); fio.renderOrder = 5; g.add(fio);
 
     /* o buraco: aqui o 3D fica transparente e quem aparece é a página de verdade, embaixo */
     this.ub ||= { escuro: { value: 0 } };
     const furo = new T.Mesh(new T.PlaneGeometry(w * 1.012, h * 1.008), new T.ShaderMaterial({
       uniforms: this.ub, blending: T.NoBlending, depthFunc: T.AlwaysDepth, vertexShader: `void main(){ gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`, fragmentShader: `uniform float escuro; void main(){ gl_FragColor = vec4(0., 0., 0., escuro); }`
     })); g.add(furo); furo.renderOrder = 2; this.furo = furo;                              // passa por cima de tudo que está atrás da tela
-    this.brilho.position.copy(D).add(V(0, 0, h * .75)); this.brilho.distance = h * 5; g.updateMatrixWorld(true);
+    this.brilho.position.copy(D).add(V(h * .2, -h * 1.05, h * (cel ? 1.5 : 1.1))); this.brilho.distance = cel ? 2.6 : 3.4; this.uc.tela.value.copy(D); this.uc.tela.value.z -= .1; g.updateMatrixWorld(true);
   }
 
   /* ---------- o caminho da câmera ---------- */
@@ -257,19 +266,19 @@ export class Estudio {
       const d = vis / foto.H * A / 2 / t2; return cp.clone().addScaledVector(dir, (x / foto.W - .5) * L).add(V(0, (.5 - y / foto.H) * A, 0)).addScaledVector(normal, d);
     };
     const cheia = Math.min(foto.H, foto.W / a) * .965, emPe = P.foto === 'm';
-    const visFim = emPe ? Math.min(cheia, Math.max(432 / a, 700)) : Math.min(cheia, Math.max(640, 760 / a)), meioX = emPe ? 296 : 1150 - .145 * visFim * a, meioY = emPe ? 662 + visFim * .075 : 588;
-    const entra = diante(emPe ? 330 : 1060, foto.H / 2, cheia), fim = diante(meioX, meioY, visFim);
+    const visFim = emPe ? cheia : Math.min(cheia, Math.max(640, 760 / a, this.h / 1.12)), meioX = emPe ? 84 + visFim * a / 2 : 1150 - .145 * visFim * a, meioY = emPe ? foto.H / 2 : 588;
+    const pertoV = emPe ? Math.min(cheia, Math.max(410 / a, 700)) : visFim, vista = diante(emPe ? 285 : meioX, emPe ? 640 : meioY, pertoV), entra = diante(emPe ? 330 : 1060, foto.H / 2, cheia), fim = diante(meioX, meioY, visFim);
     this.enquadre = { visFim, cheia };
 
     /* fim do recuo: o aparelho cai no lugar pedido do quadro */
     const p1 = D.clone().add(P.recuo.pos), alcance = P.recuo.pos.z, mw = t2 * a * alcance, mh = t2 * alcance, estreito = P.foto === 'g' ? Math.min(1, a / 1.6) : 1;
     const yaw1 = Math.atan2(P.recuo.pos.x, alcance) - Math.atan(-P.recuo.ndc[0] * estreito * mw / alcance) * 1, pitch1 = Math.atan2(-P.recuo.pos.y, alcance) - Math.atan(P.recuo.ndc[1] * mh / alcance);
-    const [m, ym, pm] = P.meio, q = Tm, k = [
+    const q = Tm, meio = (o, em) => [em, o[0].x, o[0].y, o[0].z, o[1] * RAD, o[2] * RAD], k = [
       [q.recuo, D.x, D.y, D.z + d0, 0, 0], [q.recuoFim, p1.x, p1.y, p1.z, yaw1, pitch1], [q.viagem, p1.x, p1.y, p1.z, yaw1, pitch1],
-      [mistura(q.viagem, q.dentro, .48), m.x, m.y, m.z, ym * RAD, pm * RAD], [q.dentro - .7, entra.x, entra.y, entra.z, yaw, 0], [q.frase + .3, fim.x, fim.y, fim.z, yaw, 0]
+      ...(P.inteiro ? [meio(P.inteiro, q.painel + .75), [q.painel + 1.65, P.inteiro[0].x + .01, P.inteiro[0].y + .02, P.inteiro[0].z - .22, P.inteiro[1] * RAD, P.inteiro[2] * RAD]] : [meio(P.meio, mistura(q.viagem, q.dentro, .48))]), [q.dentro - .7, entra.x, entra.y, entra.z, yaw, 0], [q.pintou + .15, vista.x, vista.y, vista.z, yaw, 0], [q.frase + .5, fim.x, fim.y, fim.z, yaw, 0]     // no celular chega no nome e depois abre, para mostrar a plataforma
     ];
     this.voo = [1, 2, 3, 4, 5].map(i => trilha(k.map(l => [l[0], l[i]]))); this.d0 = d0;
-    this.paradas = { recuo: k[1].slice(1), fim: k[5].slice(1) };
+    this.paradas = { recuo: k[1].slice(1), fim: k.at(-1).slice(1) };
   }
 
   /* ---------- fotos e nome ---------- */
@@ -281,7 +290,7 @@ export class Estudio {
   poeNome(arte) {
     this.nomeArte = arte; const { W, H } = this.foto; if (arte.cena !== this.foto.arq) return;
     this.uf.tNome.value?.dispose(); const x = new T.CanvasTexture(arte.tela); x.flipY = false; x.colorSpace = T.NoColorSpace; x.premultiplyAlpha = false; x.anisotropy = 4;
-    this.uf.tNome.value = x; this.uf.rNome.value.set(arte.x / W, arte.y / H, arte.w / W, arte.h / H); this.uf.temNome.value = 1; this.r.initTexture(x);
+    this.uf.tNome.value = x; this.uf.rNome.value.set(arte.x / W, arte.y / H, arte.w / W, arte.h / H); this.uf.temNome.value = 1; this.uf.mNome.value.set(...arte.paraUV); this.uf.duas.value = arte.linhas.length > 1 ? 1 : 0; this.r.initTexture(x);
   }
 
   /* ---------- fôlego: se o aparelho não acompanha, baixa a nitidez; depois, o reflexo do chão ---------- */
@@ -290,9 +299,16 @@ export class Estudio {
     const media = this.soma1 / this.n1; this.soma1 = this.n1 = 0; if (media > 1 / 40) this.alivia(); this.fps = 1 / media;
   }
   alivia(k = .8) {
-    const piso = Math.min(1, this.teto) * .7;
-    if (this.nitidez > piso + .01) { this.nitidez = Math.max(piso, this.nitidez * k); this.r.setPixelRatio(this.nitidez); this.uf.janela.value = this.h * this.nitidez; return true; }
-    if (!this.semReflexo) { this.semReflexo = true; this.r.setRenderTarget(this.alvo); this.r.clear(); this.r.setRenderTarget(null); return true; } return false;
+    const um = Math.min(1, this.teto), desce = p => { if (this.nitidez <= p + .01) return false; this.nitidez = Math.max(p, this.nitidez * k); this.r.setPixelRatio(this.nitidez); this.uf.janela.value = this.h * this.nitidez; return true; };
+    if (desce(um)) return true;
+    if (!this.semReflexo) { this.semReflexo = true; this.r.setRenderTarget(this.alvo); this.r.clear(); this.r.setRenderTarget(null); return true; }
+    return desce(um * .8);
+  }
+
+  /* dentro da foto o estúdio some e sobra fôlego: a nitidez volta ao normal e é medida de novo */
+  troca(naFoto) {
+    if (naFoto === !!this.naFoto) return; this.naFoto = naFoto; if (naFoto) this.nitEstudio = this.nitidez;
+    this.nitidez = naFoto ? Math.max(this.nitidez, Math.min(this.teto, 1.25)) : this.nitEstudio; this.r.setPixelRatio(this.nitidez); this.uf.janela.value = this.h * this.nitidez; this.soma1 = this.n1 = 0;
   }
 
   /* deixa tudo na placa de vídeo antes de a câmera sair do lugar */
@@ -302,7 +318,7 @@ export class Estudio {
     const T0 = this.Tm; this.ensaio = true; for (const t of [T0.recuoFim, T0.viagem + 2.2, T0.fim]) { this.quadro(t, t); await new Promise(r => setTimeout(r, 0)); }
     /* mede quanto custa um quadro pesado e já começa na nitidez certa */
     const gl = this.r.getContext(), px = new Uint8Array(4), custo = () => { const a = performance.now(); this.quadro(T0.viagem + 2, 1); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); return performance.now() - a; };
-    if (!window.__filme.manual) for (let i = 0; i < 3; i++) { custo(); const c = this.custo = custo(); if (c < 20 || !this.alivia(Math.min(.85, Math.sqrt(18 / c)))) break; await new Promise(r => setTimeout(r, 0)); }
+    if (!window.__filme.manual) for (let i = 0; i < 4; i++) { custo(); const c = this.custo = custo(); if (c < 20 || !this.alivia(Math.min(.85, Math.sqrt(18 / c)))) break; await new Promise(r => setTimeout(r, 0)); }
     this.ensaio = false;
   }
 
@@ -312,11 +328,12 @@ export class Estudio {
     const ar = 1 - .62 * passaSuave(t, Q.viagem + .2, Q.viagem + 1.7);                 // com a câmera dentro do feixe o ar não pode lavar a cena
     const v = [liga(Q.luz1) * baixa, liga(Q.luz2) * baixa, liga(Q.luz3) * baixa, liga(Q.painel, .8)];
     this.luzes.forEach((l, i) => {
-      const f = v[i] * l.i; l.spot.intensity = f * (i === 3 ? 90 : 62); l.uf.forca.value = f * (i === 3 ? .55 : 1) * ar; l.uv.forca.value = f * 1.15; l.f = f;
+      const f = v[i] * l.i; l.spot.intensity = f * (i === 3 ? 150 : 62); l.uf.forca.value = f * (i === 3 ? .55 : 1) * ar; l.uv.forca.value = liga([Q.luz1, Q.luz2, Q.luz3, Q.painel][i]) * 1.1; l.f = f; const olho = VEM.copy(this.cam.position).sub(l.boca).normalize().dot(l.dir); l.uh.forca.value = f * Math.max(.12, olho) * (.55 + .45 * ar);
       this.uc.li.value[i] = f * (i === 3 ? 1 : mistura(.45, 1, ar)); this.up.li.value[i] = f;
     });
     const total = (v[0] + v[1] + v[2]) / 3; this.un.forca.value = .06 + .66 * total * (1 - .3 * passaSuave(t, Q.painel, Q.painel + 2)); this.uc.solo.value = .03 + .12 * total; this.rasteiro.intensity = .12 + .5 * total;
-    this.brilho.intensity = .05 * this.P.tela * 3;
+    /* a tela branca é a única luz do estúdio até o primeiro refletor */
+    const clara = passaSuave(t, Q.recuo + .15, Q.recuo + 1.6) * (1 - .45 * passaSuave(t, Q.claquete, Q.espera)); this.brilho.intensity = clara * (this.P.foto === 'm' ? .22 : .5); this.uc.luzTela.value = clara; this.uFio.forca.value = passaSuave(t, Q.recuo + .1, Q.recuo + .9) * (.55 + .45 * total);
     return v;
   }
   poeCamera(t, vida) {
@@ -338,14 +355,16 @@ export class Estudio {
   }
   quadro(t, vida) {
     const Q = this.Tm, u = this.uf, F = window.__filme, calmo = F.calmo;
+    if (!this.ensaio) this.troca(t >= Q.dentro);
     this.acende(t); this.poeCamera(t, vida); this.un.vida.value = vida;
     const acorda = calmo ? passaSuave(t, Q.viagem + .5, Q.viagem + 1.2) : passaSuave(t, Q.acorda, Q.acorda + 1.6), perto = calmo ? acorda : passaSuave(t, Q.dentro - 2.2, Q.dentro - .5);
-    u.vida.value = calmo ? vida * .5 : vida; u.nivel.value = calmo ? 1 : .05 + .95 * (1 - Math.exp(-Math.max(0, t - Q.painel) * 3.2)); if (t < Q.painel && !calmo) u.nivel.value = .05 * passaSuave(t, Q.luz1, Q.luz3 + 1) + .004;
+    u.vida.value = calmo ? vida * .5 : vida; u.nivel.value = calmo ? .004 + .996 * passaSuave(t, Q.painel, Q.painel + .4) : .004 + .996 * (1 - Math.exp(-Math.max(0, t - Q.painel) * 3.2)); if (t < Q.painel && !calmo) u.nivel.value = .004;      // apagado é apagado: nada de caminhão antes da hora
     /* de longe é impressa, com as luzes paradas; de perto elas viram luz */
-    u.farol.value = .66 + .34 * acorda; u.roda.value = calmo ? 0 : passaSuave(t, Q.acorda + .5, Q.acorda + 1.5); u.giro.value = .6 + .4 * (calmo ? acorda : u.roda.value); u.gira.value = calmo ? .9 : vida * 2 * Math.PI * .8; u.chuva.value = calmo ? acorda * .6 : passaSuave(t, Q.acorda + .2, Q.dentro - .6); u.perto.value = perto;
+    u.farol.value = .66 + .34 * acorda; u.roda.value = calmo ? 0 : passaSuave(t, Q.acorda + .5, Q.acorda + 1.5); u.giro.value = .6 + .4 * (calmo ? acorda : u.roda.value); u.gira.value = calmo ? .9 : vida * 2 * Math.PI * .8; u.chuva.value = calmo ? acorda * .6 : passaSuave(t, Q.acorda + .2, Q.dentro - .6); u.perto.value = perto; u.pincel.value = calmo ? 2 : faixa(t, Q.pinta, Q.pintou); if (calmo) u.temNome.value = this.nomeArte ? passaSuave(t, Q.pinta, Q.pintou) : 0; u.calma.value = calmo ? perto : passaSuave(t, Q.dentro - 1, Q.pinta + 1);
     this.ub.escuro.value = .34 * passaSuave(t, Q.claquete, Q.espera); this.up.px.value = this.h * this.nitidez;
     this.ug.forca.value = passaSuave(t, Q.recuo + .3, Q.recuo + 1.8) * (1 - .55 * perto); const s = Math.floor(vida * 18); this.ug.salto.value.set(s * .618 % 1, s * .381 % 1);
     /* montantes, travessas e escoras: existem, mas de frente estão escondidos pela foto */
+    for (const m of this.solto) m.visible = t < this.Tm.acorda - .6;                   // a câmera passa raspando nestes dois refletores, já fora do quadro: eles saem do caminho
     const lc = this.gPainel.worldToLocal(this.cam.position.clone()), atras = lc.z < .6 || Math.abs(lc.x) > this.painelMedida.L * .5 + lc.z; for (const m of this.costas) m.visible = atras;
     this.gAparelho.visible = this.cam.position.z > -.4 && t < Q.dentro;
     if (perto < 1 && !this.semReflexo) this.reflete(); this.mChao.visible = perto < 1;
@@ -355,7 +374,7 @@ export class Estudio {
   /* cola a página de verdade no aparelho: a mesma conta da câmera, em CSS */
   prende(t) {
     const s = this.pagina.style, { w, h } = this, tm = this.telaMedida;
-    if (t <= this.Tm.recuo && !this.forca) { s.transform = 'none'; s.visibility = ''; return; }
+    if (t <= this.Tm.recuo && !this.forca) { if (t >= this.Tm.escuro || t < this.Tm.corta) s.transform = 'none'; s.visibility = ''; return; }
     const M = this.mTela ||= new T.Matrix4(); M.multiplyMatrices(this.cam.projectionMatrix, this.cam.matrixWorldInverse).multiply(this.gAparelho.matrixWorld);
     const e = M.elements, sx = tm.w / w, sy = tm.h / h, X = -tm.w / 2, Y = tm.h / 2;
     /* clipe = M · (X + sx·x, Y − sy·y, 0, 1) */

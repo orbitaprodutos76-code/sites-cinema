@@ -1,6 +1,6 @@
 /* A produção: carrega o estúdio por trás da página comum e liga claquete, som e botões ao relógio. */
 import { CENAS } from './foto.js';
-import { limpa, pinta } from './nome.js';
+import { limpa, pinta, CABEM, EMOJI } from './nome.js';
 import { faixa, passaSuave } from './util.js';
 import { Som } from './som.js';
 
@@ -72,7 +72,7 @@ const CAIXA = 'M4 9.5v5h3.5L12 18.5v-13L7.500 9.5z', ALTO = CAIXA + 'M15.5 9a4.2
 function montaMesa() {
   const C = TEXTOS.claquete, X = TEXTOS.barra, item = (a, b) => cria('div', {}, cria('dt', { textContent: a }), cria('dd', { textContent: b }));
   veu = cria('div', { id: 'veu' });
-  campo = cria('input', { id: 'campo', type: 'text', name: 'empresa', placeholder: C.dica, maxLength: 60, autocomplete: 'organization', spellcheck: false, enterKeyHint: 'go' }); campo.setAttribute('autocapitalize', 'words');
+  campo = cria('input', { id: 'campo', type: 'text', name: 'empresa', placeholder: C.dica, maxLength: CABEM, autocomplete: 'organization', spellcheck: false, enterKeyHint: 'go' }); campo.setAttribute('autocapitalize', 'words');
   cima = cria('i', { className: 'taco cima' }); const sem = cria('button', { type: 'button', id: 'sem', textContent: C.semNome });
   forma = cria('form', { id: 'claquete', noValidate: true },
     cria('div', { className: 'tacos', ariaHidden: 'true' }, cria('i', { className: 'taco baixo' }), cria('i', { className: 'dobra' }), cima),
@@ -86,7 +86,7 @@ function montaMesa() {
   fim = cria('div', { id: 'fim' }, cria('h1', {}, linhas[0], ' ', linhas[1]), botoes);
   filme.append(cria('div', { id: 'palco-claquete' }, forma), fim, veu, barra); filme.addEventListener('wheel', e => e.preventDefault(), { passive: false });
 
-  let demora; campo.addEventListener('input', () => { ajustaCampo(); clearTimeout(demora); demora = setTimeout(() => { if (!F.acao) batiza(campo.value); }, 260); });
+  let demora; campo.addEventListener('input', e => { if (!e.isComposing && campo.value !== campo.value.replace(EMOJI, '')) campo.value = campo.value.replace(EMOJI, ''); ajustaCampo(); clearTimeout(demora); demora = setTimeout(() => { if (!F.acao) batiza(campo.value); }, 260); });
   forma.addEventListener('submit', e => { e.preventDefault(); clearTimeout(demora); acao(campo.value); });
   sem.onclick = () => { clearTimeout(demora); campo.value = ''; ajustaCampo(); acao(''); };
   pular.onclick = () => { if (F.t < T.espera) salta(T.espera); else if (!F.acao) acao(campo.value); else if (F.t < T.fim) salta(T.fim); };
@@ -95,9 +95,10 @@ function montaMesa() {
   for (const a of filme.querySelectorAll('.zap')) a.addEventListener('click', abreZap);
   document.addEventListener('visibilitychange', () => { if (som) document.hidden ? som.c.suspend() : som.c.resume(); });
   visualViewport?.addEventListener('resize', teclado); visualViewport?.addEventListener('scroll', teclado); campo.addEventListener('blur', () => setTimeout(() => { teclado(); janela(); }, 60));
-  zap(); F.camadas.push(mesa); F.aoCortar.push(() => { focou = false; });
+  zap(); F.camadas.push(mesa); F.aoCortar.push(() => { focou = false; if (som) som.antes = T.corta - .001; });
 }
-function ajustaCampo() { campo.classList.remove('longo'); campo.classList.toggle('longo', campo.scrollWidth > campo.clientWidth + 1); }      // nome comprido usa a letra estreita para caber
+/* nome comprido encolhe sem trocar de letra. É escala, não corpo menor: letra abaixo de 16 px faz o iPhone dar zoom na página. */
+function ajustaCampo() { const s = campo.style; s.setProperty('--k', 1); s.setProperty('--k', Math.max(.5, Math.min(1, campo.clientWidth / campo.scrollWidth)).toFixed(3)); }
 
 /* teclado do celular: a claquete sobe com ele, com o campo e o botão sempre à vista */
 let sobe = 0;
@@ -108,9 +109,13 @@ function teclado() {
 
 function acao(nome) {
   if (F.acao) return; batiza(nome); F.acao = true; campo.blur(); if (F.t < T.espera) F.ir(T.espera);
-  if (som) som.antes = T.espera;
-  else try { const ctx = new (window.AudioContext || window.webkitAudioContext)(); ctx.resume(); F.som = som = new Som(ctx, T); som.antes = T.espera; if (calado) som.mudo(true); } catch (e) { console.warn('sem som:', e); }
-  mudo.hidden = !som; $('#narrador').textContent = '';
+  F.abreSom(); ligaSom(T.espera); $('#narrador').textContent = '';
+}
+
+/* o som nasce no primeiro toque: na página, se a pessoa tocou nela, ou no botão Ação */
+function ligaSom(desde) {
+  if (!som && F.ctx) try { F.som = som = new Som(F.ctx, T); if (calado) som.mudo(true); } catch (e) { console.warn('sem som:', e); }
+  if (som) som.antes = desde; mudo.hidden = !som;
 }
 
 /* pular ou voltar: um corte curto pelo preto */
@@ -121,7 +126,7 @@ let focou = false, disse = false;
 function mesa(t, vida) {
   if (salto && vida >= salto.em && !salto.foi) {
     salto.foi = true;
-    if (salto.para === 0) { F.rebobina(); if (som) som.quadro(0); som && (som.antes = undefined); disse = false; $('#narrador').textContent = ''; salto = null; }
+    if (salto.para === 0) { F.rebobina(); if (som) som.antes = 0; disse = false; $('#narrador').textContent = ''; salto = null; }
     else F.ir(salto.para);
     t = F.t; if (t >= T.recuo) F.palco.quadro(t, vida); else F.palco.prende(t);
   }
@@ -147,7 +152,7 @@ function mesa(t, vida) {
   linhas.forEach((l, i) => { const x = 1 - (1 - faixa(t, T.frase + i * .55, T.frase + 1 + i * .55)) ** 4; l.style.opacity = Math.min(1, x * 1.6); l.style.transform = F.calmo ? 'none' : `translateY(${(1 - x) * 46}%)`; });
   const q = passaSuave(t, T.botoes, T.botoes + .7); botoes.style.opacity = q; if (pular.hidden !== t >= T.botoes) { if (document.activeElement === pular) $('#quero').focus(); pular.hidden = t >= T.botoes; } botoes.style.transform = F.calmo ? 'none' : `translateY(${(1 - q) * 14}px)`;
   if (t >= T.frase && !disse) { disse = true; $('#narrador').textContent = TEXTOS.leitor.cena(F.nome || TEXTOS.nomePadrao); }
-  if (som && F.acao) som.quadro(t); if (aviso && t < T.recuo) { aviso.remove(); aviso = null; }
+  if (F.ctx && !som) ligaSom(t < T.corta + .4 ? T.corta - .001 : t); if (som) som.quadro(t); if (aviso && t < T.recuo) { aviso.remove(); aviso = null; }
 }
 
 /* ---------- WhatsApp ---------- */

@@ -1,10 +1,14 @@
 /* O nome da empresa pintado na lataria. O nome é sempre texto, nunca HTML, e não sai do navegador. */
 
+/* o que cabe pintado na frente do caminhão */
+export const CABEM = 40;
+export const EMOJI = /[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}\u{1F3FB}-\u{1F3FF}\u200B-\u200F\u2028-\u202E\u2060-\u206F\uFE0F\u20E3\uFEFF]/gu;
+
 /* tira emoji, controle e espaço sobrando; limita o tamanho */
 export function limpa(bruto) {
   return String(bruto ?? '').normalize('NFC')
-    .replace(/[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}\u{1F3FB}-\u{1F3FF}\u200B-\u200F\u2028-\u202E\u2060-\u206F\uFE0F\u20E3\uFEFF]/gu, ' ')
-    .replace(/[\p{Cc}\p{Cs}\p{Co}\p{Cn}]/gu, ' ').replace(/\s+/g, ' ').trim().slice(0, 40).trim();
+    .replace(EMOJI, ' ')
+    .replace(/[\p{Cc}\p{Cs}\p{Co}\p{Cn}]/gu, ' ').replace(/\s+/g, ' ').trim().slice(0, CABEM).trim();
 }
 
 const LETRA = '"Dela","Arial Black",Impact,sans-serif';
@@ -72,5 +76,5 @@ export function pinta(bruto, cena, foto, esc = 3) {
     s.data[k] = (.04 * l + .035 * .8 + g) * 255; s.data[k + 1] = (.09 * l + .035 + g) * 255; s.data[k + 2] = (.24 * l + .035 * 1.25 + g) * 255; s.data[k + 3] = mole[j * w + i] * .93 * 255;
   }
   rx.putImageData(s, 0, 0);
-  return { tela: r, x: bx, y: by, w: bw, h: bh, cena: cena.arq, nome, linhas: a.linhas, capaPx: a.corpo * a.CAPA * (q[1][0] - q[0][0]) / W };
+  return { tela: r, x: bx, y: by, w: bw, h: bh, cena: cena.arq, nome, linhas: a.linhas, paraUV: I, capaPx: a.corpo * a.CAPA * (q[1][0] - q[0][0]) / W };
 }

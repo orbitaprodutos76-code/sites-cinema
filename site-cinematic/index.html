@@ -29,6 +29,7 @@ const CONFIG = {
 const TEXTOS = {
   pagina: {
     marca: 'Sua Empresa',
+    aba: 'Sua Empresa | Início',
     menu: ['Início', 'Sobre', 'Serviços', 'Contato'],
     titulo: 'Bem-vindo ao nosso site',
     apoio: 'Qualidade, confiança e compromisso para atender você da melhor forma.',
@@ -69,7 +70,7 @@ const TEXTOS = {
   nomePadrao: 'Sua Empresa',
   fim: {
     frase: ['Era um site.', 'Virou um filme.'],
-    quero: 'Quero o meu',
+    quero: 'Quero o meu site',
     denovo: 'Ver de novo'
   },
   barra: { whatsapp: 'WhatsApp', pular: 'Pular', mudo: 'Desligar o som', som: 'Ligar o som' },
@@ -186,9 +187,9 @@ html,body{height:100%;overflow:hidden;background:var(--preto);overscroll-behavio
    __filme.irPara(12.5) congela o filme nesse segundo; __filme.tocar() solta. */
 (() => {
   const $ = id => document.getElementById(id), pagina = $('pagina'), filme = $('filme');
-  const T = { corta: 3.5, escuro: 4.5, volta: 4.6, recuo: 5.3, luz1: 6.9, luz2: 7.8, luz3: 8.7, claquete: 9.3, recuoFim: 10.4, espera: 10.6, batida: 10.86, sai: 11.05, viagem: 11.4, painel: 12.2, acorda: 14.4, dentro: 17.6, frase: 23, botoes: 23.7, fim: 25 };
+  const T = { corta: 3.5, escuro: 4.5, volta: 4.6, recuo: 5.3, luz1: 6.9, luz2: 7.8, luz3: 8.7, claquete: 9.3, recuoFim: 10.4, espera: 10.6, batida: 10.86, sai: 11.05, viagem: 11.4, painel: 12.2, acorda: 14.4, dentro: 17.6, pinta: 18.1, pintou: 20.6, frase: 22.3, botoes: 23, fim: 24.4 };
   const calmo = new URLSearchParams(location.search).has('calmo') || matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (calmo) Object.assign(T, { luz1: 6.1, luz2: 6.6, luz3: 7.1, claquete: 7.6, recuoFim: 7.6, espera: 8.6, batida: 8.86, sai: 9, viagem: 9.5, painel: 9.6, acorda: 10, dentro: 11.5, frase: 13, botoes: 13.7, fim: 15 });   // cortes no lugar dos voos
+  if (calmo) Object.assign(T, { luz1: 6.1, luz2: 6.6, luz3: 7.1, claquete: 7.6, recuoFim: 7.6, espera: 8.6, batida: 8.86, sai: 9, viagem: 9.5, painel: 9.6, acorda: 10, dentro: 11.5, pinta: 11.7, pintou: 12.7, frase: 13.4, botoes: 14, fim: 15 });   // cortes no lugar dos voos
   const q = new URLSearchParams(location.search);
   const F = window.__filme = {
     T, CONFIG, TEXTOS, t: 0, vida: 0, manual: false, cortado: false, pronto: false, acao: false, progresso: 0,
@@ -225,8 +226,10 @@ html,body{height:100%;overflow:hidden;background:var(--preto);overscroll-behavio
     F.rolagem = pagina.scrollTop; const M = P.map(e => e.getBoundingClientRect()); pagina.style.paddingTop = P[0].offsetHeight + 'px'; pagina.style.transform = antes;
     P.forEach((e, i) => { e.dataset.fica = ''; e.style.cssText = `position:absolute;margin:0;bottom:auto;right:auto;left:${M[i].left}px;top:${M[i].top + F.rolagem}px;width:${M[i].width}px`; });
   };
+  /* enquanto é a página comum, a aba também é. O título do link e da busca continua o do HTML. */
+  const titulo = document.title; document.title = TEXTOS.pagina.aba;
   function corta() {
-    if (F.cortado) return;
+    if (F.cortado) return; document.title = titulo;
     F.cortado = true; F.rolagem = pagina.scrollTop; F.t = Math.max(F.t, T.corta);
     if (pagina.offsetWidth === pagina.clientWidth) pagina.style.overflowY = 'hidden';   // barra de rolagem que ocupa lugar não pode sumir
     F.fixa();
@@ -236,11 +239,12 @@ html,body{height:100%;overflow:hidden;background:var(--preto);overscroll-behavio
     for (const f of F.aoCortar) f();
   }
   F.corta = corta;
-  const toque = e => { if (!F.cortado) { if (e.cancelable) e.preventDefault(); corta(); } };
+  F.abreSom = () => { try { F.ctx ||= new (window.AudioContext || window.webkitAudioContext)(); F.ctx.resume(); } catch { /* fica mudo */ } };   // o navegador só deixa dentro de um toque
+  const toque = e => { if (!F.cortado) { if (e.isTrusted) F.abreSom(); if (e.cancelable) e.preventDefault(); corta(); } };
   pagina.addEventListener('click', toque);
   pagina.addEventListener('scroll', () => { if (!F.cortado) { if (Math.abs(pagina.scrollTop - topo0) > 36) corta(); } else if (Math.abs(pagina.scrollTop - F.rolagem) > .5) pagina.scrollTop = F.rolagem; }, { passive: true });
   addEventListener('keydown', e => { if (!F.cortado && !['Shift', 'Control', 'Alt', 'Meta', 'Tab'].includes(e.key) && !e.ctrlKey && !e.metaKey) toque(e); });
-  F.rebobina = () => { pagina.style.paddingTop = ''; for (const e of pagina.querySelectorAll('[data-fica]')) e.style.cssText = ''; F.cortado = F.acao = false; F.t = 0; pagina.scrollTop = 0; pagina.inert = false; pagina.style.overflowY = ''; filme.style.visibility = 'hidden'; document.querySelector('meta[name=theme-color]').content = '#ffffff'; };
+  F.rebobina = () => { document.title = TEXTOS.pagina.aba; pagina.style.paddingTop = ''; for (const e of pagina.querySelectorAll('[data-fica]')) e.style.cssText = ''; F.cortado = F.acao = false; F.t = 0; pagina.scrollTop = 0; pagina.inert = false; pagina.style.overflowY = ''; filme.style.visibility = 'hidden'; document.querySelector('meta[name=theme-color]').content = '#ffffff'; };
 
   /* ---- a palavra, a queda de luz e a contagem ---- */
   const queda = $('queda'), palavra = $('corta'), contagem = $('contagem'), giro = $('giro'), ponteiro = $('ponteiro'), numero = $('numero');
@@ -252,6 +256,8 @@ html,body{height:100%;overflow:hidden;background:var(--preto);overscroll-behavio
     const entra = expo(faixa(t, T.corta + .03, T.corta + .3)), some = faixa(t, T.escuro - .14, T.escuro);
     palavra.style.opacity = t < T.corta + .03 || t >= T.escuro ? 0 : 1 - some;
     palavra.style.transform = F.calmo ? 'none' : `scale(${(1.32 - .32 * entra + .03 * faixa(t, T.corta + .3, T.escuro)).toFixed(4)})`;
+    /* a claquetada seca do diretor: a página leva um tranco e assenta no mesmo lugar, bem antes do recuo */
+    if (t < T.recuo) { const x = t - T.corta, k = F.calmo || x > .6 ? 0 : Math.exp(-x * 11) * Math.min(1, x * 40); pagina.style.transform = k ? `translate3d(0,${(k * 15 * Math.cos(x * 34)).toFixed(2)}px,0) scale(${(1 + k * .012).toFixed(5)})` : 'none'; }
     const espera = t === T.escuro && !F.pronto;
     contagem.style.opacity = espera ? 1 : 0;
     if (!document.getElementById('falha')) numero.style.display = ''; else { contagem.style.opacity = 0; }
