@@ -219,13 +219,17 @@ html,body{height:100%;overflow:hidden;background:var(--preto);overscroll-behavio
 
   /* ---- o que dispara o corte ---- */
   let topo0 = 0;
+  /* com a rolagem travada, o topo fixo e a bolha viram parte da mesma camada da página. Separados, o navegador os redesenha borrados no recuo. */
+  F.fixa = () => {
+    const P = [pagina.querySelector('.topo'), pagina.querySelector('.bolha')], antes = pagina.style.transform; pagina.style.transform = 'none'; pagina.style.paddingTop = ''; for (const e of P) e.style.cssText = '';
+    F.rolagem = pagina.scrollTop; const M = P.map(e => e.getBoundingClientRect()); pagina.style.paddingTop = P[0].offsetHeight + 'px'; pagina.style.transform = antes;
+    P.forEach((e, i) => { e.dataset.fica = ''; e.style.cssText = `position:absolute;margin:0;bottom:auto;right:auto;left:${M[i].left}px;top:${M[i].top + F.rolagem}px;width:${M[i].width}px`; });
+  };
   function corta() {
     if (F.cortado) return;
     F.cortado = true; F.rolagem = pagina.scrollTop; F.t = Math.max(F.t, T.corta);
     if (pagina.offsetWidth === pagina.clientWidth) pagina.style.overflowY = 'hidden';   // barra de rolagem que ocupa lugar não pode sumir
-    /* com a rolagem travada, o topo fixo e a bolha viram parte da mesma camada da página. Separados, o navegador os redesenha borrados no recuo. */
-    for (const e of [pagina.querySelector('.topo'), pagina.querySelector('.bolha')]) { const r = e.getBoundingClientRect(); e.dataset.fica = `position:absolute;margin:0;bottom:auto;right:auto;left:${r.left}px;top:${r.top + F.rolagem}px;width:${r.width}px`; }
-    pagina.style.paddingTop = pagina.querySelector('.topo').offsetHeight + 'px'; for (const e of pagina.querySelectorAll('[data-fica]')) e.style.cssText = e.dataset.fica;
+    F.fixa();
     pagina.inert = true; filme.style.visibility = 'visible';
     document.querySelector('meta[name=theme-color]').content = '#0a0908';
     $('narrador').textContent = TEXTOS.leitor.corta;

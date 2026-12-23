@@ -57,7 +57,7 @@ let larguraDe = innerWidth, espera;
 function janela() {
   if (document.activeElement === campo && innerWidth === larguraDe) return;     // o teclado do celular não mexe no cenário
   clearTimeout(espera); espera = setTimeout(async () => {
-    larguraDe = innerWidth; const antes = F.palco.foto; F.palco.mede();
+    larguraDe = innerWidth; if (F.cortado) F.fixa(); ajustaCampo(); const antes = F.palco.foto; F.palco.mede();
     if (F.palco.foto !== antes) { const tipo = F.palco.foto.arq.slice(5); F.palco.poeFotos(tipo, await trazFotos(tipo)); batiza(F.nome); }
     F.desenha();
   }, 120);
