@@ -42,15 +42,15 @@ export function materialFoto(cena, ruido) {
       void main(){
         vec2 p = vec2(st.x * tam.x, st.y);                                  // medida em alturas de foto
         vec3 foto = texture2D(tFoto, st).rgb; float pinta = 0.;
-        if (perto > 0.) { vec2 e = vec2(1.1 / (tam.x * tam.y), 1.1 / tam.y); foto = max(foto + (foto - .25 * (texture2D(tFoto, st + vec2(e.x, 0.)).rgb + texture2D(tFoto, st - vec2(e.x, 0.)).rgb + texture2D(tFoto, st + vec2(0., e.y)).rgb + texture2D(tFoto, st - vec2(0., e.y)).rgb)) * .9 * perto, 0.); }   // de perto, a foto recupera o fio
+        if (perto > 0.) { vec2 e = vec2(1.1 / (tam.x * tam.y), 1.1 / tam.y); foto = max(foto + (foto - .25 * (texture2D(tFoto, st + vec2(e.x, 0.)).rgb + texture2D(tFoto, st - vec2(e.x, 0.)).rgb + texture2D(tFoto, st + vec2(0., e.y)).rgb + texture2D(tFoto, st - vec2(0., e.y)).rgb)) * .9 * perto * (1. - .8 * smoothstep(chao, chao + .03, st.y)), 0.); }   // de perto, a foto recupera o fio; no asfalto não, que serrilha
         /* o nome é pintado na frente da pessoa: um clarão varre a lataria e a tinta fica atrás dele, ainda molhada */
         vec2 n = (st - rNome.xy) / rNome.zw; vec3 t3 = mNome * vec3(st * vec2(tam.x * tam.y, tam.y), 1.); vec2 q = t3.xy / t3.z;
         float lata = smoothstep(.42, .6, dot(foto, vec3(.33))) * smoothstep(-.75, -.2, q.y) * smoothstep(1.75, 1.2, q.y) * smoothstep(-.14, -.02, q.x) * smoothstep(1.14, 1.02, q.x), fresca = 0., faisca = 0.;
         if (temNome > 0. && lata > 0.) {
           float linha = duas * step(.5, q.y), passo = mix(pincel, clamp(pincel * 2. - linha, 0., 1.), duas), anda = smoothstep(0., .05, passo) * smoothstep(1., .9, passo);
-          float frente = mix(-.14, 1.16, passo) + (texture2D(tRuido, vec2(q.y * .9, .31)).b - .5) * .09 + (.5 - q.y) * .03, atras = frente - q.x;
-          faisca = anda * exp(-atras * atras * 55.) * mix(1., smoothstep(.12, .0, abs(q.y - .25 - linha * .5) - .3), duas);
-          if (n.x > 0. && n.x < 1. && n.y > 0. && n.y < 1.) { vec4 tinta = texture2D(tNome, n); pinta = tinta.a * temNome * smoothstep(0., .06, atras); foto = mix(foto, tinta.rgb, pinta); }
+          float frente = mix(-.14, 1.16, passo) + (texture2D(tRuido, vec2(q.y * .9, .31)).b - .5) * .1 + (.5 - q.y) * .03, atras = frente - q.x, cerda = texture2D(tRuido, vec2(q.y * 4.3, q.x * .22 + .6)).b;   // cada cerda do pincel solta a tinta no seu tempo
+          faisca = .42 * anda * exp(-atras * atras * 140.) * (.4 + cerda) * mix(1., smoothstep(.12, .0, abs(q.y - .25 - linha * .5) - .3), duas);
+          if (n.x > 0. && n.x < 1. && n.y > 0. && n.y < 1.) { vec4 tinta = texture2D(tNome, n); pinta = tinta.a * temNome * smoothstep(0., .03 + .3 * cerda * cerda, atras); foto = mix(foto, tinta.rgb, pinta); }
           fresca = pinta * anda * exp(-max(atras, 0.) * 5.);
         }
         float seca = 1. - .88 * pinta;                                      // tinta escura quase não devolve luz: o nome não lava
@@ -80,18 +80,21 @@ export function materialFoto(cena, ruido) {
         /* a lataria envernizada: céu e giroflex escorrem por cima da tinta */
         c += pinta * (vec3(.36, .46, .72) * .045 * smoothstep(.9, -.1, q.y) + vec3(1., .5, .13) * .13 * (ia * exp(-abs(q.x - .2) * 6.) + ib * exp(-abs(q.x - .82) * 6.)));
         c += lata * faisca * vec3(1., .95, .86) * .3 + fresca * vec3(.5, .58, .75) * .55;
-        if (lata * chuva * perto > 0.) {
-          vec2 gp = st * vec2(tam.x * tam.y, tam.y); vec4 g1 = gotinha(gp / 8.5, 3., .3), g2 = gotinha(gp / 4.6 + .4, 37., .34); float pele = lata * chuva * perto;
+        /* gotas na frente inteira da cabine, do para-brisa ao para-choque */
+        float cabine = smoothstep(-4.2, -3.3, q.y) * smoothstep(5.4, 4.2, q.y) * smoothstep(-.12, .0, q.x) * smoothstep(1.12, 1., q.x), pele = max(lata, cabine * .85) * chuva * perto;
+        if (pele > 0.) {
+          vec2 gp = st * vec2(tam.x * tam.y, tam.y); vec4 g1 = gotinha(gp / 8.5, 3., .3), g2 = gotinha(gp / 4.6 + .4, 37., .34);
           c = mix(c, c * .74 + g1.rgb * .8, g1.a * pele * .75); c = mix(c, c * .8 + g2.rgb * .6, g2.a * pele * .6);
         }
 
         /* faróis no ar molhado e no asfalto que treme com a chuva */
         c += halo * farol * mix(.1, .055, perto) * (1. - .8 * rua) * seca * (.55 + .9 * mix(.45, r1.g, chuva));
-        c += luz * farol * rua * chuva * (r1.r + r2.r - .98) * .5;
+        c += luz * farol * rua * chuva * (r1.r + r2.r - .98) * .42;
         c = max(c, 0.);
         /* o clarão no asfalto fica abaixo do branco e treme de leve com a chuva: quem brilha no quadro é o nome */
-        float lum = dot(c, vec3(.3, .45, .25)), alto = max(lum - .26, 0.), manso = .26 + .46 * (1. - exp(-alto / .46)) * (.94 + (r1.r + r2.r - 1.) * .5);
+        float lum = dot(c, vec3(.3, .45, .25)), alto = max(lum - .3, 0.), manso = .3 + .5 * (1. - exp(-alto / .5)) * (.94 + (r1.r + r2.r - 1.) * .5);
         if (alto > 0.) c *= mix(1., manso / lum, rua * perto);
+        c *= 1. + rua * perto * (texture2D(tRuido, p * vec2(5., 11.)).b + texture2D(tRuido, p * vec2(9.7, 17.) + .3).b - 1.) * .3;                       // aspereza do asfalto, que a foto perde no zoom
 
         if (chuva > 0.) {
           /* duas profundidades: a de longe pertence à cena, a de perto passa rente à lente. Quase nada na frente do nome. */
@@ -101,9 +104,10 @@ export function materialFoto(cena, ruido) {
           vec3 pega = vec3(.075, .09, .125) + halo * farol * .34 * (1. - .75 * rua) + vec3(1., .55, .18) * (brilhoA + brilhoB) * .5;
           c += pega * (longe * 1.05 + rente * perto * .95) * chuva * livre;
           /* respingo: pontos que nascem e somem no asfalto */
-          vec2 g = vec2(p.x * 105., p.y * 230.), cel = floor(g); float ph = s1(cel.x * 1.3 + cel.y * 57.) + vida * 1.7, q = floor(ph), fr = ph - q;
-          float cai = step(.86, s1(cel.x * 3.1 + cel.y * 17. + q * 7.)) * smoothstep(.5, .1, length(fract(g) - .5)) * (1. - fr) * smoothstep(chao + .02, chao + .12, st.y);
-          c += (vec3(.03, .04, .06) + halo * .3) * cai * chuva;
+          float fundura = mix(1.9, 1., smoothstep(chao, 1., st.y)); vec2 g = vec2(p.x * 74., p.y * 172.) * fundura; g.x += s1(floor(g.y) * 3.7) * 9.; vec2 cel = floor(g); float ph = s1(cel.x * 1.3 + cel.y * 57.) + vida * 2.6, q = floor(ph), fr = ph - q;
+          vec2 lugar = (vec2(s1(cel.x * 5.3 + cel.y * 11. + q * 3.), s1(cel.x * 7.9 + cel.y * 23. + q * 13.)) - .5) * .6; float raio = length(fract(g) - .5 - lugar), abre = .05 + .15 * fr;
+          float cai = step(.8, s1(cel.x * 3.1 + cel.y * 17. + q * 7.)) * smoothstep(.055, .0, abs(raio - abre)) * (1. - fr) * (1. - fr) * smoothstep(chao + .02, chao + .12, st.y);      // um anel pequeno que abre e some
+          c += (vec3(.05, .055, .07) + c * .35) * cai * chuva;
         }
         /* longe da lente é um painel iluminado por refletor: quente no meio, caindo nas pontas */
         float longe1 = 1. - perto; vec2 e1 = (st - vec2(.56, .36)) * vec2(1.25, 1.1); float foco = exp(-dot(e1, e1) * 3.1), queda = mix(.34 + 1.12 * foco, 1., perto);

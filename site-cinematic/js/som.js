@@ -8,9 +8,11 @@ export const niveis = (t, T) => {
   return {
     zumbido: acesas * (1 - .92 * passaSuave(t, T.acorda, T.dentro)) * (.5 + .5 * passaSuave(t, T.painel, T.painel + .6)),
     /* o carrinho da câmera no trilho e o ar do galpão passando: é o que se ouve num celular durante a travessia */
-    carrinho: passaSuave(t, T.viagem - .1, T.viagem + 1.5) * (1 - passaSuave(t, T.dentro - 2.4, T.dentro - .3)), corre: .6 + .4 * Math.sin(Math.PI * faixa(t, T.viagem, T.dentro)),
+    carrinho: Math.max(passaSuave(t, T.viagem - .1, T.viagem + 1.5) * (1 - passaSuave(t, T.dentro - 2.4, T.dentro - .3)), t < T.recuo ? 0 : .8 * passaSuave(t, T.recuo, T.recuo + .7) * (1 - passaSuave(t, T.recuo + 1.8, T.claquete))),
+    corre: .6 + .4 * Math.max(Math.sin(Math.PI * faixa(t, T.viagem, T.dentro)), Math.sin(Math.PI * faixa(t, T.recuo, T.recuo + 3))),
     pincel: x > 0 && x < 1 ? duas : 0,
-    chuva: dentro * (.88 + .12 * Math.sin(t * .9)) * (1 - .38 * passaSuave(t, T.frase - .5, T.frase) * (1 - .5 * passaSuave(t, T.frase + .8, T.frase + 3))), abre: passaSuave(t, T.acorda + .6, T.dentro + .4),
+    /* a chuva cresce até o nome ficar pronto e abre espaço para o pincel e para a frase */
+    chuva: dentro * (.62 + .42 * passaSuave(t, T.pinta, T.pintou) + .08 * Math.sin(t * .9)) * (1 - .3 * duas * (x > 0 && x < 1 ? 1 : 0)) * (1 - .38 * passaSuave(t, T.frase - .5, T.frase) * (1 - .5 * passaSuave(t, T.frase + .8, T.frase + 3))), abre: passaSuave(t, T.acorda + .6, T.dentro + .4),
     motor: passaSuave(t, T.acorda + .35, T.acorda + 1.7) * (.45 + .55 * dentro), giraMotor: .55 + .45 * passaSuave(t, T.acorda + .3, T.acorda + 1.3)
   };
 };
@@ -42,7 +44,7 @@ export class Som {
     liga(this.rodas, filtro('bandpass', 620, 1.1), g(.17), this.carrinho); const vento = gira(this.chiado); vento.playbackRate.value = .77; liga(vento, filtro('bandpass', 1500, .6), g(.028), this.carrinho);
 
     /* pincel na lataria */
-    this.pincel = g(0); liga(this.pincel, this.geral); const cerdas = gira(this.chiado); cerdas.playbackRate.value = .9; liga(cerdas, filtro('bandpass', 2900, .9), g(.075), this.pincel);
+    this.pincel = g(0); liga(this.pincel, this.geral); const cerdas = gira(this.chiado); cerdas.playbackRate.value = .9; liga(cerdas, filtro('bandpass', 2500, .8), g(.3), this.pincel); const cabo = gira(this.chiado); cabo.playbackRate.value = .6; liga(cabo, filtro('bandpass', 950, 1.2), g(.22), this.pincel);
 
     /* chuva: corpo grave, chiado e pingos soltos. A porta abre conforme a câmera chega. */
     this.chuva = g(0); this.porta = filtro('lowpass', 500, .4); liga(this.chuva, this.porta, this.geral);
@@ -63,7 +65,7 @@ export class Som {
         const i0 = Math.floor(k * passo), a = (k % 4 === 0 ? 1 : .72) * (.86 + .28 * r()), f = 50 + 7 * r(); let b = 0;
         for (let i = 0; i < passo * 2.4; i++) { b += ((r() * 2 - 1) - b) * .12; d[(i0 + i) % n] += a * (Math.sin(2 * Math.PI * f * i / sr) * .8 + b * .9) * Math.min(1, i / 40) * Math.exp(-i / passo * 2.1); }
       }
-    })); liga(this.rotacao, g(.25), this.motor); const tic = g(0); this.motor2 = tic; liga(this.rotacao, filtro('bandpass', 760, 1.4), g(.55), tic, this.geral);     // o bate-pino, que também passa no celular
+    })); liga(this.rotacao, filtro('highpass', 62, .7), g(.17), this.motor); const tic = g(0); this.motor2 = tic; liga(this.rotacao, filtro('bandpass', 640, 1.1), g(.85), tic, this.geral);     // o bate-pino, que também passa no celular
   }
   estalo(em, { f, q = 1, dur, v, eco = .5, tipo = 'bandpass' }) {
     const c = this.c, s = c.createBufferSource(), b = c.createBiquadFilter(), a = c.createGain(), e = c.createGain(); s.buffer = this.chiado; b.type = tipo; b.frequency.value = f; b.Q.value = q; e.gain.value = eco;

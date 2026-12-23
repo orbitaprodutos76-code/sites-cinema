@@ -59,7 +59,7 @@ const TEXTOS = {
     frase: 'Esse site é igual ao de todo mundo.',
     pergunta: 'Como se chama a sua empresa?',
     filme: 'FILME',
-    dica: 'nome da sua empresa',
+    dica: 'nome da sua empresa', vazio: 'escreva o nome aqui', falta: 'Escreva o nome da empresa, ou toque em Ação de novo para seguir sem nome.', cabe: 'O caminhão tem espaço para 40 letras.',
     cena: 'CENA',
     tomada: 'TOMADA',
     direcao: 'DIREÇÃO',
@@ -92,7 +92,7 @@ const TEXTOS = {
 html,body{height:100%;overflow:hidden;background:var(--preto);overscroll-behavior:none;-webkit-text-size-adjust:100%}
 
 /* ---------- o site de todo mundo ---------- */
-#pagina{position:fixed;inset:0;overflow:hidden auto;overscroll-behavior:none;background:#fff;color:#2b3440;transform-origin:0 0;will-change:transform;backface-visibility:hidden;font:400 16px/1.6 system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;-webkit-font-smoothing:antialiased}
+#pagina{position:fixed;inset:0;height:var(--alto,100%);overflow:hidden auto;overscroll-behavior:none;background:#fff;color:#2b3440;transform-origin:0 0;will-change:transform;backface-visibility:hidden;font:400 16px/1.6 system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;-webkit-font-smoothing:antialiased}
 #pagina a{color:inherit;text-decoration:none}
 #pagina h1,#pagina h2,#pagina h3{line-height:1.2;font-weight:700;color:#17202b}
 .dentro{max-width:1120px;margin:0 auto;padding:0 24px}
@@ -132,8 +132,8 @@ html,body{height:100%;overflow:hidden;background:var(--preto);overscroll-behavio
 }
 
 /* ---------- o corte ---------- */
-#cena{position:fixed;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;visibility:hidden}
-#filme{position:fixed;inset:0;z-index:3;visibility:hidden;color:var(--branco);font:700 20px/1.2 var(--texto);touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#cena{position:fixed;inset:0;width:100%;height:var(--alto,100%);z-index:2;pointer-events:none;visibility:hidden}
+#filme{position:fixed;inset:0;height:var(--alto,100%);z-index:3;visibility:hidden;color:var(--branco);font:700 20px/1.2 var(--texto);touch-action:manipulation;user-select:none;-webkit-user-select:none}
 #queda,#veu{position:absolute;inset:0;background:var(--preto);opacity:0;pointer-events:none}
 #corta{position:absolute;inset:0;display:grid;place-items:center;font:400 min(21vw,25vh,250px)/1 var(--titulo);letter-spacing:-.035em;opacity:0;pointer-events:none;will-change:transform}
 #contagem{position:absolute;left:50%;top:50%;width:min(62vw,46vh,380px);aspect-ratio:1;transform:translate(-50%,-50%);opacity:0;pointer-events:none}
@@ -187,7 +187,7 @@ html,body{height:100%;overflow:hidden;background:var(--preto);overscroll-behavio
    __filme.irPara(12.5) congela o filme nesse segundo; __filme.tocar() solta. */
 (() => {
   const $ = id => document.getElementById(id), pagina = $('pagina'), filme = $('filme');
-  const T = { corta: 3.5, escuro: 4.5, volta: 4.6, recuo: 5.3, luz1: 6.9, luz2: 7.8, luz3: 8.7, claquete: 9.3, recuoFim: 10.4, espera: 10.6, batida: 10.86, sai: 11.05, viagem: 11.4, painel: 12.2, acorda: 14.4, dentro: 17.6, pinta: 18.1, pintou: 20.6, frase: 22.3, botoes: 23, fim: 24.4 };
+  const T = { corta: 3.5, escuro: 4.5, volta: 4.5, recuo: 5, luz1: 6.9, luz2: 7.8, luz3: 8.7, claquete: 9.3, recuoFim: 10.4, espera: 10.6, batida: 10.86, sai: 11.05, viagem: 11.4, painel: 12.2, acorda: 14.4, dentro: 17.6, pinta: 18.1, pintou: 20.6, frase: 22.3, botoes: 23, fim: 24.4 };
   const calmo = new URLSearchParams(location.search).has('calmo') || matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (calmo) Object.assign(T, { luz1: 6.1, luz2: 6.6, luz3: 7.1, claquete: 7.6, recuoFim: 7.6, espera: 8.6, batida: 8.86, sai: 9, viagem: 9.5, painel: 9.6, acorda: 10, dentro: 11.5, pinta: 11.7, pintou: 12.7, frase: 13.4, botoes: 14, fim: 15 });   // cortes no lugar dos voos
   const q = new URLSearchParams(location.search);
@@ -251,13 +251,13 @@ html,body{height:100%;overflow:hidden;background:var(--preto);overscroll-behavio
   $('carga').textContent = TEXTOS.carregando;
   F.camadas.push((t, vida) => {
     if (!F.cortado) return;
-    const cai = faixa(t, T.corta, T.corta + .09), volta = faixa(t, T.volta, T.volta + .45), v2 = volta * volta * (3 - 2 * volta);
-    queda.style.opacity = t < T.recuo ? .9 * cai * (1 - v2) : 0;
-    const entra = expo(faixa(t, T.corta + .03, T.corta + .3)), some = faixa(t, T.escuro - .14, T.escuro);
-    palavra.style.opacity = t < T.corta + .03 || t >= T.escuro ? 0 : 1 - some;
-    palavra.style.transform = F.calmo ? 'none' : `scale(${(1.32 - .32 * entra + .03 * faixa(t, T.corta + .3, T.escuro)).toFixed(4)})`;
+    const cai = faixa(t, T.corta, T.corta + .09), volta = faixa(t, T.volta, T.recuo), v2 = volta * volta * (3 - 2 * volta);
+    queda.style.opacity = .95 * cai * (1 - v2);                       // a luz termina de voltar no quadro em que a câmera arranca: a página não fica parada esperando
+    const entra = expo(faixa(t, T.corta + .02, T.corta + .3)), some = faixa(t, T.escuro - .04, T.escuro);
+    palavra.style.opacity = t < T.corta + .02 || t >= T.escuro ? 0 : 1 - some;
+    palavra.style.transform = F.calmo ? 'none' : `scale(${(1.95 - .95 * entra + .05 * faixa(t, T.corta + .3, T.escuro)).toFixed(4)})`;
     /* a claquetada seca do diretor: a página leva um tranco e assenta no mesmo lugar, bem antes do recuo */
-    if (t < T.recuo) { const x = t - T.corta, k = F.calmo || x > .6 ? 0 : Math.exp(-x * 11) * Math.min(1, x * 40); pagina.style.transform = k ? `translate3d(0,${(k * 15 * Math.cos(x * 34)).toFixed(2)}px,0) scale(${(1 + k * .012).toFixed(5)})` : 'none'; }
+    if (t < T.recuo) { const x = t - T.corta, y = F.calmo || x > .6 ? 0 : Math.round(18 * Math.exp(-x * 11) * Math.min(1, x * 40) * Math.cos(x * 34)); pagina.style.transform = y ? `translate3d(0,${y}px,0)` : 'none'; }   // só pixel inteiro: escala aqui deixaria o texto mole até o recuo
     const espera = t === T.escuro && !F.pronto;
     contagem.style.opacity = espera ? 1 : 0;
     if (!document.getElementById('falha')) numero.style.display = ''; else { contagem.style.opacity = 0; }

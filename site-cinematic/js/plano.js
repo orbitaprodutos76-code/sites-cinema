@@ -12,7 +12,7 @@ export class Plano {
     this.estudio = caixa(this.fundo, 'inset:0;width:100%;height:100%;object-fit:cover', 'img'); this.estudio.alt = '';
     this.escuro = caixa(this.fundo, 'inset:0;background:#0a0908');
     this.haste = caixa(this.fundo, 'background:linear-gradient(90deg,#060505,#2a251f 40%,#0b0a09);transform-origin:50% 0'); this.corpo = caixa(this.fundo, 'background:#0b0a0a;transform-origin:0 0;box-shadow:0 0 0 1px #2b2724,0 0 90px rgba(255,180,100,.10)');
-    this.frente = document.createElement('div'); this.frente.style.cssText = 'position:fixed;inset:0;overflow:hidden;z-index:2;pointer-events:none;visibility:hidden;background:#0a0908'; pagina.after(this.frente);
+    this.frente = document.createElement('div'); this.frente.style.cssText = 'position:fixed;inset:0;overflow:hidden;z-index:2;pointer-events:none;visibility:hidden'; pagina.after(this.frente);
     this.painel = caixa(this.frente, 'left:0;top:0;transform-origin:0 0;will-change:transform;box-shadow:0 0 0 22px #6d4d2c');
     this.chuva = caixa(this.frente, 'inset:0;width:100%;height:100%', 'canvas'); const r = dado(9); this.gotas = Array.from({ length: 190 }, () => [r(), r(), .35 + r() * .65]);
     this.mede();
@@ -43,7 +43,8 @@ export class Plano {
     this.pagina.style.transform = e ? `translate(${x}px,${y}px) scale(${k})` : 'none';
     this.corpo.style.cssText += `;width:${w + 2 * b[0] * h}px;height:${h * (1 + b[1] + b[2])}px;border-radius:${b[3] * (this.emPe ? w * 2 : h)}px;transform:translate(${x - b[0] * h * k}px,${y - b[1] * h * k}px) scale(${k})`;
     this.haste.style.cssText += `;left:${x + w * k / 2 - h * .011}px;top:${y + h * k}px;width:${h * .022}px;height:${h}px;opacity:${passaSuave(t, q.recuo + .3, q.recuo + 1.5)}`;
-    this.escuro.style.opacity = 1 - (passaSuave(t, q.luz1, q.luz1 + .5) + passaSuave(t, q.luz2, q.luz2 + .5) + passaSuave(t, q.luz3, q.luz3 + .5)) / 3 * (1 - passaSuave(t, q.sai, q.viagem + .35));
+    this.escuro.style.opacity = 1 - (passaSuave(t, q.luz1, q.luz1 + .5) + passaSuave(t, q.luz2, q.luz2 + .5) + passaSuave(t, q.luz3, q.luz3 + .5)) / 3 * (1 - passaSuave(t, q.sai, q.viagem + .35) * (1 - .42 * passaSuave(t, q.viagem + .4, q.painel + .5)));      // escurece para o aparelho sair e volta a meia-luz atrás do painel
+    this.corpo.style.opacity = this.haste.style.opacity = noGuincho ? 0 : 1;
     if (!noGuincho) return;
     const p = F.calmo ? this.voo.map(f => f(1e9)) : this.voo.map(f => f(t)), s = Math.exp(p[2]); this.painel.style.transform = `translate(${w / 2 - p[0] * s}px,${h / 2 - p[1] * s}px) scale(${s})`;
     const acorda = F.calmo ? 1 : passaSuave(t, q.acorda, q.acorda + 1.6), giro = F.calmo ? .55 : .35 + .65 * (.5 + .5 * Math.cos(vida * 2 * Math.PI * .8)) ** 2;

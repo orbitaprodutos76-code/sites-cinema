@@ -1,6 +1,6 @@
 /* A produção: carrega o estúdio por trás da página comum e liga claquete, som e botões ao relógio. */
 import { CENAS } from './foto.js';
-import { limpa, pinta, CABEM, EMOJI } from './nome.js';
+import { limpa, pinta, apara, CABEM, EMOJI } from './nome.js';
 import { faixa, passaSuave } from './util.js';
 import { Som } from './som.js';
 
@@ -38,7 +38,7 @@ export async function comeca() {
   F.palco = plano ? new mod.Plano(tela, pagina, T) : new mod.Estudio(tela, pagina, T);
   F.palco.poeFotos(tipo, imgs); batiza(''); await F.palco.aquece?.();
   F.camadas.push((t, vida) => { const no = t >= T.recuo; tela.style.visibility = no ? 'visible' : 'hidden'; if (no) F.palco.quadro(t, vida); else F.palco.prende(t); });
-  montaMesa(); addEventListener('resize', janela); addEventListener('orientationchange', () => setTimeout(janela, 250));
+  formato(); montaMesa(); addEventListener('resize', janela); addEventListener('orientationchange', () => setTimeout(janela, 250));
   /* a placa de vídeo caiu no meio: segue em 2D no mesmo segundo */
   tela.addEventListener('webglcontextlost', async e => { e.preventDefault(); const { Plano } = await import('./plano.js'), velho = F.palco, p = new Plano(tela, pagina, T); p.poeFotos(velho.foto.arq.slice(5), fotos[velho.foto.arq.slice(5)]); if (F.arte) p.poeNome(F.arte); F.palco = p; });
   F.ficouPronto();
@@ -53,11 +53,14 @@ export function batiza(bruto) {
 F.batiza = batiza;
 
 /* ---------- janela mudou de tamanho ---------- */
-let larguraDe = innerWidth, espera;
+let larguraDe = innerWidth, alturaDe = innerHeight, espera;
+/* o formato em pé ou deitado é decidido aqui, não no CSS: o teclado do celular encolhe a janela e não pode virar a claquete de lado */
+const formato = () => filme.classList.toggle('deitado', innerWidth / innerHeight >= .9 && innerWidth >= 480);
+const trava = h => document.documentElement.style.setProperty('--alto', h ? h + 'px' : '100%');
 function janela() {
-  if (document.activeElement === campo && innerWidth === larguraDe) return;     // o teclado do celular não mexe no cenário
+  if (document.activeElement === campo && innerWidth === larguraDe) { if (innerHeight < alturaDe) { trava(alturaDe); teclado(); } return; }     // o teclado do celular não mexe no cenário
   clearTimeout(espera); espera = setTimeout(async () => {
-    larguraDe = innerWidth; if (F.cortado) F.fixa(); ajustaCampo(); const antes = F.palco.foto; F.palco.mede();
+    larguraDe = innerWidth; alturaDe = innerHeight; trava(0); formato(); if (F.cortado) F.fixa(); ajustaCampo(); const antes = F.palco.foto; F.palco.mede();
     if (F.palco.foto !== antes) { const tipo = F.palco.foto.arq.slice(5); F.palco.poeFotos(tipo, await trazFotos(tipo)); batiza(F.nome); }
     F.desenha();
   }, 120);
@@ -72,7 +75,7 @@ const CAIXA = 'M4 9.5v5h3.5L12 18.5v-13L7.500 9.5z', ALTO = CAIXA + 'M15.5 9a4.2
 function montaMesa() {
   const C = TEXTOS.claquete, X = TEXTOS.barra, item = (a, b) => cria('div', {}, cria('dt', { textContent: a }), cria('dd', { textContent: b }));
   veu = cria('div', { id: 'veu' });
-  campo = cria('input', { id: 'campo', type: 'text', name: 'empresa', placeholder: C.dica, maxLength: CABEM, autocomplete: 'organization', spellcheck: false, enterKeyHint: 'go' }); campo.setAttribute('autocapitalize', 'words');
+  campo = cria('input', { id: 'campo', type: 'text', name: 'empresa', placeholder: C.dica, autocomplete: 'organization', spellcheck: false, enterKeyHint: 'go' }); campo.setAttribute('autocapitalize', 'words');
   cima = cria('i', { className: 'taco cima' }); const sem = cria('button', { type: 'button', id: 'sem', textContent: C.semNome });
   forma = cria('form', { id: 'claquete', noValidate: true },
     cria('div', { className: 'tacos', ariaHidden: 'true' }, cria('i', { className: 'taco baixo' }), cria('i', { className: 'dobra' }), cima),
@@ -86,8 +89,15 @@ function montaMesa() {
   fim = cria('div', { id: 'fim' }, cria('h1', {}, linhas[0], ' ', linhas[1]), botoes);
   filme.append(cria('div', { id: 'palco-claquete' }, forma), fim, veu, barra); filme.addEventListener('wheel', e => e.preventDefault(), { passive: false });
 
-  let demora; campo.addEventListener('input', e => { if (!e.isComposing && campo.value !== campo.value.replace(EMOJI, '')) campo.value = campo.value.replace(EMOJI, ''); ajustaCampo(); clearTimeout(demora); demora = setTimeout(() => { if (!F.acao) batiza(campo.value); }, 260); });
-  forma.addEventListener('submit', e => { e.preventDefault(); clearTimeout(demora); acao(campo.value); });
+  let demora; campo.addEventListener('input', e => {
+    if (!e.isComposing) { const v = campo.value.replace(EMOJI, ''), c = e.inputType === 'insertText' && e.data?.length === 1 ? v.slice(0, CABEM) : apara(v); if (v !== c) pede(C.cabe); if (c !== campo.value) campo.value = c; }
+    ajustaCampo(); clearTimeout(demora); demora = setTimeout(() => { if (!F.acao) batiza(campo.value); }, 260); });
+  forma.addEventListener('submit', e => {
+    e.preventDefault(); clearTimeout(demora);
+    /* o nome é a graça do filme: vazio, a claquete pede uma vez. Na segunda, segue sem nome. */
+    if (!limpa(campo.value) && !pediu) { pediu = true; campo.placeholder = C.vazio; pede(C.falta); campo.focus({ preventScroll: true }); return; }
+    acao(campo.value);
+  });
   sem.onclick = () => { clearTimeout(demora); campo.value = ''; ajustaCampo(); acao(''); };
   pular.onclick = () => { if (F.t < T.espera) salta(T.espera); else if (!F.acao) acao(campo.value); else if (F.t < T.fim) salta(T.fim); };
   denovo.onclick = () => salta(0);
@@ -98,13 +108,20 @@ function montaMesa() {
   zap(); F.camadas.push(mesa); F.aoCortar.push(() => { focou = false; if (som) som.antes = T.corta - .001; });
 }
 /* nome comprido encolhe sem trocar de letra. É escala, não corpo menor: letra abaixo de 16 px faz o iPhone dar zoom na página. */
-function ajustaCampo() { const s = campo.style; s.setProperty('--k', 1); s.setProperty('--k', Math.max(.5, Math.min(1, campo.clientWidth / campo.scrollWidth)).toFixed(3)); }
+function ajustaCampo() {
+  const s = campo.style, mede = () => { s.setProperty('--k', 1); return campo.clientWidth / campo.scrollWidth; }; campo.classList.remove('longo'); let k = mede();
+  if (k < .52) { campo.classList.add('longo'); k = mede(); }                    // muito comprido: a letra estreita mostra o nome inteiro
+  s.setProperty('--k', Math.max(.5, Math.min(1, k * .985)).toFixed(3));
+}
+/* a linha FILME acende e o leitor de tela explica */
+let pediu = false;
+function pede(texto) { $('#narrador').textContent = texto; const l = campo.parentElement; l.classList.remove('pede'); void l.offsetWidth; l.classList.add('pede'); }
 
 /* teclado do celular: a claquete sobe com ele, com o campo e o botão sempre à vista */
 let sobe = 0;
 function teclado() {
   if (F.acao) return; const v = visualViewport, base = v.offsetTop + v.height, acaoY = forma.offsetTop + forma.offsetHeight - 46;      // o link de baixo pode ficar atrás do teclado, o botão não
-  sobe = innerHeight - base > 90 ? Math.max(0, acaoY + 10 - base) : 0;
+  sobe = alturaDe - base > 90 ? Math.max(0, acaoY + 10 - base) : 0;
 }
 
 function acao(nome) {
@@ -131,7 +148,7 @@ function mesa(t, vida) {
     t = F.t; if (t >= T.recuo) F.palco.quadro(t, vida); else F.palco.prende(t);
   }
   let escuro = salto ? Math.max(0, 1 - Math.abs(vida - salto.em) / MEIO) : 0; if (salto?.foi && !escuro) salto = null;
-  if (F.calmo) for (const c of [T.recuo + .5, T.viagem + .5]) escuro = Math.max(escuro, 1 - Math.abs(t - c) / .45);
+  if (F.calmo) for (const c of [T.recuo + .5, T.viagem + .5]) escuro = Math.max(escuro, 1 - Math.abs(t - c) / .3);
   veu.style.opacity = Math.min(1, escuro * 1.3);
 
   /* claquete */

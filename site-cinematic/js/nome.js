@@ -10,6 +10,10 @@ export function limpa(bruto) {
     .replace(EMOJI, ' ')
     .replace(/[\p{Cc}\p{Cs}\p{Co}\p{Cn}]/gu, ' ').replace(/\s+/g, ' ').trim().slice(0, CABEM).trim();
 }
+/* comprido demais: para na última palavra inteira que cabe */
+export function apara(v) {
+  if (v.length <= CABEM) return v; const c = v.slice(0, CABEM), e = c.lastIndexOf(' '); return v[CABEM] === ' ' || e < CABEM * .5 ? c : c.slice(0, e);
+}
 
 const LETRA = '"Dela","Arial Black",Impact,sans-serif';
 
