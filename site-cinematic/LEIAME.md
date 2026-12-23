@@ -27,7 +27,7 @@ No topo do script do `index.html`:
 const CONFIG = { whatsapp: '' };   // país + DDD + número, só dígitos
 ```
 
-Vazio, "Quero o meu" abre o WhatsApp com a mensagem pronta e a pessoa escolhe para quem mandar. **Este repositório é público:** o número só deve entrar na cópia que vai ao ar. Os textos do site ficam no objeto `TEXTOS`, logo abaixo.
+Vazio, "Quero o meu site" abre o WhatsApp com a mensagem pronta e a pessoa escolhe para quem mandar. **Este repositório é público:** o número só deve entrar na cópia que vai ao ar. Os textos do site ficam no objeto `TEXTOS`, logo abaixo.
 
 ## Capturar um quadro
 O filme inteiro obedece a um relógio só. No console do navegador:
@@ -40,7 +40,7 @@ __filme.tocar()        // volta a andar
 Ou pelo terminal, com o site aberto e o Playwright instalado:
 
 ```bash
-node _capturas/captura.mjs http://localhost:8000/ celular 0 4 12.5 25 "--nome=Guincho do Zé"
+node _capturas/captura.mjs http://localhost:8000/ celular 0 4 12.5 24.4 "--nome=Guincho do Zé"
 ```
 
 ## Antes de ir ao ar
