@@ -85,7 +85,7 @@ def monta(q, larg=540):
     s = zera(); s.render.fps = 24
     import morto, dobra, rua, vivo
     if q < 144:
-        FS, solo = morto.monta(q); morto.mundo_morto(q, **({'forca': 5.5, 'visto': .16} if q > 100 else {'visto': .55} if q < 47 else {'visto': .60}))
+        FS, solo = morto.monta(q); morto.mundo_morto(q, **({'forca': 2.4, 'visto': .30} if q > 100 else {'visto': .55} if q < 47 else {'visto': .60}))
         if 47 < q < 100: ceu.rebate(2.3, 20., 168., (.86, .93, 1.), 60.)
         if 100 < q < 110: ceu.rebate(2.2, 20., 170., (.80, .90, 1.), 60.)
         rua.monta(True)

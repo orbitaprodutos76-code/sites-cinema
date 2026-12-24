@@ -77,11 +77,11 @@ def telhas(m, rng, morta):
 def calha(m, x, z, ya, yb, cai=0., n=9, r=.07):
     a = np.linspace(pi, 2*pi, n); Y = np.linspace(ya, yb, 14); P = np.array([(x + r*cos(t), y, z + r*sin(t) - cai*((y-ya)/(yb-ya))**2) for y in Y for t in a]); i = (np.arange(13)[:, None]*n + np.arange(n-1)).ravel(); m.poe(P, np.stack([i, i+1, i+n+1, i+n], 1), I['metal'])
 
-def monta(estado='morta', semente=4, luz=None):
+def monta(estado='morta', semente=4, luz=None, tinta=None, apagadas=False):
     morta = estado == 'morta'; rng = np.random.default_rng(semente); m = Monte(); vao = lambda L: [(a, b, c, d) for a, b, c, d in L]; base = .42
     fr, tr = parede('x', -1), parede('x', 1); jan = [(-5, -3, .95, 2.45), (-1, 1, .95, 2.45), (3.4, 5.4, .95, 2.45)]; porta = (1.75, 2.75, base, 2.55); fund = [(-5.6, -3.6, .95, 2.45), (-1, 1, .95, 2.45), (4.6, 5.9, 1.25, 2.45)]; porta_f = (2.3, 3.25, base, 2.5)
     tabuas(m, fr, Y0, Y1, base, 3.30, jan + [porta], rng, morta); tabuas(m, tr, Y0, Y1, base, 3.15, fund + [porta_f], rng, morta)
-    for i, (a, b, c, d) in enumerate(jan): janela(m, fr, a, b, c, d, (not morta) or i == 1, rng, morta, tampa=morta and i == 2)
+    for i, (a, b, c, d) in enumerate(jan): janela(m, fr, a, b, c, d, ((not morta) and not (apagadas and i == 0)) or i == 1, rng, morta, tampa=morta and i == 2)
     for i, (a, b, c, d) in enumerate(fund): janela(m, tr, a, b, c, d, (not morta) or i == 1, rng, morta, venez=i < 2, tampa=morta and i == 0)
     for sg in (-1, 1):
         M = parede('y', sg); v = [(-1.6, .1, 1.0, 2.4), (1.8, 3.4, 1.0, 2.4)]; tabuas(m, M, X0, X1, base, ZP, v, rng, morta); tabuas(m, M, X0, X1, ZP, ZT, [(.1, .9, 4.6, 5.5)], rng, morta, True)
@@ -131,10 +131,10 @@ def monta(estado='morta', semente=4, luz=None):
                 u += .21
         z += .072; r += 1
     m.caixa((cx-a-.06, cy-b-.06, 8.05), (cx+a+.06, cy+b+.06, 8.14), I['concreto']); m.caixa((cx-.12, cy-.25, 8.14), (cx+.12, cy-.02, 8.34), I['tijolo'])
-    m.caixa((X0+.03, Y0+.03, -1.5 if morta else -.3), (X1-.03, Y1-.03, base+.01), I['concreto']); return m.malha('casa_' + estado, materiais(estado, luz), liso=False)
+    m.caixa((X0+.03, Y0+.03, -1.5 if morta else -.3), (X1-.03, Y1-.03, base+.01), I['concreto']); return m.malha('casa_' + estado, materiais(estado, luz, tinta), liso=False)
 
 # ---------------------------------------------------------------- materiais
-def materiais(estado, luz=None):
+def materiais(estado, luz=None, tinta=None):
     morta = estado == 'morta'; out = []
     def ilha(t): return no(t, 'ShaderNodeNewGeometry', saida='Random Per Island')
     def pintura(nome, tinta, madeira, gasto, rug=.55):
@@ -145,7 +145,7 @@ def materiais(estado, luz=None):
         mad = mist(t, f, madeira, tuple(c*.35 for c in madeira))
         c = mist(t, desc, cor, mad) if gasto > 0 else cor; b = relevo(t, (f*.25 - desc*.7) if gasto > 0 else f*.15, .6, .006)
         fecha(t, principled(t, Base_Color=c, Roughness=rug + (.25 if morta else 0), Specular_IOR_Level=.3, Normal=b)); return m
-    creme = (.80, .69, .50)
+    creme = tinta or (.80, .69, .50)
     out.append(pintura('tabua', (.50, .51, .49) if morta else creme, (.20, .165, .13), .62 if morta else 0.))
     out.append(pintura('guarnicao', (.52, .51, .47) if morta else (.86, .82, .74), (.21, .175, .14), .75 if morta else 0.))
     m, t = material('telha'); r = ilha(t); p = no(t, 'ShaderNodeTexCoord', saida=3); g = ruido(t, p, 120, 3, .7); q = ruido(t, p, .55, 5)
