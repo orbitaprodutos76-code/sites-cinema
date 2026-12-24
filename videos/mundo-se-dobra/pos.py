@@ -42,3 +42,6 @@ def grao(px, forca=.018, semente=1):
     """px 0..1 ja com cor. Grao de filme: mais forte no meio-tom, levemente macio"""
     g = np.random.default_rng(semente).normal(0, 1, (*px.shape[:2], 1)).astype(np.float32); c = np.random.default_rng(semente + 1).normal(0, 1, px.shape).astype(np.float32); g = borra(g, .6)*1.7*.85 + borra(c, .6)*1.7*.35
     l = px.mean(-1, keepdims=True); return np.clip(px + g*forca*(.35 + 2.6*l*(1 - l)), 0, 1)
+
+def satura(im, k):
+    l = im @ np.array([.2126, .7152, .0722], np.float32); return np.maximum(l[..., None] + (im - l[..., None])*k, 0)

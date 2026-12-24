@@ -1,0 +1,4 @@
+Tudo o que aparece na imagem e gerado por codigo neste repositorio. Nenhuma textura, foto ou modelo externo.
+Fontes (SIL Open Font License 1.1, textos em fontes/):
+- Archivo Condensed Black (peso 900, largura 62), da familia variavel Archivo. Copyright The Archivo Project Authors. Pacote npm @fontsource-variable/archivo.
+- Montserrat 500, 600 e 800. Copyright The Montserrat Project Authors. Pacote npm @fontsource/montserrat.

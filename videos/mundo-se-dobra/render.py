@@ -49,11 +49,12 @@ def revela(lin, exposicao=0.0, look='AgX - Medium High Contrast', temp=None):
     im = imagem('rev', np.maximum(lin, 0)); im.save_render(tmp, scene=s); bpy.data.scenes.remove(s); bpy.data.images.remove(im)
     im = bpy.data.images.load(tmp); im.colorspace_settings.name = 'Non-Color'; w, h = im.size; b = np.empty(w*h*4, np.float32); im.pixels.foreach_get(b); bpy.data.images.remove(im); return b.reshape(h, w, 4)[::-1, :, :3].copy()
 
-def acaba(nome, saida, exposicao=0., look='AgX - Medium High Contrast', cru=.25, cor=None, qual=93, bri=.10, vin=.30, texto=None, gr=.018):
+def acaba(nome, saida, exposicao=0., look='AgX - Medium High Contrast', cru=.25, cor=None, qual=93, bri=.10, vin=.30, texto=None, gr=.018, nevoa=None):
     import pos; from PIL import Image
     d = pos.media(sorted(glob.glob(os.path.join(CACHE, nome + '_p[0-9][0-9].exr')))); ch = {k.split('.', 1)[-1]: v for k, v in d.items()}; normal = np.stack([ch['Denoising Normal.' + e] for e in 'XYZ'], -1)
     bruto = ch.get('Noisy Image', ch.get('Combined'))[..., :3]; limpo = tira_ruido(bruto, ch['Denoising Albedo'], normal)
     sujo = np.minimum(bruto, limpo*3 + .2); im = limpo*(1 - cru) + sujo*cru; esc = im.shape[1]/1080
+    if nevoa: d_ = ch['Denoising Depth.Z']; f_ = (1 - np.exp(-np.clip(d_ - nevoa[0], 0, 4000)/nevoa[1]))*(d_ < 5000)*(d_ > 0)*nevoa[3]; im = im*(1 - f_[..., None]) + np.array(nevoa[2], np.float32)*f_[..., None]
     im = pos.lente(pos.brilho(im, forca=bri, esc=esc), vin=vin)
     if cor is not None: im = cor(im)
     px = revela(im, exposicao, look)

@@ -9,6 +9,11 @@ def sol(forca=5.0, cor=(1.0, .66, .36), ang=.6, alt=SOL_ALT, lado=SOL_LADO):
     l = bpy.data.lights.new('sol', 'SUN'); l.energy = forca; l.color = cor; l.angle = radians(ang); o = objeto('sol', l)
     o.rotation_euler = Vector(dir_sol(alt, lado)).to_track_quat('Z', 'Y').to_euler(); return o
 
+def rebate(forca=1.0, alt=38., lado=186., cor=(1., .90, .76), ang=70.):
+    """rebatedor de set: luz larga e macia que vem de tras da camera e abre as sombras, sem marcar sombra propria"""
+    from mathutils import Vector
+    l = bpy.data.lights.new('rebate', 'SUN'); l.energy = forca; l.color = cor; l.angle = radians(ang); o = objeto('rebate', l); o.rotation_euler = Vector(dir_sol(alt, lado)).to_track_quat('Z', 'Y').to_euler(); return o
+
 def mundo_vivo(forca=1.0, nuvem=1.05, visto=.15):
     """ceu fisico + nuvens altas finas, acesas perto do sol"""
     w = bpy.data.worlds.new('vivo'); bpy.context.scene.world = w; w.use_nodes = True; t = w.node_tree; t.nodes.clear()
@@ -24,6 +29,7 @@ def mundo_vivo(forca=1.0, nuvem=1.05, visto=.15):
     baixo = z.faixa(.0, .42); c = mist(t, 1., ceu, mist(t, baixo, mist(t, perto, (1.05, .74, .60), (1.15, .72, .38)), (.80, .92, 1.12)), 'MULTIPLY'); c = mist(t, cir*.62, c, mist(t, .35, quente, (1., .9, .85)))
     c = mist(t, cum*.88, c, mist(t, luz, sombra, quente))
     halo = cs.faixa(.86, 1.0, suave=False)**4.; c = mist(t, 1., c, mist(t, halo, (0, 0, 0), (15., 7.6, 2.6)), 'ADD')
+    disco = cs.faixa(.99994, .99998)*no(t, 'ShaderNodeLightPath'); c = mist(t, 1., c, mist(t, disco, (0, 0, 0), (2600., 1700., 800.)), 'ADD')      # o sol que se ve; quem ilumina e a lampada
     # a camera ve o ceu mais escuro que a luz dele: filtro graduado, como em comercial
     bg = no(t, 'ShaderNodeBackground', Color=c, Strength=no(t, 'ShaderNodeLightPath')*(forca*visto - forca) + forca)
     o = t.nodes.new('ShaderNodeOutputWorld'); t.links.new(bg.q, o.inputs[0])

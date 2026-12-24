@@ -18,7 +18,7 @@ def colecao(nome, visivel=True):
 def malha(nome, V, F, mat=None, attrs=None, liso=True, matidx=None):
     """V (n,3); F (m,3) ou (m,4), ou lista desses blocos; attrs {nome: (dominio, tipo, array)}"""
     me = bpy.data.meshes.new(nome); V = np.asarray(V, np.float32)
-    blocos = [np.asarray(b, np.int32) for b in (F if isinstance(F, list) else [F]) if len(b)]
+    blocos = [np.asarray(b, np.int32) for b in (F if isinstance(F, list) and len(F) and np.ndim(F[0]) == 2 else [F]) if len(b)]
     me.vertices.add(len(V)); me.vertices.foreach_set('co', V.ravel())
     if blocos:
         idx = np.concatenate([b.ravel() for b in blocos]); tam = np.concatenate([np.full(len(b), b.shape[1], np.int32) for b in blocos])
@@ -93,7 +93,7 @@ def no(t, tipo, props=None, saida=0, **ins):
     for k, v in (props or {}).items(): setattr(n, k, v)
     for k, v in ins.items():
         s = n.inputs[int(k[1:])] if k[0] == 'i' and k[1:].isdigit() else n.inputs[k.replace('_', ' ')]; liga(t, s, v)
-    return V(t, n.outputs[saida]) if saida is not None else n
+    return V(t, n.outputs[saida]) if saida is not None else n   # saida: indice ou nome
 
 def mist(t, f, a, b, modo='MIX'):
     n = t.nodes.new('ShaderNodeMix'); n.data_type = 'RGBA'; n.blend_type = modo; n.clamp_factor = True

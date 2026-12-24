@@ -81,7 +81,7 @@ def folha_seca(rng, comp=.075):
 def mat_grama(nome='grama_viva', tom=(1., 1., 1.), posicao=None):
     m, t = material(nome); r, u, w = separa(t, atributo(t, 'dados'), True); seco = atributo(t, 'dados', saida=3)
     p = posicao(t) if posicao else no(t, 'ShaderNodeNewGeometry')
-    man = ruido(t, p, .55, 4); mic = ruido(t, p, 5.0, 3)                                                   # manchas grandes e pequenas do terreno
+    man = ruido(t, p, .55, 4)*.6 + ruido(t, p, .07, 4)*.4; mic = ruido(t, p, 5.0, 3)                                                   # manchas grandes e pequenas do terreno
     v = (r*.62 + man*.55 + mic*.35 - .26).faixa(0, 1, suave=False)
     meio = rampa(t, v, [(0, (.022, .060, .011)), (.30, (.040, .098, .015)), (.62, (.068, .140, .020)), (1, (.130, .180, .032))])
     pe = mist(t, v, (.075, .078, .026), (.135, .125, .050)); ponta = mist(t, .35, meio, (.105, .165, .040))

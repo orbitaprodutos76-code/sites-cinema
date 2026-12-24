@@ -13,8 +13,31 @@ def camera_livre(s, pos, mira, lente, foco=None, f=4.0):
     if foco: c.dof.use_dof = True; c.dof.focus_distance = foco; c.dof.aperture_fstop = f; c.dof.aperture_blades = 7
     return o
 
+def frio(im): return im*np.array([.95, 1.0, 1.10], np.float32)
+
+def vivo_(im):
+    import pos; return pos.satura(im, 1.22)*np.array([1.02, 1.0, .97], np.float32)
+
+def contato(q):
+    """cena G: nome do servico, telefone e chamada sobre o asfalto. Entra do 384 ao 400, linha por linha"""
+    def poe(px):
+        from PIL import Image, ImageDraw, ImageFont
+        h, w = px.shape[:2]; k = w/1080; S = 2; cam = Image.new('L', (w*S, h*S), 0); d = ImageDraw.Draw(cam)
+        def linha(txt, peso, corpo, topo, espaco=0., i=0, alfa=1.0, entra=True):
+            f = ImageFont.truetype(os.path.join(AQUI, 'fontes', 'Montserrat-%d.ttf' % peso), corpo*k*S); e = espaco*k*S; larg = sum(f.getlength(c) + e for c in txt) - e; t = min(max((q - 384 - 4*i)/10, 0), 1) if entra else 1.; t = 1 - (1 - t)**4; x = (w*S - larg)/2
+            for c in txt: d.text((x, (topo + 24*(1 - t))*k*S), c, font=f, fill=int(255*alfa*t), anchor='ls'); x += f.getlength(c) + e
+        linha(P_['servico'], 600, 52, 1316, 9, 0); linha(P_['telefone'], 800, 84, 1418, 1, 1); linha(P_['chamada'], 500, 48, 1500, 1, 2); linha(P_['aviso'], 500, 26, 84, .5, alfa=.70, entra=False)
+        a = np.asarray(cam.resize((w, h), Image.LANCZOS), np.float32)[..., None]/255; return px*(1 - a) + np.array([1., .985, .955], np.float32)*a
+    return poe
+
 def ajustes(q):
     if q == 'grama': return dict(borrao=0, exposicao=.45, cru=.25, bri=.08, vin=.35)
+    if q == 122: return dict(borrao=.18, exposicao=1.15, bri=.14, cor=frio)
+    if q == 24: return dict(borrao=0, exposicao=1.1, cor=frio, bri=.16, cycles=dict(max_bounces=12, transmission_bounces=10))
+    if q == 420: return dict(borrao=.5, exposicao=1.15, vin=.35, cor=vivo_, nevoa=(95., 420., (.34, .25, .19), .5), texto=contato(q))
+    if q == 178: return dict(borrao=.5, exposicao=.8, cor=vivo_)
+    if q == 208: return dict(borrao=.5, exposicao=1.5, cor=vivo_)
+    if q == 150: return dict(borrao=.3, exposicao=.8, cor=vivo_)
     return dict(borrao=.5)
 
 def gramado_vivo(cam_xy, z=CHAO, perto=3.2, longe=60, rumo=0., abre=50, meio=9.):
@@ -57,4 +80,12 @@ def prova_grama():
 
 def monta(q, larg=540):
     if q == 'grama': return prova_grama()
-    raise SystemExit('quadro ainda nao montado')
+    s = zera(); s.render.fps = 24
+    import morto, dobra, rua, vivo
+    if q < 144:
+        FS, solo = morto.monta(q); morto.mundo_morto(q, **({'forca': 5.5} if q > 100 else {'visto': .55} if q < 47 else {})); rua.monta(True)
+        if 100 < q < 140: morto.caindo(q, FS, solo)
+        if 110 < q < 144: morto.fresta()
+        if q < 47: import gota; gota.monta(q, bpy.data.materials['grama_morta'])
+    else: vivo.monta(q)
+    dobra.camera_filme(s, q, **({'foco': .1335, 'fstop': 28.} if q < 47 else {})); s.frame_set(int(q)); return s
