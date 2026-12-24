@@ -28,11 +28,15 @@ def quads(f):
         S = np.arange(PG0, PG1, 1.5 if f > 70 else 3)
         for i, s in enumerate(S):
             a, b = pagina(s, f), pagina(min(s + (S[1]-S[0]), PG1), f)
-            for y in range(-46, 46, 23): add([(a[0],y,a[1]),(b[0],y,b[1]),(b[0],y+23,b[1]),(a[0],y+23,a[1])], (92,84,66) if (i//2) % 2 else (108,98,76))
+            for y in (-17, 0): add([(a[0],y,a[1]),(b[0],y,b[1]),(b[0],y+17,b[1]),(a[0],y+17,a[1])], (92,84,66) if (i//2) % 2 else (108,98,76))
         def T(x, y, z): a = pagina(CASA_X, f); d = x - CASA_X; return a[0]+d*cos(a[2])-z*sin(a[2]), y, a[1]+d*sin(a[2])+z*cos(a[2])
         caixa(add, T, (150,148,144))
         def T2(x, y, z): a = pagina(TEXTO_X, f); d = x - TEXTO_X; return a[0]+d*cos(a[2])-z*sin(a[2]), y, a[1]+d*sin(a[2])+z*cos(a[2])
         letreiro(add, 'SAME HOUSE.', lambda i: texto_velho(f, i), T2, (60,48,34))
+    if f < 144:                                           # vizinhos: parados e de pe
+        for x in range(5, 125, 8):
+            for a, b in ((-65,-41),(-41,-17),(17,41),(41,65)): add([(x,a,0),(x+8,a,0),(x+8,b,0),(x,b,0)], (128,122,104) if (x//8) % 2 else (118,112,95))
+    for lado in (-1, 1): caixa(add, lambda x,y,z,l=lado: (x+3, y*.8+36*l, z), (170,160,150) if f < 144 else (214,200,184)); [add([(px,17.6*lado+e,0),(px,17.6*lado+e+.3,0),(px,17.6*lado+e+.3,8),(px,17.6*lado+e,8)], (70,62,54)) for px, e in ((22,2*lado),(44,4*lado))]
     add([(-30,-60,0),(PG0,-60,0),(PG0,60,0),(-30,60,0)], (120,116,108)); return Q
 def caixa(add, T, cor):
     x0,x1,y0,y1,z = CASA_X-4, CASA_X+5, -8, 8, 3.2; t = 7.0; xm = CASA_X+.5

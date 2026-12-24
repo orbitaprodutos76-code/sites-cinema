@@ -7,7 +7,7 @@ FPS, N, W, H, SENSOR = 24, 432, 1080, 1920, 36.0          # sensor de 36 mm na V
 # ---------- marcos
 IMPACTO, ONDA_FIM, BORDA, PANCADA, DECOLA, SOBE, TOPO = 48, 78, 146, 166, 180, 318, 370
 # ---------- pagina (mundo morto): vai de x=PG0 a x=PG1 e enrola num cilindro de raio R, de longe para perto
-PG0, PG1, R, MEIA_LARG, ESPESSURA = 4.8, 98.0, 11.0, 46.0, 0.6
+PG0, PG1, R, MEIA_LARG, ESPESSURA = 4.8, 98.0, 11.0, 17.0, 0.6
 CASA_X, TEXTO_X = 66.0, 13.0
 GOTA_X, GOTA_R = 4.766, .007                                 # gota de 14 mm, a 14,6 cm da lente
 def _pchip(xs, ys):
@@ -89,9 +89,9 @@ def camera(f):
     """(x, y, z, rumo, inclinacao, tombo, lente). graus; inclinacao + olha para cima; tombo + inclina para a esquerda"""
     if f < DECOLA:
         k = suave(IMPACTO - 2, ONDA_FIM, f); x = 4.62*(1 - k) - .8*k; y = 0.0; z = .36 - .20*suave(34, 47, f)*(1-k) + (1.30-.36)*k; L = 90*(18/90)**k
-        olha = _pchip([0, 78, 100, 118, 134, 146, 156, 170], [0, 2, 14, 33, 45, 24, 7, 3]); empurra = .8*suave(PANCADA, PANCADA+4, f)
+        olha = _pchip([0, 78, 100, 118, 134, 146, 156, 170], [0, 2, 12, 26, 34, 22, 7, 3]); amplo = suave(84, 108, f) - suave(140, 158, f); torto = suave(92, 120, f) - suave(136, 154, f); empurra = .8*suave(PANCADA, PANCADA+4, f)
         tr = np.exp(-max(0, f-IMPACTO)/7)*(f >= IMPACTO)*.5 + np.exp(-max(0, f-PANCADA)/8)*(f >= PANCADA)*1.3
-        return x + empurra*0, y, z, tr*.6*sin(f*2.3), olha(f) + tr*sin(f*1.9), tr*.5*sin(f*1.3), L
+        return x, y - 2.2*torto, z - .35*torto, tr*.6*sin(f*2.3) + 2.5*torto, olha(f) + tr*sin(f*1.9), tr*.5*sin(f*1.3) + 9*torto, L - 4.5*amplo
     if f < SOBE:
         x, y, an, to, _ = _voo(f); z = 1.30 + .35*suave(DECOLA, DECOLA+26, f)
         return x, y, z, an, 2 - 3*suave(DECOLA, DECOLA+20, f), to, 18.0
