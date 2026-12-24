@@ -46,6 +46,12 @@ Metros. **x = frente, y = esquerda, z = cima.** Câmera de sensor 36 mm na verti
 7. **Trabalho pesado em lotes retomáveis** de até 8 minutos, pulando quadro que já existe. A máquina da nuvem pausa e pode sumir: commit e push do código e das imagens a cada etapa.
 
 ## 4. CENÁRIO
+**REVISÃO 2 DA DOBRA (vale sobre a versão anterior).** Na primeira prova do quadro 122, a casa parecia vista de cima, e não pendurada sobre nós: faltava referência de "em pé". Agora:
+- Só **o terreno da casa** se levanta: uma fita de 34 m de largura (`MEIA_LARG = 17`), com a borda cortada visível dos dois lados (0,6 m de terra, raízes, pedras). O céu aparece à esquerda e à direita dela.
+- Os **vizinhos não se mexem**: casas, postes, árvores e cercas ficam de pé, no chão, dos dois lados (casas em x = 69, y = ±36). Eles existem nos dois mundos.
+- A câmera abre para 13,5 mm, desce um pouco, sai do centro e inclina 9 graus. Tudo já está em `camera(f)`.
+- **Céu, sol e terrenos vizinhos trocam de morto para vivo no quadro 146**, quando a página cobre a tela inteira. A claridade sobre a página vai mudando de 140 a 147. Isto substitui a troca entre 128 e 142.
+- Teste do quadro 122: em miniatura, quem nunca viu o filme tem que dizer "a casa está de cabeça para baixo". Se disser "foto aérea", refazer.
 **A GRAMA É A PROVA DO FILME.** Tem que parecer foto de gramado de verdade, com cor de gramado de verdade.
 - Verde natural de grama saudável: base mais escura e amarelada, ponta mais clara, cada lâmina com tom, brilho e curvatura próprios. Nem verde-limão de desenho, nem verde-plástico, nem tapete liso.
 - Obrigatório: luz atravessando a lâmina, brilho seco na lateral, sombra de uma lâmina na outra, terra e palha aparecendo no fundo, algumas pontas secas, trevos e folhas soltas.
@@ -68,7 +74,7 @@ Escala real sempre. Só malha opaca, **sem folha com transparência** (é lento 
 
 ## 5. LUZ, CÂMERA E COR
 - **Mundo morto:** fim de tarde nublado, céu cinza-azulado frio, luz difusa fraca, sem sol. Única cor quente: a janela.
-- **Durante a onda:** o céu vai sendo tapado de verdade. No 134 a cena está quase no escuro, só com a janela acesa sobre a cabeça e uma fresta de céu nas laterais. **É nesse escuro que o céu e o sol trocam**, entre 128 e 142, sem ninguém ver.
+- **Durante a onda:** o céu vai sendo tapado de verdade. No 136 a cena está quase no escuro, com a janela acesa sobre a cabeça e o céu frio recortando as laterais. **O céu e o sol trocam no 146**, sem ninguém ver.
 - **Mundo novo:** sol de fim de tarde a 12° de altura, à frente e à esquerda (35°), 3.200 K, tamanho angular 0,6°. Céu físico do Blender. Sombras longas para a direita. As folhas recebem luz por trás: transmissão ligada, verde-limão na borda.
 - **Contraste entre os mundos é o filme.** Morto: baixa saturação, frio. Novo: quente na luz, sombra fria. Não é filtro laranja em tudo.
 - Lente com caráter: foco raso só na gota (f/4) e nas letras; no voo tudo nítido com borrão de velocidade. Leve distorção de borda, vinheta discreta, grão fino. **Brilho só em sol, janela e reflexo molhado, nunca no quadro todo.**
