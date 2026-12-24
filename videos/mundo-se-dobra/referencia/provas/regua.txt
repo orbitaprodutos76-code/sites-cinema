@@ -1,0 +1,19 @@
+voo: 119.2 m, 38.2 a 100.2 km/h
+ok   emenda 180: velocidade 0.00 -> 0.10 m/quadro
+ok   emenda 318: velocidade 1.16 -> 1.07 m/quadro
+ok   emenda 370: velocidade 0.03 -> 0.03 m/quadro
+ok   giro maximo 8.1 graus por quadro, no 205
+ok   folga minima ate a cerca 1.64 m, no quadro 242
+ok   parede ja de pe 6 m a frente da camera: 1.00 no quadro 192
+ok   NEW WORLD. ja deitou quando a camera chega, quadro 203; em pe e legivel por 25 quadros
+SAME HOUSE. em pe por 54 quadros
+rua comeca em y=1235 no quadro 420
+ok   pagina passa a 5.1 m da camera, no quadro 150
+ok   casa de cabeca para baixo na tela por 32 quadros (107 a 138)
+ok   SAME HOUSE. de x=168 a 909, letra com 107 px de altura
+ok   NEW WORLD. de x=178 a 904, letra com 103 px de altura
+casa no quadro 400: y 532 a 654
+nome no quadro 400: x 86 a 1007, y 739 a 955
+ok   nome inteiro dentro da area segura
+camera final a 92 m de altura
+TUDO OK

@@ -1,0 +1,12 @@
+{
+  "filme": "mundo-se-dobra",
+  "idioma": "en",
+  "nome": "VELDA",
+  "texto_velho": "SAME HOUSE.",
+  "texto_novo": "NEW WORLD.",
+  "servico": "LAWN & GARDEN",
+  "telefone": "(305) 555-0142",
+  "chamada": "Free estimate",
+  "aviso": "Concept film. Fictional company.",
+  "cores": { "casa": "#EFE3CC", "porta": "#1F4E57", "flor": "#FBF7EF" }
+}
