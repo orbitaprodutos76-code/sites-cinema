@@ -63,12 +63,13 @@ def acaba(nome, saida, exposicao=0., look='AgX - Medium High Contrast', cru=.25,
 
 if __name__ == '__main__':
     a = argparse.ArgumentParser(); a.add_argument('--quadros', default=''); a.add_argument('--largura', type=int, default=540); a.add_argument('--amostras', type=int, default=64); a.add_argument('--passada', type=int, default=32)
-    a.add_argument('--minutos', type=float, default=8); a.add_argument('--grama', action='store_true'); a.add_argument('--saida', default=os.path.join(AQUI, 'storyboard')); a.add_argument('--sufixo', default=''); a.add_argument('--so-acabar', action='store_true'); a = a.parse_args()
+    a.add_argument('--minutos', type=float, default=8); a.add_argument('--grama', action='store_true'); a.add_argument('--saida', default=os.path.join(AQUI, 'storyboard')); a.add_argument('--sufixo', default=''); a.add_argument('--regiao', default=''); a.add_argument('--so-acabar', action='store_true'); a = a.parse_args()
     import cena; os.makedirs(a.saida, exist_ok=True); lista = ['grama'] if a.grama else [float(q) for q in a.quadros.split(',')]
     for q in lista:
         nome = ('grama' if q == 'grama' else 'q%05.1f' % q) + '_%d%s' % (a.largura, a.sufixo); t = time.time(); aj = cena.ajustes(q); pronto = True
         if not a.so_acabar:
             s = cena.monta(q, a.largura); ajusta(s, a.largura, a.passada, aj.pop('borrao', .5)); extra = aj.pop('cycles', {}); [setattr(s.cycles, k, v) for k, v in extra.items()]; print('MONTADA %s %.1fs' % (nome, time.time() - t), flush=True)
+            if a.regiao: x0, x1, y0, y1 = map(float, a.regiao.split(',')); r = s.render; r.use_border = r.use_crop_to_border = True; r.border_min_x, r.border_max_x, r.border_min_y, r.border_max_y = x0, x1, 1 - y1, 1 - y0      # so para olhar um pedaco em tamanho final
             pronto = passadas(s, nome, a.amostras, a.passada, a.minutos)
         aj.pop('borrao', None); aj.pop('cycles', None)
         if pronto: acaba(nome, os.path.join(a.saida, nome + '.jpg'), **aj)

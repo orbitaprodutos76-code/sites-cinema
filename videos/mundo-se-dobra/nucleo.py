@@ -150,13 +150,14 @@ def espalha(nome, P, rot, esc, idx, pecas, extra=None, col=None, dobra=None):
     dobra = funcao que recebe (grupo, posicao, rotacao) e devolve as duas ja dobradas."""
     n = len(P); esc = np.asarray(esc, float); esc = np.repeat(esc[:, None], 3, 1) if esc.ndim == 1 else esc
     at = dict(rot=('POINT', 'FLOAT_VECTOR', rot), esc=('POINT', 'FLOAT_VECTOR', esc), idx=('POINT', 'INT', idx))
+    if dobra: at['orig'] = ('POINT', 'FLOAT_VECTOR', P)           # a posicao muda antes do giro ser lido; o giro precisa da original
     for k, v in (extra or {}).items(): v = np.asarray(v); at[k] = ('POINT', 'FLOAT' if v.ndim == 1 else 'FLOAT_VECTOR', v)
     o = objeto(nome, malha(nome, P, [], attrs=at), col)
     g, e, s = nos_geo(nome)
     info = g.nodes.new('GeometryNodeCollectionInfo'); info.inputs[0].default_value = pecas; info.inputs[1].default_value = True; info.inputs[2].default_value = True
     r = no(g, 'FunctionNodeEulerToRotation', i0=nomeado(g, 'rot', 'FLOAT_VECTOR')); geo = V(g, e.outputs[0])
     if dobra:
-        pos, r = dobra(g, no(g, 'GeometryNodeInputPosition'), r)
+        pos, r = dobra(g, nomeado(g, 'orig', 'FLOAT_VECTOR'), r)
         geo = no(g, 'GeometryNodeSetPosition', i0=geo, i2=pos)
     ip = g.nodes.new('GeometryNodeInstanceOnPoints'); g.links.new(geo.q, ip.inputs[0]); g.links.new(info.outputs[0], ip.inputs[2]); ip.inputs[3].default_value = True
     liga(g, ip.inputs[4], nomeado(g, 'idx', 'INT')); liga(g, ip.inputs[5], r); liga(g, ip.inputs[6], nomeado(g, 'esc', 'FLOAT_VECTOR'))

@@ -32,12 +32,14 @@ def contato(q):
 
 def ajustes(q):
     if q == 'grama': return dict(borrao=0, exposicao=.45, cru=.25, bri=.08, vin=.35)
-    if q == 122: return dict(borrao=.18, exposicao=1.15, bri=.14, cor=frio)
+    if q == 122: return dict(borrao=.18, exposicao=1.55, bri=.14, cor=frio)
+    if q == 76: return dict(borrao=.5, exposicao=.6, cor=frio)
+    if q == 104: return dict(borrao=.3, exposicao=.3, cor=frio, bri=.14)
     if q == 24: return dict(borrao=0, exposicao=1.1, cor=frio, bri=.16, cycles=dict(max_bounces=12, transmission_bounces=10))
     if q == 420: return dict(borrao=.5, exposicao=1.15, vin=.35, cor=vivo_, nevoa=(95., 420., (.34, .25, .19), .5), texto=contato(q))
     if q == 178: return dict(borrao=.5, exposicao=.8, cor=vivo_)
     if q == 208: return dict(borrao=.5, exposicao=1.5, cor=vivo_)
-    if q == 150: return dict(borrao=.3, exposicao=.8, cor=vivo_)
+    if q == 150: return dict(borrao=.05, exposicao=1.0, cor=vivo_)
     return dict(borrao=.5)
 
 def gramado_vivo(cam_xy, z=CHAO, perto=3.2, longe=60, rumo=0., abre=50, meio=9.):
@@ -87,5 +89,7 @@ def monta(q, larg=540):
         if 100 < q < 140: morto.caindo(q, FS, solo)
         if 110 < q < 144: morto.fresta()
         if q < 47: import gota; gota.monta(q, bpy.data.materials['grama_morta'])
-    else: vivo.monta(q)
+    else:
+        vivo.monta(q)
+        if q < 166: morto.monta(q, com_casa=False); morto.fresta(700., (-4., 4., .4), (8., -1., 9.), 6., (1., .74, .46))
     dobra.camera_filme(s, q, **({'foco': .1335, 'fstop': 28.} if q < 47 else {})); s.frame_set(int(q)); return s

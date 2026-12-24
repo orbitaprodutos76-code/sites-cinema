@@ -38,7 +38,7 @@ def letras_vivas(f, mg):
     for j in range(n): a = 2*pi*j/n; b = a + .30; c = a - .30; k = len(P); P += [(0, 0, .3), (cos(c)*.7, sin(c)*.7, .22), (cos(a)*1.05, sin(a)*1.05, .10), (cos(b)*.7, sin(b)*.7, .22)]; F.append((k, k+1, k+2, k+3)); D += [(0, 0, 0, 0), (0, .8, 0, 0), (0, 1, 0, 0), (0, .8, 0, 0)]
     fl = pecas('margarida', [malha('margarida', np.array(P), F, amarela, dict(dados=('POINT', 'FLOAT_COLOR', D)))])
     for i, objs, y, w, cs in letras.letreiro(txt, True, [terra, corte, mg, raiz], 5):
-        rng = np.random.default_rng(900 + i); q = np.stack([rng.uniform(0, w, 900), rng.uniform(0, letras.ALTURA, 900)], 1); q = q[letras.dentro(q, cs)][:int(26*w)]; h = len(q); e = espalha('amarelas%02d' % i, np.stack([q[:, 1], -q[:, 0], rng.uniform(.035, .058, h)], 1), rng.normal(0, .35, (h, 3)), rng.uniform(.016, .026, h), np.zeros(h, int), fl)
+        rng = np.random.default_rng(900 + i); q = np.stack([rng.uniform(0, w, 900), rng.uniform(0, letras.ALTURA, 900)], 1); q = q[letras.dentro(q, cs)][:int(12*w)]; h = len(q); e = espalha('amarelas%02d' % i, np.stack([q[:, 1], -q[:, 0], rng.uniform(.035, .058, h)], 1), rng.normal(0, .35, (h, 3)), rng.uniform(.020, .034, h), np.zeros(h, int), fl)
         for o in (*objs, e):
             o.rotation_mode = 'QUATERNION'
             for s in (f - 1, f, f + 1): M = Matrix.Translation((mv.TEXTO_X, y, Z + .03)) @ Matrix.Rotation(-pi/2*mv.texto_novo(s, i), 4, 'Y'); l, r, _ = M.decompose(); o.location = l; o.rotation_quaternion = r; o.keyframe_insert('location', frame=s); o.keyframe_insert('rotation_quaternion', frame=s)
@@ -105,8 +105,13 @@ def bairro(f, cam, alto):
     n = 2600; r = 200 + 420*rng.random(n)**.8; a = rng.uniform(-pi*.42, pi*.42, n); x, y = r*np.cos(a), r*np.sin(a); espalha('mata', np.c_[x, y, np.full(n, Z)], np.c_[np.zeros((n, 2)), rng.random(n)*6.28], rng.uniform(.8, 1.45, n), rng.integers(0, 6, n), fino)
     n = 420; x = rng.uniform(56, 108, n); y = rng.uniform(-60, 60, n); k = ~bairro_ocupado(x, y) & ((np.abs(y) > 43) | (x > 89)); x, y = x[k], y[k]; n = len(x); espalha('arbustos', np.c_[x, y, np.full(n, Z)], np.c_[np.zeros((n, 2)), rng.random(n)*6.28], rng.uniform(.35, .8, n), rng.integers(0, 4, n), baixa)
 
+def sopro(f, n=130):
+    """folhas e poeira que o baque empurra por tras da camera"""
+    import morto; rng = np.random.default_rng(61); mf = gr.mat_folha_seca(); at = lambda r: malha('fv%d' % r[3], r[0], r[1], mf, dict(dados=('POINT', 'FLOAT_COLOR', r[2]))); pc = pecas('folhas_v', [at((*gr.folha_seca(np.random.default_rng(80 + k)), k)) for k in range(8)]); x = rng.uniform(.5, 13, n); morto.no_ar('sopro', np.stack([x, rng.uniform(-.62, .62, n)*(x + .8), .05 + rng.random(n)**1.6*2.9*(.35 + x/13)], 1), np.c_[rng.uniform(3, 9, n), rng.normal(0, 1.2, n), rng.normal(.4, 1, n)], rng.uniform(.7, 1.45, n), rng.integers(0, 8, n), pc, f)
+
 def monta(f):
-    cam = mv.camera(f); alto = cam[2] > 20; mg = gramado(f, cam); o = objeto('casa_viva', casa.monta('viva', luz=5. if alto else 10.), loc=(mv.CASA_X, 0, Z)); rua.monta(False, larga=alto)
+    cam = mv.camera(f); alto = cam[2] > 20; mg = gramado(f, cam); o = objeto('casa_viva', casa.monta('viva', luz=4.2 if alto else 6.), loc=(mv.CASA_X, 0, Z)); rua.monta(False, larga=alto)
     if f > 178: nome.cercas(f, cam)
-    if f < 205: letras_vivas(f, mg)
+    if f < 205: letras_vivas(f, gr.mat_grama('grama_letra', (1.15, 1.25, 1.0)))
+    if 166 < f < 200: sopro(f)
     ceu.rebate(1.1 if alto else 1.9); canteiros(f, cam); bairro(f, cam, alto); ceu.mundo_vivo(.32); ceu.sol(SOL_FORCA, alt=SOL_ALTO if alto else ceu.SOL_ALT)

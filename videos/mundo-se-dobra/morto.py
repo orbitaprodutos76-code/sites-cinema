@@ -73,7 +73,7 @@ def pagina_morta(f, D, meia=30., perto=12.):
     mg = mat_grama_morta(); T = []
     for k in range(12): T.append(malha('tufo%d' % k, *(lambda q: (q[0], q[1], mg, dict(dados=('POINT', 'FLOAT_COLOR', q[2]))))(tufo_morto(np.random.default_rng(400 + k)))))
     for k in range(8): T.append(malha('tufol%d' % k, *(lambda q: (q[0], q[1], mg, dict(dados=('POINT', 'FLOAT_COLOR', q[2]))))(tufo_morto(np.random.default_rng(430 + k), 46, .20, 2.3, 2, 1.1))))
-    pc = pecas('tufos', T); N = int((mv.PG1 - mv.PG0)*2*meia*22); q = np.stack([rng.uniform(mv.PG0 + .03, mv.PG1, N), rng.uniform(-meia, meia, N)], 1); v = vigor(q[:, 0], q[:, 1]); junta_ = (np.abs(q[:, 1] - 2.25) < .74) & (q[:, 0] > 15.8) & (q[:, 0] < 60.3) & (np.abs((q[:, 0] - 15.85) % 1.5) > .10); q = q[(rng.random(N) < .06 + .94*v) & ~junta_]; v = vigor(q[:, 0], q[:, 1]); n = len(q)
+    pc = pecas('tufos', T); N = int((mv.PG1 - mv.PG0)*2*meia*22); q = np.stack([rng.uniform(mv.PG0 + .03, mv.PG1, N), rng.uniform(-meia, meia, N)], 1); v = vigor(q[:, 0], q[:, 1]); junta_ = (np.abs(q[:, 1] - 2.25) < .74) & (q[:, 0] > 15.8) & (q[:, 0] < 60.3) & (np.abs((q[:, 0] - 15.85) % 1.5) > .10); q = q[(rng.random(N) < .12 + 1.05*v) & ~junta_]; v = vigor(q[:, 0], q[:, 1]); n = len(q)
     pos = np.array([mv.pagina(a, f)[:2] for a in np.linspace(mv.PG0, mv.PG1, 900)]); dist = np.sqrt((np.interp(q[:, 0], np.linspace(mv.PG0, mv.PG1, 900), pos[:, 0]) - cam[0])**2 + (q[:, 1] - cam[1])**2 + (np.interp(q[:, 0], np.linspace(mv.PG0, mv.PG1, 900), pos[:, 1]) - cam[2])**2); idx = np.where(dist < perto, rng.integers(0, 12, n), 12 + rng.integers(0, 8, n))
     espalha('grama_morta', np.c_[q, relevo_chao(q[:, 0], q[:, 1])], np.c_[rng.normal(0, .06, (n, 2)), rng.random(n)*2*pi], rng.uniform(.70, 1.35, n)*(.75 + .45*v), idx, pc, dict(viz=np.clip((campo(q[:, 0], q[:, 1], .28, 9, 4) - .5)*2.6 + .5, 0, 1)*.8 + .2*rng.random(n)), dobra=D)
     M = pecas('mato', [malha('mato%d' % k, *(lambda q: (q[0], q[1], mg, dict(dados=('POINT', 'FLOAT_COLOR', q[2]))))(mato_alto(np.random.default_rng(470 + k)))) for k in range(6)]); n = 9000; q = np.stack([rng.uniform(mv.PG0 + .3, mv.PG1, n), rng.uniform(-meia, meia, n)], 1); k = (campo(q[:, 0], q[:, 1], .16, 12, 4) > .56) & ~((np.abs(q[:, 1]) < 6.2) & (np.abs(q[:, 0] - 13) < 2.6)) & ~((np.abs(q[:, 1] - 2.25) < .8) & (q[:, 0] > 15) & (q[:, 0] < 60)); q = q[k]; n = len(q)
@@ -122,19 +122,39 @@ def caindo(f, FS, solo, n_t=420, n_f=150, caixa=((1., 26), (-11, 11), (1.2, 19))
         P = np.stack([rng.uniform(*c, n) for c in caixa], 1); P[:n_p] = perto if nome[0] == 'f' else P[:n_p]; v = np.c_[rng.normal(0, .5, (n, 2)), rng.uniform(*vel, n)*(1 if nome[0] == 't' else .35)]*lento; o = espalha(nome, P, rng.random((n, 3))*6.28, e, rng.integers(0, k, n), pc, dict(vel=v)); g = o.modifiers[0].node_group
         ip = next(q for q in g.nodes if q.bl_idname == 'GeometryNodeInstanceOnPoints'); a = ip.inputs[0].links[0].from_socket; t = (no(g, 'GeometryNodeInputSceneTime', saida=1) - float(f))/24.; vx, vy, vz = separa(g, nomeado(g, 'vel', 'FLOAT_VECTOR')); g.links.new(no(g, 'GeometryNodeSetPosition', i0=V(g, a), i3=junta(g, vx*t, vy*t, vz*t)).q, ip.inputs[0])
 
+def no_ar(nome_, P, v, e, idx, pc, f, giro=None):
+    """coisas soltas no ar: posicao no quadro f e velocidade em m/s, para o borrao sair certo"""
+    n = len(P); o = espalha(nome_, P, np.random.default_rng(1).random((n, 3))*6.28, e, idx, pc, dict(vel=v)); g = o.modifiers[0].node_group; ip = next(q for q in g.nodes if q.bl_idname == 'GeometryNodeInstanceOnPoints'); a = ip.inputs[0].links[0].from_socket; t = (no(g, 'GeometryNodeInputSceneTime', saida=1) - float(f))/24.; vx, vy, vz = separa(g, nomeado(g, 'vel', 'FLOAT_VECTOR')); g.links.new(no(g, 'GeometryNodeSetPosition', i0=V(g, a), i3=junta(g, vx*t, vy*t, vz*t)).q, ip.inputs[0]); return o
+
+def borda(f, D, corte, raiz, solo, FS):
+    """a ponta solta da pagina: fatia de terra de 60 cm, avesso, pedras, raizes penduradas e torroes caindo"""
+    rng = np.random.default_rng(33); E = mv.ESPESSURA; y = np.arange(-24, 24.01, .05); z = np.linspace(0, -E, 17); Y, Z_ = np.meshgrid(y, z, indexing='ij'); dente = .16*(campo(y, y*0, .55, 41, 4) - .5) + .10*(campo(y, y*0 + 9, 2.6, 42, 3) - .5); fundo = np.clip(-Z_/E, 0, 1)
+    s = mv.PG0 + dente[:, None]*(1 + fundo) + .10*(campo(Y, Z_, 3.2, 43, 5) - .5) + .10*fundo**2; Zt = np.where(Z_ == 0, relevo_chao(np.full_like(Y, mv.PG0), Y) + .012, Z_) + .10*(campo(Y, Z_*0 + 3, .8, 44, 4) - .5)*fundo**3; P = np.stack([s, Y, Zt], -1).reshape(-1, 3); a, b = Y.shape; i = (np.arange(a-1)[:, None]*b + np.arange(b-1)).ravel(); dobra.folha('fatia', malha('fatia', P, np.stack([i, i+1, i+b+1, i+b], 1), corte, dict(ref=('POINT', 'FLOAT_VECTOR', P))), D)
+    s2 = np.r_[mv.PG0 + .1, np.arange(5.4, mv.PG1, .5)]; y2 = np.arange(-46, 46.1, .8); Sg, Yg = np.meshgrid(s2, y2, indexing='ij'); P = np.stack([Sg, Yg, -E + .10*(campo(Sg, Yg, .7, 45, 3) - .5)], -1).reshape(-1, 3); a, b = Sg.shape; i = (np.arange(a-1)[:, None]*b + np.arange(b-1)).ravel(); dobra.folha('avesso', malha('avesso', P, np.stack([i, i+1, i+b+1, i+b], 1), corte, dict(ref=('POINT', 'FLOAT_VECTOR', P))), D)
+    ang = mv.pagina(mv.PG0, f)[2]; baixo = np.array([-sin(ang), 0, -cos(ang)]); n = 5200; yr = rng.uniform(-15, 15, n); yr = yr[rng.random(n) < .25 + campo(yr, yr*0, .9, 46, 3)]; n = len(yr); pr = np.c_[mv.PG0 + np.interp(yr, y, dente) - .01, yr, -E*rng.random(n)**1.5*.8]; comp = rng.lognormal(np.log(.17), .55, n).clip(.05, .75); V_, F_ = letras.raizes(rng, pr, baixo[None]*1.1 + np.array([-.55, 0, 0]), comp, .0026); dobra.folha('raizes', malha('raizes', V_, F_, raiz), D)
+    m = 60; ym = rng.uniform(-13, 13, m); pr = np.c_[mv.PG0 + np.interp(ym, y, dente), ym, -E*rng.uniform(.05, .6, m)]; V_, F_ = letras.raizes(rng, pr, baixo[None]*1.2 + np.array([-.5, 0, 0]), rng.uniform(.5, 1.25, m), .0085); dobra.folha('raizes_grossas', malha('raizes_grossas', V_, F_, raiz), D)
+    V0, F0 = gr.esfera(2); ts = []
+    for k in range(6): V_ = V0*(1 + .28*np.sin(V0[:, :1]*3.1 + k) + .20*np.sin(V0[:, 1:2]*4.7 + k*2) + rng.normal(0, .05, (len(V0), 1)))*rng.uniform(.6, 1.2, 3); ts.append(malha('tor%d' % k, V_, F0, corte, dict(ref=('POINT', 'FLOAT_VECTOR', V_*.12 - [0, 0, rng.uniform(.1, .5)])), liso=False))
+    T = pecas('torroes_b', ts); n = 700; yp = rng.uniform(-15, 15, n); espalha('pedras', np.c_[mv.PG0 + np.interp(yp, y, dente) + .02, yp, -E*rng.uniform(.12, 1, n)], rng.random((n, 3))*6.28, rng.lognormal(np.log(.028), .5, n).clip(.01, .10), rng.integers(0, 6, n), T, dobra=D)
+    # queda livre: cada torrao sai da borda num instante t0 e cai com gravidade
+    for nm, n, e in (('torroes', 420, rng.lognormal(np.log(.022), .75, 420).clip(.006, .14)), ('po', 5200, rng.uniform(.0014, .0055, 5200))):
+        t0 = f - 17*rng.random(n)**1.3; t0 = np.maximum(t0, 138.); dt = (f - t0)/24; ed = np.array([mv.pagina(mv.PG0, a, -b)[:2] for a, b in zip(t0, rng.uniform(0, E, n))]); vx = rng.normal(-1.0, .8, n); vz0 = rng.normal(.6, .9, n); P = np.c_[ed[:, 0] + vx*dt + rng.normal(0, .12, n), rng.uniform(-11, 11, n) + rng.normal(0, .2, n), ed[:, 1] + vz0*dt - 4.9*dt**2*(1 if nm == 'torroes' else .25)]; v = np.c_[vx, rng.normal(0, .3, n), vz0 - 9.8*dt*(1 if nm == 'torroes' else .3)]; k = P[:, 2] > .02; no_ar(nm, P[k], v[k], e[k], rng.integers(0, 6, k.sum()), T, f)
+    n = 70; no_ar('folhas_b', np.stack([rng.uniform(.6, 7, n), rng.uniform(-4, 4, n), rng.uniform(.2, 6, n)], 1), np.c_[rng.normal(-1.5, 1, n), rng.normal(0, 1, n), rng.uniform(-2, 1, n)], rng.uniform(.8, 1.5, n), rng.integers(0, 8, n), FS, f)
+
 def fresta(forca=2300., pos=(-13., 15., 7.), alvo=(20., -1., 20.), tam=13., cor=(.72, .86, 1.)):
     """claridade que entra pela lateral aberta da onda: raspa a grama pendurada e desenha o volume da casa"""
     from mathutils import Vector
     l = bpy.data.lights.new('fresta', 'AREA'); l.energy = forca; l.size = tam; l.color = cor; o = objeto('fresta', l, loc=pos); o.rotation_euler = (Vector(alvo) - Vector(pos)).to_track_quat('-Z', 'Y').to_euler(); o.visible_camera = False
 
-def monta(f):
+def monta(f, com_casa=True):
     """tudo o que existe no mundo morto no quadro f"""
     dobra.linear(); D = dobra.dobrador(dobra.grupo_frente(f)); FS, solo, mg = pagina_morta(f, D); cerca_velha(f, D); calcada_velha(f, D)
-    c = objeto('casa', casa.monta('morta', luz=13. if 100 < f < 144 else 3.4)); dobra.rigido(c, mv.CASA_X, f)
+    if com_casa: c = objeto('casa', casa.monta('morta', luz=13. if 100 < f < 144 else 3.4)); dobra.rigido(c, mv.CASA_X, f)
     cas = ceu.mat_casca()
     for i, (s, y, h) in enumerate(((58.5, 10.4, 6.8), (76., -11., 8.5), (47., -14.5, 5.4))): o = objeto('seca%d' % i, malha('seca%d' % i, *arvore_seca(np.random.default_rng(31 + i), h), cas)); dobra.rigido(o, s, f, y=y)
     corte, raiz = mat_corte(), mat_raiz(); mats = [solo, corte, mat_grama_morta(True), raiz]
     import json, os; txt = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'props.json')))['texto_velho']
     for i, objs, y, w, cs in letras.letreiro(txt, False, mats):
         for o in objs: dobra.rigido(o, mv.TEXTO_X, f, y=y, alt=.03, local=lambda q, i=i: Matrix.Rotation(-pi/2*mv.texto_velho(q, i), 4, 'Y'))
+    if 136 < f < 168: borda(f, D, corte, raiz, solo, FS)
     return FS, solo

@@ -37,5 +37,8 @@ def monta(f, mg):
     # a casa que a gota ve e uma copia 1,8 vez maior; a camera ve a normal
     a = bpy.data.objects['casa']; b = objeto('casa_na_gota', a.data, loc=(mv.CASA_X, 0, 0), esc=(1.8,)*3)
     b.visible_camera = b.visible_diffuse = b.visible_glossy = b.visible_shadow = False; a.visible_transmission = False
+    # janela de luz que so aparece como reflexo na agua
+    from mathutils import Vector
+    l = bpy.data.lights.new('reflexo', 'AREA'); l.shape = 'RECTANGLE'; l.size = .16; l.size_y = .30; l.energy = 9.; l.color = (.86, .94, 1.); o = objeto('reflexo', l, loc=(4.40, .26, .66)); o.rotation_euler = (Vector((mv.GOTA_X, 0, z)) - o.location).to_track_quat('-Z', 'Y').to_euler(); o.visible_camera = o.visible_diffuse = o.visible_transmission = False
     # hastes secas desfocadas nas bordas, para dar profundidade
     rng = np.random.default_rng(12); n = 26; base = np.stack([rng.uniform(4.95, 5.7, n), rng.choice([-1, 1], n)*rng.uniform(.045, .21, n)], 1); L = gr.laminas(rng, base, rng.random(n)*2*pi, np.abs(rng.normal(.10, .08, n)), np.abs(rng.normal(.45, .35, n)), rng.uniform(.26, .46, n), rng.uniform(.003, .0055, n), 8, None, seco=np.full(n, .9)); objeto('hastes', malha('hastes', L[0], L[1], mg, dict(dados=('POINT', 'FLOAT_COLOR', L[2]))))

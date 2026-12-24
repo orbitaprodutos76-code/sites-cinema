@@ -7,3 +7,21 @@ Quatro versões. A 1ª tinha verde frio, sol fraco e céu estourado. A 2ª ficou
 - **Escala:** lâmina de 2 a 3 mm, cortada a 4,6 cm.
 - **Luz:** sol por trás atravessa a lâmina, brilho seco nas deitadas, terra escura entre as moitas.
 - **Ainda fraco:** as árvores do fundo são uma massa escura; o meio do gramado puxa para o oliva.
+
+## Quadro 122: a casa sobre a cabeça, 540x960
+Sete versões até passar.
+- **Erro achado na conferência:** a posição na dobra batia com `pagina()`, mas o giro das touceiras saía errado, até 180 graus. Corrigido. `confere_dobra.py` compara 5 pontos em 3 quadros: erro abaixo de 1 mm e de 0,1 grau.
+- **Miniatura:** casa pendurada, janela acesa e caminho subindo leem na hora.
+- **Peso e luz:** claridade fria entra pela lateral aberta; o ponto mais claro é a janela.
+- **Ainda fraco:** a câmera vê mais telhado do que parede. É o ângulo do gabarito.
+
+## Quadro 420: o nome, 540x960
+- **Miniatura:** VELDA, telefone e casa leem.
+- **Corrigido:** flor lisa demais, asfalto manchado, faixa de terra na beira da calçada, casas vizinhas todas iguais, borda de baixo sem mundo.
+- **Mudança minha, para o senhor aprovar:** sol a 18 graus neste quadro, em vez de 12. A 12 graus a sombra da cerca cobre o gramado inteiro e some o dourado.
+- **Ainda fraco:** a avenida é larga demais para uma rua de bairro (vem da planta, 30 m).
+
+## Quadro 24: a gota, 540x960
+- **Miniatura:** a casa invertida lê dentro da gota.
+- **Corrigido:** o pescoço parecia lâmpada.
+- **Mudança minha:** diafragma f/28 em vez de f/4. A 14 cm da lente, f/4 apagaria a casa do fundo e a de dentro da gota.
