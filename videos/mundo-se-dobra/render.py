@@ -8,7 +8,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__)); CACHE = os.environ.get('CACHE
 def ajusta(s, larg, passada, borrao=0.5, nitido=0):
     c = s.cycles; r = s.render; r.engine = 'CYCLES'; c.device = 'CPU'; r.resolution_x = larg; r.resolution_y = larg*16//9; r.resolution_percentage = 100
     c.samples = passada; c.use_adaptive_sampling = False; c.use_denoising = False; c.max_bounces = 6; c.diffuse_bounces = 2; c.glossy_bounces = 3; c.transmission_bounces = 4; c.transparent_max_bounces = 4
-    c.sample_clamp_indirect = 6.; c.sample_clamp_direct = 0.; c.blur_glossy = .5; c.caustics_reflective = False; c.caustics_refractive = False; c.debug_use_spatial_splits = False
+    c.sample_clamp_indirect = 6.; c.sample_clamp_direct = 12.; c.blur_glossy = .5; c.caustics_reflective = False; c.caustics_refractive = False; c.debug_use_spatial_splits = False
     c.pixel_filter_type = 'BLACKMAN_HARRIS'; c.filter_width = 1.5; c.light_sampling_threshold = .01
     r.use_persistent_data = True; r.use_motion_blur = borrao > 0; r.motion_blur_shutter = max(borrao, .01); r.film_transparent = False
     vl = s.view_layers[0]; vl.cycles.denoising_store_passes = True; vl.cycles.use_denoising = True; vl.update_render_passes()
@@ -54,7 +54,7 @@ def acaba(nome, saida, exposicao=0., look='AgX - Medium High Contrast', cru=.25,
     d = pos.media(sorted(glob.glob(os.path.join(CACHE, nome + '_p[0-9][0-9].exr')))); ch = {k.split('.', 1)[-1]: v for k, v in d.items()}; normal = np.stack([ch['Denoising Normal.' + e] for e in 'XYZ'], -1)
     bruto = ch.get('Noisy Image', ch.get('Combined'))[..., :3]; limpo = tira_ruido(bruto, ch['Denoising Albedo'], normal)
     sujo = np.minimum(bruto, limpo*3 + .2); im = limpo*(1 - cru) + sujo*cru; esc = im.shape[1]/1080
-    if nevoa: d_ = ch['Denoising Depth.Z']; f_ = (1 - np.exp(-np.clip(d_ - nevoa[0], 0, 4000)/nevoa[1]))*(d_ < 5000)*(d_ > 0)*nevoa[3]; im = im*(1 - f_[..., None]) + np.array(nevoa[2], np.float32)*f_[..., None]
+    if nevoa: d_ = ch['Denoising Depth.Z']; f_ = (1 - np.exp(-np.clip(d_ - nevoa[0], 0, 4000)/nevoa[1]))*np.where((d_ > 0) & (d_ < 1500), 1., nevoa[4])*nevoa[3]; im = im*(1 - f_[..., None]) + np.array(nevoa[2], np.float32)*f_[..., None]
     im = pos.lente(pos.brilho(im, forca=bri, esc=esc), vin=vin)
     if cor is not None: im = cor(im)
     px = revela(im, exposicao, look)

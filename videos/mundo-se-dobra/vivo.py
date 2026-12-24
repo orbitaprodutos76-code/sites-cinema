@@ -24,7 +24,7 @@ def gramado(f, cam, fundo=190, lado=95, casa_fora=True):
     if f > 185: k = ~nome.area_ocupada(c[:, :2], -.75); X, Y, c = X[k], Y[k], c[k]
     k = ~((X > 61) & (X < 70.2) & (np.abs(Y + .5) < 7.9)) & ~bairro_ocupado(c[:, 0], c[:, 1]); X, Y, c = X[k], Y[k], c[k]
     d = np.sqrt(((c - np.array(cam[:3]))**2).sum(1)); nv = np.digitize(d, (3.6, 10., 150.)); fx = (np.floor((Y + .5)/2.).astype(int) % 2); n = len(X); esp = rng.random(n) < .5
-    espalha('gramado', np.c_[X, Y + esp, Z + barranco(X)], np.c_[np.zeros(n), np.arctan(barranco(X) - barranco(X + 1.)), np.zeros(n)], np.c_[np.ones(n), np.where(esp, -1, 1), rng.uniform(.92, 1.12, n)], nv*8 + fx*4 + rng.integers(0, 4, n), pc)
+    jx, jy = rng.uniform(-.10, .10, n)*(X > 6), rng.uniform(-.16, .16, n); espalha('gramado', np.c_[X + jx, Y + esp*1.12 - .06 + jy, Z + barranco(X)], np.c_[np.zeros(n), np.arctan(barranco(X) - barranco(X + 1.)), np.zeros(n)], np.c_[np.full(n, 1.08), np.where(esp, -1.12, 1.12), rng.uniform(.92, 1.12, n)], nv*8 + fx*4 + rng.integers(0, 4, n), pc)
     x = np.r_[np.arange(mv.PG0, 9, .2), np.arange(9, 120, 1.5), np.arange(120, 760, 20)]; y = np.r_[np.arange(-760, -100, 20), np.arange(-100, 100, 2.), np.arange(100, 761, 20)]; Xg, Yg = np.meshgrid(x, y, indexing='ij'); a, b = Xg.shape; i = (np.arange(a-1)[:, None]*b + np.arange(b-1)).ravel(); objeto('terra', malha('terra', np.stack([Xg, Yg, Z + barranco(Xg) - .004], -1).reshape(-1, 3), np.stack([i, i+b, i+b+1, i+1], 1), mat_longe()))
     return ma
 
@@ -112,6 +112,6 @@ def sopro(f, n=130):
 def monta(f):
     cam = mv.camera(f); alto = cam[2] > 20; mg = gramado(f, cam); o = objeto('casa_viva', casa.monta('viva', luz=4.2 if alto else 6.), loc=(mv.CASA_X, 0, Z)); rua.monta(False, larga=alto)
     if f > 178: nome.cercas(f, cam)
-    if f < 205: letras_vivas(f, gr.mat_grama('grama_letra', (1.15, 1.25, 1.0)))
+    if 158 < f < 205: letras_vivas(f, gr.mat_grama('grama_letra', (1.15, 1.25, 1.0)))
     if 166 < f < 200: sopro(f)
     ceu.rebate(1.1 if alto else 1.9); canteiros(f, cam); bairro(f, cam, alto); ceu.mundo_vivo(.32); ceu.sol(SOL_FORCA, alt=SOL_ALTO if alto else ceu.SOL_ALT)
