@@ -1,0 +1,20 @@
+ok    horizonte em y: 938
+ok    casa, largura px: 710
+ok    cumeeira em y: 760
+ok    letras, largura px: 909
+ok    letras, altura px: 132
+ok    folga entre a casa e o topo das letras px: 45
+ok    gramado, de y a y: (1044, 1781)
+ok    passada x=21.0: cortador px, borrao px por quadro (180 graus): (129, 15)
+ok    passada x=12.0: cortador px, borrao px por quadro (180 graus): (236, 16)
+ok    passada x=7.4: cortador px, borrao px por quadro (180 graus): (410, 22)
+ok    verde termina no quadro: 262
+ok    verde comeca no quadro: 138
+ok    letras desfazem do quadro ao quadro: (185, 213)
+ok    SAME HOUSE. em pe, segundos: 3.37
+ok    NEW LAWN. em pe, segundos: 1.83
+ok    luz so cresce, 0 a 1: (0.0, 1.0)
+ok    nome todo aberto, 5 letras e 17 letras: (378.0, 378.0)
+ok    tudo parado no fim, segundos: 2.0
+ok    duracao: 15.0
+ok    sol na frente das letras (0 a 1): 0.45

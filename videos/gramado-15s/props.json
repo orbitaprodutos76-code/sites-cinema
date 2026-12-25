@@ -1,0 +1,14 @@
+{
+  "filme": "gramado-15s",
+  "idioma": "en",
+  "nome": "VELDA",
+  "nome_teste_comprido": "TALLOWBRIDGE & SONS",
+  "texto_velho": "SAME HOUSE.",
+  "texto_novo": "NEW LAWN.",
+  "logo": null,
+  "servico": "LAWN & GARDEN",
+  "telefone": "(305) 555-0142",
+  "chamada": "Free estimate",
+  "aviso": "Concept film. Fictional company.",
+  "cores": { "casa": "#EFE3CC", "porta": "#1F4E57", "flor": "#FBF7EF", "cortador": "#8E1B16" }
+}
