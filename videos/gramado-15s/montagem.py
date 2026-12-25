@@ -25,7 +25,7 @@ def mascara(f, A, B):
     for i in range(n):
         p, c = A['p%d' % i], A['m%d' % i]; q, d = B['p%d' % i], B['m%d' % i]; chao = c == 1; usa = np.where((d == 3)[..., None], q, p); x, y, z = usa[..., 0], usa[..., 1], usa[..., 2]; r = moita(x, y)*.75 + moita(x, y, .02, 3)*.25; T = m15.hora_verde(x, y)
         m = m15.verde(f, x, y, r); cant = d == 3; m = np.where(cant, m15.suave(-1.5, 5., f - T - 9*np.clip(z, 0, 2) - 3*r), m)
-        g = moita(q[..., 0] + q[..., 2]*.7, q[..., 1], .55, 7); perto = (d == 4) | (c == 4); m = np.where(perto & ~chao, m15.suave(-6, 6, f - 195 - 40*g), m); fundo = ((d == 5) | (c == 5)) & ~chao & ~perto; m = np.where(fundo, m15.suave(-6, 6, f - 170 - 26*moita(q[..., 0], q[..., 1], 2.5, 9)), m); fixo = (c == 2) | (c == 6); m = np.where(fixo & ~cant, m15.suave(150, 240, f), m); m = np.where((c == 0) & (d == 0), 0., m)
+        g = moita(q[..., 1]*1. + q[..., 0]*.37, q[..., 2], .85, 7)*.35 + moita(q[..., 1], q[..., 2] + q[..., 0], .11, 5)*.65; perto = (d == 4) | (c == 4); m = np.where(perto & ~chao, m15.suave(-6, 6, f - 197 - 42*g), m); fundo = ((d == 5) | (c == 5)) & ~chao & ~perto; m = np.where(fundo, m15.suave(-6, 6, f - 174 - 14*moita(q[..., 0], q[..., 1], 3.5, 9) - 14*moita(q[..., 1], q[..., 2] + q[..., 0], .3, 4)), m); fixo = (c == 2) | (c == 6); m = np.where(fixo & ~cant, m15.suave(150, 240, f), m); m = np.where((c == 0) & (d == 0), 0., m)
         M = M + m/n; e = f - T - 2.5*r; novo_ = novo_ + np.where(chao, .85 + .15*m15.suave(0, 4, e), 1.)/n; som = som + np.where(chao & (e < 0), np.exp(np.minimum(e + 1.5, 0)/.35), 0.)/n
     return M.astype(np.float32), novo_.astype(np.float32), som.astype(np.float32)
 
@@ -47,8 +47,10 @@ def por_cima(baixo, c, a): return baixo*(1 - a) + c
 def ceu_do_quadro(f, larg):
     """dois ceus largos correndo; o dourado aparece por buracos que crescem no cinza, da esquerda para a direita"""
     h = larg*16//9; k = larg/1080; C = [camada('ceu_%s_%d' % (l, larg))['cor'] for l in ('cinza', 'ouro')]; W = C[0].shape[1]; dx = (W - larg) - float(m15.nuvem(f))*k; x = np.clip(np.arange(larg) + dx, 0, W - 1.001); i = x.astype(int); u = (x - i)[None, :, None].astype(np.float32); G, O = [c[:, i]*(1 - u) + c[:, i + 1]*u for c in C]
-    X, Y = np.meshgrid((np.arange(larg) + dx)/k, np.arange(h)/k); n = morto.campo(X*(1 + .0*Y), Y*2.1, 1/330., 8, 6); L = m15.luz(f); lim = 1.18*L + .30*L*(1 - L)*(1 - 2*np.arange(larg)[None]/larg) - .09; m = np.clip((lim - (n - .22)/.56)/.34 + .5, 0, 1); m = (m*m*(3 - 2*m))[..., None].astype(np.float32); borda = (4*m*(1 - m))**2*(G*.30 + np.array([.34, .27, .18], np.float32)*L)      # a beira da nuvem acende quando o sol chega
-    return G*(1 - m) + O*m + borda
+    # a mascara mora no mesmo plano das nuvens: buraco comprido e baixo perto do horizonte, aberto e largo no alto
+    fr, di, ci = m15.base(m15.CAM); foc = m15.CAM[6]/m15.SENSOR*h; U, V_ = np.meshgrid((np.arange(larg) + dx - W/2)/foc, (h/2 - np.arange(h))/foc); D = fr + U[..., None]*di + V_[..., None]*ci; D /= np.linalg.norm(D, axis=-1)[..., None]; zz = np.maximum(D[..., 2], 0) + .13; px, py = D[..., 0]/zz, D[..., 1]/zz; n = morto.campo(px*1.25 + 3., py*1.25, 1., 8, 7)*.72 + morto.campo(px*.5, py*.5, 1., 4, 2)*.28
+    L = m15.luz(f); lim = 1.30*L - .12 + .42*L*(1 - L)*(1 - 2*np.arange(larg)[None]/larg); m = np.clip((lim - (n - .26)/.46)/.46 + .5, 0, 1); m = (m*m*(3 - 2*m))[..., None].astype(np.float32); borda = (4*m*(1 - m))**2*np.array([.20, .145, .085], np.float32)*L*(.4 + n[..., None])      # a beira da nuvem acende quando o sol chega
+    return (G*(1 - m) + O*m + borda).astype(np.float32)
 
 def sombra_nuvem(f, p, w):
     """duas sombras largas e macias que correm pelo gramado durante a passagem do cortador"""
@@ -70,7 +72,8 @@ def frio_quente(L):
 
 def quadro(f, larg, saida, camadas_=()):
     im, _ = base(f, larg)
-    for n in camadas_: c = camada('%s_q%d_%d' % (n, f, larg)); im = por_cima(im, c['cor'], c['a'])
+    for n in camadas_:
+        n = '%s_q%d_%d' % (n, f, larg); c = camada(n); x0, x1, y0, y1 = [round(v*larg/1080) for v in json.load(open(os.path.join(CACHE, n + '.json')))]; h, w = min(c['a'].shape[0], im.shape[0] - y0), min(c['a'].shape[1], im.shape[1] - x0); im[y0:y0+h, x0:x0+w] = por_cima(im[y0:y0+h, x0:x0+w], c['cor'][:h, :w], c['a'][:h, :w])
     return termina(im, larg, f, saida, cor=frio_quente(m15.luz(f)))
 
 if __name__ == '__main__': f, l = int(sys.argv[1]), int(sys.argv[2]); t = time.time(); quadro(f, l, sys.argv[3] if len(sys.argv) > 3 else os.path.join(CACHE, 'q%d_%d.jpg' % (f, l)), sys.argv[4].split(',') if len(sys.argv) > 4 and sys.argv[4] not in ('', sys.argv[1]) else ()); print('MONTAGEM %.1fs' % (time.time() - t))

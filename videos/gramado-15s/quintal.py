@@ -96,9 +96,9 @@ def fixo(luz_janela):
 
 # ---------------------------------------------------------------- luz
 def luz_cinza():
-    morto.mundo_morto(60, forca=.62, visto=1.); ceu.rebate(1.1, 24., 168., (.86, .93, 1.), 70.); janelas(1.1)
+    morto.mundo_morto(60, forca=.62, visto=1.); ceu.rebate(1.1, 24., 168., (.86, .93, 1.), 70.); janelas(.7)
 def luz_ouro():
-    ceu.mundo_vivo(.24, visto=1.); ceu.sol(17., cor=(1., .61, .30)); ceu.rebate(.9, cor=(1., .90, .78)); janelas(3.2)
+    ceu.mundo_vivo(.24, visto=1.); ceu.sol(17., cor=(1., .61, .30)); ceu.rebate(.9, cor=(1., .90, .78)); janelas(2.6)
 def apaga():
     for o in [o for o in bpy.data.objects if o.type == 'LIGHT']: bpy.data.objects.remove(o)
 def janelas(v):
