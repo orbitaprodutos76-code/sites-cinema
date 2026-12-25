@@ -37,7 +37,7 @@ def dist(c):
     z, a = c['z'], c['a'][..., 0]; z = z/np.maximum(a, .25); return np.where(z > 3000, 300., z)
 
 def base(f, larg):
-    n = 'rua_q%d_%d' % (f, larg); c = camada(n); C = mascara(n)/np.maximum(c['a'], .02); C = np.clip(C, 0, 1); L = mp.luz(f); im = c['cor']; im = pb(im)*(1 - C) + amarelo(ombro(im), L)*C; ce = ceu_do_quadro(f, larg); im = nevoa(im, c['a'], dist(c), L); return im, c['a'], ce, c
+    n = 'rua_q%d_%d' % (f, larg); c = camada(n); C = mascara(n)/np.maximum(c['a'], .02); C = np.clip(C, 0, 1); C = 1 - (1 - C)**2 if f < 100 else C; L = mp.luz(f); im = c['cor']; im = pb(im)*(1 - C) + amarelo(ombro(im), L)*C; ce = ceu_do_quadro(f, larg); im = nevoa(im, c['a'], dist(c), L); return im, c['a'], ce, c
 
 def acaba(im, larg, f, saida, expo, sat=1.0, tela=1.10, vin=.24, luz_=0.):
     k = larg/W; im = pos.lente(pos.brilho(im.astype(np.float32), limiar=3.2, forca=.10, esc=k), vin=vin, crom=.0004); im = pos.satura(im, sat)*np.array([.985 + .02*luz_, 1., 1.03 - .04*luz_], np.float32); px = render.revela(im, expo); px = np.minimum(pos.satura(px, tela), 1); px = pos.grao(px, .0105, semente=int(f)*7 + 1); Image.fromarray((px*255 + .5).astype(np.uint8)).save(saida, quality=94, subsampling=0); print('SALVO', saida, flush=True); return px

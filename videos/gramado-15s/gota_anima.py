@@ -59,13 +59,18 @@ def poe_gota(f):
         if f >= S + 2: l2 = lambda q: (GX, Y27, gota_z(q - 2.6) + .0062); w = 1 + .22*exp(-t/9.)*cos(t*1.9); troca('pinga', *corpo(.00105*np.cos(a)/np.sqrt(w), .00105*w*np.sin(a), 32), l2(f), [(q, l2(q)) for q in (f - 1, f, f + 1)])
     if f > B_: respinga(f)
 
+def dedos(th, n, semente):
+    """pontas da coroa: cada uma com lugar, largura e altura proprios. Nada de serrinha"""
+    q = np.random.default_rng(semente); c = (np.arange(n) + q.uniform(-.36, .36, n))*2*pi/n; l = q.uniform(.045, .13, n); h = q.uniform(.25, 1.35, n); d = (th[:, None] - c + pi) % (2*pi) - pi; o = (h*np.exp(-(np.abs(d)/l)**1.5)).max(1); k = np.exp(-.5*(np.arange(-6, 7)/2.2)**2); return np.convolve(np.r_[o[-6:], o, o[:6]], k/k.sum(), 'valid')
+
 def respinga(f):
     """coroa baixa e 26 goticulas; quadros 57 a 59"""
-    t = f - B_; rng = np.random.default_rng(8); m = 192; th = np.arange(m)*2*pi/m; r0, h0 = [(.0105, .0050), (.0165, .0090), (.0225, .0100)][int(t) - 1]; am_ = np.interp(th, np.arange(17)*2*pi/16, np.r_[(q_ := rng.uniform(.35, 1.15, 16)), q_[0]]); lob = .5 + .5*np.cos(th*16 + .5*np.sin(th*3)); lob2 = lob**1.6*am_; n = 16; u = np.linspace(0, 1, n)
-    ext = lambda e: np.stack([(r0*(.62 + .38*u[:, None]**.7) + e*(1 - .55*u[:, None]) + .0042*u[:, None]**2*lob2)*c for c in (np.cos(th), np.sin(th))] + [h0*u[:, None]*(.62 + .62*lob2*u[:, None]) - .0008], -1)
+    t = f - B_; rng = np.random.default_rng(8); m = 288; th = np.arange(m)*2*pi/m; r0, h0 = [(.0112, .0078), (.0165, .0088), (.0225, .0095)][int(t) - 1]; lob2 = dedos(th, 17, 21); torto = 1 + .07*np.sin(th*2 + 1.1) + .04*np.sin(th*3 + 4) + .02*np.sin(th*7); n = 20; u = np.linspace(0, 1, n)
+    rolo = lambda e: e*(1 - .62*u[:, None]) + np.sign(e)*.00055*np.exp(-((u[:, None] - .95)/.10)**2)                                         # a beira de cima junta agua: um cordao mais grosso que a parede
+    ext = lambda e: np.stack([(r0*torto*(.62 + .38*u[:, None]**.7) + rolo(e) + .0040*u[:, None]**2*lob2)*c for c in (np.cos(th), np.sin(th))] + [h0*u[:, None]*(.50 + .85*lob2*u[:, None]) - .0008], -1)
     P = np.concatenate([ext(.0011), ext(-.0005)[::-1]]); k = len(P); i = np.arange(k - 1)[:, None]*m; j = np.arange(m)[None]; j2 = (j + 1) % m; V_ = P.reshape(-1, 3); F = np.stack([i+j, i+j2, i+m+j2, i+m+j], -1).reshape(-1, 4); a = (k - 1)*m + np.arange(m); b = np.arange(m); F = np.r_[F, np.stack([a, np.roll(a, -1), np.roll(b, -1), b], 1)]
     v = 26; an = np.arange(v)*2*pi/v + rng.normal(0, .12, v); vr, vz = rng.uniform(.28, .85, v), rng.uniform(.25, 1.0, v); s = t/60.; E, Fe = gr.esfera(3); Vs, Fs = [V_], [F]; c0 = len(V_); mm = Monte(); mm.poe(V_, F)
-    for a_, x, y, e in zip(an, vr, vz, rng.lognormal(np.log(.0011), .45, v).clip(.0005, .0024)): mm.poe(E*e*[1, 1, 1.15] + [(.009 + x*s)*cos(a_), (.009 + x*s)*sin(a_), .004 + y*s - 4.9*s*s], Fe)
+    for a_, x, y, e in zip(an, vr, vz, rng.lognormal(np.log(.00088), .42, v).clip(.0004, .0017)): mm.poe(E*e*[1, 1, 1.15] + [(.009 + x*s)*cos(a_), (.009 + x*s)*sin(a_), .004 + y*s - 4.9*s*s], Fe)
     o = objeto('respingo', mm.malha('respingo', [agua()]), loc=(GX, Y27, Z0)); [setattr(p, 'use_smooth', True) for p in o.data.polygons]
 
 def torrao():

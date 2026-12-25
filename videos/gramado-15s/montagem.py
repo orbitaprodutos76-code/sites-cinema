@@ -137,7 +137,10 @@ def polen(f, larg, im):
     e = float(m15.suave(238, 284, f))
     if e <= 0: return im
     rng = np.random.default_rng(5); h, w = im.shape[:2]; k = w/1080; n = 34; t = f/30.; d = rng.uniform(.4, 1., n); x = ((rng.random(n) + t*rng.uniform(.010, .035, n)/d) % 1.1 - .05)*w; y = (rng.uniform(.16, .92, n) + .012*np.sin(t*rng.uniform(.5, 1.3, n) + rng.random(n)*6) - t*.004)*h; r = 5.2*k/d**1.6; A = np.zeros((h, w), np.float32)
-    for i in range(n): R = int(r[i]*2 + 3); x0, y0 = int(x[i]), int(y[i]); xa, xb, ya, yb = max(0, x0 - R), min(w, x0 + R), max(0, y0 - R), min(h, y0 + R); g = np.hypot(*np.meshgrid(np.arange(xa, xb) - x[i], np.arange(ya, yb) - y[i])); A[ya:yb, xa:xb] += np.clip((r[i] - g)/1.6 + .5, 0, 1)*.16*d[i]**2*(.6 + .4*np.sin(t*2.1 + i))
+    for i in range(n):
+        R = int(r[i]*2 + 3); x0, y0 = int(x[i]), int(y[i]); xa, xb, ya, yb = max(0, x0 - R), min(w, x0 + R), max(0, y0 - R), min(h, y0 + R);
+        if xb <= xa or yb <= ya: continue                # po fora do quadro
+        g = np.hypot(*np.meshgrid(np.arange(xa, xb) - x[i], np.arange(ya, yb) - y[i])); A[ya:yb, xa:xb] += np.clip((r[i] - g)/1.6 + .5, 0, 1)*.16*d[i]**2*(.6 + .4*np.sin(t*2.1 + i))
     return im + e*A[..., None]*np.array([1.25, .92, .52], np.float32)
 
 def frio_quente(L):
