@@ -18,8 +18,8 @@ def borracha():
     m, t = material('borracha'); p = no(t, 'ShaderNodeTexCoord', saida=3); g = ruido(t, p, 30, 6, .7); d = ruido(t, p, 6, 5, .7).faixa(.35, .7); c = mist(t, d*.7, (.016, .016, .017), (.105, .082, .055)); fecha(t, principled(t, Base_Color=c, Roughness=.86, Specular_IOR_Level=.3, Normal=relevo(t, g, .4, .002))); return m
 def metal(nome_, cor=(.52, .51, .50), rug=.34, po=.3):
     m, t = material(nome_); p = no(t, 'ShaderNodeTexCoord', saida=3); g = ruido(t, p, 26, 6, .7); d = _poeira(t, p, po); fecha(t, principled(t, Base_Color=mist(t, d, mist(t, g*.6, cor, tuple(v*.45 for v in cor)), (.16, .125, .085)), Metallic=(1. - d), Roughness=(g*.25 + d*.5 + rug).min(.95), Normal=relevo(t, g, .2, .0008))); return m
-def plastico(nome_, cor, rug=.45):
-    m, t = material(nome_); p = no(t, 'ShaderNodeTexCoord', saida=3); g = ruido(t, p, 160, 3, .6); d = _poeira(t, p, .45); fecha(t, principled(t, Base_Color=mist(t, d, cor, (.15, .12, .083)), Roughness=(d*.4 + rug).min(.95), Specular_IOR_Level=.4, Normal=relevo(t, g, .12, .0006))); return m
+def plastico(nome_, cor, rug=.45, po=.45, espec=.4):
+    m, t = material(nome_); p = no(t, 'ShaderNodeTexCoord', saida=3); g = ruido(t, p, 160, 3, .6); d = _poeira(t, p, po); fecha(t, principled(t, Base_Color=mist(t, d, cor, (.15, .12, .083)), Roughness=(d*.4 + rug).min(.95), Specular_IOR_Level=espec, Normal=relevo(t, g, .12, .0006))); return m
 
 # ---------------------------------------------------------------- formas
 class Oficina:
@@ -107,14 +107,16 @@ def monta():
     o.torno([(.0, -.13), (.050, -.13), (.056, -.12), (.056, .12), (.050, .13), (.0, .13)], escuro, 32, 'y', (ex + .215, 0, mz + .075)); o.tubo([(ex + .215, -.10, mz + .075), (ex + .28, -.13, mz + .055), (ex + .33, -.17, mz + .03)], .017, escuro, .03); o.poe(malha('escudo', *_escudo(ex + .215, mz + .075, .066)), alu, .001)
     # tanque atras do motor, com tampa; bateria; faixa refletiva lisa
     casco(o, contorno(-.60, -.40, -.25, .25, .05, 7), [(.02, mz + .02), (.0, mz + .04), (.0, mz + .19), (.012, mz + .215), (.035, mz + .228)], plas); o.torno([(.040, mz + .225), (.040, mz + .252), (.034, mz + .260), (.0, mz + .260)], preta, 20, 'z', (-.50, .12, 0)); [o.caixa((-.606, y - .02, mz + .06), (-.598, y + .02, mz + .15), aco, .002) for y in (-.16, .16)]
-    # guidao duplo, manetes, cabos com folga, painel
+    # guidao duplo, manetes, cabos com folga, painel: tudo preto e limpo, para ler como dois tubos com manopla mesmo borrado
+    tubo = plastico('tubo', (.010, .010, .011), .80, .04, .10); mano = plastico('manopla', (.005, .005, .005), .85, .0, .10)      # fosco: o brilho do sol na tinta, esticado pelo borrao, virava uma faixa clara
+    limpo = plastico('painel', (.012, .012, .013), .5, .08)
     for s in (-1, 1):
-        o.tubo([(-.50, s*.30, .33), (-.62, s*.30, .42), (-.86, s*.30, .955), (-1.0, s*.30, 1.035)], .0165, preta, .07); o.tubo([(-.93, s*.30, .995), (-1.02, s*.30, 1.047)], .023, mb, .01); o.tubo([(-.86, s*.265, .985), (-.93, s*.262, 1.055), (-1.0, s*.262, 1.080)], .0075, aco, .03); o.tubo([(-.86, s*.335, .930), (-.94, s*.335, .955), (-1.0, s*.335, .985)], .0075, aco, .03)
+        o.tubo([(-.50, s*.30, .33), (-.62, s*.30, .42), (-.86, s*.30, .955), (-1.0, s*.30, 1.035)], .0200, tubo, .07); o.tubo([(-.915, s*.30, .986), (-1.04, s*.30, 1.058)], .0290, mano, .01); o.tubo([(-.86, s*.285, .968), (-.93, s*.285, 1.030), (-1.0, s*.285, 1.068)], .0065, limpo, .03); o.tubo([(-.86, s*.315, .932), (-.94, s*.315, .968), (-1.0, s*.315, 1.000)], .0065, limpo, .03)
         for j, (a, b) in enumerate(((.02, .05), (-.03, .09))): o.soltos.append(o.tubo([(-.86, s*.265, .975), (-.80, s*(.24 + a), .80 - b), (-.70, s*(.27 + a), .60 - b*.6), (-.60, s*.28, .44), (-.46, s*.26, .37)], .0052, plas, .10))
         o.parafuso((-.62, s*.318, .43), 'y', aco, .014, .012*s)
-    o.tubo([(-.735, -.30, .675), (-.735, .30, .675)], .014, preta); o.caixa((-.055, -.20, -.045), (.055, .20, .045), preta, .010, Matrix.Translation((-.845, 0, .955)) @ Matrix.Rotation(-.62, 4, 'Y')); o.tubo([(-.86, -.30, .955), (-.86, .30, .955)], .014, preta)
-    for y, c in ((-.12, aco), (-.05, plas), (.03, verm), (.12, plas)): o.torno([(.0, .040), (.013, .040), (.015, .030), (.015, .0)], c, 16, 'z', (-.86, y, .975))
-    o.torno([(.0, .012), (.030, .012), (.034, .0)], cinza, 24, 'z', (-.85, .075, .985)); return o
+    o.tubo([(-.735, -.30, .675), (-.735, .30, .675)], .016, tubo); o.caixa((-.055, -.20, -.045), (.055, .20, .045), limpo, .010, Matrix.Translation((-.845, 0, .955)) @ Matrix.Rotation(-.62, 4, 'Y')); o.tubo([(-.86, -.30, .955), (-.86, .30, .955)], .016, tubo)
+    for y, c in ((-.12, limpo), (-.05, limpo), (.03, verm), (.12, limpo)): o.torno([(.0, .040), (.013, .040), (.015, .030), (.015, .0)], c, 16, 'z', (-.86, y, .975))
+    o.torno([(.0, .012), (.030, .012), (.034, .0)], limpo, 24, 'z', (-.85, .075, .985)); return o
 
 def _chapa(P, z0, z1): P = np.array(P, float); n = len(P); i = np.arange(n); V_ = np.r_[np.c_[P, np.full(n, z0)], np.c_[P, np.full(n, z1)], [[*P.mean(0), z1]], [[*P.mean(0), z0]]]; return V_, [np.stack([(i+1) % n, i, n+i, n+(i+1) % n], 1), np.stack([n+(i+1) % n, n+i, np.full(n, 2*n)], 1), np.stack([i, (i+1) % n, np.full(n, 2*n+1)], 1)]
 def _chapa3(P, y0, y1): V_, F = _chapa(P, y0, y1); return V_[:, [0, 2, 1]], F

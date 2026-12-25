@@ -3,7 +3,8 @@ import sys, time, json; from adapta import *
 import quintal as Q
 from math import pi
 
-BORRAO = .36                                                   # 130 graus: com 180 a maquina virava risco e nao se lia
+BORRAO = .36                                                   # palha, folhas e letras: 130 graus
+BORRAO_CORTA = .25                                             # cortador: 90 graus, pedido do diretor. Com 130 o guidao virava mancha
 def panoluz():
     """as duas luzes de ceu guardadas em foto de 360 graus: a camada mistura as duas na conta de luz(f)"""
     for l in ('cinza', 'ouro'):
@@ -57,7 +58,7 @@ def camada(tipo, f, larg, amostras):
     elif tipo == 'ar':
         import letreiro as L; ar = True; rng = np.random.default_rng(31); mf = gr.mat_folha_seca(); FS = pecas('fa', [malha('fa%d' % k, *(lambda r: (r[0], r[1], mf, dict(dados=('POINT', 'FLOAT_COLOR', r[2]))))(gr.folha_seca(np.random.default_rng(80 + k)))) for k in range(8)]); k = 10; d = np.r_[rng.uniform(2.2, 4., 3), rng.uniform(5, 13, k - 3)]; fase = rng.random(k); u = ((f - 60)/rng.uniform(95, 150, k) + fase) % 1.; y = (.5 - u)*1.15*d*1.0; z = rng.uniform(.4, 3.2, k) + .25*np.sin(u*9 + fase*6); z = np.minimum(z, 2.4 + .3*d); v = np.c_[rng.normal(0, .3, k), -1.15*d/120*30, .9*np.cos(u*9 + fase*6)]; L.solta('folhas_ar', np.c_[1.2 + d, y, z], v, np.c_[u*21 + fase*6, u*13, u*17 + 2], rng.uniform(.8, 1.5, k), rng.integers(0, 8, k), FS, f); pts = None; s.camera.data.dof.use_dof = True; s.camera.data.dof.focus_distance = 11.; s.camera.data.dof.aperture_fstop = .9
         if m15.PASSADAS[1][0] + 8 < f < 226: mg = morto.mat_grama_morta(True); pc = pecas('fl', [malha('fl%d' % j, *(lambda q: (q[0], q[1], mg, dict(dados=('POINT', 'FLOAT_COLOR', q[2]))))(L.fio(np.random.default_rng(j)))) for j in range(8)]); k = 26; d = rng.uniform(1.0, 3.6, k); u = (rng.random(k) + f/19.) % 1.; L.solta('palha_lente', np.c_[1.2 + d, (.6 - 1.2*u)*d, 2.4 + (rng.uniform(-.8, .25, k) - .5*u*u)*d], np.c_[rng.normal(-1, .6, k), rng.uniform(-6, -2, k), rng.normal(-.5, 1, k)], rng.random((k, 3))*6.28, rng.uniform(.6, 1.2, k), rng.integers(0, 8, k), pc, f)
-    luz_mista(m15.luz(f)); render.ajusta(s, larg, 32, BORRAO); s.render.film_transparent = True; s.render.motion_blur_position = 'CENTER' if hasattr(s.render, 'motion_blur_position') else None; s.frame_set(int(f)); cx = [0, m15.W, 0, m15.H] if pts is None else janela(pts, larg); r = s.render
+    luz_mista(m15.luz(f)); render.ajusta(s, larg, 32, BORRAO_CORTA if tipo == 'corta' else BORRAO); s.render.film_transparent = True; s.render.motion_blur_position = 'CENTER' if hasattr(s.render, 'motion_blur_position') else None; s.frame_set(int(f)); cx = [0, m15.W, 0, m15.H] if pts is None else janela(pts, larg); r = s.render
     if pts is not None: r.use_border = r.use_crop_to_border = True; r.border_min_x, r.border_max_x, r.border_min_y, r.border_max_y = cx[0]/m15.W, cx[1]/m15.W, 1 - cx[3]/m15.H, 1 - cx[2]/m15.H
     json.dump(cx, open(os.path.join(CACHE, n + '.json'), 'w')); print('MONTADA %s %.1fs janela %s' % (n, time.time() - t, cx), flush=True); t = time.time(); ok = render.passadas(s, n, amostras, 32, 8); print('FOTO %s %.1fs' % (n, time.time() - t), flush=True); return ok
 
