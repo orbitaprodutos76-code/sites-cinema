@@ -71,10 +71,15 @@ def mat_buxo_claro():
     m, t = material('buxo_letra'); r, u, w = separa(t, atributo(t, 'dados'), True); g = ruido(t, no(t, 'ShaderNodeNewGeometry'), 2.2, 4); c = rampa(t, (r*.7 + g*.55 - .15).faixa(0, 1), [(0, (.044, .115, .022)), (.45, (.095, .205, .034)), (.8, (.165, .295, .052)), (1, (.245, .365, .080))]); c = mist(t, u.faixa(0, .8, .85, 0.), c, (.008, .020, .006)); c = mist(t, (w - .5).abs().faixa(0, .07, .35, 0.), c, (.16, .24, .08))
     fecha(t, no(t, 'ShaderNodeMixShader', i0=.30, i1=principled(t, Base_Color=c, Roughness=(r*.14 + .34), Specular_IOR_Level=.42), i2=no(t, 'ShaderNodeBsdfTranslucent', Color=mist(t, 1., c, (1.8, 1.8, .55), 'MULTIPLY')))); return m
 
+def _aberto():
+    """N com as fendas mais largas que as da fonte: com folha e flor por cima, as originais fechavam e o N virava R de longe"""
+    p = np.array([(.04, 0), (.04, .688), (.180, .688), (.338, .300), (.338, .688), (.478, .688), (.478, 0), (.338, 0), (.180, .388), (.180, 0)]); return np.concatenate([a + (b - a)*np.linspace(0, 1, max(2, int(np.hypot(*(b - a))/.02)), endpoint=False)[:, None] for a, b in zip(p, np.roll(p, -1, 0))])
+ENE = _aberto()
+
 def folhagem(f):
     txt = P_['texto_novo']; H = m15.TEXTO_ALT; cap = letras.contornos(FONTE, 'E')[2]; larg = sum(letras.contornos(FONTE, c)[1] for c in txt)*H/cap; AR = .085; ex = (m15.TEXTO_LARG - AR*(len(txt) - 1))/larg; y = m15.TEXTO_LARG/2; mb, mi, mfl = mat_buxo_claro(), nome.mat_miolo(), nome.mat_flor((.86, .84, .78)); terra = gr.mat_terra('pe_letra', .5); E = .30; at = lambda D: dict(dados=('POINT', 'FLOAT_COLOR', D))
     for i, ch in enumerate(txt):
-        rng = np.random.default_rng(700 + i); cs, w, _ = letras.contornos(FONTE, ch); k = H/cap; w *= k*ex
+        rng = np.random.default_rng(700 + i); cs, w, _ = letras.contornos(FONTE, ch); cs = [ENE] if ch == 'N' else cs; k = H/cap; w *= k*ex
         if ch == ' ': y -= w + AR; continue
         cs = [c*[k*ex, k] for c in cs]; dens = 7600; q = np.stack([rng.uniform(0, w, int(dens*w*H)), rng.uniform(-.01, H + .01, int(dens*w*H))], 1); q = q[letras.dentro(q, cs)]; n = len(q); fundo = rng.random(n)**1.5; C = [np.c_[q, .010 - .070*fundo]]; N = [np.tile([0, 0, 1.], (n, 1))]; U = [1 - fundo]
         for c in cs:

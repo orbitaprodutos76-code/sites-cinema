@@ -92,17 +92,19 @@ def sombra_nuvem(f, p, w):
     for c, l in ((-16. + 44*t, 5.5), (-34. + 52*t, 7.)): s = s + np.exp(-((y + c - .35*(x - 15) + 1.6*np.sin(x*.4))/l)**2)
     return 1 - .18*e*np.clip(s, 0, 1)[..., None]
 
-def poeira(f, larg, im):
+def poeira(f, larg, im, quais=(True, False)):
     """po que o cortador levanta do chao seco: sopros que nascem atras dele, crescem, sobem e somem"""
-    p = next((p for p in m15.PASSADAS if p[0] <= f <= p[1] + 24), None)
-    if p is None: return im
+    for p in m15.PASSADAS:                                               # cada passada tem o seu po, e ele vive 30 quadros: nada de apagar o de uma quando a outra comeca
+        if p[0] <= f <= p[1] + 31 and (f <= p[1]) in quais: im = _po(p, f, larg, im)
+    return im
+def _po(p, f, larg, im):
     a, b, xp, s, _, _ = p; h, w = im.shape[:2]; k = w/1080; rng = np.random.default_rng(int(a)); n = 150; t0 = np.linspace(a, b, n) + rng.uniform(-1, 1, n); id_ = f - t0; ok = (id_ > 0) & (id_ < 30); pa = m15._ponta(xp); y = s*(-pa + 2*pa*(t0 - a)/(b - a)) - s*(.9 + rng.uniform(0, .8, n)); u = id_/30.; x = xp + rng.normal(0, .35, n); z = .16 + rng.uniform(.3, 1.5, n)*np.clip(u, 0, 1)**.7; r = (.20 + .95*np.clip(u, 0, 1)**.8)*rng.uniform(.7, 1.3, n); y = y + s*.5*np.clip(u, 0, 1) - 1.2*np.clip(u, 0, 1)
     A = np.zeros((h, w), np.float32); T = morto.campo(*np.meshgrid(np.arange(w)/(105*k)*xp/12. + f*.03, np.arange(h)/(84*k)*xp/12. + f*.05), 1., 21, 4)
     for i in np.nonzero(ok)[0]:
         X, Y, d = m15.projeta((x[i], y[i], z[i])); R = r[i]*m15.CAM[6]/m15.SENSOR*m15.H/float(d)*k; X, Y = float(X)*k, float(Y)*k; x0, x1, y0, y1 = [int(np.clip(v, 0, q)) for v, q in ((X - 2.6*R, w), (X + 2.6*R, w), (Y - 2.2*R, h), (Y + 2.2*R, h))]
         if x1 <= x0 or y1 <= y0: continue
         yy, xx = np.mgrid[y0:y1, x0:x1]; A[y0:y1, x0:x1] += .115*np.sin(np.pi*min(u[i]**.55, 1))*np.exp(-.5*(((xx - X)/R)**2 + ((yy - Y)/(R*.72))**2))
-    A = ((1 - np.exp(-A))*np.clip((T - .12)/.60, .1, 1.1)*{24.: .62, 12.: .36, 7.4: .32}[xp])[..., None]; L = m15.luz(f); c = np.array((.285, .245, .195), np.float32)*(1 - L) + np.array((.86, .60, .36), np.float32)*L; return im*(1 - A) + c*A
+    A = ((1 - np.exp(-A))*np.clip((T - .12)/.60, .32, 1.05)*{24.: .62, 12.: .36, 7.4: .32}[xp])[..., None]; L = m15.luz(f); c = np.array((.285, .245, .195), np.float32)*(1 - L) + np.array((.86, .60, .36), np.float32)*L; return im*(1 - A) + c*A
 
 def termina(im, larg, f, saida, texto=None, vin=.26, expo=EXPO, cor=None, ceu_=None, parado=None):
     """parado = nome de um quadro que nao muda mais: so o grao e novo"""
@@ -157,11 +159,13 @@ def pronta(n, f, larg):
     """uma camada ja recortada e o canto dela na tela. None = a janela caiu fora do quadro"""
     n = '%s_q%d_%d' % (n, f, larg); j = json.load(open(os.path.join(CACHE, n + '.json')))
     if j[1] - j[0] < 16: return None
-    x0, x1, y0, y1 = [round(v*larg/1080) for v in j]; return dict(camada(n)), x0, y0
+    x0, x1, y0, y1 = [round(v*larg/1080) for v in j]; c = dict(camada(n)); h, w = c['a'].shape[:2]; r = max(4, 14*larg//1080); f = lambda n_, a, b: np.minimum(1. if a else np.clip((np.arange(n_) + .5)/r, 0, 1), 1. if b else np.clip((n_ - np.arange(n_) - .5)/r, 0, 1))*np.ones(n_)
+    m = (f(h, j[2] <= 0, j[3] >= m15.H)[:, None]*f(w, j[0] <= 0, j[1] >= m15.W)[None])[..., None].astype(np.float32); c['cor'], c['a'] = c['cor']*m, c['a']*m; return c, x0, y0                                    # beira macia: sombra fraca nao termina em linha
 
 def quadro(f, larg, saida, camadas_=(), fonte=pronta):
     im, D = base(f, larg); L = m15.luz(f); po = False
-    if 'corta' not in camadas_: im = poeira(f, larg, im); po = True
+    im = poeira(f, larg, im, (False,))                                   # o po da passada anterior fica atras da maquina
+    if 'corta' not in camadas_: im = poeira(f, larg, im, (True,)); po = True
     for n in camadas_:
         q = fonte(n, f, larg)
         if q is not None:
@@ -169,7 +173,7 @@ def quadro(f, larg, saida, camadas_=(), fonte=pronta):
             if n == 'letra' and f < 230: c['cor'] = c['cor']*(1 + .24*(1 - L))                 # palha um pouco mais clara no cinza
             if n == 'letra' and f > 254: im = pe_da_letra(im, c['a'], x0, y0, larg)
             h, w = min(c['a'].shape[0], im.shape[0] - y0), min(c['a'].shape[1], im.shape[1] - x0); im[y0:y0+h, x0:x0+w] = por_cima(im[y0:y0+h, x0:x0+w], c['cor'][:h, :w], c['a'][:h, :w])
-        if n == 'corta' and not po: im = poeira(f, larg, im); po = True
+        if n == 'corta' and not po: im = poeira(f, larg, im, (True,)); po = True
     im = polen(f, larg, im); t = f - m15.SECA
     if 0 <= t < 7: dx, dy = 8*larg/1080*np.exp(-t/2.2)*np.array([np.sin(t*2.3 + .4), np.cos(t*1.9)]); im = cv2.warpAffine(im.astype(np.float32), np.float32([[1, 0, dx], [0, 1, dy]]), (im.shape[1], im.shape[0]), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)      # tranco do impacto da gota
     return termina(np.maximum(im, 0), larg, f, saida, cor=frio_quente(L), expo=EXPO + .25*(1 - L), ceu_=D['ceu'])
