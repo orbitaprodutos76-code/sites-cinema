@@ -40,7 +40,7 @@ def sol_no_quadro(q, forca):
 def ajustes(q):
     if q == 'grama': return dict(borrao=0, exposicao=.45, cru=.25, bri=.08, vin=.35)
     if q == 122: return dict(borrao=.18, exposicao=1.2, bri=.14, cor=frio)
-    if q == 76: return dict(borrao=.5, exposicao=.88, cor=frio)
+    if q == 76: return dict(borrao=.5, exposicao=.75, cor=frio)
     if q == 104: return dict(borrao=.2, exposicao=.55, cor=frio, bri=.14)
     if q == 24: return dict(borrao=0, exposicao=1.1, cor=gota_, bri=.20, cycles=dict(max_bounces=12, transmission_bounces=10))
     if q == 420: return dict(borrao=.5, exposicao=1.15, vin=.35, cor=vivo_, nevoa=(95., 420., (.34, .25, .19), .5, 0.), texto=contato(q))

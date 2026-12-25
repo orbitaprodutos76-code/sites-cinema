@@ -25,3 +25,19 @@ Sete versões até passar.
 - **Miniatura:** a casa invertida lê dentro da gota.
 - **Corrigido:** o pescoço parecia lâmpada.
 - **Mudança minha:** diafragma f/28 em vez de f/4. A 14 cm da lente, f/4 apagaria a casa do fundo e a de dentro da gota.
+
+# Storyboard: 8 quadros em 1080x1920
+
+Substitui o que está acima sobre 122, 420 e 24 onde houver diferença. Parado antes dos últimos retoques porque chegou aviso de mudança do filme.
+
+- **Dobra (104, 122, 150):** só a faixa de 34 m do terreno sobe. Borda de terra com raízes dos dois lados, vizinhos de pé.
+- **Erros achados e corrigidos:** tábuas das casas sombreadas como almofada, arbustos transparentes, tampa preta no pescoço da gota, halo claro da névoa, fios sobre o nome, quadriculado no gramado de baixo.
+- **Verde:** ajustado por plano, medido contra `provas/grama_540.jpg`.
+
+## Ainda fraco
+- **208:** o mais fraco. As cercas leem como blocos lisos, com arestas retas; faltam folhas e luz nas frestas.
+- **178:** a frente de NEW WORLD. está quase preta em miniatura.
+- **76:** as letras tapam a casa e têm quase a cor do mato.
+- **122:** vê-se mais telhado do que parede.
+- **420:** as árvores ainda lembram brócolis; a sombra tira parte do dourado.
+- **Todos:** 64 amostras em vez de 256.
