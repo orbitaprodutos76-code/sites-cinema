@@ -5,7 +5,7 @@ python bairro.py gota LARG AMOSTRAS 12        so a gota, refletindo o bairro"""
 import sys, time; from adapta import *
 import jardim; from jardim import arvores, quintal, morto, ceu, casa, rua, gr, vivo
 import onda as O
-CX, CY = mp.CASA_XY; LADO = quintal.LADO
+CX, CY = mp.CASA_XY; LADO = quintal.LADO; quintal.TOM = (.92, 1.08, .98)          # grama um pouco mais clara que no filme do jardim: aqui ela aparece de longe
 TINTAS = [(.36, .45, .33), (.27, .37, .47), (.72, .66, .52), (.36, .13, .085), (.60, .62, .60), (.46, .40, .30)]      # salvia, azul-acinzentado, creme, tijolo, cinza claro, areia
 TELHAS = [(1.5, 1.05, .82), (1., 1., 1.08), (1.6, 1.1, .8), (.9, .9, .95), (1.25, 1.05, .95), (1.4, 1., .78)]
 
@@ -14,14 +14,14 @@ def tinta_de_casa(nome_, nova, velha, vao=.40, ripa=.165, rug=.38):
     """dois estados no mesmo material. velho: tinta desbotada, placas soltas, madeira cinza. novo: esmalte acetinado. No meio, um cordao de tinta molhada"""
     m, t = material(nome_); p = no(t, 'ShaderNodeTexCoord', saida=3); x, y, z = separa(t, p); r = no(t, 'ShaderNodeNewGeometry', saida='Random Per Island'); r2 = (r*7.13).fr(); M = lambda a, b, c: no(t, 'ShaderNodeMapping', i0=p, i3=(a, a, b), i1=(c, c, c))
     # frente: cada tabua anda no seu passo, e a beira vai riscada pelas cerdas
-    cerda = ruido(t, M(1.1, 95., 0.), 1., 3, .6); larga = ruido(t, p, 1.3, 3); C, q, l = O.onda(t, (r*2. - 1.)*.62 + (larga - .5)*1.3); q = q + l*.20 + (cerda - .5)*l*1.9; novo = q.faixa(-.006, .006); O.grava(t, novo)
+    cerda = ruido(t, M(1.1, 95., 0.), 1., 3, .6); larga = ruido(t, p, 1.3, 3); C, q, l = O.onda(t, (r*2. - 1.)*.80 + (larga - .5)*.9); q = q + l*.20 + (cerda - .5)*l*.55; novo = q.faixa(-.006, .006); O.grava(t, novo)
     # velho
     pl = ruido(t, M(1., 2.6, 3.), .62, 6, .60); me = ruido(t, M(1., 3.4, 7.), 3.4, 6, .66); fi = ruido(t, M(1., 1.6, 0.), 21., 4, .7); baixo = z.faixa(.35, 1.5, .13, 0.) + z.faixa(2.7, 3.2, 0., .05); h = pl*.56 + me*.34 + fi*.10 + (r - .5)*.13 + baixo; lim = .655 - vao*.30; solta = h.faixa(lim, lim + .010); aro = h.faixa(lim - .020, lim - .004)*(1. - solta); pre = h.faixa(lim - .085, lim - .02)*(1. - solta)
     veio = ruido(t, M(1.4, 150., 0.), 1., 5, .65); veio2 = ruido(t, M(.5, 40., 5.), 1., 4, .6); mad = mist(t, veio, (.095, .085, .074), (.300, .275, .240)); mad = mist(t, veio2.faixa(.5, .75)*.5, mad, (.070, .060, .050)); trinca = no(t, 'ShaderNodeTexVoronoi', {'feature': 'DISTANCE_TO_EDGE'}, Vector=M(9., 38., 2.), Scale=1.).faixa(.0, .055, 1., 0.); escor = ruido(t, M(7., .5, 1.), 1., 4, .6).faixa(.52, .74)*z.faixa(.4, 3.0, 1., .25)
     tv = mist(t, r2*.40, tuple(velha), tuple(np.array(velha)*.74)); tv = mist(t, escor*.45, tv, (.17, .15, .12)); tv = mist(t, trinca*(pre*.85 + .10), tv, (.07, .06, .05)); tv = mist(t, aro*.7, tv, tuple(np.minimum(np.array(velha)*1.35, .85))); cv = mist(t, solta, tv, mad); sombra = q.faixa(-.080, -.004, 0., .72); cv = mist(t, sombra, cv, (.012, .011, .010)); av = (1. - solta)*.9 + aro*.5 - trinca*(pre*.6 + .1) + veio*.18
     # novo
-    seca = (q*(-1/.55))._m('EXPONENT') if False else q.faixa(.0, 1.5, 1., 0.); rolo = ruido(t, p, 160., 3, .55); fina = ruido(t, M(2., 240., 1.), 1., 3, .6); lab = q.faixa(.0, .030)*q.faixa(.040, .110, 1., 0.); cn = mist(t, r2*.10, tuple(nova), tuple(np.array(nova)*.86)); cn = mist(t, seca*.35, cn, tuple(np.array(nova)*[.90, .84, .8])); cn = mist(t, lab*.55, cn, tuple(np.minimum(np.array(nova)*1.5 + .05, .95))); ralo = q.faixa(.0, .30, 1., 0.)*cerda.faixa(.50, .62)*.55; cn = mist(t, ralo, cn, mist(t, .55, cv, cn)); an = rolo*.10 + fina*.16 + lab*2.6 + .9
-    fecha(t, principled(t, Base_Color=mist(t, novo, cv, cn), Roughness=mist_f(t, novo, .92, seca*-(rug - .10) + rug), Specular_IOR_Level=mist_f(t, novo, .22, .55), Normal=relevo(t, mist_f(t, novo, av, an), .85, .0055))); return m
+    seca = q.faixa(.0, 1.5, 1., 0.); rolo = ruido(t, p, 160., 3, .55); fina = ruido(t, M(2., 240., 1.), 1., 3, .6); lab = q.faixa(.0, .030)*q.faixa(.050, .140, 1., 0.); cn = mist(t, r2*.10, tuple(nova), tuple(np.array(nova)*.86)); cn = mist(t, seca*.35, cn, tuple(np.array(nova)*[.90, .84, .8])); cn = mist(t, lab*.70, cn, tuple(np.minimum(np.array(nova)*1.5 + .05, .95))); molh = q.faixa(.0, .03)*q.faixa(.10, .75, 1., 0.); gomo = ruido(t, M(2.2, 17., 5.), 1., 3, .55); ralo = q.faixa(.0, .30, 1., 0.)*cerda.faixa(.50, .62)*.40; cn = mist(t, ralo, cn, mist(t, .55, cv, cn)); an = rolo*.10 + fina*.16 + lab*3.4 + molh*gomo*5.5 + .9
+    fecha(t, principled(t, Base_Color=mist(t, novo, cv, cn), Roughness=mist_f(t, novo, .92, seca*-(rug - .10) + rug), Specular_IOR_Level=mist_f(t, novo, .22, molh*.45 + .45), Normal=relevo(t, mist_f(t, novo, av, an), .85, .0055))); return m
 def mist_f(t, f, a, b):
     n = t.nodes.new('ShaderNodeMix'); n.data_type = 'FLOAT'; n.clamp_factor = True; liga(t, n.inputs[0], f); liga(t, n.inputs[2], a); liga(t, n.inputs[3], b); return V(t, n.outputs[0])
 
@@ -35,8 +35,17 @@ def cortina(forca):
     """atras do vidro: cortina clara em pregas, com um pouco de luz do dia"""
     m, t = material('cortina'); p = no(t, 'ShaderNodeTexCoord', saida=3); x, y, z = separa(t, p); u = y + x; g = ruido(t, p, 2.2, 3); pr = ((u*42. + g*5.).sen()*.5 + .5); vao = (u*1.55 + .32).fr().faixa(.0, .30)*(u*1.55 + .32).fr().faixa(.70, 1., 1., 0.); e = no(t, 'ShaderNodeEmission', Color=mist(t, vao, mist(t, pr, (.34, .32, .29), (.62, .59, .53)), (.030, .028, .026)), Strength=forca); fecha(t, e); return m
 
+def descola_faces(me, passo=.0009, semente=4):
+    """pecas que se cruzam no mesmo plano davam quadradinho preto no canto da janela: cada pedaco anda menos de 1 mm"""
+    n = len(me.vertices); co = np.empty(n*3, np.float32); me.vertices.foreach_get('co', co); e = np.empty(len(me.edges)*2, np.int32); me.edges.foreach_get('vertices', e); e = e.reshape(-1, 2); r = np.arange(n)
+    for _ in range(60):
+        a = np.minimum(r[e[:, 0]], r[e[:, 1]]); v = r.copy(); np.minimum.at(v, e[:, 0], a); np.minimum.at(v, e[:, 1], a)
+        if (v == r).all(): break
+        r = v
+    d = np.random.default_rng(semente).uniform(-passo, passo, (n, 3))[r]; me.vertices.foreach_set('co', (co.reshape(-1, 3) + d).ravel().astype(np.float32)); me.update()
+
 def casa_principal():
-    me = casa.monta('viva', tinta=tuple(TINTA)); me.name = 'casa_pintada'; G = linear(P_['cores']['guarnicao']); D = linear(P_['cores']['porta'])
+    me = casa.monta('viva', tinta=tuple(TINTA)); me.name = 'casa_pintada'; descola_faces(me); G = linear(P_['cores']['guarnicao']); D = linear(P_['cores']['porta'])
     troca = dict(tabua=tinta_de_casa('pintada', TINTA*[1., 1., 1.], (.66, .64, .60), .36), guarnicao=tinta_de_casa('guarn', np.minimum(G, .86), (.72, .70, .66), .34), porta=tinta_de_casa('porta_p', D, (.24, .24, .23), .36, rug=.30), veneziana=tinta_de_casa('venez_p', D, (.28, .28, .27), .40), telha=telha_dupla(), luz=cortina(.55))
     for i, m in enumerate(list(me.materials)):
         k = m.name.split('.')[0]
@@ -100,7 +109,8 @@ def no_lote(x, y):
 def gramado(cam):
     rng = np.random.default_rng(5); i, j = np.meshgrid(np.arange(-46, 48), np.arange(-150, 50), indexing='ij'); x, y = i.ravel()*LADO + 12.5, j.ravel()*LADO; i, j = i.ravel(), j.ravel(); c = np.c_[x + LADO/2, y + LADO/2]; ok = ((c[:, 0] > 18.75 + .62) | (c[:, 0] < 6.25 - .62)) & ~no_lote(c[:, 0], c[:, 1]); d = np.linalg.norm(np.c_[c, np.zeros(len(c))] - np.array(cam[:3]), axis=1); nv = np.digitize(d, (7.2, 15., 36.)); var = np.array([q[4] for q in quintal.NIVEIS])[nv]; sx, sy = np.where(j % 2 == 0, 1, -1), np.where(i % 2 == 0, 1, -1); esp = rng.random(len(x)) < .5; sent = np.where(sx > 0, 0, 2) + np.where(sy*np.where(esp, -1, 1) > 0, 0, 1)
     P = np.c_[x, y + np.where(esp, LADO, 0), .015*(morto.campo(x, y, .2, 1, 2) - .5) - .012]; ok &= vivo.visivel(np.c_[c, np.zeros(len(c))], cam, 1.08, 1.6) & (d < 150); usa = tuple(np.unique(nv[ok])); ma = quintal.pecas_novas(usa); espalha('grama', P[ok], np.zeros((ok.sum(), 3)), np.c_[np.full(len(x), 1.03), np.where(esp, -1.03, 1.03), rng.uniform(.94, 1.10, len(x))][ok], (nv*12 + sent*3 + (rng.random(len(x))*var).astype(int))[ok], ma); print('GRAMA', ok.sum(), 'placas, niveis', usa)
-    m, t = material('capim_longe'); p = no(t, 'ShaderNodeNewGeometry'); g = ruido(t, p, .10, 6, .6); h = ruido(t, p, 7., 5, .7); dd = no(t, 'ShaderNodeCameraData', saida=2); ver = rampa(t, g*.5 + h*.5, [(.3, (.026, .050, .012)), (.6, (.050, .080, .020)), (.8, (.082, .105, .034))]); fecha(t, principled(t, Base_Color=mist(t, dd.faixa(60., 120.), mist(t, h, (.022, .020, .010), (.050, .050, .022)), ver), Roughness=.95, Specular_IOR_Level=.1)); [objeto('terra%d' % k, malha('terra%d' % k, [(a, -600, -.022), (b, -600, -.022), (b, 160, -.022), (a, 160, -.022)], [(0, 1, 2, 3)], m)) for k, (a, b) in enumerate(((18.74, 500.), (-500., 6.26)))]
+    m, t = material('capim_longe'); p = no(t, 'ShaderNodeNewGeometry'); g = ruido(t, p, .10, 6, .6); h = ruido(t, p, 7., 5, .7); dd = no(t, 'ShaderNodeCameraData', saida=2); ver = rampa(t, g*.5 + h*.5, [(.3, (.032, .062, .015)), (.6, (.062, .098, .024)), (.8, (.100, .128, .041))]); fecha(t, principled(t, Base_Color=mist(t, dd.faixa(60., 120.), mist(t, h, (.018, .026, .008), (.040, .056, .016)), ver), Roughness=.95, Specular_IOR_Level=.1)); [objeto('terra%d' % k, malha('terra%d' % k, [(a, -600, -.022), (b, -600, -.022), (b, 160, -.022), (a, 160, -.022)], [(0, 1, 2, 3)], m)) for k, (a, b) in enumerate(((18.74, 500.), (-500., 6.26)))]
+    objeto('terra_fim', malha('terra_fim', [(6.2, -600, -.03), (18.8, -600, -.03), (18.8, -229.9, -.03), (6.2, -229.9, -.03)], [(0, 1, 2, 3)], m))
 
 def plantas(cam):
     """arvores da rua, arbustos no pe das casas e a mata do fundo dos lotes"""
@@ -143,7 +153,7 @@ def luz(L):
     for l in ('cinza', 'ouro'): n = t.nodes.new('ShaderNodeTexEnvironment'); n.image = render.imagem('pl_' + l, np.load(os.path.join(CACHE, 'ceu_luz_%s.npy' % l))); liga(t, n.inputs[0], d); q.append(V(t, n.outputs[0]))
     bg = no(t, 'ShaderNodeBackground', Color=mist(t, float(L), q[0], q[1])); o = t.nodes.new('ShaderNodeOutputWorld'); t.links.new(bg.q, o.inputs[0]); w.cycles.sampling_method = 'MANUAL'; w.cycles.sample_map_resolution = 512; _sol(mp.SOL_LADO, mp.SOL_ALTO)
     if L < .999: ceu.rebate(.75*(1 - L), 40., 190., (.90, .95, 1.), 80.)
-    if L > .001: ceu.sol(15.*L, cor=(1., .66, .36), alt=mp.SOL_ALTO, lado=mp.SOL_LADO); ceu.rebate(.9*L, 50., 120., (.80, .88, 1.), 80.)
+    if L > .001: ceu.sol(3.9*L, cor=(1., .80, .56), alt=mp.SOL_ALTO, lado=mp.SOL_LADO); ceu.rebate(.9*L, 50., 120., (.80, .88, 1.), 80.)
 
 def camera(s, f, foco=None, fstop=22.):
     from mathutils import Matrix
