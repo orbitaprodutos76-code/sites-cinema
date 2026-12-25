@@ -1,0 +1,21 @@
+ok    gota: diametro px, x, y: (299, 533, 757)
+ok    abertura: casa de x a x, base em y: (51, 880, 1225)
+ok    gota no telhado no impacto, folga em mm: 9.0
+ok    camera: maior giro por quadro depois do 80 (graus): 1.22
+ok    camera: maior tranco de velocidade depois do 80 (m por quadro): 0.02
+ok    camera: velocidade no fim (m por quadro): 0.13
+ok    camera dentro do telhado, quadros: 0
+ok    camera dentro de casa vizinha, quadros: 0
+ok    distancia da camera, abaixo de 11 m, ate a arvore mais perto (m): 15.91
+ok    fachada pintada nos quadros 104, 134, 176: {104: 0.02, 134: 0.5, 176: 1.0}
+ok    quanto da fachada aparece no quadro 134: 0.8
+ok    ultima casa colorida no 262: 1.0
+ok    horizonte no fim, y: 580
+ok    fita nunca volta: menor e maior passo (mm): (1.04, 14.78)
+ok    nome inteiro a mostra no quadro: 355
+ok    nome parado e livre ate o fim (s): 3.17
+ok    fita fora do quadro no 376, x minimo (m): 0.43
+ok    fita chega perto da lente (m), lente em 1.53: 0.19
+ok    tudo parado no fim (s): 1.57
+ok    duracao (s): 15.0
+ok    nome: largura px, altura da caixa px: (923, 322)

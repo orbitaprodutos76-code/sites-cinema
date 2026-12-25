@@ -1,0 +1,13 @@
+{
+  "filme": "pintura-15s",
+  "idioma": "en",
+  "nome": "VELDA",
+  "nome_teste_comprido": "TALLOWBRIDGE & SONS",
+  "logo": null,
+  "cor_do_nome": "#16263A",
+  "telefone": "(305) 555-0142",
+  "chamada": "Free estimate",
+  "servico": "HOUSE PAINTING",
+  "aviso": "Concept film. Fictional company.",
+  "cores": { "tinta": "#EBAA20", "guarnicao": "#F6F1E6", "porta": "#1F4E57", "fita": "#2C78C4", "cola": "#86B8E2" }
+}
