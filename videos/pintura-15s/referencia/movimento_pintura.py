@@ -36,7 +36,7 @@ def _cam_gota(f):
 # ---------- a camera do 70 ao 269: chaves (quadro, posicao, alvo, lente)
 _c70, _d70 = _cam_gota(IMPACTO)
 _K = [(70, _c70, _c70+_d70*3), (78, P0+[-.34, .03, .36], P0+[.6, .0, -.75]), (92, (29.6, -.9, 7.9), P0+[-.2, .2, -.5]), (112, (22.6, 1.2, 8.4), (31.2, -1.0, 3.9)), (136, (17.4, 5.6, 5.4), (31.0, -.4, 2.9)),
-      (160, (16.0, 10.4, 3.2), (31.0, -.2, 2.7)), (182, (14.8, 14.6, 3.4), (30.4, -1.4, 2.8)), (214, (11.6, 21.6, 8.0), (26.0, -9., 2.2)), (244, (9.4, 26.6, 13.4), (21.0, -13., .4)), (269, (8.8, 28.8, 15.8), (19.4, -13., -.4))]
+      (160, (16.0, 10.4, 3.2), (31.0, -.2, 2.7)), (182, (14.8, 14.6, 3.4), (30.4, -1.4, 2.8)), (214, (10.6, 22.8, 7.0), (26.4, -7.0, 2.6)), (244, (7.4, 29.6, 11.0), (24.2, -10.0, 2.2)), (269, (6.4, 33.4, 13.4), (23.2, -10.0, 2.0))]     # revisao 1: a casa amarela fica inteira no quadro final
 def _serie():
     fs = np.arange(IMPACTO, FITA, 1.0); kf = [k[0] for k in _K]; P = np.stack([_pchip(kf, [k[1][i] for k in _K])(fs) for i in range(3)], 1); A = np.stack([_pchip(kf, [k[2][i] for k in _K])(fs) for i in range(3)], 1)
     def alisa(a):                                                    # tira a quina das chaves; solta aos poucos depois do impacto e chega parando
@@ -52,7 +52,7 @@ def camera(f):
     """(x, y, z, rumo, inclinacao, tombo, lente). Vale do 0 ao 269"""
     if f <= IMPACTO: p, d = _cam_gota(f); r, i = _ang(d); return p[0], p[1], p[2], r, i, 2.5*(1-suave(0, 60, f)), 24.0
     p = [float(np.interp(f, _FS, _P[:, k])) for k in range(3)]; a = [float(np.interp(f, _FS, _AL[:, k])) for k in range(3)]; r, i = _ang(np.array(a)-p); tr = np.exp(-(f-IMPACTO)/5)*.9
-    return p[0], p[1], p[2], r+tr*sin(f*2.1), i+tr*sin(f*1.7), -4*float(suave(110, 150, f)-suave(170, 215, f)), 24.0-5.0*float(suave(182, 262, f))
+    return p[0], p[1], p[2], r+tr*sin(f*2.1), i+tr*sin(f*1.7), -4*float(suave(110, 150, f)-suave(170, 215, f)), 24.0-1.0*float(suave(182, 262, f))
 # ---------- a onda: raio, em linha reta, a partir do impacto
 raio = _pchip([70, 72, 84, 100, 118, 140, 162, 180, 205, 235, 262, 269], [0, .02, .9, 3.0, 4.6, 6.6, 8.9, 11.6, 27, 74, 150, 175])
 def largura(f): return float(np.interp(raio(f), [0, .5, 3, 12, 60, 175], [.02, .06, .22, .40, 2.0, 5.0]))      # espessura da frente molhada
@@ -60,7 +60,7 @@ def cor(P, f, ruido=0.0):
     """0 = preto e branco, descascado; 1 = cor, pintura nova. P = posicao no mundo (…,3). ruido de -1 a 1"""
     d = np.linalg.norm(np.asarray(P, float)-P0, axis=-1); l = largura(f); return suave(-l, l*.15, float(raio(f)) - d + .8*l*ruido) if f >= IMPACTO else np.zeros_like(d)
 def luz(f): return float(suave(176, 258, f))                        # 0 nublado, 1 fim de tarde. O ceu abre com a mesma curva, do lado do sol
-SOL_LADO, SOL_ALTO = 205.0, 14.0                                     # graus: vem do lado da rua, a direita da camera final. Bate de frente nas fachadas e estica a sombra das arvores no gramado
+SOL_LADO, SOL_ALTO = 205.0, 21.0                                     # graus: vem do lado da rua, a direita da camera final. Bate de frente nas fachadas e estica a sombra das arvores no gramado
 # ---------- cenas 4 e 5: parede. Plano x (direita), y (para cima), z (sai da parede). Origem no centro do NOME. Metros
 QUADRO_L, LENTE4, CENTRO_PX = .62, 50.0, 860                         # largura visivel; lente; linha do centro do nome, em px, a partir do topo
 MM = QUADRO_L/W                                                      # metros por pixel, no plano da parede
