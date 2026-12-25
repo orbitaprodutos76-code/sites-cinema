@@ -22,7 +22,7 @@ def gramado(f, cam, fundo=190, lado=95, casa_fora=True):
             for j in range(4): (P, F, D), _ = gr.placa_viva(np.random.default_rng(100*k + j + (50 if inc > 0 else 0)), n, .046, seg, inc, engorda=eng, palha=pal); ps.append(malha('viva%d_%d_%d' % (k, inc > 0, j), P, F, ma, dict(dados=('POINT', 'FLOAT_COLOR', D))))
     pc = pecas('viva', ps); rng = np.random.default_rng(5); X, Y = np.meshgrid(np.arange(np.floor(mv.PG0), fundo), np.arange(-lado, lado), indexing='ij'); X, Y = X.ravel() + .8, Y.ravel().astype(float); c = np.stack([X + .5, Y + .5, np.full(len(X), Z)], 1); k = visivel(c, cam, 1.05, 1.6); X, Y, c = X[k], Y[k], c[k]
     if f > 185: k = ~nome.area_ocupada(c[:, :2], -.75); X, Y, c = X[k], Y[k], c[k]
-    k = ~((X > 61) & (X < 70.2) & (np.abs(Y + .5) < 7.9)) & ~bairro_ocupado(c[:, 0], c[:, 1]); X, Y, c = X[k], Y[k], c[k]
+    k = ~((X > 61) & (X < 70.2) & (np.abs(Y + .5) < 7.9)) & ~bairro_ocupado(c[:, 0], c[:, 1], .38); X, Y, c = X[k], Y[k], c[k]
     d = np.sqrt(((c - np.array(cam[:3]))**2).sum(1)); nv = np.digitize(d, (3.6, 10., 150.)); fx = (np.floor((Y + .5)/2.).astype(int) % 2); n = len(X); esp = rng.random(n) < .5
     jx, jy = rng.uniform(-.10, .10, n)*(X > 6), rng.uniform(-.16, .16, n); espalha('gramado', np.c_[X + jx, Y + esp*1.12 - .06 + jy, Z + barranco(X)], np.c_[np.zeros(n), np.arctan(barranco(X) - barranco(X + 1.)), np.zeros(n)], np.c_[np.full(n, 1.08), np.where(esp, -1.12, 1.12), rng.uniform(.92, 1.12, n)], nv*8 + fx*4 + rng.integers(0, 4, n), pc)
     x = np.r_[np.arange(mv.PG0, 9, .2), np.arange(9, 120, 1.5), np.arange(120, 760, 20)]; y = np.r_[np.arange(-760, -100, 20), np.arange(-100, 100, 2.), np.arange(100, 761, 20)]; Xg, Yg = np.meshgrid(x, y, indexing='ij'); a, b = Xg.shape; i = (np.arange(a-1)[:, None]*b + np.arange(b-1)).ravel(); objeto('terra', malha('terra', np.stack([Xg, Yg, Z + barranco(Xg) - .004], -1).reshape(-1, 3), np.stack([i, i+b, i+b+1, i+1], 1), mat_longe()))
@@ -80,9 +80,9 @@ def canteiros(f, cam):
 # ---------------------------------------------------------------- vizinhanca
 RUA2 = (112., 120.)                                              # rua de tras
 CASAS = [(98., -27., 0.), (99., -2., pi), (97., 24., 0.), (100., 50., pi), (98., -53., 0.), (133., -44., 0.), (134., -16., pi), (132., 11., 0.), (134., 37., 0.), (133., 63., pi), (172., -58., 0.), (171., -29., pi), (173., 0., 0.), (171., 28., pi), (172., 57., 0.), (70.5, 70., 0.), (68., -70., 0.), (30., 78., pi/2), (30., -78., -pi/2)]
-def bairro_ocupado(x, y):
+def bairro_ocupado(x, y, m=1.):
     r = ((x > RUA2[0] - 2.6) & (x < RUA2[1] + 2.6)) | vizinhos.ocupado(x + .5, y)
-    for a, b, g in CASAS: r |= (np.abs(x - a - .5) < (5.6 if abs(cos(g)) > .5 else 9.)) & (np.abs(y - b) < (9. if abs(cos(g)) > .5 else 5.6))
+    for a, b, g in CASAS: r |= (np.abs(x - a - .5) < m*(5.6 if abs(cos(g)) > .5 else 9.)) & (np.abs(y - b) < m*(9. if abs(cos(g)) > .5 else 5.6))
     return r
 
 TINTAS = [(.80, .69, .50), (.62, .66, .64), (.30, .40, .50), (.78, .76, .72), (.42, .20, .13), (.44, .50, .38), (.70, .54, .36), (.24, .25, .27)]
@@ -101,7 +101,7 @@ def rua_de_tras(cam):
         else: parte('a', 0, 0, 0, 1.0, 1.06, .98); parte('b', 4.6, 3.6, pi/2, .60, .50, .72); parte('c', -4.0, -5., pi/2, .42, .36, .58)
 
 def bairro(f, cam, alto):
-    rng = np.random.default_rng(14); vizinhos.par('vivo', Z, luz=4.2); vizinhos.postes(lambda x, y: Z if x > 0 else 0.)
+    rng = np.random.default_rng(14); vizinhos.par('vivo', Z, luz=4.2); vizinhos.postes(lambda x, y: Z if x > 0 else 0., 50. if alto else -99.)
     if alto: rua_de_tras(cam)
     pm = bpy.data.collections['moitas']; P = []
     for l in (-1, 1):
@@ -118,7 +118,7 @@ def bairro(f, cam, alto):
     P, E, I_ = np.array(P), np.array(E), np.array(I_); n = len(P); espalha('arvores', P, np.c_[np.zeros((n, 2)), rng.random(n)*6.28], E, I_, fino)
     # do lado de ca da rua e mata do horizonte
     n = 60; x = rng.uniform(-38, -18.5, n); y = rng.choice([-1, 1], n)*rng.uniform(9, 40, n)
-    if alto: q('verge', -90, -17., -200, 200, -.03, bpy.data.materials['longe']); m_ = 12*110; gx, gy = np.meshgrid(np.arange(-45, -17.4), np.arange(-55, 55), indexing='ij'); g_ = np.c_[gx.ravel(), gy.ravel(), np.full(gx.size, -.03)]; espalha('gramado_ca', g_, np.zeros((len(g_), 3)), np.ones(len(g_)), 16 + rng.integers(0, 8, len(g_)), bpy.data.collections['viva']); espalha('ca', np.c_[x, y, np.full(n, -.1)], np.c_[np.zeros((n, 2)), rng.random(n)*6.28], rng.uniform(.5, .9, n), rng.integers(0, 4, n), baixa); m2 = np.array([(-24., -19., .95), (-29., 15., 1.15), (-21.5, 23., .8), (-33., -4., .7), (-31., -30., 1.1)]); espalha('ca_alta', np.c_[m2[:, :2], np.full(5, -.1)], np.c_[np.zeros((5, 2)), rng.random(5)*6.28], m2[:, 2], np.arange(5), fino)
+    if alto: q('verge', -90, -17., -200, 200, -.03, bpy.data.materials['longe']); m_ = 12*110; gx, gy = np.meshgrid(np.arange(-45, -17.4), np.arange(-55, 55), indexing='ij'); g_ = np.c_[gx.ravel(), gy.ravel(), np.full(gx.size, -.03)]; espalha('gramado_ca', g_, np.zeros((len(g_), 3)), np.ones(len(g_)), 16 + rng.integers(0, 4, len(g_)), bpy.data.collections['viva']); espalha('ca', np.c_[x, y, np.full(n, -.1)], np.c_[np.zeros((n, 2)), rng.random(n)*6.28], rng.uniform(.5, .9, n), rng.integers(0, 4, n), baixa); m2 = np.array([(-24., -19., .95), (-29., 15., 1.15), (-21.5, 23., .8), (-33., -4., .7), (-31., -30., 1.1)]); espalha('ca_alta', np.c_[m2[:, :2], np.full(5, -.1)], np.c_[np.zeros((5, 2)), rng.random(5)*6.28], m2[:, 2], np.arange(5), fino)
     n = 2600; r = 200 + 420*rng.random(n)**.8; a = rng.uniform(-pi*.42, pi*.42, n); x, y = r*np.cos(a), r*np.sin(a); espalha('mata', np.c_[x, y, np.full(n, Z)], np.c_[np.zeros((n, 2)), rng.random(n)*6.28], rng.uniform(.8, 1.45, n), rng.integers(0, 6, n), fino)
     n = 420; x = rng.uniform(56, 108, n); y = rng.uniform(-60, 60, n); k = ~bairro_ocupado(x, y) & ((np.abs(y) > 43) | (x > 89)); x, y = x[k], y[k]; n = len(x); espalha('arbustos', np.c_[x, y, np.full(n, Z)], np.c_[np.zeros((n, 2)), rng.random(n)*6.28], rng.uniform(.35, .8, n), rng.integers(0, 4, n), baixa)
 
