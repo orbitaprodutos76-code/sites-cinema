@@ -1,0 +1,6 @@
+"""Folha de quadros: python folha_grua.py saida.jpg colunas quadros [pasta]     tempo e cena embaixo de cada um"""
+import sys, os; from PIL import Image, ImageDraw, ImageFont; from cena_faixa import faixa
+AQ = os.path.dirname(os.path.abspath(__file__)); pasta = sys.argv[4] if len(sys.argv) > 4 else os.path.join(AQ, 'cache', 'fotos_360'); col = int(sys.argv[2]); fs = faixa(sys.argv[3]); L, A, P, M = 360, 640, 34, 12; li = -(-len(fs)//col)
+im = Image.new('RGB', (col*(L + M) + M, li*(A + P + M) + M), (18, 18, 18)); d = ImageDraw.Draw(im); T = ImageFont.truetype(os.path.join(AQ, '..', '..', 'mundo-se-dobra', 'fontes', 'Montserrat-600.ttf'), 20); nomes = [(0, '1 rack focus'), (60, '2 dolly in'), (150, '3 tracking'), (240, '4 speed ramp'), (315, '5 crane up')]
+for i, f in enumerate(fs): x, y = M + (i % col)*(L + M), M + (i//col)*(A + P + M); im.paste(Image.open(os.path.join(pasta, 'q%03d.png' % f)).convert('RGB').resize((L, A)), (x, y)); d.text((x + 4, y + A + 5), ('%.1f s' % (f/30)).replace('.', ','), font=T, fill=(255, 255, 255)); t = 'q%d  %s' % (f, [n for a, n in nomes if a <= f][-1]); d.text((x + L - 4 - d.textlength(t, font=T), y + A + 5), t, font=T, fill=(150, 150, 150))
+im.save(sys.argv[1], quality=90)

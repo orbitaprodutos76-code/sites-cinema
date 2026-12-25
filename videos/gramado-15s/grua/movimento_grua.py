@@ -21,21 +21,21 @@ TEXTOS = dict(velho=dict(linhas=('SAME', 'HOUSE.'), larg=(1.75, 2.30), y=2.40, s
 def cai(y):                                                              # quadro em que o bico encosta na letra que esta em y (as duas linhas caem juntas)
     F = np.arange(150, 330); return float(np.interp(-y, [-(cortador_y(f)-1) for f in F], F))
 # ---------- virada: verde e ceu acompanham o cortador, dentro da camera lenta
-def hora_verde(x, y): x, y = np.asarray(x, float), np.asarray(y, float); return 240 + 2.0*np.abs(x-TX) + 1.6*np.clip(1.5-y, -4, 9)      # frente nasce no cortador e abre para os lados
+def hora_verde(x, y): x, y = np.asarray(x, float), np.asarray(y, float); return 240 + 3.6*np.abs(x-TX) + 2.0*np.clip(1.5-y, -3, 9)      # frente nasce no cortador e abre para os lados
 def verde(f, x, y, ruido=0.): return e(-3, 5, f - np.minimum(hora_verde(x, y), 282) - 2.5*ruido)
 def ceu(f): return float(e(240, 288, f))                                 # 0 cinza, 1 azul dourado; abre da esquerda para a direita
 # ---------- camera
 def camera(f):
     """x, y, z, rumo, inclinacao, tombo, lente"""
     x = soma(5.4, [(60, 150, 3.4), (146, 186, -.8), (315, 390, .9)], f)
-    z = soma(.20, [(60, 150, 1.45), (146, 188, -1.27), (254, 302, 1.22), (311, 390, 16.6)], f)
+    z = soma(.20, [(60, 130, 1.75), (146, 188, -1.57), (254, 302, 1.22), (311, 390, 16.6)], f)
     seg = float(e(172, 236, f)*(1-e(238, 282, f))); y = 2.4; ym = cortador_y(f)
     y = 2.4 + (ym-2.4)*float(e(172, 236, f)); y = y*(1-float(e(234, 284, f))) + -.60*float(e(234, 284, f)); y += .60*float(e(318, 390, f))
-    p = soma(4., [(60, 150, -9.), (146, 188, 5.), (254, 302, -5.), (322, 390, -63.)], f); return x, y, z, 0., p, 0., LENTE
+    p = soma(4., [(60, 132, -9.5), (146, 188, 5.5), (254, 302, -5.), (322, 390, -63.)], f); return x, y, z, 0., p, 0., LENTE
 def foco(f):                                                             # distancia em metros. F 1,8 so na cena 1; depois F 4
     a = soma(np.log(.35), [(24, 54, np.log(24.6)-np.log(.35)), (70, 110, np.log(TX-8.4)-np.log(24.6)), (330, 380, np.log(18.)-np.log(TX-8.4))], f); return float(np.exp(a))
 def diafragma(f): return soma(1.8, [(60, 100, 2.2), (330, 380, 4.)], f)
-FOLHA = (5.75, .05, .20)                                                 # folha seca nitida da cena 1
+FOLHA = (5.75, .05, .20)                                                 # folha seca nitida da cena 1 (y medido a partir do eixo da camera, que comeca em 2,4)
 # ---------- nome cortado na grama: cabe numa caixa; so comeca a ser cortado quando a caixa inteira ja esta dentro da margem
 CAIXA = dict(x=16.2, larg=10.2, alt=5.1); CORTA = (373, 389); FONE = dict(y=1500, sobe=(384, 390))
 def linhas_nome(nome):
