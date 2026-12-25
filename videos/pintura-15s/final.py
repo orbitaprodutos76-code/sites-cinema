@@ -59,7 +59,7 @@ def textos(f, larg, pr):
         fo = ImageFont.truetype(os.path.join(FONTES, 'Montserrat-%d.ttf' % peso), corpo*k*S); L = sum(fo.getlength(c) + esp*k*S for c in t) - esp*k*S; x = (W*k*S - L)/2; c0 = -fo.getbbox('E', anchor='ls')[1]/2
         for c in t: d.text((x, (y + 16*(1 - u))*k*S + c0), c, font=fo, fill=int(255*u*alfa), anchor='ls'); x += fo.getlength(c) + esp*k*S
     if not pr.get('logo'): linha(pr['servico'], 800, 62, 470, X['logo'], 7)
-    linha(pr['telefone'], 800, 104, 1290, X['telefone']); linha(pr['chamada'], 600, 66, 1420, X['chamada']); linha(pr['aviso'], 600, 25, 1494, None, .4, .80); return np.asarray(im.resize((larg, larg*H//W), Image.BOX), np.float32)/255
+    linha(pr['telefone'], 800, 104, 1290, X['telefone']); linha(pr['chamada'], 600, 66, 1420, X['chamada']); linha(pr['aviso'], 600, 25, 250, X['telefone'], .4, .80); return np.asarray(im.resize((larg, larg*H//W), Image.BOX), np.float32)/255
 
 def quadro(f, larg, pr, saida, nome=None):
     nome = nome or pr['nome']; A, B = fixa('parede_%d' % larg), fixa('parede_branca_%d' % larg); cor = linear(pr['cor_do_nome'])
@@ -74,6 +74,6 @@ def quadro(f, larg, pr, saida, nome=None):
     return acaba(im, larg, f, saida)
 
 def acaba(im, larg, f, saida, expo=.50, sat=1.06, vin=.20, cor_tela=1.34):
-    im = pos.lente(pos.brilho(im.astype(np.float32), limiar=3., forca=.08, esc=larg/W), k=0., vin=vin, crom=.0003); px = render.revela(pos.satura(im, sat), expo); px = np.minimum(pos.satura(px, cor_tela), 1); px = pos.grao(px, .0085, semente=int(f)*7 + 1); Image.fromarray((px*255 + .5).astype(np.uint8)).save(saida, quality=94, subsampling=0); print('SALVO', saida, flush=True); return px
+    im = pos.lente(pos.brilho(im.astype(np.float32), limiar=3., forca=.08, esc=larg/W), k=0., vin=vin, crom=.0003); px = render.revela(pos.satura(im, sat), expo); px = np.minimum(pos.satura(px, cor_tela), 1); px = pos.grao(px, .0042, semente=int(f)*7 + 1); Image.fromarray((px*255 + .5).astype(np.uint8)).save(saida, quality=94, subsampling=0); print('SALVO', saida, flush=True); return px
 
 if __name__ == '__main__': a = sys.argv; pr = json.load(open(a[3], encoding='utf-8')); t = time.time(); quadro(int(a[1]), int(a[2]), pr, a[4], pr[a[5]] if len(a) > 5 else None); print('MONTAGEM %.1fs' % (time.time() - t))
