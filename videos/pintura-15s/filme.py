@@ -42,7 +42,13 @@ def base(f, larg):
 def acaba(im, larg, f, saida, expo, sat=1.0, tela=1.10, vin=.24, luz_=0.):
     k = larg/W; im = pos.lente(pos.brilho(im.astype(np.float32), limiar=3.2, forca=.10, esc=k), vin=vin, crom=.0004); im = pos.satura(im, sat)*np.array([.985 + .02*luz_, 1., 1.03 - .04*luz_], np.float32); px = render.revela(im, expo); px = np.minimum(pos.satura(px, tela), 1); px = pos.grao(px, .0105, semente=int(f)*7 + 1); Image.fromarray((px*255 + .5).astype(np.uint8)).save(saida, quality=94, subsampling=0); print('SALVO', saida, flush=True); return px
 
-def quadro(f, larg, saida):
-    im, a, ce, _ = base(f, larg); L = mp.luz(f); im = im + ce*(1 - a); return acaba(im, larg, f, saida, .95 - .20*L, luz_=L, tela=1.10 + .10*L)
+def amplia(im, larg):
+    """aumenta com o claro comprimido, para o Lanczos nao deixar anel em volta do branco"""
+    if im.shape[1] == larg: return im
+    q = im/(1 + im); q = cv2.resize(q, (larg, larg*H//W), interpolation=cv2.INTER_LANCZOS4); q = np.clip(q, 0, .98); q = q[..., None] if q.ndim == 2 else q; return q/(1 - q)
+def quadro(f, larg, saida, menor=None):
+    m = menor or larg; im, a, ce, _ = base(f, m); L = mp.luz(f)
+    if m != larg: im, ce = amplia(im, larg), ceu_do_quadro(f, larg); a = np.clip(cv2.resize(a, (larg, larg*H//W), interpolation=cv2.INTER_CUBIC), 0, 1)[..., None]
+    im = im + ce*(1 - a); return acaba(im, larg, f, saida, .95 - .20*L, luz_=L, tela=1.10 + .10*L)
 
 if __name__ == '__main__': t = time.time(); quadro(int(sys.argv[1]), int(sys.argv[2]), sys.argv[3]); print('MONTAGEM %.1fs' % (time.time() - t))

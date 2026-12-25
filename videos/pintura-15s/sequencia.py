@@ -6,8 +6,10 @@ import sys, time; from adapta import *
 OP = [a for a in sys.argv[1:] if '=' in a]; op = lambda k, d: next((int(a.split('=')[1]) for a in OP if a.startswith(k + '=')), d)
 PANOS = [0, 26, 44, 58, 67]; PLANO = dict(pano=PANOS, fundo=list(range(0, 70)), gota=list(range(0, 70)), rua=list(range(70, 270)), fita=list(range(281, 377)))
 NOME = dict(pano='refl_q%d', fundo='rua_q%d_%d', gota='gota_q%d_%d', rua='rua_q%d_%d', fita='tira_q%d_%d')
-def lf(f, larg): return larg if f >= 56 else larg//2                       # chegando na telha o fundo entra em foco: dali em diante, largura cheia
-def nome(e, f, larg): return NOME[e] % f if e == 'pano' else NOME[e] % (f, lf(f, larg) if e == 'fundo' else larg)
+RUA = {1080: 810, 540: 360}                                                  # cenas 1 a 3 saem menores e sao ampliadas antes do grao; gota, fita, parede e textos sao do tamanho do filme
+def lr(larg): return RUA.get(larg, larg)
+def lf(f, larg): return lr(larg) if f >= 56 else larg//2                     # chegando na telha o fundo entra em foco
+def nome(e, f, larg): return NOME[e] % f if e == 'pano' else NOME[e] % (f, lf(f, larg) if e == 'fundo' else lr(larg) if e == 'rua' else larg)
 def pronta(e, f, larg, n): return all(os.path.exists(os.path.join(CACHE, '%s_p%02d.exr' % (nome(e, f, larg), i))) for i in range(n))
 
 def mundo(quadros):
@@ -37,14 +39,14 @@ def poe_quadro(s, f, tinta):
     s.camera.data.dof.use_dof = mp.IMPACTO <= f < 96; O.completa(s); s.frame_set(int(f))
 
 def renderiza(e, larg, am, minutos, por=32):
-    t0 = time.time(); n = -(-am//por) if e not in ('pano',) else 1; fila = [f for f in PLANO[e] if not pronta(e, f, larg, n)]; so = op('de', None); fila = [f for f in fila if op('de', 0) <= f <= op('ate', 9999) and (f - op('de', 0)) % op('passo', 1) == 0]
+    t0 = time.time(); por = min(por, am); n = -(-am//por) if e not in ('pano',) else 1; fila = [f for f in PLANO[e] if not pronta(e, f, larg, n)]; so = op('de', None); fila = [f for f in fila if op('de', 0) <= f <= op('ate', 9999) and (f - op('de', 0)) % op('passo', 1) == 0]
     if not fila: return True
     if e in ('fundo', 'rua'):
         import pingo as G, onda as O; s = mundo(fila); m = G.mat_tinta(); m.use_fake_user = True; O.grava(m.node_tree, 1.); render.ajusta(s, larg, por, .5); s.render.film_transparent = True
     feitos = 0
     for f in fila:
         if time.time() - t0 > minutos*60: print('PAUSA %s: %d feitos, faltam %d' % (e, feitos, len(fila) - feitos), flush=True); return False
-        if e in ('fundo', 'rua'): l = lf(f, larg) if e == 'fundo' else larg; s.render.resolution_x, s.render.resolution_y = l, l*16//9; poe_quadro(s, f, m); render.passadas(s, nome(e, f, larg), am, por, 99)
+        if e in ('fundo', 'rua'): l = lf(f, larg) if e == 'fundo' else lr(larg); s.render.resolution_x, s.render.resolution_y = l, l*16//9; poe_quadro(s, f, m); render.passadas(s, nome(e, f, larg), am, por, 99)
         elif e == 'pano': import pingo as G; G.pano(f)
         elif e == 'gota': import pingo as G; G.foto(f, larg, am)
         elif e == 'fita': import parede as W; W.tira(f, larg, am, por)
@@ -60,7 +62,7 @@ def monta(larg, minutos, parte=0, partes=1):
         t = time.time()
         try:
             if f < mp.IMPACTO: G.monta(f, larg, s, lf(f, larg))
-            elif f < mp.FITA: F.quadro(f, larg, s)
+            elif f < mp.FITA: F.quadro(f, larg, s, lr(larg))
             else: final.quadro(f, larg, P_, s)
         except (AssertionError, FileNotFoundError) as e: print('FALTA %d %s' % (f, e), flush=True); continue
         n += 1; print('Q %d %.1fs' % (f, time.time() - t), flush=True)
