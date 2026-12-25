@@ -20,7 +20,7 @@ def angulo(f):
 def eixos(f): t = radians(angulo(f)); return sin(t)*DIR - cos(t)*CIMA, cos(t)*DIR + sin(t)*CIMA     # raio (da corda para baixo), tangente (para a frente)
 def assento(f): return PIVO + CORDA*eixos(f)[0]
 # ---------- bolinha: fica no assento, rola para fora no fim da primeira ida, quica e para no mato
-CAI, S_FIM, L_FIM, R_BOLA = 128, 4.3, .70, .034
+CAI, S_FIM, L_FIM, R_BOLA = 128, 4.1, .95, .034
 def bola(f):
     if f < CAI: r, t = eixos(f); return assento(f) - r*(.02 + R_BOLA) + t*(-.02 + .12*suave(112, CAI, f))
     p0 = bola(CAI - .001); s0 = float((p0 - PIVO) @ DIR); t = (f - CAI)/FPS; z0 = p0[2]; v = 0; tz = t
@@ -36,7 +36,7 @@ def bola(f):
     return np.array((*(PIVO + s*DIR + l*LADO)[:2], z))
 BOLA_FIM = np.array((*(PIVO + S_FIM*DIR + L_FIM*LADO)[:2], R_BOLA))
 # ---------- cachorro: deitado na porta, ergue a cabeca, levanta, corre ate a bolinha, brinca
-PORTA = np.array((28.3, 1.9, .30)); OUVE, LEVANTA, CORRE, PEGA, VOLTA, NOME0, NOME1, DEITA = 150, 172, 188, 232, 266, 340, 388, 408
+PORTA = np.array((28.3, 1.9, .30)); OUVE, LEVANTA, CORRE, PEGA, VOLTA, NOME0, NOME1, DEITA = 150, 168, 182, 226, 266, 340, 388, 408
 NOME = dict(pe=7.6, topo=13.0, meia=7.2)             # nome em flores deitado no gramado: base e topo em x, meia largura em y (y+ = esquerda da tela)
 _a = np.array((*(BOLA_FIM[:2] + .42*(PORTA[:2] - BOLA_FIM[:2])/np.linalg.norm(PORTA[:2] - BOLA_FIM[:2])), 0.))
 def _hermite(p, q, vp, vq, t): t2, t3 = t*t, t*t*t; return (2*t3-3*t2+1)*p + (t3-2*t2+t)*vp + (3*t2-2*t3)*q + (t3-t2)*vq
