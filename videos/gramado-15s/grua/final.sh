@@ -14,7 +14,7 @@ render() { # camada, de, ate. Lotes de ate 8 minutos; quadro pronto e pulado
 busca() { git fetch -q "$R" "$RAMO" 2>/dev/null && PAI=$(git rev-parse FETCH_HEAD) || PAI=; }
 tem() { [ -n "$PAI" ] && git cat-file -e "$PAI:${AQUI}final/$1" 2>/dev/null; }
 envia() { # guarda um arquivo no ramo da parte sem mexer na pasta de trabalho
-  local i t c k; for k in 1 2 3 4 5; do busca; i=$(mktemp -u); b=$(git hash-object -w "final/$1"); GIT_INDEX_FILE=$i git read-tree "${PAI:-HEAD}"; (cd "$RAIZ"; GIT_INDEX_FILE=$i git update-index --add --cacheinfo "100644,$b,${AQUI}final/$1"); t=$(GIT_INDEX_FILE=$i git write-tree); rm -f "$i"; c=$(printf 'guarda %s do filme do jardim\n\n%s' "$1" "${RODAPE:-}" | git commit-tree "$t" -p "${PAI:-HEAD}"); git push -q "$R" "$c:refs/heads/$RAMO" && return 0; sleep $((2**k)); done; return 1; }
+  local i t c k b; for k in 1 2 3 4 5; do busca; i=$(mktemp -u); b=$(git hash-object -w "final/$1"); GIT_INDEX_FILE=$i git read-tree "${PAI:-HEAD}"; (cd "$RAIZ"; GIT_INDEX_FILE=$i git update-index --add --cacheinfo "100644,$b,${AQUI}final/$1"); t=$(GIT_INDEX_FILE=$i git write-tree); rm -f "$i"; c=$(printf 'guarda %s do filme do jardim\n\n%s' "$1" "${RODAPE:-}" | git commit-tree "$t" -p "${PAI:-HEAD}"); git push -q "$R" "$c:refs/heads/$RAMO" && return 0; sleep $((2**k)); done; return 1; }
 t0=$(date +%s); busca
 for ((a=DE; a<=ATE; a=z+1)); do
   z=$(menor $((a/BLOCO*BLOCO+BLOCO-1)) "$ATE"); [ "$a" -gt $PARADO ] && z=$ATE; [ "$a" -le $PARADO ] && z=$(menor "$z" $PARADO); b=$(printf 'p%d_%03d_%03d.mp4' "$N" "$a" "$z")
