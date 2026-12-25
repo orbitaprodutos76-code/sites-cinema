@@ -29,11 +29,11 @@ def mat_folhagem(nome_='copa2'):
     fecha(t, no(t, 'ShaderNodeMixShader', i0=.42, i1=principled(t, Base_Color=c, Roughness=(r*.2 + .42), Specular_IOR_Level=.4), i2=no(t, 'ShaderNodeBsdfTranslucent', Color=mist(t, 1., c, (1.9, 1.75, .55), 'MULTIPLY')))); return m
 
 PORTES = ((9., .50, .10, 8), (12., .44, .16, 8), (6.2, .62, .04, 7), (10.5, .60, .02, 8), (7.5, .40, .22, 7), (13.5, .52, .10, 8))   # altura, abertura, subida, niveis
-def malhas(folha=True, n=34000, tam=.085, semente=310):
+def malhas(folha=True, n=34000, tam=.085, semente=310, solta=.24):
     """as seis arvores do filme. Mesma semente = mesmo galho nos dois mundos"""
     mc = bpy.data.materials.get('casca') or ceu.mat_casca(); mf = mat_folhagem() if folha else None; out = []
     for k, (h, ab, so, nv) in enumerate(PORTES):
         V_, F_, PT = esqueleto(np.random.default_rng(semente + k), h, ab, so, nv)
         if not folha: out.append(malha('pelada%d' % k, V_, F_, mc)); continue
-        P, F, D = folhas(np.random.default_rng(semente + 50 + k), PT, int(n*(h/9.)**1.6), tam); out.append(malha('copada%d' % k, np.concatenate([V_, P]), [np.concatenate([F_, F + len(V_)])], [mc, mf], dict(dados=('POINT', 'FLOAT_COLOR', np.r_[np.zeros((len(V_), 4)), D])), matidx=np.r_[np.zeros(len(F_)), np.ones(len(F))]))
+        P, F, D = folhas(np.random.default_rng(semente + 50 + k), PT, int(n*(h/9.)**1.6), tam, solta); out.append(malha('copada%d' % k, np.concatenate([V_, P]), [np.concatenate([F_, F + len(V_)])], [mc, mf], dict(dados=('POINT', 'FLOAT_COLOR', np.r_[np.zeros((len(V_), 4)), D])), matidx=np.r_[np.zeros(len(F_)), np.ones(len(F))]))
     return out

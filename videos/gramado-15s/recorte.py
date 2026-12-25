@@ -14,7 +14,7 @@ def luz_mista(L):
     w = bpy.data.worlds.new('misto'); bpy.context.scene.world = w; w.use_nodes = True; t = w.node_tree; t.nodes.clear(); d = no(t, 'ShaderNodeTexCoord', saida=0); q = []
     for l in ('cinza', 'ouro'): im = render.imagem('pano_' + l, np.load(os.path.join(CACHE, 'pano_%s.npy' % l))); n = t.nodes.new('ShaderNodeTexEnvironment'); n.image = im; liga(t, n.inputs[0], d); q.append(V(t, n.outputs[0]))
     bg = no(t, 'ShaderNodeBackground', Color=mist(t, float(L), q[0], q[1])); o = t.nodes.new('ShaderNodeOutputWorld'); t.links.new(bg.q, o.inputs[0]); w.cycles.sampling_method = 'MANUAL'; w.cycles.sample_map_resolution = 512
-    if L < .999: ceu.rebate(1.1*(1 - L), 24., 168., (.86, .93, 1.), 70.)
+    if L < .999: ceu.rebate(.75*(1 - L), 24., 168., (.86, .93, 1.), 70.)
     if L > .001: ceu.sol(17.*L, cor=(1., .61, .30)); ceu.rebate(.9*L, cor=(1., .90, .78))
 
 def chao_de_sombra(f, cx, cy, rx, ry):

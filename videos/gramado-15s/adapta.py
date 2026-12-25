@@ -8,6 +8,9 @@ from nucleo import *
 import grama as gr, casa, ceu, letras, nome, vivo, morto, rua, cena, dobra, render, pos
 P_ = json.load(open(os.path.join(AQUI, 'props.json'))); FONTE = os.path.join(VELHO, 'fontes', 'ArchivoCond-Black.ttf')
 CHAO_NOVO = -.02
+# desvio do roteiro, so aqui: a 1a passada vai de x=21 para x=24, senao o cortador some atras das letras no quadro 160. movimento15.py fica intacto
+PASSADA_FUNDO = 24.
+m15.PASSADAS[0] = m15.PASSADAS[0][:2] + (PASSADA_FUNDO,) + m15.PASSADAS[0][3:]
 
 def _defs(fn, **k):
     """valor padrao de funcao fica preso na hora em que ela nasce: troca ali"""

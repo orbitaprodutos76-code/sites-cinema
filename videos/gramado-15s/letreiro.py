@@ -62,25 +62,25 @@ def mat_buxo_claro():
     fecha(t, no(t, 'ShaderNodeMixShader', i0=.30, i1=principled(t, Base_Color=c, Roughness=(r*.14 + .34), Specular_IOR_Level=.42), i2=no(t, 'ShaderNodeBsdfTranslucent', Color=mist(t, 1., c, (1.8, 1.8, .55), 'MULTIPLY')))); return m
 
 def folhagem(f):
-    txt = P_['texto_novo']; H = m15.TEXTO_ALT; cap = letras.contornos(FONTE, 'E')[2]; larg = sum(letras.contornos(FONTE, c)[1] for c in txt)*H/cap; ex = m15.TEXTO_LARG/larg; y = m15.TEXTO_LARG/2; mb, mi, mfl = mat_buxo_claro(), nome.mat_miolo(), nome.mat_flor((.86, .84, .78)); terra = gr.mat_terra('pe_letra', .5); E = .30; at = lambda D: dict(dados=('POINT', 'FLOAT_COLOR', D))
+    txt = P_['texto_novo']; H = m15.TEXTO_ALT; cap = letras.contornos(FONTE, 'E')[2]; larg = sum(letras.contornos(FONTE, c)[1] for c in txt)*H/cap; AR = .085; ex = (m15.TEXTO_LARG - AR*(len(txt) - 1))/larg; y = m15.TEXTO_LARG/2; mb, mi, mfl = mat_buxo_claro(), nome.mat_miolo(), nome.mat_flor((.86, .84, .78)); terra = gr.mat_terra('pe_letra', .5); E = .30; at = lambda D: dict(dados=('POINT', 'FLOAT_COLOR', D))
     for i, ch in enumerate(txt):
         rng = np.random.default_rng(700 + i); cs, w, _ = letras.contornos(FONTE, ch); k = H/cap; w *= k*ex
-        if ch == ' ': y -= w; continue
-        cs = [c*[k*ex, k] for c in cs]; dens = 5200; q = np.stack([rng.uniform(0, w, int(dens*w*H)), rng.uniform(-.01, H + .01, int(dens*w*H))], 1); q = q[letras.dentro(q, cs)]; n = len(q); fundo = rng.random(n)**1.5; C = [np.c_[q, .012 - .075*fundo]]; N = [np.tile([0, 0, 1.], (n, 1))]; U = [1 - fundo]
+        if ch == ' ': y -= w + AR; continue
+        cs = [c*[k*ex, k] for c in cs]; dens = 7600; q = np.stack([rng.uniform(0, w, int(dens*w*H)), rng.uniform(-.01, H + .01, int(dens*w*H))], 1); q = q[letras.dentro(q, cs)]; n = len(q); fundo = rng.random(n)**1.5; C = [np.c_[q, .010 - .070*fundo]]; N = [np.tile([0, 0, 1.], (n, 1))]; U = [1 - fundo]
         for c in cs:
             for a, b in zip(c, np.roll(c, -1, 0)):
-                L = np.linalg.norm(b - a); d = (b - a)/max(L, 1e-9); nn = np.array([d[1], -d[0]]); m = (a + b)/2 + nn*.004; nn = -nn if letras.dentro(m[None], cs)[0] else nn; j = rng.poisson(3600*L*E); t = rng.random(j); fu = rng.random(j)**1.5; C.append(np.c_[a + (b - a)*t[:, None] + nn*(.012 - .06*fu)[:, None], -E*rng.random(j)]); N.append(np.tile([*nn, .25], (j, 1))); U.append(1 - fu)
-        C, N, U = np.concatenate(C), np.concatenate(N), np.concatenate(U); V_, F = folha_solta(rng, C, N, (.022, .038)); D = np.zeros((len(C), 6, 4)); D[..., 0] = rng.random(len(C))[:, None]; D[..., 1] = U[:, None]; D[..., 2] = [.5, 0, 0, .5, 1, 1]; L_ = lambda P: np.stack([P[:, 1], -P[:, 0], P[:, 2]], 1); folh = objeto('buxo%02d' % i, malha('buxo%02d' % i, L_(V_), F, mb, at(D.reshape(-1, 4))))
+                L = np.linalg.norm(b - a); d = (b - a)/max(L, 1e-9); nn = np.array([d[1], -d[0]]); m = (a + b)/2 + nn*.004; nn = -nn if letras.dentro(m[None], cs)[0] else nn; j = rng.poisson(5200*L*E); t = rng.random(j); fu = rng.random(j)**1.5; C.append(np.c_[a + (b - a)*t[:, None] + nn*(-.006 - .05*fu)[:, None], -E*rng.random(j)]); N.append(np.tile([*nn, .25], (j, 1))); U.append(1 - fu)
+        C, N, U = np.concatenate(C), np.concatenate(N), np.concatenate(U); V_, F = folha_solta(rng, C, N, (.017, .029)); D = np.zeros((len(C), 6, 4)); D[..., 0] = rng.random(len(C))[:, None]; D[..., 1] = U[:, None]; D[..., 2] = [.5, 0, 0, .5, 1, 1]; L_ = lambda P: np.stack([P[:, 1], -P[:, 0], P[:, 2]], 1); folh = objeto('buxo%02d' % i, malha('buxo%02d' % i, L_(V_), F, mb, at(D.reshape(-1, 4))))
         mm = Monte(); dentro_ = [c - _norm(c, cs)*.035 for c in cs]; tri = vivo.triangulos(dentro_); P = np.concatenate(dentro_); mm.poe(np.c_[P, np.full(len(P), -.040)], tri); k0 = 0
         for c in dentro_: j = np.arange(len(c)); mm.poe(np.r_[np.c_[c, np.full(len(c), -.040)], np.c_[c, np.full(len(c), -E)]], np.stack([j, (j+1) % len(c), len(c) + (j+1) % len(c), len(c) + j], 1))
         me = mm.malha('nucleo%02d' % i, [mi]); X = np.empty(len(me.vertices)*3, np.float32); me.vertices.foreach_get('co', X); me.vertices.foreach_set('co', L_(X.reshape(-1, 3)).astype(np.float32).ravel()); nuc = objeto('nucleo%02d' % i, me)
         PP, FF, DD, k0 = [], [], [], 0; q = q[rng.permutation(len(q))]; esc = []
         for p in q:
-            if len(esc) >= 7: break
-            if all(np.hypot(*(p - e)) > .20 for e in esc) and rng.random() < .8: esc.append(p); A, B = nome.cabeca_hortensia(rng, rng.uniform(.026, .040), 26); PP.append(A + [*p, .020]); FF.append(B + k0); k0 += len(A); DD.append(np.c_[np.full(len(A), rng.random()), np.ones(len(A)), np.zeros((len(A), 2))])
+            if len(esc) >= 3: break
+            if all(np.hypot(*(p - e)) > .30 for e in esc) and (p[1] > H*.72 or p[1] < H*.22): esc.append(p); A, B = nome.cabeca_hortensia(rng, rng.uniform(.026, .040), 26); PP.append(A + [*p, .020]); FF.append(B + k0); k0 += len(A); DD.append(np.c_[np.full(len(A), rng.random()), np.ones(len(A)), np.zeros((len(A), 2))])
         flo = objeto('florzinha%02d' % i, malha('florzinha%02d' % i, L_(np.concatenate(PP)), np.concatenate(FF), mfl, at(np.concatenate(DD))))
         for o in (folh, nuc, flo): em_pe(o, f, y, lambda q, i=i: m15.folhagem(q, i), CHAO_NOVO + .01)
-        y -= w
+        y -= w + AR
 
 def _norm(c, cs):
     """normal para fora em cada ponto do contorno"""

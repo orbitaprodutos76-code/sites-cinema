@@ -77,7 +77,7 @@ def novo():
 
 # ---------------------------------------------------------------- o que esta nos dois
 PERTO = [(37., -12.6, 1.0, 0, .4), (43., 12.2, .92, 3, 2.1)]            # x, y, escala, qual arvore, giro: ao lado da casa, mesmos galhos nos dois mundos
-FORA = [(13.5, 21.5, 1.05, 1, 1.)]                                      # fora do quadro, a esquerda: faz sombra comprida no gramado
+FORA = [(13.5, 21.5, 1.05, 1, 1.)]                                      # fora do quadro, a esquerda: sombra comprida no gramado, perto da casa
 def perto(folha):
     pc = pecas('arv_perto%d' % folha, arvores.malhas(folha, 90000, .085)); L = np.array(PERTO + FORA); espalha('perto', np.c_[L[:, :2], np.full(len(L), -.05)], np.c_[np.zeros((len(L), 2)), L[:, 4]], L[:, 2], L[:, 3].astype(int), pc)
 
@@ -96,7 +96,7 @@ def fixo(luz_janela):
 
 # ---------------------------------------------------------------- luz
 def luz_cinza():
-    morto.mundo_morto(60, forca=.62, visto=1.); ceu.rebate(1.1, 24., 168., (.86, .93, 1.), 70.); janelas(.7)
+    morto.mundo_morto(60, forca=.60, visto=1.); ceu.rebate(.75, 24., 168., (.86, .93, 1.), 70.); janelas(.7)
 def luz_ouro():
     ceu.mundo_vivo(.24, visto=1.); ceu.sol(17., cor=(1., .61, .30)); ceu.rebate(.9, cor=(1., .90, .78)); janelas(2.6)
 def apaga():

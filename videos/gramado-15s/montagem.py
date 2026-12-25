@@ -1,5 +1,6 @@
 """Junta as camadas de um quadro. Toda conta em luz linear; cor, brilho, lente e grao entram uma vez so, no fim.
 python montagem.py 200 540 [saida.jpg]"""
+from PIL import ImageFilter
 import sys, glob, time; from adapta import *
 from PIL import Image
 EXPO, CLASSES = .80, dict(chao=1, casa=2, canteiro=3, perto=4, longe=5, rua=6)
@@ -13,7 +14,7 @@ def camada(nome_, dados=False):
     o = dict(cor=np.maximum(limpo*.78 + sujo*.22, 0).astype(np.float32), a=np.clip(a, 0, 1).astype(np.float32), z=d['Denoising Depth.Z'].astype(np.float32) if 'Denoising Depth.Z' in d else np.zeros(limpo.shape[:2], np.float32))
     if dados:
         for i, q in enumerate(ds[:4]):
-            q = {k.split('.', 1)[-1]: v for k, v in q.items()}; o['p%d' % i] = np.stack([q['Position.' + e] for e in 'XYZ'], -1).astype(np.float32); m = next(v for k, v in q.items() if 'Index' in k); o['m%d' % i] = np.rint(m.reshape(m.shape[:2] + (-1,))[..., 0]).astype(np.uint8)
+            q = {k.split('.', 1)[-1]: v for k, v in q.items()}; o['p%d' % i] = np.stack([q['Position.' + e] for e in 'XYZ'], -1).astype(np.float32); m = next((v for k, v in q.items() if 'Index' in k), np.ones(limpo.shape[:2])); o['m%d' % i] = np.rint(m.reshape(m.shape[:2] + (-1,))[..., 0]).astype(np.uint8)
     np.savez(guard, **o); return o
 
 def moita(x, y, cel=.12, s=0): i, j = np.floor(x/cel), np.floor(y/cel); return np.modf(np.abs(np.sin(i*127.1 + j*311.7 + s*74.7)*43758.5453))[0]*2 - 1
@@ -22,11 +23,13 @@ def ruidinho(h, w, esc, s=0): return morto.campo(*np.meshgrid(np.arange(w)/esc, 
 def mascara(f, A, B):
     """0 = quintal seco, 1 = quintal novo, por pixel. Tambem devolve o brilho da grama que acabou de nascer e a sombra da borda"""
     n = len([k for k in A if k[0] == 'p' and k[1:].isdigit()]); M = 0.; novo_ = 0.; som = 0.
+    beira = np.any([B['m%d' % i] == 3 for i in range(n)], 0); beira = np.asarray(Image.fromarray(beira.astype(np.uint8)*255).filter(ImageFilter.MaxFilter(5))) > 0      # pe da casa, na borda dos arbustos: vira junto com eles
     for i in range(n):
-        p, c = A['p%d' % i], A['m%d' % i]; q, d = B['p%d' % i], B['m%d' % i]; chao = c == 1; usa = np.where((d == 3)[..., None], q, p); x, y, z = usa[..., 0], usa[..., 1], usa[..., 2]; r = moita(x, y)*.75 + moita(x, y, .02, 3)*.25; T = m15.hora_verde(x, y)
-        m = m15.verde(f, x, y, r); cant = d == 3; m = np.where(cant, m15.suave(-1.5, 5., f - T - 9*np.clip(z, 0, 2) - 3*r), m)
-        g = moita(q[..., 1]*1. + q[..., 0]*.37, q[..., 2], .85, 7)*.35 + moita(q[..., 1], q[..., 2] + q[..., 0], .11, 5)*.65; perto = (d == 4) | (c == 4); m = np.where(perto & ~chao, m15.suave(-6, 6, f - 197 - 42*g), m); fundo = ((d == 5) | (c == 5)) & ~chao & ~perto; m = np.where(fundo, m15.suave(-6, 6, f - 174 - 14*moita(q[..., 0], q[..., 1], 3.5, 9) - 14*moita(q[..., 1], q[..., 2] + q[..., 0], .3, 4)), m); fixo = (c == 2) | (c == 6); m = np.where(fixo & ~cant, m15.suave(150, 240, f), m); m = np.where((c == 0) & (d == 0), 0., m)
-        M = M + m/n; e = f - T - 2.5*r; novo_ = novo_ + np.where(chao, .85 + .15*m15.suave(0, 4, e), 1.)/n; som = som + np.where(chao & (e < 0), np.exp(np.minimum(e + 1.5, 0)/.35), 0.)/n
+        p, c = A['p%d' % i], A['m%d' % i]; q, d = B['p%d' % i], B['m%d' % i]; chao = c == 1; usa = np.where((d == 3)[..., None], q, p); x, y, z = usa[..., 0], usa[..., 1], usa[..., 2]; di_ = np.hypot(x - m15.CAM[0], y); r = np.where(di_ < 11, moita(x, y)*.75 + moita(x, y, .02, 3)*.25, moita(x, y, .34, 5)); T = m15.hora_verde(x, y)
+        m = m15.verde(f, x, y, r); cant = (d == 3) | (beira & (c == 2) & (d == 2)); m = np.where(cant, m15.suave(-1.5, 5., f - T - 9*np.clip(z, 0, 2) - 3*r), m)
+        g = np.clip((morto.campo(q[..., 1] + q[..., 0]*.4, q[..., 2], 1.5, 7, 4) - .5)*3.2, -1, 1); perto = (d == 4) | (c == 4); m = np.where(perto & ~chao, m15.suave(-16, 16, f - 193 - 30*g), m)
+        g = np.clip((morto.campo(q[..., 1] + q[..., 0]*.4, q[..., 2], .55, 9, 4) - .5)*3.2, -1, 1); fundo = ((d == 5) | (c == 5)) & ~chao & ~perto; m = np.where(fundo, m15.suave(-16, 16, f - 176 - 18*g), m); fixo = ((c == 2) | (c == 6)) & ~cant & ~perto & ~fundo; m = np.where(fixo, m15.suave(150, 240, f), m); m = np.where((c == d) & ~cant & ((c == 2) | (c == 6)), 1., m); m = np.where((c == 0) & (d == 0), 0., m)
+        M = M + m/n; e = f - T - 2.5*r; novo_ = novo_ + np.where(chao, .85 + .15*m15.suave(0, 4, e), 1.)/n; som = som + np.where(chao & (e < 0), np.exp(np.minimum(e + 1.5, 0)/.35)*np.clip(1.6 - di_/12., 0, 1), 0.)/n
     return M.astype(np.float32), novo_.astype(np.float32), som.astype(np.float32)
 
 def distancia(C, c=m15.CAM):
@@ -58,6 +61,18 @@ def sombra_nuvem(f, p, w):
     for c, l in ((-16. + 44*t, 5.5), (-34. + 52*t, 7.)): s = s + np.exp(-((y + c - .35*(x - 15) + 1.6*np.sin(x*.4))/l)**2)
     return 1 - .18*e*np.clip(s, 0, 1)[..., None]
 
+def poeira(f, larg, im):
+    """po que o cortador levanta do chao seco: sopros que nascem atras dele, crescem, sobem e somem"""
+    p = next((p for p in m15.PASSADAS if p[0] <= f <= p[1] + 24), None)
+    if p is None: return im
+    a, b, xp, s, _, _ = p; h, w = im.shape[:2]; k = w/1080; rng = np.random.default_rng(int(a)); n = 150; t0 = np.linspace(a, b, n) + rng.uniform(-1, 1, n); id_ = f - t0; ok = (id_ > 0) & (id_ < 30); pa = m15._ponta(xp); y = s*(-pa + 2*pa*(t0 - a)/(b - a)) - s*(.9 + rng.uniform(0, .8, n)); u = id_/30.; x = xp + rng.normal(0, .35, n); z = .16 + rng.uniform(.3, 1.5, n)*np.clip(u, 0, 1)**.7; r = (.20 + .95*np.clip(u, 0, 1)**.8)*rng.uniform(.7, 1.3, n); y = y + s*.5*np.clip(u, 0, 1) - 1.2*np.clip(u, 0, 1)
+    A = np.zeros((h, w), np.float32); T = morto.campo(*np.meshgrid(np.arange(w)/(105*k)*xp/12. + f*.03, np.arange(h)/(84*k)*xp/12. + f*.05), 1., 21, 4)
+    for i in np.nonzero(ok)[0]:
+        X, Y, d = m15.projeta((x[i], y[i], z[i])); R = r[i]*m15.CAM[6]/m15.SENSOR*m15.H/float(d)*k; X, Y = float(X)*k, float(Y)*k; x0, x1, y0, y1 = [int(np.clip(v, 0, q)) for v, q in ((X - 2.6*R, w), (X + 2.6*R, w), (Y - 2.2*R, h), (Y + 2.2*R, h))]
+        if x1 <= x0 or y1 <= y0: continue
+        yy, xx = np.mgrid[y0:y1, x0:x1]; A[y0:y1, x0:x1] += .115*np.sin(np.pi*min(u[i]**.55, 1))*np.exp(-.5*(((xx - X)/R)**2 + ((yy - Y)/(R*.72))**2))
+    A = ((1 - np.exp(-A))*np.clip((T - .12)/.60, .1, 1.1)*{24.: .62, 12.: .36, 7.4: .32}[xp])[..., None]; L = m15.luz(f); c = np.array((.285, .245, .195), np.float32)*(1 - L) + np.array((.86, .60, .36), np.float32)*L; return im*(1 - A) + c*A
+
 def termina(im, larg, f, saida, texto=None, vin=.26, expo=EXPO, cor=None):
     k = larg/1080; im = pos.lente(pos.brilho(im.astype(np.float32), limiar=3.2, forca=.11, esc=k), vin=vin); im = im if cor is None else cor(im); px = render.revela(im, expo); px = texto(px) if texto else px; px = pos.grao(px, .016, semente=int(f)*7 + 1); Image.fromarray((px*255 + .5).astype(np.uint8)).save(saida, quality=93, subsampling=0); print('SALVO', saida, flush=True); return px
 
@@ -72,8 +87,11 @@ def frio_quente(L):
 
 def quadro(f, larg, saida, camadas_=()):
     im, _ = base(f, larg)
-    for n in camadas_:
+    if not camadas_ or 'corta' not in camadas_: im = poeira(f, larg, im)
+    for q, n in enumerate(camadas_):
+        if q and camadas_[q-1] == 'corta': im = poeira(f, larg, im)
         n = '%s_q%d_%d' % (n, f, larg); c = camada(n); x0, x1, y0, y1 = [round(v*larg/1080) for v in json.load(open(os.path.join(CACHE, n + '.json')))]; h, w = min(c['a'].shape[0], im.shape[0] - y0), min(c['a'].shape[1], im.shape[1] - x0); im[y0:y0+h, x0:x0+w] = por_cima(im[y0:y0+h, x0:x0+w], c['cor'][:h, :w], c['a'][:h, :w])
+    if camadas_ and camadas_[-1] == 'corta': im = poeira(f, larg, im)
     return termina(im, larg, f, saida, cor=frio_quente(m15.luz(f)))
 
 if __name__ == '__main__': f, l = int(sys.argv[1]), int(sys.argv[2]); t = time.time(); quadro(f, l, sys.argv[3] if len(sys.argv) > 3 else os.path.join(CACHE, 'q%d_%d.jpg' % (f, l)), sys.argv[4].split(',') if len(sys.argv) > 4 and sys.argv[4] not in ('', sys.argv[1]) else ()); print('MONTAGEM %.1fs' % (time.time() - t))
