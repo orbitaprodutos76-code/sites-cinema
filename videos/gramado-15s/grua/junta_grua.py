@@ -44,7 +44,9 @@ def mascara(f, A, B, c):
     alto = np.clip(pa[..., 2] - .04, 0, .5); T = np.minimum(g.hora_verde(x, y), 280) + on + 9*alto; m = g.e(-3, 5, f - T - 2.5*r); L = float(g.e(242, 270, f)); luz = np.clip(g.e(242, 272, f + .35*np.clip(pb[..., 1], -14, 14)), 0, 1); M = np.where(chao, m, np.where((b == 7), 1., luz)); cant = b == 3; M = np.where(cant, g.e(-3, 7, f - 262 - 8*np.clip(pb[..., 2], 0, 2) - 3*MT.moita(pb[..., 0], pb[..., 1], .3, 7)), M); M = np.where((a == 1) & (b == 7), 1., M)
     pt = ((a == 4) | (b == 4)); lo = ((a == 5) | (b == 5)) & ~pt; arv = pt | lo
     if arv.any(): q = np.where((b == 4) [..., None] | (b == 5)[..., None], pb, pa)[arv].astype(np.float64); M[arv] = np.clip((f - copa(q, pt[arv]))/3. + .5, 0, 1)
-    M = np.where((a == 0) & (b == 0), luz.mean(), M); maq = ((a == 9) | (b == 9)) | ((a == 8) | (b == 8)); M = np.where(maq, float(g.e(241, 256, f)), M); viva = np.where(chao, np.clip(m*(1 - m)*4, 0, 1), 0.); som = np.where(chao & (m < .5), np.exp(-np.clip(T - f, 0, 40)/1.6)*np.clip(1.4 - d/14, 0, 1)*.45, 0.)
+    M = np.where((a == 0) & (b == 0), luz.mean(), M); maq = (a == 9) | (b == 9); M = np.where(maq, float(g.e(241, 256, f)), M); viva = np.where(chao, np.clip(m*(1 - m)*4, 0, 1), 0.); som = np.where(chao & (m < .5), np.exp(-np.clip(T - f, 0, 40)/1.6)*np.clip(1.4 - d/14, 0, 1)*.45, 0.)
+    voa = (a == 8) | (b == 8); k = M.shape[1]/360; w = cv2.dilate(voa.astype(np.uint8), np.ones((3, 3))) == 0      # o que voa segue o fundo em volta: escolher por pixel deixava a apara desfocada pontilhada
+    if not w.all(): w = w.astype(np.float32); bl = lambda q: cv2.GaussianBlur(q.astype(np.float32), (0, 0), 3.5*k) + 1e-4*cv2.GaussianBlur(q.astype(np.float32), (0, 0), 25*k); M = np.where(w > 0, M, bl(M*w)/np.maximum(bl(w), 1e-6))
     M = cv2.GaussianBlur(M.astype(np.float32), (0, 0), .55*M.shape[1]/360); return M, cv2.GaussianBlur(viva.astype(np.float32), (0, 0), .8), cv2.GaussianBlur(som.astype(np.float32), (0, 0), .8)
 
 # ---------------------------------------------------------------- po do cortador, em 3D e em tau
@@ -77,7 +79,7 @@ def textos(f, pr):
 
 _fim = {}
 def quadro(f, larg, saida, pr=P_, suf=''):
-    c = g.camera(f); q = min(f, g.PAROU); tem = f < 291, f >= 237 + 3; L = float(g.e(242, 272, f)); A = le('A', q, larg) if tem[0] else None
+    c = g.camera(f); q = min(f, g.PAROU); tem = f < 290, f >= 240; L = float(g.e(242, 272, f)); A = le('A', q, larg) if tem[0] else None
     if f > g.PAROU and 'im' in _fim: im, B = _fim['im'], _fim['B']; M = None
     else:
         B = le('B', q, larg, suf if q >= g.CORTA[0] else '') if tem[1] else None; h, w = (A or B)['cor'].shape[:2]
