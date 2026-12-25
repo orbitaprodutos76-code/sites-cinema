@@ -39,6 +39,15 @@ def _fixa(A, i, x, y, z):
     k = (id(A), i)
     if k not in _borda: _borda[k] = borda_viva(x, y, z)
     return _borda[k]
+def _troncos_longe():
+    """os mesmos sorteios de quintal.longe(): pe, escala e porte de cada arvore do fundo"""
+    rng = np.random.default_rng(66); n = 260; x = rng.uniform(56, 210, n); y = rng.uniform(-.55, .55, n)*x; k = ~((np.abs(np.abs(y) - 25) < 11) & (x < 92)); x, y = x[k], y[k]; n = len(x); rng.normal(0, .03, (n, 2)); rng.random(n); return list(zip(x, y, rng.uniform(.75, 1.35, n), rng.integers(0, 6, n)))
+def _do_tronco(p, troncos):
+    """0 no meio da copa, 1 na beirada, como a camera ve: a casca da copa esta toda a mesma distancia do centro, entao so contam lado e altura"""
+    import arvores
+    o, r2 = np.full(len(p), 9e9), np.zeros(len(p)); c = m15.CAM
+    for x, y, e, q in troncos: h = arvores.PORTES[int(q)][0]*e; R = .42*h; d = np.hypot(np.hypot(p[:, 0] - x, p[:, 1] - y), p[:, 2] - .58*h)/R; k = (p[:, 0] - c[0])/(x - c[0]); r = np.hypot(p[:, 1] - y*k, (p[:, 2] - c[2])/k + c[2] - .52*h)/R; g = d < o; o = np.where(g, d, o); r2 = np.where(g, r, r2)
+    return r2
 def brota(B, i, q, perto, arv):
     """quadro em que cada grupo de folhas aparece: pedacos irregulares de copa (meio metro nas de perto), de dentro para fora. A camera e parada, entao a conta e feita uma vez so"""
     k = (id(B), i)
@@ -49,7 +58,7 @@ def brota(B, i, q, perto, arv):
         for dy in (-1, 0, 1):
             for dz in (-1, 0, 1): c = b + (dx, dy, dz); r = ((v - c - np.stack([h(c, 1), h(c, 2), h(c, 3)], 1))**2).sum(1); g = r < melhor; melhor = np.where(g, r, melhor); sorte = np.where(g, h(c, 4), sorte)
     import quintal as Q
-    raio = np.min([np.hypot(np.hypot(p[:, 0] - t[0], p[:, 1] - t[1]), (p[:, 2] - 4.6)*.8) for t in Q.PERTO], 0)/3.4; T = np.full(perto.shape, 1e6); T[arv] = np.where(pt, 178 + 17*np.clip(raio, 0, 1.2) + 15*sorte, 160 + 34*sorte); _brota[k] = T; return T
+    raio = np.zeros(len(p)); raio[pt] = _do_tronco(p[pt], [t[:4] for t in Q.PERTO + Q.FORA]); longe = np.zeros(len(p)); longe[~pt] = _do_tronco(p[~pt], _troncos_longe()); T = np.full(perto.shape, 1e6); T[arv] = np.where(pt, 170 + 33*np.clip(raio, 0, 1.9)/1.9 + 4*sorte, 161 + 25*np.clip(longe, 0, 1.15) + 7*sorte); _brota[k] = T; return T
 
 def mascara(f, A, B):
     """0 = quintal seco, 1 = quintal novo, por pixel. Tambem devolve o brilho da grama que acabou de nascer e a sombra da borda"""

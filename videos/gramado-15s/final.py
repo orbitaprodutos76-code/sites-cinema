@@ -15,8 +15,8 @@ def textos(q, pr):
         if pr.get('logo'):
             logo = Image.open(pr['logo']).convert('RGBA'); e = min(110*k/logo.height, 760*k/logo.width); logo = logo.resize((int(logo.width*e), int(logo.height*e)), Image.LANCZOS); linha(pr['servico'] + '   |   ' + pr['chamada'], 600, 38, 1500, 3, T['chamada'])
         else: linha(pr['servico'], 600, 52, 1316, 9, T['servico']); linha(pr['chamada'], 500, 48, 1500, 1, T['chamada'])
-        linha(pr['telefone'], 800, 84, 1418, 1, T['telefone']); linha(pr['aviso'], 600, 27, 236, .8, alfa=.88)
-        a = np.asarray(cam.resize((w, h), Image.LANCZOS), np.float32)[..., None]/255; som = np.asarray(cam.resize((w, h), Image.LANCZOS).filter(ImageFilter.GaussianBlur(7*k)), np.float32)[..., None]/255; px = px*(1 - .42*np.clip(som*1.5, 0, 1)); px = px*(1 - a) + np.array([1., .985, .955], np.float32)*a
+        linha(pr['telefone'], 800, 84, 1418, 1, T['telefone']); linha(pr['aviso'], 600, 31, 315, 1.)                       # na rua escura de tras, entre as arvores: nenhuma casa clara por baixo
+        a = np.asarray(cam.resize((w, h), Image.LANCZOS), np.float32)[..., None]/255; som = np.asarray(cam.resize((w, h), Image.LANCZOS).filter(ImageFilter.GaussianBlur(7*k)), np.float32)[..., None]/255; som2 = np.asarray(cam.resize((w, h), Image.LANCZOS).filter(ImageFilter.GaussianBlur(13*k)), np.float32)[..., None]/255; som2[int(420*k):] = 0; px = px*(1 - .42*np.clip(som*1.5, 0, 1))*(1 - .62*np.clip(som2*2.6, 0, 1)); px = px*(1 - a) + np.array([1., .985, .955], np.float32)*a
         if logo is not None: g = np.asarray(logo, np.float32)/255; t = float(1 - (1 - np.clip((q - T['servico'])/T['dur'], 0, 1))**4); y0 = int(1322*k) - logo.height; x0 = (w - logo.width)//2; b = g[..., 3:]*t; px[y0:y0+logo.height, x0:x0+logo.width] = px[y0:y0+logo.height, x0:x0+logo.width]*(1 - b) + g[..., :3]*b
         return px
     return poe
@@ -31,10 +31,15 @@ def clareia(larg, forma, quanto=.38):
     """o gramado dentro da moldura do nome um pouco mais claro, com beirada macia"""
     K = m15.CANTEIRO; k = larg/1080; q = [m15.projeta((K['x0'] + a, b, aerea.BASE), aerea.CAM)[:2] for a, b in ((-1., -K['larg']/2), (-1., K['larg']/2), (K['alt'] + 1., K['larg']/2), (K['alt'] + 1., -K['larg']/2))]; m = Image.new('L', (forma[1], forma[0]), 0); ImageDraw.Draw(m).polygon([(float(x)*k, float(y)*k) for x, y in q], fill=255); return 1 + quanto*np.asarray(m.filter(ImageFilter.GaussianBlur(14*k)), np.float32)[..., None]/255
 
+def asfalto_neutro(im, larg):
+    """asfalto em cinza de verdade: tira o marrom e as manchas azuis da rua da frente, e so o azul da rua de tras"""
+    h, w = im.shape[:2]; k = larg/1080; y = (np.arange(h) + .5)/k; faixa = np.clip(np.minimum(y - 1262, 1544 - y)/4., 0, 1)[:, None, None]; l = im@np.array([.2126, .7152, .0722], np.float32); g = l[..., None]*np.array([1.02, 1., .985], np.float32); m = np.maximum(im[..., 0], im[..., 1]); azul = np.clip((im[..., 2]/np.maximum(m, 1e-5) - 1.0)/.12, 0, 1)*(l < .12); return (im*(1 - (q := np.maximum(faixa*.92, azul[..., None]))) + g*q).astype(np.float32)
+LUZ5 = 1.12                                                        # a vista aerea vinha escura depois do sol da cena 4. A flor fica como estava, para o branco nao estourar
+
 def _pecas5(larg, pr):
     """fundo e nome com nevoa e clareado: iguais em todos os quadros da cena"""
     fo = aerea.ficha(pr['nome']); k = 'p5_%s_%d' % (fo, larg)
-    if k not in _mem: F = camada('aerea_fundo_%d' % larg); im = nevoa(F, F['z']); im = im*clareia(larg, im.shape); V0, V1 = [camada('nome_%s_%s_%d' % (fo, t, larg), True) for t in ('folha', 'flor')]; d = np.linalg.norm(V1['p0'] - np.array(aerea.CAM[:3], np.float32), axis=-1); _mem[k] = im, nevoa(V0, d), V0['a'], nevoa(V1, d), V1['a'], V1
+    if k not in _mem: F = camada('aerea_fundo_%d' % larg); im = nevoa(F, F['z']); im = asfalto_neutro(im*clareia(larg, im.shape), larg)*LUZ5; V0, V1 = [camada('nome_%s_%s_%d' % (fo, t, larg), True) for t in ('folha', 'flor')]; d = np.linalg.norm(V1['p0'] - np.array(aerea.CAM[:3], np.float32), axis=-1); _mem[k] = im, nevoa(V0, d)*LUZ5, V0['a'], nevoa(V1, d), V1['a'], V1
     return _mem[k]
 
 def quadro5(f, larg, pr, saida):

@@ -94,7 +94,7 @@ FUNDO = [26] + list(range(S + 1, CORTE_))
 def roda(etapa, larg, minutos=8.):
     t0 = time.time(); acabou = lambda: time.time() - t0 > minutos*60
     if etapa == 'pano':
-        W_ = 4096 if larg >= 1080 else 2048; fila = [(i, z) for i, z in enumerate((.36, .235)) if falta('gota_pano%d_%d' % (i, W_))]
+        W_ = 2048; fila = [(i, z) for i, z in enumerate((.36, .235)) if falta('gota_pano%d_%d' % (i, W_))]
         if not fila: return True
         s = cheia(larg); render.ajusta(s, larg, 48, 0); O = bpy.data.objects; [setattr(O[n], 'hide_render', True) for n in ('gota', 'folha_macro', 'hastes')]; O['casa'].visible_camera = False; O['casa_na_gota'].visible_camera = True; d = bpy.data.cameras.new('pano'); d.type = 'PANO'; d.panorama_type = 'EQUIRECTANGULAR'; d.clip_start = .02; d.clip_end = 4000; o = objeto('pano', d); o.rotation_euler = (pi/2, 0, -pi/2); s.camera = o; s.render.resolution_x, s.render.resolution_y = W_, W_//2
         for i, z in fila: o.location = (GX, 0, z); render.passadas(s, 'gota_pano%d_%d' % (i, W_), 48, 48, 99)
@@ -111,7 +111,7 @@ def roda(etapa, larg, minutos=8.):
         s = cena.monta(24, larg); s.render.fps = 30; render.ajusta(s, larg, 48, .5); s.render.film_transparent = True; fica = ('gota', 'folha_macro', 'reflexo', 'cam')
         for o in list(bpy.data.objects):
             if not o.name.startswith(fica): bpy.data.objects.remove(o)
-        from montagem import camada; W_ = 4096 if larg >= 1080 else 2048; w = bpy.data.worlds.new('pano'); s.world = w; w.use_nodes = True; t = w.node_tree; t.nodes.clear(); e = []
+        from montagem import camada; W_ = 2048; w = bpy.data.worlds.new('pano'); s.world = w; w.use_nodes = True; t = w.node_tree; t.nodes.clear(); e = []
         for i in (0, 1): n = t.nodes.new('ShaderNodeTexEnvironment'); n.image = render.imagem('gp%d' % i, camada('gota_pano%d_%d' % (i, W_))['cor']); e.append(n)
         mx = t.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; t.links.new(e[0].outputs[0], mx.inputs[6]); t.links.new(e[1].outputs[0], mx.inputs[7]); b = t.nodes.new('ShaderNodeBackground'); u = t.nodes.new('ShaderNodeOutputWorld'); t.links.new(mx.outputs[2], b.inputs[0]); t.links.new(b.outputs[0], u.inputs[0])
         for f in fila:
@@ -123,7 +123,7 @@ def roda(etapa, larg, minutos=8.):
         s = cheia(larg); render.ajusta(s, larg, 48, .5)
         for f in fila:
             if acabou(): return False
-            poe_gota(f); molha({57: .010, 58: .016, 59: .021}.get(f, 0.)); poe_camera(s, f); render.passadas(s, 'gota_perto_q%d_%d' % (f, larg), 48, 48, 99)
+            poe_gota(f); molha({57: .010, 58: .016, 59: .021}.get(f, 0.)); poe_camera(s, f); n_ = 32 if larg >= 1080 else 48; render.passadas(s, 'gota_perto_q%d_%d' % (f, larg), n_, n_, 99)
     return True
 
 def po_do_impacto(f, im):
