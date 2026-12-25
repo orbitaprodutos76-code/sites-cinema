@@ -95,7 +95,7 @@ def ruas(ate=-230.):
 
 def mat_rua():
     """asfalto de bairro: cinza, remendo, trinca selada, um pouco de brilho rasante"""
-    m, t = material('asfalto'); p = no(t, 'ShaderNodeNewGeometry'); x, y, z = separa(t, p); g = ruido(t, no(t, 'ShaderNodeMapping', i0=p, i3=(1., .30, 1.)), .35, 6, .6); f = ruido(t, p, 95., 4, .75); me = ruido(t, p, 3., 6, .65); c = rampa(t, g*.5 + me*.3 + f*.25, [(.32, (.030, .030, .031)), (.55, (.056, .055, .054)), (.78, (.098, .095, .090))]); roda = ((x - 10.6).abs().faixa(.0, .75, 1., 0.) + (x - 14.4).abs().faixa(.0, .75, 1., 0.)); c = mist(t, roda*.35, c, (.034, .034, .035)); tr = no(t, 'ShaderNodeTexVoronoi', {'feature': 'DISTANCE_TO_EDGE'}, Vector=no(t, 'ShaderNodeVectorMath', i0=p, i1=ruido(t, p, .9, 5, cor=True)), Scale=.16).faixa(.004, .010, 1., 0.)*ruido(t, p, .10, 2).faixa(.45, .55); c = mist(t, tr, c, (.012, .012, .013)); bei = (x - 12.5).abs().faixa(4.0, 4.5); c = mist(t, bei*me.faixa(.4, .7)*.6, c, (.10, .085, .062))
+    m, t = material('asfalto'); p = no(t, 'ShaderNodeNewGeometry'); x, y, z = separa(t, p); g = ruido(t, no(t, 'ShaderNodeMapping', i0=p, i3=(1., .30, 1.)), .35, 6, .6); f = ruido(t, p, 95., 4, .75); me = ruido(t, p, 3., 6, .65); c = rampa(t, g*.5 + me*.3 + f*.25, [(.32, (.030, .030, .031)), (.55, (.056, .055, .054)), (.78, (.098, .095, .090))]); roda = ((x - 10.6).abs().faixa(.0, .75, 1., 0.) + (x - 14.4).abs().faixa(.0, .75, 1., 0.)); c = mist(t, roda*.35, c, (.034, .034, .035)); tr = no(t, 'ShaderNodeTexVoronoi', {'feature': 'DISTANCE_TO_EDGE'}, Vector=no(t, 'ShaderNodeVectorMath', i0=p, i1=ruido(t, p, .9, 5, cor=True)), Scale=.16).faixa(.004, .010, 1., 0.)*ruido(t, p, .10, 2).faixa(.50, .58); c = mist(t, tr, c, (.012, .012, .013)); bei = (x - 12.5).abs().faixa(4.0, 4.5); c = mist(t, bei*me.faixa(.4, .7)*.6, c, (.10, .085, .062))
     fecha(t, principled(t, Base_Color=c, Roughness=me*.16 + roda*-.10 + .56, Specular_IOR_Level=.45, Normal=relevo(t, f + me*.5, .6, .004))); return m, t
 def concreto():
     m, t = material('calcada'); p = no(t, 'ShaderNodeNewGeometry'); r = no(t, 'ShaderNodeNewGeometry', saida='Random Per Island'); g = ruido(t, p, 1.3, 7, .65); f = ruido(t, p, 70, 4, .7); c = rampa(t, g*.65 + r*.35, [(.25, (.225, .210, .185)), (.55, (.335, .318, .288)), (.85, (.430, .412, .378))]); c = mist(t, ruido(t, p, 5., 6, .7).faixa(.52, .72)*.5, c, (.15, .135, .11)); fecha(t, principled(t, Base_Color=mist(t, f*.25, c, (.15, .14, .12)), Roughness=.9, Normal=relevo(t, g*.5 + f*.4, .5, .005))); return m
@@ -173,8 +173,8 @@ def regiao(s):
     if reg: x0, x1, y0, y1 = map(float, reg.split(',')); r = s.render; r.use_border = r.use_crop_to_border = True; r.border_min_x, r.border_max_x, r.border_min_y, r.border_max_y = x0, x1, 1 - y1, 1 - y0
     return 'teste' if reg else 'rua'
 
-def foto(f, larg, am):
-    s = cena(f); render.ajusta(s, larg, 32, .5 if f > mp.IMPACTO else 0.); vl = s.view_layers[0]; s.render.film_transparent = True; return render.passadas(s, '%s_q%d_%d' % (regiao(s), f, larg), am, 32, 8)
+def foto(f, larg, am, n=int(os.environ.get('POR', 32))):
+    s = cena(f); render.ajusta(s, larg, n, .5 if f > mp.IMPACTO else 0.); vl = s.view_layers[0]; s.render.film_transparent = True; return render.passadas(s, '%s_q%d_%d' % (regiao(s), f, larg), am, n, 8)
 
 if __name__ == '__main__':
     a = sys.argv[1:]; t = time.time()
