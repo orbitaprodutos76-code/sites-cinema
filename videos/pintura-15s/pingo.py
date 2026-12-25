@@ -1,7 +1,7 @@
 """Cena 1: a gota e uma camada separada. O bairro visto da posicao dela vira panoramica em preto e branco, e e isso que aparece refletido na tinta.
-python gota.py pano 12          o que a gota reflete (uma vez por trecho da queda)
-python gota.py gota LARG AM 12  a gota e as goticulas, fundo transparente
-python gota.py monta 12 LARG saida.jpg"""
+python pingo.py pano 12          o que a gota reflete (uma vez por trecho da queda)
+python pingo.py gota LARG AM 12  a gota e as goticulas, fundo transparente
+python pingo.py monta 12 LARG saida.jpg"""
 import sys, time; from adapta import *
 import bairro as B, onda as O, filme as F
 from jardim import ceu
@@ -31,6 +31,13 @@ def anda(o, f, dq):
     """a gota cai junto com a camera: sem as chaves, o borrao de movimento apaga ela"""
     for q in (f - 1, f, f + 1): q = max(q, 0); o.location = tuple(mp.gota(q) + dq(q)); o.keyframe_insert('location', frame=q)
 
+PANOS = [0, 26, 44, 58, 67]
+def vizinhos(f):
+    """as duas panoramicas em volta do quadro e quanto ja passou de uma para a outra. A imagem parada do 12 tem a sua"""
+    if os.path.exists(os.path.join(CACHE, 'reflexo_q%d.npy' % f)): return f, f, 0.
+    a = max(p for p in PANOS if p <= f); b = min([p for p in PANOS if p >= f] or [a]); return a, b, (f - a)/max(b - a, 1)
+def le_reflexo(f): a, b, u = vizinhos(f); A = np.load(os.path.join(CACHE, 'reflexo_q%d.npy' % a)); return A if a == b else A*(1 - u) + np.load(os.path.join(CACHE, 'reflexo_q%d.npy' % b))*u
+
 def cena(f):
     s = zera(); s.render.fps = 30; m = mat_tinta(); g = mp.gota(f); v = mp.gota(f + .5) - mp.gota(max(f - .5, 0)); v /= np.linalg.norm(v); e = v*.35 + np.array([0, 0, -.65]); q = Vector(e/np.linalg.norm(e)).to_track_quat('Z', 'Y'); P, Fa = corpo(f, mp.GOTA_R, 0.); o = objeto('gota', malha('gota', P, Fa, m), loc=tuple(g)); o.rotation_mode = 'QUATERNION'; o.rotation_quaternion = q; anda(o, f, lambda q: 0.)
     c = mp.camera(f); fr, di, ci = mp.base(c)
@@ -38,9 +45,9 @@ def cena(f):
         P, Fa = corpo(f + 17*k, r, 1.3*k, False); o = objeto('gotinha%d' % k, malha('gt%d' % k, P, Fa, m))
         def dq(q, a=a, b=b, d=d, k=k): fr, di, ci = mp.base(mp.camera(q)); w = q*.006 + k; return di*(a + .0015*sin(w)) + ci*(b - .00016*q) + fr*d
         anda(o, f, dq)
-    fr, di, ci = mp.base(c); w = bpy.data.worlds.new('refl'); s.world = w; w.use_nodes = True; t = w.node_tree; t.nodes.clear(); n = t.nodes.new('ShaderNodeTexEnvironment'); n.image = render.imagem('refl', np.load(os.path.join(CACHE, 'reflexo_q%d.npy' % f))); co = no(t, 'ShaderNodeTexCoord', saida=0); liga(t, n.inputs[0], co)
+    fr, di, ci = mp.base(c); w = bpy.data.worlds.new('refl'); s.world = w; w.use_nodes = True; t = w.node_tree; t.nodes.clear(); n = t.nodes.new('ShaderNodeTexEnvironment'); n.image = render.imagem('refl', refl_ := le_reflexo(f)); co = no(t, 'ShaderNodeTexCoord', saida=0); liga(t, n.inputs[0], co)
     # o que a tinta espelha: a casa esta na frente da gota e so apareceria espremida na beirada. No reflexo o bairro gira meia volta, para a casa cair na barriga dela. E um pequeno brilho de janela de luz
-    n2 = t.nodes.new('ShaderNodeTexEnvironment'); n2.image = render.imagem('espelho', espelho(np.load(os.path.join(CACHE, 'reflexo_q%d.npy' % f)))); liga(t, n2.inputs[0], no(t, 'ShaderNodeMapping', i0=co, i2=(0, 0, pi))); h_ = -fr - di*.36 + ci*.03; h_ /= np.linalg.norm(h_); lz = -2*float(h_@fr)*h_ + fr; l = bpy.data.lights.new('janela', 'SUN'); l.energy = 1.0; l.angle = radians(9.5); o = objeto('janela', l); o.visible_diffuse = False; o.rotation_euler = Vector(lz).to_track_quat('Z', 'Y').to_euler(); esp = V(t, n2.outputs[0]); gl = no(t, 'ShaderNodeLightPath', saida='Is Glossy Ray'); bg = no(t, 'ShaderNodeBackground', Color=mist(t, gl, V(t, n.outputs[0]), esp), Strength=gl*-.40 + 1.60); ou = t.nodes.new('ShaderNodeOutputWorld'); t.links.new(bg.q, ou.inputs[0]); w.cycles.sampling_method = 'MANUAL'; w.cycles.sample_map_resolution = 512
+    n2 = t.nodes.new('ShaderNodeTexEnvironment'); n2.image = render.imagem('espelho', espelho(refl_)); liga(t, n2.inputs[0], no(t, 'ShaderNodeMapping', i0=co, i2=(0, 0, pi))); h_ = -fr - di*.36 + ci*.03; h_ /= np.linalg.norm(h_); lz = -2*float(h_@fr)*h_ + fr; l = bpy.data.lights.new('janela', 'SUN'); l.energy = 1.0; l.angle = radians(9.5); o = objeto('janela', l); o.visible_diffuse = False; o.rotation_euler = Vector(lz).to_track_quat('Z', 'Y').to_euler(); esp = V(t, n2.outputs[0]); gl = no(t, 'ShaderNodeLightPath', saida='Is Glossy Ray'); bg = no(t, 'ShaderNodeBackground', Color=mist(t, gl, V(t, n.outputs[0]), esp), Strength=gl*-.40 + 1.60); ou = t.nodes.new('ShaderNodeOutputWorld'); t.links.new(bg.q, ou.inputs[0]); w.cycles.sampling_method = 'MANUAL'; w.cycles.sample_map_resolution = 512
     B.camera(s, f, foco=mp.GOTA_D - mp.GOTA_R*.5, fstop=22.); O.completa(s); s.frame_set(int(f)); return s
 
 def foto(f, larg, am): s = cena(f); render.ajusta(s, larg, 32, .5); s.render.film_transparent = True; return render.passadas(s, 'gota_q%d_%d' % (f, larg), am, 32, 8)
@@ -48,8 +55,14 @@ def foto(f, larg, am): s = cena(f); render.ajusta(s, larg, 32, .5); s.render.fil
 def disco(im, d):
     import cv2; r = d/2; n = int(np.ceil(r))*2 + 1; y, x = np.mgrid[:n, :n] - n//2; k = np.clip(r + .5 - np.hypot(x, y), 0, 1).astype(np.float32); return cv2.filter2D(im.astype(np.float32), -1, k/k.sum(), borderType=cv2.BORDER_REPLICATE)
 DESFOQUE = 15.          # px em 1080. A conta da lente a f/22 da 26: a casa sumiria
+def sombra(f, larg):
+    """a gota chegando: mancha macia embaixo dela, que fecha e escurece ate encostar"""
+    alt = float((mp.gota(f) - mp.P0)@np.array([-.76, 0, 1.])/np.hypot(.76, 1.)) - mp.GOTA_R
+    if alt > .09: return 1.
+    c = mp.camera(f); x, y, z = mp.projeta(mp.P0, c); k = larg/W; e = c[6]/mp.SENSOR*H*k/float(z); r = (mp.GOTA_R*.80 + max(alt, 0)*.75)*e; X, Y = np.meshgrid(np.arange(larg) + .5 - float(x)*k, np.arange(larg*H//W) + .5 - float(y)*k); d2 = X*X + (Y*1.25)**2; return (1 - .82*(mp.GOTA_R/(mp.GOTA_R + max(alt, 0)*1.1))**1.5*np.exp(-d2/(2*(r*.75)**2)))[..., None].astype(np.float32)
 def monta(f, larg, saida, fundo=540):
-    import cv2; im, a, ce, _ = F.base(f, fundo); im = im + ce*(1 - a); im = disco(im, DESFOQUE*fundo/1080.); im = cv2.resize(im, (larg, larg*H//W), interpolation=cv2.INTER_CUBIC); g = camada('gota_q%d_%d' % (f, larg)); im = im*(1 - g['a']) + g['cor']; return F.acaba(im, larg, f, saida, .95)
+    import cv2; im, a, ce, c = F.base(f, fundo); im = im + ce*(1 - a); im = im*sombra(f, fundo); z = np.where(F.dist(c) > 0, F.dist(c), 300.); z = cv2.GaussianBlur(z.astype(np.float32), (0, 0), 2.); q = np.clip((z - mp.GOTA_D)/z, 0, 1); niv = np.linspace(0, 1, 6); pilha = [im.astype(np.float32)] + [disco(im, DESFOQUE*v*fundo/1080.) for v in niv[1:]]; t = np.clip(q*5, 0, 4.999); i0 = t.astype(int); u = (t - i0)[..., None].astype(np.float32); P = np.stack(pilha); yy, xx = np.indices(i0.shape); im = P[i0, yy, xx]*(1 - u) + P[i0 + 1, yy, xx]*u
+    im = cv2.resize(im, (larg, larg*H//W), interpolation=cv2.INTER_CUBIC); g = camada('gota_q%d_%d' % (f, larg)); im = im*(1 - g['a']) + g['cor']; return F.acaba(im, larg, f, saida, .95)
 W, H = mp.W, mp.H
 if __name__ == '__main__':
     a = sys.argv[1:]; t = time.time()

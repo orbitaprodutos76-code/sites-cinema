@@ -70,8 +70,16 @@ def quadro(f, larg, pr, saida, nome=None):
     im = pinta(A['cor'], _m[k][0], cor, larg, B); t = textos(f, larg, pr); im = pinta(im, t, cor, larg, B, False); im = im*folhagem(f, larg); lg = pr.get('logo'); u = 1 - (1 - np.clip((f - mp.TEXTO['logo'])/mp.TEXTO['dur'], 0, 1))**4
     if lg and u > 0: L = Image.open(lg).convert('RGBA'); e = min(150*larg/W/L.height, 760*larg/W/L.width); L = np.asarray(L.resize((int(L.width*e), int(L.height*e)), Image.LANCZOS), np.float32)/255; y0, x0 = int((470 + 16*(1 - u))*larg/W - L.shape[0]/2), (larg - L.shape[1])//2; q = np.s_[y0:y0+L.shape[0], x0:x0+L.shape[1]]; a = L[..., 3:]*u; im[q] = im[q]*(1 - a) + np.where(L[..., :3] > .04045, ((L[..., :3] + .055)/1.055)**2.4, L[..., :3]/12.92)*B['difusa'][q]*a
     if 0 < f < 377:
-        F = camada('fita_q%d_%d' % (max(f, 281), larg)); im = im*(1 - F['a']) + F['cor']
+        F = fita(max(f, 281), larg); im = im*(1 - F['a']) + F['cor']
     return acaba(im, larg, f, saida)
+
+def fita(f, larg):
+    """a faixa do filme, no lugar dela; ou a imagem parada inteira"""
+    n = 'tira_q%d_%d' % (f, larg)
+    if not os.path.exists(os.path.join(CACHE, n + '.json')): return camada('fita_q%d_%d' % (f, larg))
+    c = camada(n); x0, _, y0, _ = json.load(open(os.path.join(CACHE, n + '.json'))); h, w = c['cor'].shape[:2]; o = {k: np.zeros((larg*H//W, larg, v), np.float32) for k, v in (('cor', 3), ('a', 1))}
+    for k in o: o[k][y0:y0+h, x0:x0+w] = c[k]
+    return o
 
 def acaba(im, larg, f, saida, expo=.50, sat=1.06, vin=.20, cor_tela=1.34):
     im = pos.lente(pos.brilho(im.astype(np.float32), limiar=3., forca=.08, esc=larg/W), k=0., vin=vin, crom=.0003); px = render.revela(pos.satura(im, sat), expo); px = np.minimum(pos.satura(px, cor_tela), 1); px = pos.grao(px, .0042, semente=int(f)*7 + 1); Image.fromarray((px*255 + .5).astype(np.uint8)).save(saida, quality=94, subsampling=0); print('SALVO', saida, flush=True); return px

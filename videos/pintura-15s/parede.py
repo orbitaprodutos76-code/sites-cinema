@@ -80,6 +80,15 @@ def foto_fita(f, larg, am):
     if reg: x0, x1, y0, y1 = map(float, reg.split(',')); r = s.render; r.use_border = r.use_crop_to_border = True; r.border_min_x, r.border_max_x, r.border_min_y, r.border_max_y = x0, x1, 1 - y1, 1 - y0      # so para olhar um pedaco em tamanho final
     return render.passadas(s, '%s_q%d_%d' % ('teste' if reg else 'fita', f, larg), am, 32, 8)
 
+def caixa(f):
+    """em fracao do quadro: x0, x1, y0, y1 (de cima para baixo) que cobre a fita e a sombra dela neste quadro"""
+    P = np.concatenate([pontos_fita(q, 160, 24)[0].reshape(-1, 3) for q in (f - 1, f, f + 1)]); S = P + (-SOL/SOL[2])*np.maximum(P[:, 2:], 0); Q_ = np.r_[P, np.c_[S[:, :2], np.zeros(len(S))]]; Z = mp.CAM4[2] - Q_[:, 2]; k = mp.LENTE4/mp.SENSOR*mp.H/Z; X = .5 + (Q_[:, 0] - mp.CAM4[0])*k/mp.W; Y = .5 - (Q_[:, 1] - mp.CAM4[1])*k/mp.H; d = (X > -.05) & (X < 1.05) & (Y > -.05) & (Y < 1.05)
+    if not d.any(): return .97, 1., .40, .44
+    return max(0., X[d].min() - .02), min(1., X[d].max() + .02), max(0., Y[d].min() - .015), min(1., Y[d].max() + .015)
+def tira(f, larg, am, por=32):
+    s = cena4(larg); p = monta_parede(TINTA); p.is_shadow_catcher = True; monta_fita(f); s.render.film_transparent = True; s.frame_set(int(f)); r = s.render; h = larg*mp.H//mp.W; x0, x1, y0, y1 = caixa(f); b = [int(x0*larg)//2*2, min(larg, int(x1*larg) + 2), int(y0*h)//2*2, min(h, int(y1*h) + 2)]
+    r.use_border = r.use_crop_to_border = True; r.border_min_x, r.border_max_x, r.border_min_y, r.border_max_y = b[0]/larg, b[1]/larg, 1 - b[3]/h, 1 - b[2]/h; s.cycles.samples = por; n = 'tira_q%d_%d' % (f, larg); json.dump(b, open(os.path.join(CACHE, n + '.json'), 'w')); return render.passadas(s, n, am, por, 99)
+
 if __name__ == '__main__':
     a = sys.argv[1:]; t = time.time()
     if a[0] == 'parede': foto_parede(int(a[1]), int(a[2]))

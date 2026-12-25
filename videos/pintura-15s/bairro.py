@@ -28,9 +28,11 @@ def mist_f(t, f, a, b):
 
 def telha_dupla():
     """velha: clara, seca, com musgo. nova: marrom quente. Vira telha por telha, com brilho molhado na chegada"""
-    m, t = material('telha_p'); r = no(t, 'ShaderNodeNewGeometry', saida='Random Per Island'); p = no(t, 'ShaderNodeTexCoord', saida=3); g = ruido(t, p, 120, 3, .7); mu = ruido(t, p, .75, 7, .62); me = ruido(t, p, 6., 5, .7); C, q, l = O.onda(t, (r*2. - 1.)*1.05); novo = q.faixa(-.02, .02); O.grava(t, novo)
+    m, t = material('telha_p'); r = no(t, 'ShaderNodeNewGeometry', saida='Random Per Island'); p = no(t, 'ShaderNodeTexCoord', saida=3); g = ruido(t, p, 120, 3, .7); mu = ruido(t, p, .75, 7, .62); me = ruido(t, p, 6., 5, .7); C, q, l = O.onda(t, (r*2. - 1.)*.85 + (ruido(t, p, 9., 3) - .5)*.9); novo = q.faixa(-.02, .02); O.grava(t, novo)
     cv = rampa(t, r, [(0, (.105, .100, .095)), (.5, (.165, .158, .148)), (1, (.245, .235, .215))]); cv = mist(t, (mu*.7 + me*.3).faixa(.50, .62)*.75, cv, (.060, .068, .036)); cv = mist(t, me.faixa(.55, .75)*.4, cv, (.30, .29, .27)); cn = rampa(t, r, [(0, (.070, .034, .022)), (.5, (.125, .060, .036)), (1, (.190, .098, .060))]); mo = q.faixa(.0, 1.2, 1., 0.); cn = mist(t, mo*.35, cn, mist(t, 1., cn, (.55, .5, .5), 'MULTIPLY')); c = mist(t, novo, cv, cn); c = mist(t, g*.45, c, mist(t, 1., c, (.35, .35, .35), 'MULTIPLY'))
-    fecha(t, principled(t, Base_Color=c, Roughness=mist_f(t, novo, .95, mo*-.62 + .80), Specular_IOR_Level=mist_f(t, novo, .2, .4), Normal=relevo(t, g + me*.4*(1. - novo), .6, .003))); return m
+    perto = no(t, 'ShaderNodeCameraData', saida=2).faixa(.25, 2.2, 1., 0.); vg = lambda s_: no(t, 'ShaderNodeTexVoronoi', saida=s_, Vector=p, Scale=720.); dg, cg = vg(0), separa(t, vg(1), True); c = mist(t, perto*.75, c, mist(t, 1., c, rampa(t, cg[0], [(0, (.35, .34, .34)), (.5, (.95, .93, .90)), (1, (2.1, 2.0, 1.85))]), 'MULTIPLY')); c = mist(t, perto*dg.faixa(.38, .72)*.85, c, (.016, .014, .013))
+    fr = no(t, 'ShaderNodeValue'); fr.q.node.name = 'AMARELO'; rala = (q/(fr + .0001) + (r - .5)*.55 + (ruido(t, p, 14., 5, .65) - .5)*1.3).faixa(.72, .86, 1., 0.); tin = q.faixa(-.004, .004)*rala; c = mist(t, tin, c, tuple(TINTA))
+    fecha(t, principled(t, Base_Color=c, Roughness=mist_f(t, tin, mist_f(t, novo, .95, mo*-.62 + .80), .10), Specular_IOR_Level=mist_f(t, tin, mist_f(t, novo, .2, .4), .5), Normal=relevo(t, mist_f(t, tin, g + me*.4*(1. - novo) + perto*(1. - dg)*.35, g*.25 + 1.3), .6, .003))); return m
 
 def cortina(forca):
     """atras do vidro: cortina clara em pregas, com um pouco de luz do dia"""
@@ -53,16 +55,22 @@ def casa_principal():
         if k in troca: me.materials[i] = troca[k]
     return objeto('casa', me, loc=(CX, CY, 0))
 
+def _pecas_lasca(pc):
+    m, t = material('lasca'); lado_ = no(t, 'ShaderNodeNewGeometry', saida=6); r = no(t, 'ShaderNodeObjectInfo', saida=4); fecha(t, principled(t, Base_Color=mist(t, lado_, mist(t, r, (.36, .35, .33), (.58, .57, .53)), (.26, .24, .21)), Roughness=.9)); O.grava(t, 0.)
+    for j in range(8):
+        q = np.random.default_rng(j); a = np.linspace(0, 1, 7); b = np.linspace(-.5, .5, 6); A, B = np.meshgrid(a, b, indexing='ij'); cur = q.uniform(1.2, 2.6); R = 1/cur; X = R*np.sin(A*cur); Zs = R*(1 - np.cos(A*cur)); w = q.uniform(.5, 1.1)*(1 - .25*A + .10*np.sin(A*9 + j)); P = np.stack([Zs, B*w + .06*np.sin(A*5 + j), X], -1).reshape(-1, 3); i = (np.arange(6)[:, None]*6 + np.arange(5)).ravel(); pc.append(malha('lasca%d' % j, P, np.stack([i, i+6, i+7, i+1], 1), m))
+
 def lascas(f):
     """2.200 lascas de tinta curvadas para fora, mais juntas no beiral, embaixo das janelas e no rodape. Encolhem quando a onda chega"""
     rng = np.random.default_rng(6); n = 7600; lado = rng.random(n); y = rng.uniform(-7.9, 7.9, n); z = .46 + 2.7*rng.random(n); x = np.full(n, -4.042); no_ = np.tile([-1., 0, 0], (n, 1)); k = lado > .74; x = np.where(k, rng.uniform(-3.9, 4.9, n), x); y = np.where(k, 8.042, y); no_[k] = [0, 1., 0]
     jan = [(-5, -3), (-1, 1), (3.4, 5.4)]; dens = .30 + .45*mp.suave(1.2, .5, z)*1. + .4*mp.suave(2.85, 3.15, z) + sum(.45*((y > a - .1) & (y < b + .1) & (z < .95) & (z > .55)) for a, b in jan)*~k; dentro = np.any([(y > a - .12) & (y < b + .12) & (z > .84) & (z < 2.56) for a, b in jan + [(1.75, 2.75)]], 0) & ~k; g = morto.campo(y + x, z*2.2, .55, 14, 4); ok = (rng.random(n) < dens*np.clip((g - .36)*5, 0, 1.6)) & ~dentro; x, y, z, no_ = x[ok], y[ok], z[ok], no_[ok]; n = len(x)
-    pc = []; m, t = material('lasca'); lado_ = no(t, 'ShaderNodeNewGeometry', saida=6); r = no(t, 'ShaderNodeObjectInfo', saida=4); fecha(t, principled(t, Base_Color=mist(t, lado_, mist(t, r, (.36, .35, .33), (.58, .57, .53)), (.26, .24, .21)), Roughness=.9)); O.grava(t, 0.)
-    for j in range(8):
-        q = np.random.default_rng(j); a = np.linspace(0, 1, 7); b = np.linspace(-.5, .5, 6); A, B = np.meshgrid(a, b, indexing='ij'); cur = q.uniform(1.2, 2.6); R = 1/cur; X = R*np.sin(A*cur); Zs = R*(1 - np.cos(A*cur)); w = q.uniform(.5, 1.1)*(1 - .25*A + .10*np.sin(A*9 + j)); P = np.stack([Zs, B*w + .06*np.sin(A*5 + j), X], -1).reshape(-1, 3); i = (np.arange(6)[:, None]*6 + np.arange(5)).ravel(); pc.append(malha('lasca%d' % j, P, np.stack([i, i+6, i+7, i+1], 1), m))
-    P = np.c_[x + CX, y + CY, z]; falta = np.linalg.norm(P - mp.P0, axis=1) - (mp.raio(f) if f >= mp.IMPACTO else -999); s = mp.suave(-.10, .12, falta); w = 1 - np.clip(falta/rng.uniform(.5, 1.3, n), 0, 1); e = rng.lognormal(np.log(.026), .45, n).clip(.010, .060)*s*(1 + .5*w); v = s > .02; giro = np.where(no_[:, 0] < 0, pi, pi/2)
+    velho = bpy.data.objects.get('lascas')
+    if velho: g = velho.modifiers[0].node_group; me = velho.data; bpy.data.objects.remove(velho); bpy.data.meshes.remove(me); bpy.data.node_groups.remove(g)
+    pc = [] if 'lascas' not in bpy.data.collections else None
+    if pc is not None: _pecas_lasca(pc); pecas('lascas', pc)
+    P = np.c_[x + CX, y + CY, z]; falta = np.linalg.norm(P - mp.P0, axis=1) - (mp.raio(f) if f >= mp.IMPACTO else -999); s = mp.suave(-.10, .12, falta); w = 1 - np.clip(falta/rng.uniform(.5, 1.3, n), 0, 1); e = rng.lognormal(np.log(.026), .45, n).clip(.010, .060)*s*(1 + .5*w); v = s > .02; giro = np.where(no_[:, 0] < 0, pi, pi/2); peca = rng.integers(0, 8, n)
     P = P + no_*(.16*w**2*rng.uniform(.3, 1., n))[:, None] - np.array([0, 0, 1.])*(.10*w**3*rng.random(n))[:, None]; R_ = np.c_[rng.normal(0, .5, n), rng.normal(0, .25, n), giro + rng.normal(0, .35, n)] + rng.normal(0, 1.6, (n, 3))*w[:, None]**1.5       # a lasca abre, solta e some quando a tinta chega
-    if v.any(): espalha('lascas', P[v], R_[v], e[v], rng.integers(0, 8, v.sum()), pecas('lascas', pc))
+    if v.any(): espalha('lascas', P[v], R_[v], e[v], peca[v], bpy.data.collections['lascas'])
 
 # ---------------------------------------------------------------- o resto da rua
 def vizinhas():
@@ -108,21 +116,26 @@ def no_lote(x, y):
     a = (x > 29.6) & (x < 39.2) & (np.abs(u) < 8.1); a |= (x > 27.6) & (x < 30.) & (u > .9) & (u < 6.); a |= (e1 < 1.72) & (x > 18) & (x < 36.5); a |= (u > 1.5) & (u < 3.) & (x > 18) & (x < 28)
     a |= (x < -4.6) & (x > -14.2) & (np.abs(u2) < 8.1); a |= (x < -2.6) & (x > -5.) & (u2 < -.9) & (u2 > -6.); a |= (e2 < 1.72) & (x < 7) & (x > -9.5); a |= (u2 < -1.5) & (u2 > -3.) & (x > -3) & (x < 7); return a
 
-def gramado(cam):
-    rng = np.random.default_rng(5); i, j = np.meshgrid(np.arange(-46, 48), np.arange(-150, 50), indexing='ij'); x, y = i.ravel()*LADO + 12.5, j.ravel()*LADO; i, j = i.ravel(), j.ravel(); c = np.c_[x + LADO/2, y + LADO/2]; ok = ((c[:, 0] > 18.75 + .62) | (c[:, 0] < 6.25 - .62)) & ~no_lote(c[:, 0], c[:, 1]); d = np.linalg.norm(np.c_[c, np.zeros(len(c))] - np.array(cam[:3]), axis=1); nv = np.digitize(d, (7.2, 15., 36.)); var = np.array([q[4] for q in quintal.NIVEIS])[nv]; sx, sy = np.where(j % 2 == 0, 1, -1), np.where(i % 2 == 0, 1, -1); esp = rng.random(len(x)) < .5; sent = np.where(sx > 0, 0, 2) + np.where(sy*np.where(esp, -1, 1) > 0, 0, 1)
-    P = np.c_[x, y + np.where(esp, LADO, 0), .015*(morto.campo(x, y, .2, 1, 2) - .5) - .012]; ok &= vivo.visivel(np.c_[c, np.zeros(len(c))], cam, 1.08, 1.6) & (d < 150); usa = tuple(np.unique(nv[ok])); ma = quintal.pecas_novas(usa); espalha('grama', P[ok], np.zeros((ok.sum(), 3)), np.c_[np.full(len(x), 1.03), np.where(esp, -1.03, 1.03), rng.uniform(.94, 1.10, len(x))][ok], (nv*12 + sent*3 + (rng.random(len(x))*var).astype(int))[ok], ma); print('GRAMA', ok.sum(), 'placas, niveis', usa)
+def ve(P, cams, *a):
+    o = vivo.visivel(P, cams[0], *a)
+    for c in cams[1:]: o |= vivo.visivel(P, c, *a)
+    return o
+
+def gramado(cams):
+    rng = np.random.default_rng(5); i, j = np.meshgrid(np.arange(-46, 48), np.arange(-150, 50), indexing='ij'); x, y = i.ravel()*LADO + 12.5, j.ravel()*LADO; i, j = i.ravel(), j.ravel(); c = np.c_[x + LADO/2, y + LADO/2]; ok = ((c[:, 0] > 18.75 + .62) | (c[:, 0] < 6.25 - .62)) & ~no_lote(c[:, 0], c[:, 1]); d = np.min([np.linalg.norm(np.c_[c, np.zeros(len(c))] - np.array(q[:3]), axis=1) for q in cams], 0); nv = np.digitize(d, (7.2, 15., 36.)); var = np.array([q[4] for q in quintal.NIVEIS])[nv]; sx, sy = np.where(j % 2 == 0, 1, -1), np.where(i % 2 == 0, 1, -1); esp = rng.random(len(x)) < .5; sent = np.where(sx > 0, 0, 2) + np.where(sy*np.where(esp, -1, 1) > 0, 0, 1)
+    P = np.c_[x, y + np.where(esp, LADO, 0), .015*(morto.campo(x, y, .2, 1, 2) - .5) - .012]; ok &= ve(np.c_[c, np.zeros(len(c))], cams, 1.08, 1.6) & (d < 150); usa = tuple(np.unique(nv[ok])); ma = quintal.pecas_novas(usa); espalha('grama', P[ok], np.zeros((ok.sum(), 3)), np.c_[np.full(len(x), 1.03), np.where(esp, -1.03, 1.03), rng.uniform(.94, 1.10, len(x))][ok], (nv*12 + sent*3 + (rng.random(len(x))*var).astype(int))[ok], ma); print('GRAMA', ok.sum(), 'placas, niveis', usa)
     m, t = material('capim_longe'); p = no(t, 'ShaderNodeNewGeometry'); g = ruido(t, p, .10, 6, .6); h = ruido(t, p, 7., 5, .7); dd = no(t, 'ShaderNodeCameraData', saida=2); ver = rampa(t, g*.5 + h*.5, [(.3, (.056, .086, .017)), (.6, (.104, .136, .028)), (.8, (.160, .176, .048))]); fecha(t, principled(t, Base_Color=mist(t, dd.faixa(60., 120.), mist(t, h, (.018, .026, .008), (.040, .056, .016)), ver), Roughness=.95, Specular_IOR_Level=.1)); [objeto('terra%d' % k, malha('terra%d' % k, [(a, -600, -.022), (b, -600, -.022), (b, 160, -.022), (a, 160, -.022)], [(0, 1, 2, 3)], m)) for k, (a, b) in enumerate(((18.74, 500.), (-500., 6.26)))]
     objeto('terra_fim', malha('terra_fim', [(6.2, -600, -.03), (18.8, -600, -.03), (18.8, -229.9, -.03), (6.2, -229.9, -.03)], [(0, 1, 2, 3)], m))
 
-def plantas(cam):
+def plantas(cams):
     """arvores da rua, arbustos no pe das casas e a mata do fundo dos lotes"""
     rng = np.random.default_rng(8); pc = pecas('arv_rua', arvores.malhas(True, 70000, .09)); L = np.array(mp.ARVORES + [(.5, 4.), (1.2, 14.)]); n = len(L);          # as duas ultimas ficam fora do quadro, so para a sombra comprida atravessar o asfalto da frente
     espalha('arvores_rua', np.c_[L + rng.normal(0, .35, (n, 2)), np.full(n, -.05)], np.c_[np.zeros((n, 2)), rng.random(n)*6.28], rng.uniform(.74, .96, n), np.resize([0, 3, 0, 4, 3, 1], n), pc)
-    n = 620; y = rng.uniform(-330, 62, n); x = np.where(rng.random(n) < .5, rng.uniform(47, 110, n), rng.uniform(-130, -52, n)); y = np.r_[y, rng.uniform(-420, -245, 260)]; x = np.r_[x, rng.uniform(-90, 110, 260)]; n = len(x); k = vivo.visivel(np.c_[x, y, np.full(n, 4.)], cam, 1.25, 7.); x, y = x[k], y[k]; n = len(x); espalha('mata', np.c_[x, y, np.full(n, -.2)], np.c_[rng.normal(0, .03, (n, 2)), rng.random(n)*6.28], rng.uniform(.75, 1.40, n), rng.integers(0, 6, n), pecas('arv_mata', arvores.malhas(True, 34000, .15, semente=350)))
+    n = 620; y = rng.uniform(-330, 62, n); x = np.where(rng.random(n) < .5, rng.uniform(47, 110, n), rng.uniform(-130, -52, n)); y = np.r_[y, rng.uniform(-420, -245, 260)]; x = np.r_[x, rng.uniform(-90, 110, 260)]; n = len(x); k = ve(np.c_[x, y, np.full(n, 4.)], cams, 1.25, 7.); x, y = x[k], y[k]; n = len(x); espalha('mata', np.c_[x, y, np.full(n, -.2)], np.c_[rng.normal(0, .03, (n, 2)), rng.random(n)*6.28], rng.uniform(.75, 1.40, n), rng.integers(0, 6, n), pecas('arv_mata', arvores.malhas(True, 34000, .15, semente=350)))
     A = []
     for (cx, cy), s in [(p, 1) for p in [mp.CASA_XY] + mp.VIZINHAS] + [(p, -1) for p in mp.FRENTE]:
         for u in np.r_[np.arange(-7.6, .9, .82), np.arange(6.3, 8.1, .82)]: A.append((cx + s*(-4.62 + rng.normal(0, .08)), cy + s*(u + rng.normal(0, .12)), rng.uniform(.060, .088) if (cx, cy) == mp.CASA_XY else rng.uniform(.075, .13)))
-    A = np.array(A); k = vivo.visivel(A*[1, 1, 0], cam, 1.1, 2.); A = A[k]; n = len(A); espalha('arbustos', np.c_[A[:, :2], np.full(n, -.62*A[:, 2]*3.2)], np.c_[np.zeros((n, 2)), rng.random(n)*6.28], np.c_[A[:, 2]*1.35, A[:, 2]*1.35, A[:, 2]], rng.choice([2, 4], n), pecas('arb', arvores.malhas(True, 42000, .30, semente=390)))
+    A = np.array(A); k = ve(A*[1, 1, 0], cams, 1.1, 2.); A = A[k]; n = len(A); espalha('arbustos', np.c_[A[:, :2], np.full(n, -.62*A[:, 2]*3.2)], np.c_[np.zeros((n, 2)), rng.random(n)*6.28], np.c_[A[:, 2]*1.35, A[:, 2]*1.35, A[:, 2]], rng.choice([2, 4], n), pecas('arb', arvores.malhas(True, 42000, .30, semente=390)))
 
 def miudezas():
     """caixa de correio, hidrante, poste de madeira com fio: rua de bairro americano, sem marca"""
@@ -169,7 +182,7 @@ def camera(s, f, foco=None, fstop=22.):
     s.camera = o; return o
 
 def cena(f):
-    t = time.time(); s = zera(); s.render.fps = 30; O.quadro(f); c = mp.camera(f); casa_principal(); lascas(f); vizinhas(); ruas(); miudezas(); gramado(c); plantas(c); luz(mp.luz(f)); camera(s, f); O.completa(s); s.frame_set(int(f)); print('MONTADA q%d %.0fs' % (f, time.time() - t), flush=True); return s
+    t = time.time(); s = zera(); s.render.fps = 30; O.quadro(f); c = [mp.camera(f)]; casa_principal(); lascas(f); vizinhas(); ruas(); miudezas(); gramado(c); plantas(c); luz(mp.luz(f)); camera(s, f); O.completa(s); s.frame_set(int(f)); print('MONTADA q%d %.0fs' % (f, time.time() - t), flush=True); return s
 
 def regiao(s):
     reg = os.environ.get('REGIAO')
