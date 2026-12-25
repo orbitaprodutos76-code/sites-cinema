@@ -24,6 +24,9 @@ def pb(im): l = im@np.array([.2126, .7152, .0722], np.float32); l = .20*(np.maxi
 def ombro(im):
     """segura o claro sem mudar a cor. Quanto mais viva a cor, mais segura: no sol, o amarelo continua amarelo em vez de estourar para pessego"""
     m = im.max(-1, keepdims=True); v = np.clip((m - im.min(-1, keepdims=True))/np.maximum(m, 1e-5), 0, 1)**4; f = lambda a, b: np.where(m > a, a + (m - a)/(1 + np.maximum(m - a, 0)/b), m); return im*(f(.80, .60)*(1 - v) + f(.42, .22)*v)/np.maximum(m, 1e-5)
+def amarelo(im, L):
+    """o sol da tarde puxa o amarelo da tinta para o laranja: devolve o tom, so nas cores vivas"""
+    m = im.max(-1, keepdims=True); v = np.clip((m - im.min(-1, keepdims=True))/np.maximum(m, 1e-5), 0, 1)**4; return im*(1 + v*L*np.array([-.07, .05, 0], np.float32))
 def nevoa(im, a, z, L):
     o = 0.
     for k, w in (('cinza', 1 - L), ('ouro', L)):
@@ -34,7 +37,7 @@ def dist(c):
     z, a = c['z'], c['a'][..., 0]; z = z/np.maximum(a, .25); return np.where(z > 3000, 300., z)
 
 def base(f, larg):
-    n = 'rua_q%d_%d' % (f, larg); c = camada(n); C = mascara(n)/np.maximum(c['a'], .02); C = np.clip(C, 0, 1); L = mp.luz(f); im = c['cor']; im = pb(im)*(1 - C) + ombro(im)*C; ce = ceu_do_quadro(f, larg); im = nevoa(im, c['a'], dist(c), L); return im, c['a'], ce, c
+    n = 'rua_q%d_%d' % (f, larg); c = camada(n); C = mascara(n)/np.maximum(c['a'], .02); C = np.clip(C, 0, 1); L = mp.luz(f); im = c['cor']; im = pb(im)*(1 - C) + amarelo(ombro(im), L)*C; ce = ceu_do_quadro(f, larg); im = nevoa(im, c['a'], dist(c), L); return im, c['a'], ce, c
 
 def acaba(im, larg, f, saida, expo, sat=1.0, tela=1.10, vin=.24, luz_=0.):
     k = larg/W; im = pos.lente(pos.brilho(im.astype(np.float32), limiar=3.2, forca=.10, esc=k), vin=vin, crom=.0004); im = pos.satura(im, sat)*np.array([.985 + .02*luz_, 1., 1.03 - .04*luz_], np.float32); px = render.revela(im, expo); px = np.minimum(pos.satura(px, tela), 1); px = pos.grao(px, .0105, semente=int(f)*7 + 1); Image.fromarray((px*255 + .5).astype(np.uint8)).save(saida, quality=94, subsampling=0); print('SALVO', saida, flush=True); return px
