@@ -8,7 +8,7 @@ ruim = lambda a: np.nan_to_num(a, nan=0, posinf=0, neginf=0)
 def le(q, f, larg, suf=''):
     d = pos.le(os.path.join(CACHE, 'g%s_%03d_%d%s_p00.exr' % (q, f, larg, suf))); d = {k.split('.', 1)[-1]: v for k, v in d.items()}; c = ruim(d['Combined']); no_ = ruim(d.get('Noisy Image', d['Combined'])); p = np.stack([d['Position.' + e] for e in 'XYZ'], -1) if 'Position.X' in d else d['Position']; m = next(v for k, v in d.items() if 'Index' in k); m = np.rint(m.reshape(m.shape[:2] + (-1,))[..., 0]).astype(np.uint8)
     a = np.clip(c[..., 3], 0, 1); no_ = c if f < 60 else no_
-    cor = c[..., :3]*.86 + np.minimum(no_[..., :3], c[..., :3]*2.5 + .1)*.14
+    cru = .45 if f >= g.CORTA[0] else .14; cor = c[..., :3]*(1 - cru) + np.minimum(no_[..., :3], c[..., :3]*2.5 + .1)*cru
     return dict(cor=np.maximum(cor, 0), a=a[..., None], p=p[..., :3].astype(np.float32), m=m)
 
 def nevoa(C, c, L, f=999):

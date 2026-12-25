@@ -150,9 +150,16 @@ def pecas_voo(mundo):
     out['fio'] = pecas('fios', [malha('fio%d' % k, *(lambda q: (q[0], q[1], mg, dict(dados=('POINT', 'FLOAT_COLOR', q[2]))))(L.fio(np.random.default_rng(k)))) for k in range(12)])
     V0, F0 = gr.esfera(2); mt = morto.mat_corte(); mt.pass_index = 8; out['torrao'] = pecas('torroes_p', [malha('tp%d' % j, V0*(1 + .3*np.sin(V0[:, :1]*3.1 + j) + .22*np.sin(V0[:, 1:2]*4.7 + j*2) + np.random.default_rng(j).normal(0, .07, (len(V0), 1))), F0, mt, dict(ref=('POINT', 'FLOAT_VECTOR', V0*.05 - [0, 0, .1])), liso=False) for j in range(6)]); return out
 
+def livre(P, f):
+    """1 = aparece, 0 = some. Some o que, visto da camera, cairia em cima do corpo da maquina (prato, motor e roda), com beirada macia. O que ja chegou perto da lente continua"""
+    if not g.cortador_visivel(f): return np.ones(len(P))
+    c = CAMS[f]; k = (g.TX - .66 - c[0])/np.maximum(P[:, 0] - c[0], .05); y = c[1] + (P[:, 1] - c[1])*k - g.cortador_y(f); z = c[2] + (P[:, 2] - c[2])*k; r = lambda v, a: np.clip(v/a, 0, 1); out = np.ones(len(P)); fundo = r(P[:, 0] - c[0] - 1.5, .5)*r(g.TX + .8 - P[:, 0], .1)
+    for y0, y1, topo in ((-1.12, .10, .46), (-.22, 1.0, .92)): out *= 1 - .97*r(y - y0 + .08, .10)*r(y1 + .08 - y, .10)*r(topo - z, .10)*fundo
+    return out
+
 def lote(nome_, f, t0, p0, v0, k_, esc, idx, pc, rng, some=.35, giro=10., filtro=None, chao=.035):
     """pecas que nascem na hora t0 (em tau), voam com arrasto e somem depois de pousar. Sorteio feito inteiro antes do corte: cada peca e a mesma em todos os quadros"""
-    n = len(t0); g0, g1 = rng.random((n, 3))*6.28, rng.normal(0, giro, (n, 3)); dt = (g.tau(f) - t0)/30.; P, v, ch = L.voa(p0, v0, np.maximum(dt, 0), k_, chao); po = L.voa.pouso; e_ = esc*np.clip((po + some - dt)/.30, 0, 1); k = (dt > 0) & (e_ > .02*esc)
+    n = len(t0); g0, g1 = rng.random((n, 3))*6.28, rng.normal(0, giro, (n, 3)); dt = (g.tau(f) - t0)/30.; P, v, ch = L.voa(p0, v0, np.maximum(dt, 0), k_, chao); po = L.voa.pouso; e_ = esc*np.clip((po + some - dt)/.30, 0, 1)*livre(P, f); k = (dt > 0) & (e_ > .02*esc)
     if filtro is not None: k &= filtro(P, dt)
     if k.any(): solta(nome_, P[k], v[k], g0[k] + g1[k]*np.minimum(np.maximum(dt, 0), po)[k][:, None], e_[k], idx[k], pc, f)
 
@@ -160,9 +167,9 @@ def voo(f, mundo, V_, bl):
     c = CAMS[f]; T0, T1 = g.tau(150), g.tau(330); longe_ = lambda P, dt: ((P - np.array(c[:3]))**2).sum(1) > .30**2          # nada cola na lente
     if 150 <= f <= 330 + 40:
         yt = lambda t: 4.65 - g.V*(t - g._t0); vy = -g.V*30
-        rng = np.random.default_rng(11); n = 11500; t = np.sort(rng.uniform(T0, T1, n)); lote('jato', f, t, np.c_[np.full(n, g.TX - .66), yt(t) + .22 + rng.uniform(-.14, .14, n), .20 + rng.uniform(-.05, .05, n)], np.c_[-rng.uniform(1.4, 5.2, n), vy*.22 + rng.normal(.25, .95, n), rng.uniform(.5, 3.1, n)], rng.uniform(2.0, 5., n), rng.uniform(.6, 1.5, n), rng.integers(0, 10, n), V_['pic'], rng, filtro=longe_)
-        rng = np.random.default_rng(12); n = 15000; t = np.sort(rng.uniform(T0, T1, n)); lote('perto', f, t, np.c_[np.full(n, g.TX - .75), yt(t) + .15 + rng.uniform(-.2, .2, n), .25 + rng.uniform(-.05, .1, n)], np.c_[-rng.uniform(4.5, 8.8, n), vy*rng.uniform(.3, 1.0, n) + rng.normal(0, .8, n), rng.uniform(1.6, 4.2, n)], rng.uniform(.7, 1.5, n), rng.uniform(.8, 1.8, n), rng.integers(0, 10, n), V_['pic'], rng, filtro=longe_)      # as que chegam na frente da camera
-        rng = np.random.default_rng(13); n = 3000; t = np.sort(rng.uniform(T0, T1, n)); lote('resto', f, t, np.c_[g.TX + rng.uniform(-.68, .68, n), yt(t) - rng.uniform(.2, .95, n), np.full(n, .08)], np.c_[rng.normal(0, 1.1, n), vy*.3 - rng.uniform(.3, 2.6, n), rng.uniform(.4, 2.2, n)], rng.uniform(2., 5., n), rng.uniform(.35, .8, n), rng.integers(0, 12, n), V_['fio' if mundo == 'A' else 'pic'], rng)
+        rng = np.random.default_rng(11); n = 15000; t = np.sort(rng.uniform(T0, T1, n)); lote('jato', f, t, np.c_[np.full(n, g.TX - .66), yt(t) + .30 + rng.uniform(-.2, .2, n), .20 + rng.uniform(-.05, .05, n)], np.c_[-rng.uniform(.6, 5.4, n), vy*.32 + rng.normal(0, 1.25, n), rng.uniform(.7, 3.7, n)], rng.uniform(2.0, 5., n), rng.uniform(.6, 1.5, n), rng.integers(0, 10, n), V_['pic'], rng, filtro=longe_)
+        rng = np.random.default_rng(12); n = 26000; t = np.sort(rng.uniform(T0, T1, n)); lote('perto', f, t, np.c_[np.full(n, g.TX - .70), yt(t) + .25 + rng.uniform(-.2, .2, n), .25 + rng.uniform(-.05, .1, n)], np.c_[-rng.uniform(4.5, 8.8, n), vy*rng.uniform(.3, 1.0, n) + rng.normal(0, .8, n), rng.uniform(1.9, 4.6, n)], rng.uniform(.5, 1.2, n), rng.uniform(.8, 1.9, n), rng.integers(0, 10, n), V_['pic'], rng, filtro=longe_)      # as que chegam na frente da camera
+        rng = np.random.default_rng(13); n = 1500; t = np.sort(rng.uniform(T0, T1, n)); lote('resto', f, t, np.c_[g.TX + rng.uniform(-.68, .68, n), yt(t) - rng.uniform(.2, .95, n), np.full(n, .08)], np.c_[rng.normal(0, 1.1, n), vy*.3 - rng.uniform(.3, 2.6, n), rng.uniform(.4, 2.2, n)], rng.uniform(2., 5., n), rng.uniform(.35, .8, n), rng.integers(0, 12, n), V_['fio' if mundo == 'A' else 'pic'], rng)
     if mundo == 'A' and bl and f >= 172:                                 # as letras se desfazem em palha e torrao
         rng = np.random.default_rng(77); PP, VV_, TT = [], [], []
         for e in bl:
@@ -199,17 +206,17 @@ def mapa_nome(D, sulco=.10, px=.006):
     """R = dentro da letra, G = hora do corte (0 a 1, da esquerda para a direita, com beirada irregular), B = sulco em volta"""
     import cv2; K = g.CAIXA; m = .5; x0, y0 = K['x'] - K['alt']/2 - m, -K['larg']/2 - m; w, h = int((K['larg'] + 2*m)/px), int((K['alt'] + 2*m)/px); im = np.zeros((h, w), np.uint8)
     for _, cs in D: cv2.fillPoly(im, [np.round(np.c_[(q[:, 0] - y0)/px, (q[:, 1] - x0)/px]).astype(np.int32) for q in cs], 255)
-    u = (np.arange(w) + .5)*px + y0; v = (np.arange(h) + .5)*px + x0; U, Vv = np.meshgrid(u, v); r = morto.campo(U, Vv, 7., 3, 3) - .5; im = cv2.GaussianBlur(im.astype(np.float32)/255, (0, 0), 1.2); im = np.clip((im - .5 + .35*(morto.campo(U, Vv, 22., 9, 2) - .5))*3 + .5, 0, 1); t = np.clip((U + K['larg']/2)/K['larg'], 0, 1)*.86 + .07 + .10*r + .03*np.sin(Vv*4.8); fora = cv2.GaussianBlur((im > .5).astype(np.float32), (0, 0), sulco/px); return np.stack([im, np.clip(t, 0, .98), np.clip(fora*2.2, 0, 1)*(1 - im)], -1).astype(np.float32), (y0, x0, w*px, h*px)
+    u = (np.arange(w) + .5)*px + y0; v = (np.arange(h) + .5)*px + x0; U, Vv = np.meshgrid(u, v); r = morto.campo(U, Vv, 7., 3, 3) - .5; im = cv2.GaussianBlur(im.astype(np.float32)/255, (0, 0), 1.2); im = np.clip((cv2.GaussianBlur(im, (0, 0), .016/px) - .5 + .62*(morto.campo(U, Vv, 15., 9, 3) - .5) + .30*(np.random.default_rng(2).random(im.shape) - .5))*5 + .5, 0, 1); t = np.clip((U + K['larg']/2)/K['larg'], 0, 1)*.86 + .07 + .10*r + .03*np.sin(Vv*4.8); fora = cv2.GaussianBlur((im > .5).astype(np.float32), (0, 0), sulco/px); return np.stack([im, np.clip(t, 0, .98), np.clip(fora*2.2, 0, 1)*(1 - im)], -1).astype(np.float32), (y0, x0, w*px, h*px)
 
 class Corte:
     """o nome: dentro da letra a grama e aparada rente e fica clara; em volta sobra uma beirada alta que faz sombra. So muda o material do gramado e nasce a beirada: o resto do quintal e o mesmo"""
-    ALTO = .010
+    ALTO = .020
     def __init__(s, txt):
         s.D = desenho(txt); s.fino = float(np.clip(min(np.ptp(np.concatenate(q)[:, 1]) for c, q in s.D if c.isalnum())/3.6, .42, 1)); a, (u0, x0, lu, lx) = mapa_nome(s.D, .10*s.fino); im = render.imagem('nome', a[::-1], False); s.val = []; s.mapa = a
         for m in [m for m in bpy.data.materials if m.name.split('.')[0] in ('grama_viva', 'longe')]:
             t = m.node_tree; saida = next(n for n in t.nodes if n.type == 'OUTPUT_MATERIAL' and n.inputs[0].links); velho_ = V(t, saida.inputs[0].links[0].from_socket); p = no(t, 'ShaderNodeNewGeometry'); x, y, z = separa(t, p); uv = junta(t, (y*-1. - u0)/lu, (x - x0)/lx, 0.); te = t.nodes.new('ShaderNodeTexImage'); te.image = im; te.extension = 'CLIP'; te.interpolation = 'Linear'; liga(t, te.inputs[0], uv); r, q, b = separa(t, V(t, te.outputs[0]), True); vv = t.nodes.new('ShaderNodeValue'); s.val.append(vv.outputs[0]); pr = V(t, vv.outputs[0]); den = r.faixa(.45, .55, suave=False)*((pr - q)*40.).faixa(0, 1, suave=False); sorte = separa(t, atributo(t, 'dados'), True)[0] if 'viva' in m.name else ruido(t, p, 40., 4)
             if 'viva' not in m.name: velho_ = no(t, 'ShaderNodeMixShader', i0=.75, i1=velho_, i2=principled(t, Base_Color=mist(t, ruido(t, p, 2.2, 5), (.016, .034, .007), (.040, .076, .015)), Roughness=.9, Specular_IOR_Level=.2))      # vista de cima, entre as laminas aparecia terra marrom
-            cor = mist(t, (sorte*.7 + ruido(t, p, 1.6, 4)*.5 - .1).faixa(0, 1), (.20, .265, .045), (.40, .455, .105)); novo_ = principled(t, Base_Color=cor, Roughness=.75, Specular_IOR_Level=.2); perto = b*pr.faixa(0, .3); esc = no(t, 'ShaderNodeBsdfDiffuse', Color=(.012, .026, .007)); f_ = no(t, 'ShaderNodeMixShader', i0=perto*.55, i1=velho_, i2=esc); f_ = no(t, 'ShaderNodeMixShader', i0=den, i1=f_, i2=novo_)
+            tufo = ruido(t, p, 11., 3, .75); passe = ((y*46. + ruido(t, p, 1.2, 3)*5.).sen()*.5 + .5); cor = rampa(t, (sorte*.42 + tufo.faixa(.30, .70)*.42 + passe*.16), [(0, (.050, .095, .016)), (.32, (.170, .245, .045)), (.62, (.330, .410, .090)), (1, (.560, .600, .190))]); novo_ = principled(t, Base_Color=cor, Roughness=.75, Specular_IOR_Level=.2); perto = b*pr.faixa(0, .3); esc = no(t, 'ShaderNodeBsdfDiffuse', Color=(.012, .026, .007)); f_ = no(t, 'ShaderNodeMixShader', i0=perto*.30, i1=velho_, i2=esc); f_ = no(t, 'ShaderNodeMixShader', i0=den, i1=f_, i2=novo_)
             if 'viva' in m.name: f_ = no(t, 'ShaderNodeMixShader', i0=den*(z - (CHAO_NOVO + s.ALTO)).faixa(0, .002, suave=False), i1=f_, i2=no(t, 'ShaderNodeBsdfTransparent'))
             liga(t, saida.inputs[0], f_)
         s.beira()
@@ -222,8 +229,8 @@ class Corte:
                 a, b = q, np.roll(q, -1, 0); l_ = np.linalg.norm(b - a, axis=1)
                 for i in range(len(q)):
                     if l_[i] < 1e-6: continue
-                    n = rng.poisson(l_[i]*2600); t = rng.random(n)[:, None]; d = (b[i] - a[i])/l_[i]; nn = np.array([d[1], -d[0]]); m = (a[i] + b[i])/2 + nn*.02; nn = -nn if letras.dentro(m[None], cs)[0] else nn; B.append(a[i] + (b[i] - a[i])*t + nn*(.004 + .10*s.fino*rng.random(n)**1.3)[:, None]); N_.append(np.tile(nn, (n, 1)))
-            B = np.concatenate(B); n = len(B); u0 = B[:, 0].mean(); P, F, D, _ = gr.laminas(rng, np.c_[B[:, 1], -B[:, 0]], rng.random(n)*2*pi, np.abs(rng.normal(.10, .14, n)), np.abs(rng.normal(.35, .3, n)), rng.uniform(.09, .145, n)*(.35 + .65*s.fino), .0075*rng.lognormal(0, .2, n), 3, None); z = Q.relevo(P[:, 0], P[:, 1])*.55 + CHAO_NOVO; P[:, 2] += z; s.b.append((objeto('beira', malha('beira', P, F, ma, dict(dados=('POINT', 'FLOAT_COLOR', D)))), float(np.clip((u0 + g.CAIXA['larg']/2)/g.CAIXA['larg'], 0, 1)*.86 + .07)))
+                    n = rng.poisson(l_[i]*2900); t = rng.random(n)[:, None]; d = (b[i] - a[i])/l_[i]; nn = np.array([d[1], -d[0]]); m = (a[i] + b[i])/2 + nn*.02; nn = -nn if letras.dentro(m[None], cs)[0] else nn; B.append(a[i] + (b[i] - a[i])*t + nn*(.004 + .10*s.fino*rng.random(n)**1.3)[:, None]); N_.append(np.tile(nn, (n, 1)))
+            B = np.concatenate(B); n = len(B); u0 = B[:, 0].mean(); P, F, D, _ = gr.laminas(rng, np.c_[B[:, 1], -B[:, 0]], rng.random(n)*2*pi, np.abs(rng.normal(.10, .14, n)), np.abs(rng.normal(.35, .3, n)), rng.uniform(.060, .105, n)*(.45 + .55*s.fino), .0075*rng.lognormal(0, .2, n), 3, None); z = Q.relevo(P[:, 0], P[:, 1])*.55 + CHAO_NOVO; P[:, 2] += z; s.b.append((objeto('beira', malha('beira', P, F, ma, dict(dados=('POINT', 'FLOAT_COLOR', D)))), float(np.clip((u0 + g.CAIXA['larg']/2)/g.CAIXA['larg'], 0, 1)*.86 + .07)))
     def poe(s, f):
         p = float(np.clip((f - g.CORTA[0])/(g.CORTA[1] - g.CORTA[0]), 0, 1)); s.p = p*1.06 - .02 if f >= g.CORTA[0] else -1.
         for v in s.val: v.default_value = s.p
@@ -270,5 +277,5 @@ if __name__ == '__main__':
     if not lista: print('NADA A FAZER'); sys.exit()
     t0 = time.time(); W = Mundo(qual, txt); s = W.s; render.ajusta(s, larg, am, OBTURA); vl = s.view_layers[0]; vl.use_pass_position = vl.use_pass_material_index = vl.use_pass_z = True; s.render.film_transparent = True; c = s.cycles; c.use_denoising = True; c.denoiser = 'OPENIMAGEDENOISE'; c.denoising_input_passes = 'RGB_ALBEDO_NORMAL'; c.denoising_prefilter = 'FAST'; print('MUNDO %s montado %.1fs' % (qual, time.time() - t0), flush=True)
     for f in lista:
-        t = time.time(); c.samples = am*4//3 if f < 60 else am; W.quadro(f); dentro_ = qual == 'A' and f < 237; s.render.film_transparent = not dentro_; dentro_ and ceu_na_cena(f); s.render.use_motion_blur = 60 <= f <= 335; c.transparent_max_bounces = 24 if qual == 'B' and f >= g.CORTA[0] else 4; t1 = time.time(); s.cycles.seed = 1000 + f; n = os.path.join(CACHE, 'g%s_%03d_%d%s_p00' % (qual, f, larg, suf)); s.render.filepath = n + '_tmp.exr'; bpy.ops.render.render(write_still=True); os.replace(n + '_tmp.exr', n + '.exr'); print('Q%s %d %.1fs (preparo %.1f)' % (qual, f, time.time() - t, t1 - t), flush=True)
+        t = time.time(); c.samples = am*4//3 if f < 60 else 96 if f == g.PAROU else am*2 if f >= g.CORTA[0] else am; W.quadro(f); dentro_ = qual == 'A' and f < 237; s.render.film_transparent = not dentro_; dentro_ and ceu_na_cena(f); s.render.use_motion_blur = 60 <= f <= 335; c.transparent_max_bounces = 24 if qual == 'B' and f >= g.CORTA[0] else 4; t1 = time.time(); s.cycles.seed = 1000 + f; n = os.path.join(CACHE, 'g%s_%03d_%d%s_p00' % (qual, f, larg, suf)); s.render.filepath = n + '_tmp.exr'; bpy.ops.render.render(write_still=True); os.replace(n + '_tmp.exr', n + '.exr'); print('Q%s %d %.1fs (preparo %.1f)' % (qual, f, time.time() - t, t1 - t), flush=True)
         if time.time() - t0 > lim*60: print('PAUSA'); break
