@@ -81,7 +81,7 @@ def monta(estado='morta', semente=4, luz=None, tinta=None, apagadas=False):
     morta = estado == 'morta'; rng = np.random.default_rng(semente); m = Monte(); vao = lambda L: [(a, b, c, d) for a, b, c, d in L]; base = .42
     fr, tr = parede('x', -1), parede('x', 1); jan = [(-5, -3, .95, 2.45), (-1, 1, .95, 2.45), (3.4, 5.4, .95, 2.45)]; porta = (1.75, 2.75, base, 2.55); fund = [(-5.6, -3.6, .95, 2.45), (-1, 1, .95, 2.45), (4.6, 5.9, 1.25, 2.45)]; porta_f = (2.3, 3.25, base, 2.5)
     tabuas(m, fr, Y0, Y1, base, 3.30, jan + [porta], rng, morta); tabuas(m, tr, Y0, Y1, base, 3.15, fund + [porta_f], rng, morta)
-    for i, (a, b, c, d) in enumerate(jan): janela(m, fr, a, b, c, d, ((not morta) and not (apagadas and i == 0)) or i == 1, rng, morta, tampa=morta and i == 2)
+    for i, (a, b, c, d) in enumerate(jan): janela(m, fr, a, b, c, d, not (apagadas and i == 0) and (not morta or i < 2), rng, morta, tampa=morta and i == 2)
     for i, (a, b, c, d) in enumerate(fund): janela(m, tr, a, b, c, d, (not morta) or i == 1, rng, morta, venez=i < 2, tampa=morta and i == 0)
     for sg in (-1, 1):
         M = parede('y', sg); v = [(-1.6, .1, 1.0, 2.4), (1.8, 3.4, 1.0, 2.4)]; tabuas(m, M, X0, X1, base, ZP, v, rng, morta); tabuas(m, M, X0, X1, ZP, ZT, [(.1, .9, 4.6, 5.5)], rng, morta, True)

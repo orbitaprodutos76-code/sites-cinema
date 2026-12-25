@@ -32,15 +32,15 @@ def detritos(morto):
     n = 5200; m = 2600; x = np.r_[MEIO - np.abs(rng.normal(0, .07, m)), rng.uniform(.1, 4.79, n - m)]; y = rng.uniform(-4.5, 4.5, n); espalha('pedrisco', np.c_[x, y, np.where(x < MEIO, NIVEL, .0) + .001], rng.random((n, 3))*6.28, rng.lognormal(np.log(.0022), .5, n).clip(.0008, .009), rng.integers(0, 6, n), ps)
 
 def monta(morto, larga=False):
-    ma, mc = mat_asfalto(larga), mat_concreto(morto); rng = np.random.default_rng(3); W = 130 if larga else 70; objeto('asfalto', malha('asfalto', [(-31, -W, NIVEL), (MEIO, -W, NIVEL), (MEIO, W, NIVEL), (-31, W, NIVEL)], [(0, 1, 2, 3)], ma)); m = Monte()
+    ma, mc = mat_asfalto(larga), mat_concreto(morto); rng = np.random.default_rng(3); W = 130 if larga else 70; L0 = -15. if larga else -31.; objeto('asfalto', malha('asfalto', [(L0, -W, NIVEL), (MEIO, -W, NIVEL), (MEIO, W, NIVEL), (L0, W, NIVEL)], [(0, 1, 2, 3)], ma)); m = Monte()
     def laje(x0, x1, y0, y1, h=.0):
         b = .012; e = rng.normal(0, .004, 4) if morto else rng.normal(0, .001, 4); V_ = np.array([(x0, y0, -.2), (x1, y0, -.2), (x1, y1, -.2), (x0, y1, -.2), (x0, y0, h-b), (x1, y0, h-b), (x1, y1, h-b), (x0, y1, h-b), (x0+b, y0+b, h+e[0]), (x1-b, y0+b, h+e[1]), (x1-b, y1-b, h+e[2]), (x0+b, y1-b, h+e[3])]); m.poe(V_, [(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7),(4,5,9,8),(5,6,10,9),(6,7,11,10),(7,4,8,11),(8,9,10,11)])
     for y in np.arange(-W, W, 1.52): laje(CALC + .008, mv.PG0 - .01, y + .006, y + 1.514)
     for y in np.arange(-W, W, 3.04): laje(MEIO, CALC, y + .004, y + 3.036, .008)
     if larga:
-        for y in np.arange(-W, W, 1.52): laje(-33.2, -31.65, y + .006, y + 1.514)
-        for y in np.arange(-W, W, 3.04): laje(-31.62, -31.45 + .02, y + .004, y + 3.036, .008)
-        objeto('sarjeta', malha('sarjeta', [(-31.5, -W, NIVEL+.001), (-31, -W, NIVEL+.001), (-31, W, NIVEL+.001), (-31.5, W, NIVEL+.001)], [(0, 1, 2, 3)], ma))
+        for y in np.arange(-W, W, 1.52): laje(-17.2, -15.65, y + .006, y + 1.514)
+        for y in np.arange(-W, W, 3.04): laje(-15.62, -15.45 + .02, y + .004, y + 3.036, .008)
+        objeto('sarjeta', malha('sarjeta', [(-15.5, -W, NIVEL+.001), (-15, -W, NIVEL+.001), (-15, W, NIVEL+.001), (-15.5, W, NIVEL+.001)], [(0, 1, 2, 3)], ma))
     objeto('calcada', m.malha('calcada', [mc]))
     if not larga: detritos(morto)
     return ma, mc

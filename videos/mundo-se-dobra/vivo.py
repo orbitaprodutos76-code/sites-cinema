@@ -3,7 +3,7 @@ from math import pi, sin, cos, radians, tan
 from mathutils import Matrix
 from nucleo import *
 import grama as gr, casa, ceu, nome, letras, rua, movimento as mv
-import os
+import os, vizinhos
 Z = nome.BASE
 SOL_FORCA, SOL_ALTO = 14., float(os.environ.get('SOLALT', 18))
 
@@ -79,29 +79,46 @@ def canteiros(f, cam):
 
 # ---------------------------------------------------------------- vizinhanca
 RUA2 = (112., 120.)                                              # rua de tras
-CASAS = [(98., -27., 0.), (99., -2., pi), (97., 24., 0.), (100., 50., pi), (98., -53., 0.), (133., -44., 0.), (134., -16., pi), (132., 11., 0.), (134., 37., 0.), (133., 63., pi), (172., -58., 0.), (171., -29., pi), (173., 0., 0.), (171., 28., pi), (172., 57., 0.), (62., 66., pi/2), (64., -66., -pi/2), (30., 70., pi/2), (30., -70., -pi/2)]
+CASAS = [(98., -27., 0.), (99., -2., pi), (97., 24., 0.), (100., 50., pi), (98., -53., 0.), (133., -44., 0.), (134., -16., pi), (132., 11., 0.), (134., 37., 0.), (133., 63., pi), (172., -58., 0.), (171., -29., pi), (173., 0., 0.), (171., 28., pi), (172., 57., 0.), (70.5, 70., 0.), (68., -70., 0.), (30., 78., pi/2), (30., -78., -pi/2)]
 def bairro_ocupado(x, y):
-    r = (x > RUA2[0] - 2.6) & (x < RUA2[1] + 2.6)
+    r = ((x > RUA2[0] - 2.6) & (x < RUA2[1] + 2.6)) | vizinhos.ocupado(x + .5, y)
     for a, b, g in CASAS: r |= (np.abs(x - a - .5) < (5.6 if abs(cos(g)) > .5 else 9.)) & (np.abs(y - b) < (9. if abs(cos(g)) > .5 else 5.6))
     return r
 
-def bairro(f, cam, alto):
-    rng = np.random.default_rng(14); base = bpy.data.objects['casa_viva'].data; tom = [(1.5, 1.4, 1.3), (1.9, 1.1, .75), (.7, .8, 1.), (2.2, 1.9, 1.5), (1.4, .72, .52), (.8, .95, .8)]
-    for i, (x, y, g) in enumerate(CASAS if alto else []):
+TINTAS = [(.80, .69, .50), (.62, .66, .64), (.30, .40, .50), (.78, .76, .72), (.42, .20, .13), (.44, .50, .38), (.70, .54, .36), (.24, .25, .27)]
+TELHAS = [(1.5, 1.4, 1.3), (1.9, 1.1, .75), (.7, .8, 1.), (2.2, 1.9, 1.5), (1.4, .72, .52), (.55, .58, .62), (1.1, .95, .8)]
+def rua_de_tras(cam):
+    """quarteirao do fundo: cada casa com planta, altura, cor, telhado e recuo proprios (ala em L, sobrado, garagem, puxado)"""
+    rng = np.random.default_rng(14); bases = [casa.monta('viva', semente=30 + k, luz=3.6, tinta=c) for k, c in enumerate(TINTAS)]
+    for i, (x, y, g) in enumerate(CASAS):
         if not visivel(np.array([(x, y, 3.)]), cam, 1.1, 22)[0]: continue
-        o = objeto('viz%d' % i, base, loc=(x + rng.uniform(-2.2, 2.2), y + rng.uniform(-1.5, 1.5), Z), rot=(0, 0, g + rng.normal(0, .07)), esc=(rng.uniform(.95, 1.15), rng.uniform(.82, 1.12)*rng.choice([-1, 1]), rng.uniform(.84, .98))); o.color = (*tom[i % 6], 1)
+        me = bases[(i*3 + 1) % len(bases)]; tl = TELHAS[(i*5 + 2) % len(TELHAS)]; ox, oy, gg = x + rng.uniform(-2.6, 2.6), y + rng.uniform(-1.8, 1.8), g + rng.normal(0, .07); R = Matrix.Rotation(gg, 4, 'Z'); esp = rng.choice([-1, 1]); tipo = i % 5
+        def parte(nm, dx, dy, giro, ex, ey, ez): v = R @ Matrix.Translation((dx, dy*esp, 0)).to_translation(); o = objeto('viz%d_%s' % (i, nm), me, loc=(ox + v[0], oy + v[1], Z), rot=(0, 0, gg + giro), esc=(ex, ey*esp, ez)); o.color = (*tl, 1)
+        if tipo == 0: parte('a', 0, 0, 0, 1.05, .95, .92); parte('b', -3.6, 4.4, -pi/2*esp, .72, .62, .86)
+        elif tipo == 1: parte('a', 0, 0, 0, 1.0, .72, 1.42); parte('b', .8, -8.2, 0, .78, .42, .74)
+        elif tipo == 2: parte('a', 0, 0, 0, 1.18, 1.12, .84); parte('b', -4.4, -3.6, pi/2, .50, .60, .66)
+        elif tipo == 3: parte('a', 0, 0, pi/2, 1.0, .80, 1.10); parte('b', 1.5, 6.6, 0, .82, .55, .80)
+        else: parte('a', 0, 0, 0, 1.0, 1.06, .98); parte('b', 4.6, 3.6, pi/2, .60, .50, .72); parte('c', -4.0, -5., pi/2, .42, .36, .58)
+
+def bairro(f, cam, alto):
+    rng = np.random.default_rng(14); vizinhos.par('vivo', Z, luz=4.2); vizinhos.postes(lambda x, y: Z if x > 0 else 0.)
+    if alto: rua_de_tras(cam)
+    pm = bpy.data.collections['moitas']; P = []
+    for l in (-1, 1):
+        for y in np.arange(29.6, 43, .92): P.append((vizinhos.VX - 4.9, l*y, Z))
+    P = np.array(P); n = len(P); P += np.c_[rng.normal(0, .12, (n, 2)), np.zeros(n)]; k = rng.random(n) < .8; P = P[k]; n = len(P); espalha('moitas_viz', P, np.c_[np.zeros((n, 2)), rng.random(n)*6.28], rng.uniform(.8, 1.7, n), rng.integers(0, 4, n), pm)
     ma, mc = bpy.data.materials['asfalto'], bpy.data.materials['calcada']; a, b = RUA2; q = lambda n, x0, x1, y0, y1, z, m: objeto(n, malha(n, [(x0, y0, z), (x1, y0, z), (x1, y1, z), (x0, y1, z)], [(0, 1, 2, 3)], m)); q('rua2', a, b, -200, 200, Z + .02, ma)
     for x0 in (a - 2.2, b + .9): q('cal2', x0, x0 + 1.3, -200, 200, Z + .06, mc)
     for i, (x, y, g) in enumerate(CASAS[:10]): q('ent%d' % i, *(sorted((x + (4 if x < a else -4), a if x < a else b))), y + 9.4, y + 12.6, Z + .05, mc)
     # arvores: poucas no terreno da casa, muitas em volta
-    fino = pecas('alta', ceu.malhas_arvore(6, folhas=52000 if alto else 34000, tam=.095)); baixa = pecas('baixa', ceu.malhas_arvore(4, 41, True, folhas=16000, tam=.06)); P, E, I_ = [(80., 12.5, Z), (83., -10.5, Z), (90., 3., Z), (76., 27., Z), (75., -26., Z), (63., 21., Z), (66., -17.5, Z), (88., 20., Z), (87., -22., Z)], [1.1, 1.25, 1.0, 1.05, 1.2, .74, .86, 1.2, 1.1], [0, 1, 2, 3, 4, 5, 1, 2, 0]
+    fino = pecas('alta', ceu.malhas_arvore(6, folhas=52000 if alto else 34000, tam=.095)); baixa = pecas('baixa', ceu.malhas_arvore(4, 41, True, folhas=16000, tam=.06)); P, E, I_ = [(80., 12.5, Z), (83., -10.5, Z), (90., 3., Z), (84., 27., Z), (83., -26., Z), (70., 20.5, Z), (72., -19., Z), (90., 17., Z), (92., -18., Z), (66., 54., Z), (64., -54., Z), (82., 44., Z), (81., -42., Z)], [1.1, 1.25, 1.0, 1.25, 1.35, .74, .86, 1.2, 1.1, 1.0, 1.1, 1.3, 1.2], [0, 1, 2, 3, 4, 5, 1, 2, 0, 3, 5, 1, 4]
     n = 900; x = np.r_[rng.uniform(66, 200, n), rng.uniform(4, 90, 260)]; y = np.r_[rng.uniform(-110, 110, n), rng.choice([-1, 1], 260)*rng.uniform(52, 110, 260)]; k = (~bairro_ocupado(x, y) | (not alto)) & ~((np.abs(y) < 47) & (x < 88)) & ~(alto & (x > RUA2[0] - 5) & (x < RUA2[1] + 5)); x, y = x[k], y[k]; esc = []
     for a_, b_ in zip(x, y):
-        if all((a_ - p[0])**2 + (b_ - p[1])**2 > 6.4**2 for p in P) and (not alto or all((a_ - c[0])**2 + (b_ - c[1])**2 > 11.5**2 for c in CASAS)): P.append((a_, b_, Z)); E.append(rng.uniform(.62, 1.15) if alto else rng.uniform(.85, 1.35)); I_.append(rng.integers(0, 6))
+        if all((a_ - p[0])**2 + (b_ - p[1])**2 > 6.4**2 for p in P) and (not alto or all((a_ - c[0])**2 + (b_ - c[1])**2 > 10.2**2 for c in CASAS)): P.append((a_, b_, Z)); E.append(rng.uniform(.80, 1.55) if alto else rng.uniform(.85, 1.35)); I_.append(rng.integers(0, 6))
     P, E, I_ = np.array(P), np.array(E), np.array(I_); n = len(P); espalha('arvores', P, np.c_[np.zeros((n, 2)), rng.random(n)*6.28], E, I_, fino)
     # do lado de ca da rua e mata do horizonte
-    n = 90; x = rng.uniform(-44, -34.4, n); y = rng.uniform(-60, 60, n)
-    if alto: q('verge', -90, -33.2, -200, 200, -.03, bpy.data.materials['longe']); m_ = 12*110; gx, gy = np.meshgrid(np.arange(-45, -33.2), np.arange(-55, 55), indexing='ij'); g_ = np.c_[gx.ravel(), gy.ravel(), np.full(gx.size, -.03)]; espalha('gramado_ca', g_, np.zeros((len(g_), 3)), np.ones(len(g_)), 16 + rng.integers(0, 8, len(g_)), bpy.data.collections['viva']); espalha('ca', np.c_[x, y, np.full(n, -.1)], np.c_[np.zeros((n, 2)), rng.random(n)*6.28], rng.uniform(.5, .9, n), rng.integers(0, 4, n), baixa)
+    n = 60; x = rng.uniform(-38, -18.5, n); y = rng.choice([-1, 1], n)*rng.uniform(9, 40, n)
+    if alto: q('verge', -90, -17., -200, 200, -.03, bpy.data.materials['longe']); m_ = 12*110; gx, gy = np.meshgrid(np.arange(-45, -17.4), np.arange(-55, 55), indexing='ij'); g_ = np.c_[gx.ravel(), gy.ravel(), np.full(gx.size, -.03)]; espalha('gramado_ca', g_, np.zeros((len(g_), 3)), np.ones(len(g_)), 16 + rng.integers(0, 8, len(g_)), bpy.data.collections['viva']); espalha('ca', np.c_[x, y, np.full(n, -.1)], np.c_[np.zeros((n, 2)), rng.random(n)*6.28], rng.uniform(.5, .9, n), rng.integers(0, 4, n), baixa); m2 = np.array([(-24., -19., .95), (-29., 15., 1.15), (-21.5, 23., .8), (-33., -4., .7), (-31., -30., 1.1)]); espalha('ca_alta', np.c_[m2[:, :2], np.full(5, -.1)], np.c_[np.zeros((5, 2)), rng.random(5)*6.28], m2[:, 2], np.arange(5), fino)
     n = 2600; r = 200 + 420*rng.random(n)**.8; a = rng.uniform(-pi*.42, pi*.42, n); x, y = r*np.cos(a), r*np.sin(a); espalha('mata', np.c_[x, y, np.full(n, Z)], np.c_[np.zeros((n, 2)), rng.random(n)*6.28], rng.uniform(.8, 1.45, n), rng.integers(0, 6, n), fino)
     n = 420; x = rng.uniform(56, 108, n); y = rng.uniform(-60, 60, n); k = ~bairro_ocupado(x, y) & ((np.abs(y) > 43) | (x > 89)); x, y = x[k], y[k]; n = len(x); espalha('arbustos', np.c_[x, y, np.full(n, Z)], np.c_[np.zeros((n, 2)), rng.random(n)*6.28], rng.uniform(.35, .8, n), rng.integers(0, 4, n), baixa)
 

@@ -15,6 +15,10 @@ def camera_livre(s, pos, mira, lente, foco=None, f=4.0):
 
 def frio(im): return im*np.array([.95, 1.0, 1.10], np.float32)
 
+def gota_(im):
+    """quadro 24: mais contraste no fundo e a janela acesa mais quente no desfoque"""
+    import pos; im = frio(im); L = (im@np.array([.2126, .7152, .0722], np.float32))[..., None] + 1e-5; return pos.satura(im*(L/.16)**.22, 1.18)
+
 def vivo_(im):
     import pos; return pos.satura(im, 1.22)*np.array([1.02, 1.0, .97], np.float32)
 
@@ -35,11 +39,11 @@ def ajustes(q):
     if q == 122: return dict(borrao=.18, exposicao=1.2, bri=.14, cor=frio)
     if q == 76: return dict(borrao=.5, exposicao=.75, cor=frio)
     if q == 104: return dict(borrao=.2, exposicao=.55, cor=frio, bri=.14)
-    if q == 24: return dict(borrao=0, exposicao=1.1, cor=frio, bri=.16, cycles=dict(max_bounces=12, transmission_bounces=10))
+    if q == 24: return dict(borrao=0, exposicao=1.1, cor=gota_, bri=.20, cycles=dict(max_bounces=12, transmission_bounces=10))
     if q == 420: return dict(borrao=.5, exposicao=1.15, vin=.35, cor=vivo_, nevoa=(95., 420., (.34, .25, .19), .5, 0.), texto=contato(q))
     if q == 178: return dict(borrao=.25, exposicao=.8, nevoa=(30., 420., (.95, .60, .34), .42, 0.), cor=vivo_)
     if q == 208: return dict(borrao=.36, exposicao=1.5, cor=vivo_, bri=.20)
-    if q == 150: return dict(borrao=.05, exposicao=1.0, bri=.14, nevoa=(14., 170., (1.25, .70, .30), .60, 1.), cor=vivo_)
+    if q == 150: return dict(borrao=.05, exposicao=.88, bri=.14, nevoa=(20., 240., (1.10, .60, .26), .50, .55), cor=vivo_)
     return dict(borrao=.5)
 
 def gramado_vivo(cam_xy, z=CHAO, perto=3.2, longe=60, rumo=0., abre=50, meio=9.):
@@ -84,13 +88,14 @@ def monta(q, larg=540):
     if q == 'grama': return prova_grama()
     s = zera(); s.render.fps = 24
     import morto, dobra, rua, vivo
-    if q < 144:
+    if q < 146:
         FS, solo = morto.monta(q); morto.mundo_morto(q, **({'forca': 2.4, 'visto': .30} if q > 100 else {'visto': .55} if q < 47 else {'visto': .60}))
         if 47 < q < 100: ceu.rebate(2.3, 20., 168., (.86, .93, 1.), 60.)
         if 100 < q < 110: ceu.rebate(2.2, 20., 170., (.80, .90, 1.), 60.)
         rua.monta(True)
         if 100 < q < 140: morto.caindo(q, FS, solo)
-        if 110 < q < 144: morto.fresta()
+        if 100 < q < 110: morto.fresta(1700., (-9., 15., 4.), (22., 0., 24.)); morto.fresta(1100., (-9., -15., 4.), (22., 0., 24.))
+        if 110 < q < 146: morto.fresta(3600.); morto.fresta(1900., (-13., -15., 7.))
         if q < 47: import gota; gota.monta(q, bpy.data.materials['grama_morta'])
     else:
         vivo.monta(q)

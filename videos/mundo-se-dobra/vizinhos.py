@@ -18,13 +18,16 @@ def mat_poste():
 def tubo(p, q, r0, r1, m=8):
     p, q = np.array(p, float), np.array(q, float); e = (q - p)/np.linalg.norm(q - p); a = np.cross(e, [.3, .9, .15]); a /= np.linalg.norm(a); b = np.cross(e, a); th = np.arange(m)*2*pi/m; C = np.cos(th)[:, None]*a + np.sin(th)[:, None]*b; i = np.arange(m); j = (i+1) % m; return np.r_[p + r0*C, q + r1*C], np.stack([i, j, j+m, i+m], 1)
 
-def postes(linhas, z=0.):
+POSTES = [[(-16.6, 18.2*s), (14.4, 19.4*s), (59.5, 23.*s), (106., 25.*s), (150., 27*s)] for s in (1, -1)]   # fora do letreiro de sebe (x 21 a 57)
+def ocupado(x, y): return (np.abs(np.abs(y) - VY - 1.6) < 10.2) & (np.abs(x - VX + .8) < 7.4)
+
+def postes(cota=lambda x, y: 0.):
     """linhas = lista de fileiras [(x, y), ...]: poste de madeira de 8 m, cruzeta, isolador, e tres fios com barriga"""
     mp = mat_poste(); m, t = material('fio'); fecha(t, principled(t, Base_Color=(.012, .012, .013), Roughness=.6)); mf = m; rng = np.random.default_rng(3)
-    for k, L in enumerate(linhas):
+    for k, L in enumerate(POSTES):
         M_ = Monte(); topo = []
         for i, (x, y) in enumerate(L):
-            tx, ty = rng.normal(0, .10, 2); M_.poe(*tubo((x, y, z - .3), (x + tx, y + ty, z + 8.), .16, .11, 10)); d = np.array(L[min(i+1, len(L)-1)], float) - np.array(L[max(i-1, 0)], float); d /= np.linalg.norm(d); n = np.array([-d[1], d[0]]); c = np.array([x + tx, y + ty]); P = []
+            z = cota(x, y); tx, ty = rng.normal(0, .10, 2); M_.poe(*tubo((x, y, z - .3), (x + tx, y + ty, z + 8.), .16, .11, 10)); d = np.array(L[min(i+1, len(L)-1)], float) - np.array(L[max(i-1, 0)], float); d /= np.linalg.norm(d); n = np.array([-d[1], d[0]]); c = np.array([x + tx, y + ty]); P = []
             for h, w in ((7.55, 1.15), (6.85, .8)):
                 A, B = np.r_[c - n*w, z + h], np.r_[c + n*w, z + h]; M_.poe(*tubo(A, B, .055, .055, 4))
                 for s in (-.92, .0, .92) if h > 7 else (-.85, .85): q = np.r_[c + n*w*s, z + h + .05]; M_.poe(*tubo(q, q + [0, 0, .17], .035, .045, 6)); P.append(q + [0, 0, .17])
