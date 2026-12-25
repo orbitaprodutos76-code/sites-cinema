@@ -26,7 +26,7 @@ def chao_de_sombra(f, cx, cy, rx, ry):
 def grama_recorte(f, x0, x1, y0, y1):
     """a mesma grama das placas, invisivel mas tapando o que esta atras dela"""
     G, M, F = Q.pecas_secas(); pt = Q.pontos_secos(); os_ = []
-    def filtra(P, seca_): T = m15.hora_verde(P[:, 0], P[:, 1]); return (P[:, 0] > x0) & (P[:, 0] < x1) & (P[:, 1] > y0) & (P[:, 1] < y1) & ((T > f) if seca_ else (T <= f))
+    def filtra(P, seca_): T = m15.hora_verde(borda_viva(P[:, 0], P[:, 1]), P[:, 1]); return (P[:, 0] > x0) & (P[:, 0] < x1) & (P[:, 1] > y0) & (P[:, 1] < y1) & ((T > f) if seca_ else (T <= f))
     for a, pc in (('grama', G), ('mato', M)):
         k = filtra(pt[a]['P'], True)
         if k.any(): os_.append(Q.planta('rec_' + a, pt[a], pc, k)); [setattr(o, 'is_holdout', True) for o in pc.objects]

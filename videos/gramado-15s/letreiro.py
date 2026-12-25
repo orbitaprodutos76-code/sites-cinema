@@ -33,7 +33,8 @@ def nuvem_de_palha(f, blocos, corte):
         n = int(4600*w); q = np.stack([rng.uniform(0, w, n*2), rng.uniform(0, m15.TEXTO_ALT, n*2)], 1); q = q[letras.dentro(q, cs)][:n]; n = len(q); PP.append(np.c_[m15.TEXTO_X + rng.uniform(-.02, letras.ESP, n), y - q[:, 0], q[:, 1] + .03]); T0.append(hora_quebra(y - q[:, 0], q[:, 1]) + rng.exponential(.8, n)); b = rng.beta(1.6, 2.4, n); alto = rng.random(n) < .14; VV_.append(np.c_[rng.normal(-.7, 1.5, n), -(1.4 + 7.*b) + rng.normal(0, .9, n), np.where(alto, rng.uniform(2.2, 5.2, n), rng.uniform(-.8, 1.7, n))])          # poucos fios sobem; o resto desaba e e arrastado
     p0, v0, t0 = np.concatenate(PP), np.concatenate(VV_), np.concatenate(T0); dt = (f - t0)/30.; k = (dt > 0) & (dt < 1.15); p0, v0, dt = p0[k], v0[k], dt[k]; n = len(p0)
     if not n: return
-    kk = rng.uniform(.7, 2.3, len(k))[k]; P, v, no_chao_ = voa(p0, v0, dt, kk); giro = rng.random((len(k), 3))[k]*6.28 + rng.normal(0, 9, (len(k), 3))[k]*dt[:, None]*(~no_chao_)[:, None]; giro[no_chao_, 1] *= .06; e = rng.uniform(.5, 1.25, len(k))[k]*np.clip((1.15 - dt)/.35, 0, 1); solta('palha_voa', P, v, giro, e, rng.integers(0, 12, len(k))[k], pc, f)
+    kk = rng.uniform(.7, 2.3, len(k))[k]; P, v, no_chao_ = voa(p0, v0, dt, kk); giro = rng.random((len(k), 3))[k]*6.28 + rng.normal(0, 9, (len(k), 3))[k]*dt[:, None]*(~no_chao_)[:, None]; giro[no_chao_, 1] *= .06; e = rng.uniform(.5, 1.25, len(k))[k]*np.clip((1.15 - dt)/.35, 0, 1); xc, yc, sn = m15.cortador(f); ao = (P[:, 1] - yc)*sn; e = e*~((P[:, 0] < xc + .15) & (ao > -1.05) & (ao < .95) & (P[:, 2] < 1.15) & (np.random.default_rng(78).random(len(k))[k] < .88));      # nada de palha tapando a maquina
+    solta('palha_voa', P, v, giro, e, rng.integers(0, 12, len(k))[k], pc, f)
     V0, F0 = gr.esfera(2); tr = pecas('torroes_p', [malha('tp%d' % j, V0*(1 + .3*np.sin(V0[:, :1]*3.1 + j) + .22*np.sin(V0[:, 1:2]*4.7 + j*2) + np.random.default_rng(j).normal(0, .07, (len(V0), 1))), F0, corte, dict(ref=('POINT', 'FLOAT_VECTOR', V0*.05 - [0, 0, .1])), liso=False) for j in range(6)]); m = 900; s = rng.choice(len(p0), min(m, n), replace=False); q = len(s); v1 = v0[s]*[.8, .62, .75]; P, v, ch = voa(p0[s], v1, dt[s], np.full(q, .7)); solta('torrao_voa', P, v, rng.random((q, 3))*6.28, rng.lognormal(np.log(.009), .6, q).clip(.003, .035), rng.integers(0, 6, q), tr, f)
 
 def solta(nome_, P, v, R, e, idx, pc, f):
@@ -58,7 +59,7 @@ def folha_solta(rng, C, N, tam):
 
 def mat_buxo_claro():
     """buxo novo aparado: verde vivo na luz, fundo escuro entre as folhas"""
-    m, t = material('buxo_letra'); r, u, w = separa(t, atributo(t, 'dados'), True); g = ruido(t, no(t, 'ShaderNodeNewGeometry'), 2.2, 4); c = rampa(t, (r*.7 + g*.55 - .15).faixa(0, 1), [(0, (.030, .085, .016)), (.45, (.062, .150, .024)), (.8, (.110, .215, .036)), (1, (.170, .270, .055))]); c = mist(t, u.faixa(0, .8, .85, 0.), c, (.008, .020, .006)); c = mist(t, (w - .5).abs().faixa(0, .07, .35, 0.), c, (.16, .24, .08))
+    m, t = material('buxo_letra'); r, u, w = separa(t, atributo(t, 'dados'), True); g = ruido(t, no(t, 'ShaderNodeNewGeometry'), 2.2, 4); c = rampa(t, (r*.7 + g*.55 - .15).faixa(0, 1), [(0, (.044, .115, .022)), (.45, (.095, .205, .034)), (.8, (.165, .295, .052)), (1, (.245, .365, .080))]); c = mist(t, u.faixa(0, .8, .85, 0.), c, (.008, .020, .006)); c = mist(t, (w - .5).abs().faixa(0, .07, .35, 0.), c, (.16, .24, .08))
     fecha(t, no(t, 'ShaderNodeMixShader', i0=.30, i1=principled(t, Base_Color=c, Roughness=(r*.14 + .34), Specular_IOR_Level=.42), i2=no(t, 'ShaderNodeBsdfTranslucent', Color=mist(t, 1., c, (1.8, 1.8, .55), 'MULTIPLY')))); return m
 
 def folhagem(f):
@@ -75,9 +76,11 @@ def folhagem(f):
         for c in dentro_: j = np.arange(len(c)); mm.poe(np.r_[np.c_[c, np.full(len(c), -.040)], np.c_[c, np.full(len(c), -E)]], np.stack([j, (j+1) % len(c), len(c) + (j+1) % len(c), len(c) + j], 1))
         me = mm.malha('nucleo%02d' % i, [mi]); X = np.empty(len(me.vertices)*3, np.float32); me.vertices.foreach_get('co', X); me.vertices.foreach_set('co', L_(X.reshape(-1, 3)).astype(np.float32).ravel()); nuc = objeto('nucleo%02d' % i, me)
         PP, FF, DD, k0 = [], [], [], 0; q = q[rng.permutation(len(q))]; esc = []
+        na_borda = np.any([~letras.dentro(q + .055*np.array([np.cos(a), np.sin(a)]), cs) for a in np.arange(8)*pi/4], 0); q = q[np.argsort(rng.random(len(q)) + ~na_borda*.55)]; area = letras.dentro(np.stack([rng.uniform(0, w, 4000), rng.uniform(0, H, 4000)], 1), cs).mean()*w*H; coberto = 0.      # flor em 20% da face, mais na beirada
         for p in q:
-            if len(esc) >= 3: break
-            if all(np.hypot(*(p - e)) > .30 for e in esc) and (p[1] > H*.72 or p[1] < H*.22): esc.append(p); A, B = nome.cabeca_hortensia(rng, rng.uniform(.026, .040), 26); PP.append(A + [*p, .020]); FF.append(B + k0); k0 += len(A); DD.append(np.c_[np.full(len(A), rng.random()), np.ones(len(A)), np.zeros((len(A), 2))])
+            if coberto > .20*area: break
+            r_ = rng.uniform(.024, .042)
+            if all(np.hypot(*(p - e)) > .062 for e in esc): esc.append(p); coberto += 3.14*r_*r_; A, B = nome.cabeca_hortensia(rng, r_, 26); PP.append(A + [*p, .020]); FF.append(B + k0); k0 += len(A); DD.append(np.c_[np.full(len(A), rng.random()), np.ones(len(A)), np.zeros((len(A), 2))])
         flo = objeto('florzinha%02d' % i, malha('florzinha%02d' % i, L_(np.concatenate(PP)), np.concatenate(FF), mfl, at(np.concatenate(DD))))
         for o in (folh, nuc, flo): em_pe(o, f, y, lambda q, i=i: m15.folhagem(q, i), CHAO_NOVO + .01)
         y -= w + AR

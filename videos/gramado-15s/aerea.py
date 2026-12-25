@@ -66,10 +66,10 @@ def cerca_nome(txt, flor):
 # ---------------------------------------------------------------- cenas
 def ajeita():
     """trocas feitas nas pecas antigas so para a vista aerea: camera parada, sem poste nem fio, moldura sem letras, arvore por galho"""
-    mv.camera = lambda f: CAM; vizinhos.postes = lambda *a, **k: None; pol = nome.poligonos; nome.poligonos = lambda: [q for q in pol() if not q[1]]; ceu.malhas_arvore = lambda n=5, semente=11, baixa=False, **k: _baixas(n) if baixa else arvores.malhas(True, 78000, .135, solta=.36)
+    mv.camera = lambda f: CAM; vizinhos.postes = lambda *a, **k: None; pol = nome.poligonos; nome.poligonos = lambda: [q for q in pol() if not q[1]]; ceu.malhas_arvore = lambda n=5, semente=11, baixa=False, **k: _baixas(n) if baixa else arvores.malhas(True, 90000, .135, solta=.34, cheia=True)
 def _baixas(n):
     mc = bpy.data.materials.get('casca') or ceu.mat_casca(); mf = bpy.data.materials.get('copa2') or arvores.mat_folhagem(); out = []
-    for k in range(n): V_, F_, PT = arvores.esqueleto(np.random.default_rng(880 + k), 2.2 + .5*k, .72, .05, 6, .12); P, F, D = arvores.folhas(np.random.default_rng(890 + k), PT, 21000, .075, .30); out.append(malha('baixa%d' % k, np.concatenate([V_, P]), [np.concatenate([F_, F + len(V_)])], [mc, mf], dict(dados=('POINT', 'FLOAT_COLOR', np.r_[np.zeros((len(V_), 4)), D])), matidx=np.r_[np.zeros(len(F_)), np.ones(len(F))]))
+    for k in range(n): V_, F_, PT = arvores.esqueleto(np.random.default_rng(880 + k), 2.2 + .5*k, .72, .05, 6, .12); PT = arvores.copa_cheia(np.random.default_rng(895 + k), PT, int(len(PT)*1.3)); P, F, D = arvores.folhas(np.random.default_rng(890 + k), PT, 21000, .075, .30); out.append(malha('baixa%d' % k, np.concatenate([V_, P]), [np.concatenate([F_, F + len(V_)])], [mc, mf], dict(dados=('POINT', 'FLOAT_COLOR', np.r_[np.zeros((len(V_), 4)), D])), matidx=np.r_[np.zeros(len(F_)), np.ones(len(F))]))
     return out
 def luzes(): ceu.rebate(2.6); ceu.mundo_vivo(.32); ceu.sol(vivo.SOL_FORCA, alt=vivo.SOL_ALTO)
 def comeca(larg, transparente):

@@ -20,7 +20,12 @@ def camada(nome_, dados=False):
 def moita(x, y, cel=.12, s=0): i, j = np.floor(x/cel), np.floor(y/cel); return np.modf(np.abs(np.sin(i*127.1 + j*311.7 + s*74.7)*43758.5453))[0]*2 - 1
 def ruidinho(h, w, esc, s=0): return morto.campo(*np.meshgrid(np.arange(w)/esc, np.arange(h)/esc), 1., s, 3)
 
-_brota = {}
+_brota, _borda = {}, {}
+def _fixa(A, i, x, y, z):
+    """camera parada: a divisa irregular so precisa ser calculada uma vez"""
+    k = (id(A), i)
+    if k not in _borda: _borda[k] = borda_viva(x, y, z)
+    return _borda[k]
 def brota(B, i, q, perto, arv):
     """quadro em que cada grupo de folhas aparece: pedacos irregulares de copa (meio metro nas de perto), de dentro para fora. A camera e parada, entao a conta e feita uma vez so"""
     k = (id(B), i)
@@ -38,12 +43,12 @@ def mascara(f, A, B):
     n = len([k for k in A if k[0] == 'p' and k[1:].isdigit()]); M = 0.; novo_ = 0.; som = 0.
     beira = np.any([B['m%d' % i] == 3 for i in range(n)], 0); beira = np.asarray(Image.fromarray(beira.astype(np.uint8)*255).filter(ImageFilter.MaxFilter(5))) > 0      # pe da casa, na borda dos arbustos: vira junto com eles
     for i in range(n):
-        p, c = A['p%d' % i], A['m%d' % i]; q, d = B['p%d' % i], B['m%d' % i]; chao = c == 1; usa = np.where((d == 3)[..., None], q, p); x, y, z = usa[..., 0], usa[..., 1], usa[..., 2]; di_ = np.hypot(x - m15.CAM[0], y); r = np.where(di_ < 11, moita(x, y)*.75 + moita(x, y, .02, 3)*.25, moita(x, y, .34, 5)); T = m15.hora_verde(x, y)
-        m = m15.verde(f, x, y, r); cant = (d == 3) | (beira & (c == 2) & (d == 2)); m = np.where(cant, m15.suave(-1.5, 5., f - T - 9*np.clip(z, 0, 2) - 3*r), m)
+        p, c = A['p%d' % i], A['m%d' % i]; q, d = B['p%d' % i], B['m%d' % i]; chao = c == 1; usa = np.where((d == 3)[..., None], q, p); x, y, z = usa[..., 0], usa[..., 1], usa[..., 2]; di_ = np.hypot(x - m15.CAM[0], y); r = np.where(di_ < 11, moita(x, y)*.75 + moita(x, y, .02, 3)*.25, moita(x, y, .34, 5)); xb = np.where(chao, _fixa(A, i, x, y, z), x); T = m15.hora_verde(xb, y); divisa = chao & (T > f) & (m15.hora_verde(xb + .11, y) <= f)
+        m = m15.verde(f, xb, y, r); cant = (d == 3) | (beira & (c == 2) & (d == 2)); m = np.where(cant, m15.suave(-1.5, 5., f - T - 9*np.clip(z, 0, 2) - 3*r), m)
         perto = ((d == 4) | (c == 4)) & ~chao; fundo = ((d == 5) | (c == 5)) & ~chao & ~perto; arv = perto | fundo; m = np.where(arv, np.clip((f - brota(B, i, q, perto, arv))/2., 0, 1), m)
         fixo = ((c == 2) | (c == 6)) & ~cant & ~perto & ~fundo; m = np.where(fixo, m15.suave(150, 240, f), m); m = np.where((c == d) & ~cant & ((c == 2) | (c == 6)), 1., m); m = np.where((c == 0) & (d == 0), 0., m)
-        M = M + m/n; e = f - T - 2.5*r; novo_ = novo_ + np.where(chao, .85 + .15*m15.suave(0, 4, e), 1.)/n; som = som + np.where(chao & (e < 0), np.exp(np.minimum(e + 1.5, 0)/.35)*np.clip(1.6 - di_/12., 0, 1), 0.)/n
-    return M.astype(np.float32), novo_.astype(np.float32), som.astype(np.float32)
+        M = M + m/n; e = f - T - 2.5*r; novo_ = novo_ + np.where(chao, .85 + .15*m15.suave(0, 4, e), 1.)/n; som = som + np.where(chao & (e < 0), np.exp(np.minimum(e + 1.5, 0)/.35)*np.clip(1.6 - di_/12., 0, 1), 0.)/n + divisa*.62/n
+    som = np.minimum(som, 1.); return M.astype(np.float32), novo_.astype(np.float32), som.astype(np.float32)
 
 def distancia(C, c=m15.CAM):
     """distancia media so do que existe no pixel: folha fina contra o ceu nao pode virar nevoa clara"""
@@ -86,25 +91,33 @@ def poeira(f, larg, im):
         yy, xx = np.mgrid[y0:y1, x0:x1]; A[y0:y1, x0:x1] += .115*np.sin(np.pi*min(u[i]**.55, 1))*np.exp(-.5*(((xx - X)/R)**2 + ((yy - Y)/(R*.72))**2))
     A = ((1 - np.exp(-A))*np.clip((T - .12)/.60, .1, 1.1)*{24.: .62, 12.: .36, 7.4: .32}[xp])[..., None]; L = m15.luz(f); c = np.array((.285, .245, .195), np.float32)*(1 - L) + np.array((.86, .60, .36), np.float32)*L; return im*(1 - A) + c*A
 
-def termina(im, larg, f, saida, texto=None, vin=.26, expo=EXPO, cor=None):
-    k = larg/1080; im = pos.lente(pos.brilho(im.astype(np.float32), limiar=3.2, forca=.11, esc=k), vin=vin); im = im if cor is None else cor(im); px = render.revela(im, expo); px = texto(px) if texto else px; px = pos.grao(px, .016, semente=int(f)*7 + 1); Image.fromarray((px*255 + .5).astype(np.uint8)).save(saida, quality=93, subsampling=0); print('SALVO', saida, flush=True); return px
+def termina(im, larg, f, saida, texto=None, vin=.26, expo=EXPO, cor=None, ceu_=None):
+    k = larg/1080; im = pos.lente(pos.brilho(im.astype(np.float32), limiar=3.2, forca=.11, esc=k), vin=vin); im = im if cor is None else cor(im); px = render.revela(im, expo); px = texto(px) if texto else px; g = pos.grao(px, .0112, semente=int(f)*7 + 1); px = g if ceu_ is None else px + (g - px)*(1 - .4*ceu_); Image.fromarray((px*255 + .5).astype(np.uint8)).save(saida, quality=93, subsampling=0); print('SALVO', saida, flush=True); return px
 
 def base(f, larg, placas=None):
     A0, A1, B0, B1 = placas or [camada('placa_%s_%s_%d' % (m, l, larg), l == 'cinza') for m in 'AB' for l in ('cinza', 'ouro')]; L = m15.luz(f); za, zb = distancia(A0), distancia(B0); A = com_nevoa(A0['cor'], A0['a'], za, 0)*(1 - L) + com_nevoa(A1['cor'], A1['a'], za, 1)*L; B = com_nevoa(B0['cor'], B0['a'], zb, 0)*(1 - L) + com_nevoa(B1['cor'], B1['a'], zb, 1)*L
-    M, no_, so = mascara(f, A0, B0); m = M[..., None]; im = A*(1 - .55*so[..., None])*(1 - m) + B*no_[..., None]*m; a = A0['a']*(1 - m) + B0['a']*m; return por_cima(ceu_do_quadro(f, larg), im*sombra_nuvem(f, A0['p0'], larg), a), dict(A=A0, B=B0, M=M)
+    M, no_, so = mascara(f, A0, B0); m = M[..., None]; im = A*(1 - .55*so[..., None])*(1 - m) + B*no_[..., None]*m; a = A0['a']*(1 - m) + B0['a']*m; return por_cima(ceu_do_quadro(f, larg), im*sombra_nuvem(f, A0['p0'], larg), a), dict(A=A0, B=B0, M=M, ceu=1 - a)
 
 def frio_quente(L):
     """acerto final de cor: frio e um pouco sem cor no comeco, cheio no fim. A sombra continua azulada"""
     def c(im): return pos.satura(im, .94 + .16*L)*np.array([.965 + .035*L, 1., 1.06 - .075*L], np.float32)
     return c
 
+def pe_da_letra(im, a, x0, y0, larg):
+    """verde em cima de verde: o gramado atras e embaixo da letra escurece com a sombra dela"""
+    k = larg/1080; h, w = im.shape[:2]; cheia = np.zeros((h, w), np.float32); b = (a[..., 0] > .97).astype(np.float32)[:h - y0, :w - x0]; cheia[y0:y0 + b.shape[0], x0:x0 + b.shape[1]] = b; e = lambda s, dx, dy: np.asarray(Image.fromarray((np.roll(cheia, (round(dy*k), round(dx*k)), (0, 1))*255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(s*k)), np.float32)/255
+    return im*(1 - np.clip(.42*e(9, 7, 4) + .42*e(26, 16, 14), 0, .62))[..., None]
+
 def quadro(f, larg, saida, camadas_=()):
-    im, _ = base(f, larg)
+    im, D = base(f, larg); L = m15.luz(f)
     if not camadas_ or 'corta' not in camadas_: im = poeira(f, larg, im)
     for q, n in enumerate(camadas_):
         if q and camadas_[q-1] == 'corta': im = poeira(f, larg, im)
-        n = '%s_q%d_%d' % (n, f, larg); c = camada(n); x0, x1, y0, y1 = [round(v*larg/1080) for v in json.load(open(os.path.join(CACHE, n + '.json')))]; h, w = min(c['a'].shape[0], im.shape[0] - y0), min(c['a'].shape[1], im.shape[1] - x0); im[y0:y0+h, x0:x0+w] = por_cima(im[y0:y0+h, x0:x0+w], c['cor'][:h, :w], c['a'][:h, :w])
+        n = '%s_q%d_%d' % (n, f, larg); c = camada(n); x0, x1, y0, y1 = [round(v*larg/1080) for v in json.load(open(os.path.join(CACHE, n + '.json')))]; c = dict(c)
+        if n.startswith('letra') and f < 230: c['cor'] = c['cor']*(1 + .24*(1 - L))                 # palha um pouco mais clara no cinza
+        if n.startswith('letra') and f > 250: im = pe_da_letra(im, c['a'], x0, y0, larg)
+        h, w = min(c['a'].shape[0], im.shape[0] - y0), min(c['a'].shape[1], im.shape[1] - x0); im[y0:y0+h, x0:x0+w] = por_cima(im[y0:y0+h, x0:x0+w], c['cor'][:h, :w], c['a'][:h, :w])
     if camadas_ and camadas_[-1] == 'corta': im = poeira(f, larg, im)
-    return termina(im, larg, f, saida, cor=frio_quente(m15.luz(f)))
+    return termina(im, larg, f, saida, cor=frio_quente(L), expo=EXPO + .25*(1 - L), ceu_=D['ceu'])
 
 if __name__ == '__main__': f, l = int(sys.argv[1]), int(sys.argv[2]); t = time.time(); quadro(f, l, sys.argv[3] if len(sys.argv) > 3 else os.path.join(CACHE, 'q%d_%d.jpg' % (f, l)), sys.argv[4].split(',') if len(sys.argv) > 4 and sys.argv[4] not in ('', sys.argv[1]) else ()); print('MONTAGEM %.1fs' % (time.time() - t))

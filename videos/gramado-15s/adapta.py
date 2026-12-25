@@ -31,6 +31,10 @@ def camera_parada(s, c=m15.CAM):
     d = bpy.data.cameras.new('cam'); d.sensor_fit = 'VERTICAL'; d.sensor_height = 36; d.sensor_width = 20.25; d.lens = c[6]; d.clip_start = .02; d.clip_end = 4000; o = objeto('cam', d); fr, di, ci = m15.base(c)
     o.matrix_world = Matrix(((di[0], ci[0], -fr[0], c[0]), (di[1], ci[1], -fr[1], c[1]), (di[2], ci[2], -fr[2], c[2]), (0, 0, 0, 1))); s.camera = o; return o
 
+def borda_viva(x, y, z=0.):
+    """a divisa entre seco e verde nao e regua: 6 a 12 cm por touceira, mais uma onda larga de quem empurra a maquina, e o mato alto do lado seco tomba por cima"""
+    n = lambda e, s: np.clip((morto.campo(np.asarray(x, float), np.asarray(y, float), e, s, 2) - .5)*3.4, -1, 1); return x + .12*n(.30, 31) + .14*n(1.4, 32) - np.clip(np.asarray(z, float) - .04, 0, .30)*(.45 + .35*n(.5, 33))
+
 class classe:
     """tudo o que nasce dentro do 'with' ganha o numero da classe, pelo material"""
     def __init__(s, n): s.n = n
