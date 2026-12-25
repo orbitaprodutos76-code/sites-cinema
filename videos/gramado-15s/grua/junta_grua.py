@@ -86,7 +86,7 @@ def quadro(f, larg, saida, pr=P_, suf=''):
         if A is not None and B is not None: M, viva, som = mascara(f, A, B, c); m = M[..., None]; ia, ib = nevoa(A, c, L, f), nevoa(B, c, L, f); im = ia*(1 - som[..., None])*(1 - m) + ib*(1 + .22*viva[..., None])*m; a = A['a']*(1 - m) + B['a']*m
         else: C_ = A or B; im, a = nevoa(C_, c, L, f), C_['a']
         im = im + ceu_do_quadro(q, c, h, w)*(1 - a) if (a < .999).any() else im; im = poeira(f, c, im, L)
-        if f == g.PAROU: _fim.update(im=im, B=B)
+        if f >= g.PAROU: _fim.update(im=im, B=B)
     if f > g.PAROU: im = vento(f, im, B, c)
     im = clarao(f, im)
     so_ceu = cv2.GaussianBlur(((A or B)['m'] == 0).astype(np.float32), (0, 0), 1.)[..., None]; MT.termina(np.maximum(im, 0).astype(np.float32), larg, f, saida, ceu_=so_ceu*1.6, vin=.24, cor=MT.frio_quente(L), expo=EXPO + .25*(1 - L) + .38*float(g.e(312, 385, f)), texto=textos(f, pr))
