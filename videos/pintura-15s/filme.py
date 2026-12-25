@@ -26,7 +26,7 @@ def ombro(im):
     m = im.max(-1, keepdims=True); v = np.clip((m - im.min(-1, keepdims=True))/np.maximum(m, 1e-5), 0, 1)**4; f = lambda a, b: np.where(m > a, a + (m - a)/(1 + np.maximum(m - a, 0)/b), m); return im*(f(.80, .60)*(1 - v) + f(.42, .22)*v)/np.maximum(m, 1e-5)
 def amarelo(im, L):
     """o sol da tarde puxa o amarelo da tinta para o laranja: devolve o tom, so nas cores vivas"""
-    m = im.max(-1, keepdims=True); v = np.clip((m - im.min(-1, keepdims=True))/np.maximum(m, 1e-5), 0, 1)**4; return im*(1 + v*L*np.array([-.07, .05, 0], np.float32))
+    m = im.max(-1, keepdims=True); v = np.clip((m - im.min(-1, keepdims=True))/np.maximum(m, 1e-5), 0, 1)**4; return im*(1 + v*L*np.array([-.10, .11, 0], np.float32))
 def nevoa(im, a, z, L):
     o = 0.
     for k, w in (('cinza', 1 - L), ('ouro', L)):
