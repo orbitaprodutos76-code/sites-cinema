@@ -193,3 +193,33 @@ Olhar em tamanho cheio e em 135x240.
 Prévia em movimento de 540, sem som. Depois o final. O som entra por último, só com gravação de licença comercial, anotando arquivo, autor, licença e link: quase silêncio, impacto grave no 70, música que cresce do 75 ao 262, fita descolando do 282 ao 372. Baixar qualquer áudio depende de ok do dono do projeto. O vídeo tem que funcionar mudo.
 
 Repositório público: nada de cliente real, preço, telefone real ou nome de concorrente.
+
+## 12. Revisão 1 (25/12), depois das provas de 540
+
+Aprovado pelo Diretor, sem mexer: composição da gota sobre a casa, a cena 2 inteira como ideia, o nome e o fechamento. O que muda antes de subir para 1080:
+
+**Cena 4 (a mais importante).** Hoje a fita parece pano ou madeira pintada.
+1. A dobra é uma aresta viva. Tem que ser um rolinho redondo de 17 mm de raio, com luz no topo da curva e sombra dentro.
+2. As listras parecem veio de madeira. Papel crepe tem ruga curta e fina, de 0,5 a 1,5 mm, atravessada no comprimento da fita, regular no conjunto. Sem mancha comprida.
+3. O avesso é a cor `cola` nova do `props.json`: azul bem pálido, acinzentado, com brilho leve de cola em manchas. Assim ninguém confunde frente e verso.
+4. A frente está azul-marinho saturado. Usar `#2C78C4`, fosco.
+5. Uma ponta rasgada à mão na extremidade solta e espessura visível na beira.
+6. Imagem nova: `c4_q300`, com a fita quase toda colada e só a ponta levantando. É a imagem que explica a cena.
+7. Parede: puxar o amarelo de volta (está laranja) e igualar com o da casa. Granulado pela metade em área lisa. Marca de rolo e de pincel visível no sol raspante.
+
+**Cena 3.** A casa amarela estava cortada e o asfalto dominava, todo na sombra azul.
+1. Câmera nova no `movimento_pintura.py`: a casa amarela fica inteira. Sol em 21 graus. Régua: TUDO OK.
+2. Fim de tarde de verdade: fachadas acesas de dourado e asfalto em faixas de sol e de sombra comprida de árvore. Hoje parece manhã nublada.
+3. Grama mais clara, no verde da prova de referência.
+4. As entradas de carro da direita avançam para dentro do asfalto. Terminar no meio-fio.
+5. Nada de poste atravessando copa de árvore. As trincas do asfalto podem ficar pela metade.
+6. Vizinhas com cores mais diferentes entre si: sálvia, creme, azul, tijolo. Hoje parecem todas cinza.
+
+**Cena 1.** A gota lembra gema de ovo.
+1. Forma de gota: barriga embaixo e rabicho fino em cima, ainda se recolhendo no quadro 12.
+2. Reflexo com desenho: casa e horizonte curvados, nítidos, e um brilho pequeno e forte. Hoje são duas faixas lisas.
+3. A casa atrás precisa parecer velha mesmo desfocada: placas de tinta caída maiores e com mais contraste na fachada.
+
+**Cena 2.** Está boa. Falta só a beira molhada: cordão de tinta com brilho e sombra fina na divisa da parede, e as lascas soltando na frente dela. Mais tinta descascada na parte velha, que aparece pouco.
+
+**Cena 5.** O aviso "Concept film. Fictional company." sobe para y = 250 e só entra junto com o telefone.
