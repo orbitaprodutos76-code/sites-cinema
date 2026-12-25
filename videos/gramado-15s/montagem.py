@@ -20,6 +20,19 @@ def camada(nome_, dados=False):
 def moita(x, y, cel=.12, s=0): i, j = np.floor(x/cel), np.floor(y/cel); return np.modf(np.abs(np.sin(i*127.1 + j*311.7 + s*74.7)*43758.5453))[0]*2 - 1
 def ruidinho(h, w, esc, s=0): return morto.campo(*np.meshgrid(np.arange(w)/esc, np.arange(h)/esc), 1., s, 3)
 
+_brota = {}
+def brota(B, i, q, perto, arv):
+    """quadro em que cada grupo de folhas aparece: pedacos irregulares de copa (meio metro nas de perto), de dentro para fora. A camera e parada, entao a conta e feita uma vez so"""
+    k = (id(B), i)
+    if k in _brota: return _brota[k]
+    p = q[arv].astype(np.float64); pt = perto[arv]; cel = np.where(pt, .52, 1.05)[:, None]; o = np.stack([morto.campo(p[:, 1] + p[:, 0]*.7, p[:, 2] + 9.*e, .16, 21 + e, 2) - .5 for e in range(3)], 1)*cel*.9; v = (p + o)/cel; b = np.floor(v); melhor = np.full(len(p), 9e9); sorte = np.zeros(len(p))
+    h = lambda c, s: np.modf(np.abs(np.sin(c[:, 0]*127.1 + c[:, 1]*311.7 + c[:, 2]*74.7 + s*19.3)*43758.5453))[0]
+    for dx in (-1, 0, 1):
+        for dy in (-1, 0, 1):
+            for dz in (-1, 0, 1): c = b + (dx, dy, dz); r = ((v - c - np.stack([h(c, 1), h(c, 2), h(c, 3)], 1))**2).sum(1); g = r < melhor; melhor = np.where(g, r, melhor); sorte = np.where(g, h(c, 4), sorte)
+    import quintal as Q
+    raio = np.min([np.hypot(np.hypot(p[:, 0] - t[0], p[:, 1] - t[1]), (p[:, 2] - 4.6)*.8) for t in Q.PERTO], 0)/3.4; T = np.full(perto.shape, 1e6); T[arv] = np.where(pt, 178 + 17*np.clip(raio, 0, 1.2) + 15*sorte, 160 + 34*sorte); _brota[k] = T; return T
+
 def mascara(f, A, B):
     """0 = quintal seco, 1 = quintal novo, por pixel. Tambem devolve o brilho da grama que acabou de nascer e a sombra da borda"""
     n = len([k for k in A if k[0] == 'p' and k[1:].isdigit()]); M = 0.; novo_ = 0.; som = 0.
@@ -27,8 +40,8 @@ def mascara(f, A, B):
     for i in range(n):
         p, c = A['p%d' % i], A['m%d' % i]; q, d = B['p%d' % i], B['m%d' % i]; chao = c == 1; usa = np.where((d == 3)[..., None], q, p); x, y, z = usa[..., 0], usa[..., 1], usa[..., 2]; di_ = np.hypot(x - m15.CAM[0], y); r = np.where(di_ < 11, moita(x, y)*.75 + moita(x, y, .02, 3)*.25, moita(x, y, .34, 5)); T = m15.hora_verde(x, y)
         m = m15.verde(f, x, y, r); cant = (d == 3) | (beira & (c == 2) & (d == 2)); m = np.where(cant, m15.suave(-1.5, 5., f - T - 9*np.clip(z, 0, 2) - 3*r), m)
-        g = np.clip((morto.campo(q[..., 1] + q[..., 0]*.4, q[..., 2], 1.5, 7, 4) - .5)*3.2, -1, 1); perto = (d == 4) | (c == 4); m = np.where(perto & ~chao, m15.suave(-16, 16, f - 193 - 30*g), m)
-        g = np.clip((morto.campo(q[..., 1] + q[..., 0]*.4, q[..., 2], .55, 9, 4) - .5)*3.2, -1, 1); fundo = ((d == 5) | (c == 5)) & ~chao & ~perto; m = np.where(fundo, m15.suave(-16, 16, f - 176 - 18*g), m); fixo = ((c == 2) | (c == 6)) & ~cant & ~perto & ~fundo; m = np.where(fixo, m15.suave(150, 240, f), m); m = np.where((c == d) & ~cant & ((c == 2) | (c == 6)), 1., m); m = np.where((c == 0) & (d == 0), 0., m)
+        perto = ((d == 4) | (c == 4)) & ~chao; fundo = ((d == 5) | (c == 5)) & ~chao & ~perto; arv = perto | fundo; m = np.where(arv, np.clip((f - brota(B, i, q, perto, arv))/2., 0, 1), m)
+        fixo = ((c == 2) | (c == 6)) & ~cant & ~perto & ~fundo; m = np.where(fixo, m15.suave(150, 240, f), m); m = np.where((c == d) & ~cant & ((c == 2) | (c == 6)), 1., m); m = np.where((c == 0) & (d == 0), 0., m)
         M = M + m/n; e = f - T - 2.5*r; novo_ = novo_ + np.where(chao, .85 + .15*m15.suave(0, 4, e), 1.)/n; som = som + np.where(chao & (e < 0), np.exp(np.minimum(e + 1.5, 0)/.35)*np.clip(1.6 - di_/12., 0, 1), 0.)/n
     return M.astype(np.float32), novo_.astype(np.float32), som.astype(np.float32)
 

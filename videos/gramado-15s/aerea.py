@@ -4,7 +4,7 @@ import sys, time; from adapta import *
 import arvores, vizinhos
 from math import pi, cos as cos_, sin as sin_
 CAM = tuple(float(v) for v in mv.camera(420.)); K = m15.CANTEIRO; BASE = -.6
-MIN_LETRA, MIN_TRACO = 90, 14                                 # os do roteiro. Abaixo disso para e avisa; so segue com a palavra 'forcar' no comando
+MIN_LETRA, MIN_TRACO = 80, 14                                 # 80 px: ainda maior que os numeros do telefone. O roteiro pedia 90; o diretor corrigiu. Abaixo disso para e avisa; so segue com a palavra 'forcar' no comando
 FORCAR = 'forcar' in sys.argv
 class NomeNaoCabe(Exception): pass
 

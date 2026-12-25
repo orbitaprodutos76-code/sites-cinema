@@ -1,6 +1,6 @@
 """Folha com as imagens de prova numeradas, a gota aprovada no comeco.  python folha.py"""
-import os; from PIL import Image, ImageDraw, ImageFont
-A = os.path.dirname(os.path.abspath(__file__)); S = os.path.join(A, 'storyboard'); V = os.path.join(A, '..', 'mundo-se-dobra'); F = lambda p, c: ImageFont.truetype(os.path.join(V, 'fontes', 'Montserrat-%d.ttf' % p), c)
+import os, sys; from PIL import Image, ImageDraw, ImageFont
+A = os.path.dirname(os.path.abspath(__file__)); S = os.path.join(A, 'storyboard', *sys.argv[1:2]); V = os.path.join(A, '..', 'mundo-se-dobra'); F = lambda p, c: ImageFont.truetype(os.path.join(V, 'fontes', 'Montserrat-%d.ttf' % p), c)
 Q = [(os.path.join(V, 'storyboard', 'q024.0_1080.jpg'), '0,8 s', 'A gota (já aprovada)'), ('q120', '4 s', 'Quintal seco, SAME HOUSE.'), ('q160', '5,3 s', '1ª passada, no fundo'), ('q200', '6,7 s', '2ª passada: a palha quebra'), ('q244', '8,1 s', '3ª passada, perto da câmera'), ('q310', '10,3 s', 'Quintal novo, NEW LAWN.'), ('q440_curto', '14,7 s', 'Final, nome curto'), ('q440_comprido', '14,7 s', 'Final, nome comprido')]
 W, H, M, T = 540, 960, 28, 92; o = Image.new('RGB', (4*W + 5*M, 2*(H + T) + 3*M), (18, 18, 18)); d = ImageDraw.Draw(o)
 for i, (n, t, txt) in enumerate(Q):
