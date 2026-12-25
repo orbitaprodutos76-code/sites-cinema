@@ -5,6 +5,9 @@ from nucleo import *
 import grama as gr, casa, ceu, nome, letras, rua, movimento as mv
 import os, vizinhos
 Z = nome.BASE
+def verde(f, alto):
+    """acerto fino do gramado por plano: contra o sol ele amarela, na sombra ele esfria. Alvo: storyboard/provas/grama_540.jpg"""
+    return (.62, .84, .80) if alto else (.90, .90, .58) if f > 185 else (.64, .80, .98) if f < 160 else (.74, .84, .86)
 SOL_FORCA, SOL_ALTO = 14., float(os.environ.get('SOLALT', 18))
 
 def visivel(P, cam, folga=1.0, m=3.0):
@@ -16,7 +19,7 @@ def barranco(x):
     t = np.clip((7.2 - np.asarray(x, float))/(7.2 - mv.PG0), 0, 1); return (.55)*(t*t*(3 - 2*t))
 
 def gramado(f, cam, fundo=190, lado=95, casa_fora=True):
-    ma = gr.mat_grama(); ps = []; niveis = ((7200, 6, 1.0, 900), (3300, 3, 1.45, 300), (1150, 2, 2.6, 60), (330, 2, 4.6, 20))
+    ma = gr.mat_grama(tom=verde(f, cam[2] > 20)); ps = []; niveis = ((7200, 6, 1.0, 900), (3300, 3, 1.45, 300), (1150, 2, 2.6, 60), (330, 2, 4.6, 20))
     for k, (n, seg, eng, pal) in enumerate(niveis):
         for inc in (.40, -.40):
             for j in range(4): (P, F, D), _ = gr.placa_viva(np.random.default_rng(100*k + j + (50 if inc > 0 else 0)), n, .046, seg, inc, engorda=eng, palha=pal); ps.append(malha('viva%d_%d_%d' % (k, inc > 0, j), P, F, ma, dict(dados=('POINT', 'FLOAT_COLOR', D))))
@@ -49,16 +52,16 @@ def triangulos(cs):
     from mathutils import geometry, Vector; return [tuple(q) for q in geometry.tessellate_polygon([[Vector((*p, 0)) for p in c] for c in cs])]
 
 # ---------------------------------------------------------------- moitas e canteiros
-def moita(rng, ps_folha, n=170, flor=None, raio=(.45, .45, .40)):
+def moita(rng, ps_folha, n=210, flor=None, raio=(.45, .45, .40)):
     """junta paineis num volume redondo (malha unica)"""
     V_, F_, D_, k = [], [], [], 0; r = np.array(raio)
     for j in range(n):
-        ph = np.arccos(1 - 1.75*(j + .5)/n); th = pi*(1 + 5**.5)*j; d = np.array([sin(ph)*cos(th), sin(ph)*sin(th), cos(ph)]); P, F, D = ps_folha[j % len(ps_folha)]; e = np.cross(d, [.2, .5, .84]); e /= np.linalg.norm(e); g = np.cross(d, e); c = d*r*(1 + .10*rng.normal()) + [0, 0, r[2]*.72]; s = .55*max(r); V_.append(c + (P[:, :1]*e + P[:, 1:2]*g)*s + P[:, 2:]*d); F_.append(F + k); D_.append(D); k += len(P)
+        ph = np.arccos(1 - 1.75*(j + .5)/n); th = pi*(1 + 5**.5)*j; d = np.array([sin(ph)*cos(th), sin(ph)*sin(th), cos(ph)]); P, F, D = ps_folha[j % len(ps_folha)]; e = np.cross(d, [.2, .5, .84]); e /= np.linalg.norm(e); g = np.cross(d, e); c = d*r*(1 + .10*rng.normal()) + [0, 0, r[2]*.72]; s = .92; V_.append(c + (P[:, :1]*e + P[:, 1:2]*g)*s + P[:, 2:]*d); F_.append(F + k); D_.append(D); k += len(P)
     return np.concatenate(V_), np.concatenate(F_), np.concatenate(D_)
 
 def canteiros(f, cam):
     """buxinhos redondos, hortensias e flores baixas em volta da casa, com terra escura e pedra na borda"""
-    fol = [nome.folhinhas(np.random.default_rng(800 + k), 90, gordas=1.5, solto=.06) for k in range(5)]; mb = bpy.data.materials.get('buxo') or nome.mat_buxo(); at = lambda D: dict(dados=('POINT', 'FLOAT_COLOR', D)); ps = [malha('bola%d' % k, *(lambda q: (q[0], q[1], mb, at(q[2])))(moita(np.random.default_rng(810 + k), fol))) for k in range(4)]
+    fol = [nome.folhinhas(np.random.default_rng(800 + k), 260, gordas=1.5, solto=.06) for k in range(5)]; mb = bpy.data.materials.get('buxo') or nome.mat_buxo(); at = lambda D: dict(dados=('POINT', 'FLOAT_COLOR', D)); E0, E1 = gr.esfera(2); bola = lambda q: malha('bola', np.r_[q[0], E0*[.37, .37, .33] + [0, 0, .29]], [q[1], E1 + len(q[0])], [mb, bpy.data.materials.get('miolo') or nome.mat_miolo()], at(np.r_[q[2], np.zeros((len(E0), 4))]), matidx=np.r_[np.zeros(len(q[1])), np.ones(len(E1))]); ps = [bola(moita(np.random.default_rng(810 + k), fol)) for k in range(4)]
     cores = [((.88, .84, .78), 'fb'), ((.62, .16, .22), 'fr'), ((.42, .30, .62), 'fl')]; mats = []
     for c, nm in cores: m = nome.mat_flor(c); m.name = nm; mats.append(m)
     rng = np.random.default_rng(4)
@@ -101,7 +104,7 @@ def rua_de_tras(cam):
         else: parte('a', 0, 0, 0, 1.0, 1.06, .98); parte('b', 4.6, 3.6, pi/2, .60, .50, .72); parte('c', -4.0, -5., pi/2, .42, .36, .58)
 
 def bairro(f, cam, alto):
-    rng = np.random.default_rng(14); vizinhos.par('vivo', Z, luz=4.2); vizinhos.postes(lambda x, y: Z if x > 0 else 0., 50. if alto else -99.)
+    rng = np.random.default_rng(14); vizinhos.par('vivo', Z, luz=4.2); vizinhos.postes(lambda x, y: Z)
     if alto: rua_de_tras(cam)
     pm = bpy.data.collections['moitas']; P = []
     for l in (-1, 1):
@@ -131,4 +134,4 @@ def monta(f):
     if f > 178: nome.cercas(f, cam)
     if 158 < f < 205: letras_vivas(f, gr.mat_grama('grama_letra', (1.15, 1.25, 1.0)))
     if 166 < f < 200: sopro(f)
-    ceu.rebate(1.1 if alto else 1.9); canteiros(f, cam); bairro(f, cam, alto); ceu.mundo_vivo(.32); ceu.sol(SOL_FORCA, alt=SOL_ALTO if alto else ceu.SOL_ALT)
+    ceu.rebate(2.6 if alto else 1.9); canteiros(f, cam); bairro(f, cam, alto); ceu.mundo_vivo(.32); ceu.sol(SOL_FORCA, alt=SOL_ALTO if alto else ceu.SOL_ALT)

@@ -21,11 +21,11 @@ def tubo(p, q, r0, r1, m=8):
 POSTES = [[(-16.6, 18.2*s), (14.4, 19.4*s), (59.5, 23.*s), (106., 25.*s), (150., 27*s)] for s in (1, -1)]   # fora do letreiro de sebe (x 21 a 57)
 def ocupado(x, y): return (np.abs(np.abs(y) - VY) < 5.6) & (np.abs(x - VX - .4) < 3.2)          # so debaixo da casa: a grama encosta na parede
 
-def postes(cota=lambda x, y: 0., desde=-99.):
+def postes(cota=lambda x, y: 0., desde=50.):
     """linhas = lista de fileiras [(x, y), ...]: poste de madeira de 8 m, cruzeta, isolador, e tres fios com barriga"""
     mp = mat_poste(); m, t = material('fio'); fecha(t, principled(t, Base_Color=(.012, .012, .013), Roughness=.6)); mf = m; rng = np.random.default_rng(3)
     for k, L in enumerate(POSTES):
-        L = [q for q in L if q[0] > desde]                       # no plano alto a linha acaba na casa: nenhum fio passa sobre o nome
+        L = [q for q in L if q[0] > desde]                       # a linha comeca na casa: nenhum fio cruza o nome nem a rua
         M_ = Monte(); topo = []
         for i, (x, y) in enumerate(L):
             z = cota(x, y); tx, ty = rng.normal(0, .10, 2); M_.poe(*tubo((x, y, z - .3), (x + tx, y + ty, z + 8.), .16, .11, 10)); d = np.array(L[min(i+1, len(L)-1)], float) - np.array(L[max(i-1, 0)], float); d /= np.linalg.norm(d); n = np.array([-d[1], d[0]]); c = np.array([x + tx, y + ty]); P = []

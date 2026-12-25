@@ -29,7 +29,7 @@ def malha(nome, V, F, mat=None, attrs=None, liso=True, matidx=None):
     campo = dict(FLOAT='value', INT='value', FLOAT_VECTOR='vector', FLOAT_COLOR='color')
     for k, (dom, tipo, arr) in (attrs or {}).items():
         a = me.attributes.new(k, tipo, dom); a.data.foreach_set(campo[tipo], np.asarray(arr, np.int32 if tipo == 'INT' else np.float32).ravel())
-    if liso and blocos: me.shade_smooth()
+    if blocos: me.shade_smooth() if liso else me.shade_flat()       # sem dizer nada, o Blender alisa: tabua plana vira almofada
     for m in (mat if isinstance(mat, (list, tuple)) else [mat] if mat else []): me.materials.append(m)
     return me
 
