@@ -6,7 +6,7 @@ FRENTE = 2.6                                                    # quadros entre 
 
 def em_pe(o, f, y, k, z=.03):
     o.rotation_mode = 'QUATERNION'
-    for q in (f - 1, f, f + 1): M = Matrix.Translation((m15.TEXTO_X, y, z)) @ Matrix.Rotation(-pi/2*float(k(q)), 4, 'Y'); l, r, _ = M.decompose(); o.location = l; o.rotation_quaternion = r; o.keyframe_insert('location', frame=q); o.keyframe_insert('rotation_quaternion', frame=q)
+    for q in (f - 1, f, f + 1): M = Matrix.Translation((m15.TEXTO_X, y, z - .14*(1 - float(m15.suave(0, .20, float(k(q))))))) @ Matrix.Rotation(-pi/2*float(k(q)), 4, 'Y'); l, r, _ = M.decompose(); o.location = l; o.rotation_quaternion = r; o.keyframe_insert('location', frame=q); o.keyframe_insert('rotation_quaternion', frame=q)
 
 def hora_quebra(yw, h, rng=None):
     """quadro em que aquele pedaco da letra se solta: segue o bico do cortador, com beirada irregular; o alto demora um pouco mais"""
@@ -23,19 +23,27 @@ def fio(rng, comp=.125, seg=4):
     t = np.linspace(-.5, .5, seg + 1); c = np.c_[t*comp, comp*.10*rng.normal()*(4*t*t - 1), comp*.10*rng.normal()*(4*t*t - 1)]; a = np.arange(3)*2*pi/3; V_ = np.concatenate([p + .0021*np.c_[np.zeros(3), np.cos(a), np.sin(a)]*(1 - .5*abs(q)) for p, q in zip(c, t*2)]); i = np.arange(seg)[:, None]*3; j = np.arange(3)[None]; F = np.stack([i+j, i+(j+1) % 3, i+3+(j+1) % 3, i+3+j], -1).reshape(-1, 4); D = np.zeros((len(V_), 4)); D[:, 0] = rng.uniform(.45, .95); D[:, 1] = np.repeat(t + .5, 3)*.6 + .4; D[:, 3] = 1; return V_, F, D
 
 def voa(p0, v0, dt, k, chao=.035):
-    """queda com arrasto do ar"""
-    e = np.exp(-k*dt)[:, None]; g = 9.8/k[:, None]*np.array([[0, 0, 1.]]); P = p0 + (v0 + g)*(1 - e)/k[:, None] - g*dt[:, None]; v = (v0 + g)*e - g; pousou = P[:, 2] < chao; P[pousou, 2] = chao + .012*np.random.default_rng(1).random(pousou.sum()); v[pousou] = 0; return P, v, pousou
+    """queda com arrasto do ar. Quem encosta no chao para ali. voa.pouso guarda a hora do pouso de cada peca"""
+    k3 = k[:, None]; g = 9.8/k3*np.array([[0, 0, 1.]]); onde = lambda t: p0 + (v0 + g)*(1 - np.exp(-k3*t[:, None]))/k3 - g*t[:, None]; lo, hi = np.zeros(len(k)), np.full(len(k), 4.)
+    for _ in range(16): m = (lo + hi)/2; ar_ = onde(m)[:, 2] > chao; lo = np.where(ar_, m, lo); hi = np.where(ar_, hi, m)
+    voa.pouso = hi; t = np.minimum(dt, hi); P = onde(t); v = (v0 + g)*np.exp(-k3*t[:, None]) - g; pousou = dt >= hi; P[pousou, 2] = (chao + .012*np.random.default_rng(1).random(len(k)))[pousou]; v[pousou] = 0; return P, v, pousou
 
 def nuvem_de_palha(f, blocos, corte):
     """2.500 a 4.000 fios por letra, mais torroes: saem na direcao do cortador e para cima, com giro, arrasto e gravidade"""
     rng = np.random.default_rng(77); mg = bpy.data.materials.get('palha_clara'); pc = pecas('fios_palha', [malha('fio%d' % k, *(lambda q: (q[0], q[1], mg, dict(dados=('POINT', 'FLOAT_COLOR', q[2]))))(fio(np.random.default_rng(k)))) for k in range(12)]); PP, VV_, T0 = [], [], []
     for i, y, w, cs in blocos:
         n = int(4600*w); q = np.stack([rng.uniform(0, w, n*2), rng.uniform(0, m15.TEXTO_ALT, n*2)], 1); q = q[letras.dentro(q, cs)][:n]; n = len(q); PP.append(np.c_[m15.TEXTO_X + rng.uniform(-.02, letras.ESP, n), y - q[:, 0], q[:, 1] + .03]); T0.append(hora_quebra(y - q[:, 0], q[:, 1]) + rng.exponential(.8, n)); b = rng.beta(1.6, 2.4, n); alto = rng.random(n) < .14; VV_.append(np.c_[rng.normal(-.7, 1.5, n), -(1.4 + 7.*b) + rng.normal(0, .9, n), np.where(alto, rng.uniform(2.2, 5.2, n), rng.uniform(-.8, 1.7, n))])          # poucos fios sobem; o resto desaba e e arrastado
-    p0, v0, t0 = np.concatenate(PP), np.concatenate(VV_), np.concatenate(T0); dt = (f - t0)/30.; k = (dt > 0) & (dt < 1.15); p0, v0, dt = p0[k], v0[k], dt[k]; n = len(p0)
-    if not n: return
-    kk = rng.uniform(.7, 2.3, len(k))[k]; P, v, no_chao_ = voa(p0, v0, dt, kk); giro = rng.random((len(k), 3))[k]*6.28 + rng.normal(0, 9, (len(k), 3))[k]*dt[:, None]*(~no_chao_)[:, None]; giro[no_chao_, 1] *= .06; e = rng.uniform(.5, 1.25, len(k))[k]*np.clip((1.15 - dt)/.35, 0, 1); xc, yc, sn = m15.cortador(f); ao = (P[:, 1] - yc)*sn; e = e*~((P[:, 0] < xc + .15) & (ao > -1.05) & (ao < .95) & (P[:, 2] < 1.15) & (np.random.default_rng(78).random(len(k))[k] < .88));      # nada de palha tapando a maquina
-    solta('palha_voa', P, v, giro, e, rng.integers(0, 12, len(k))[k], pc, f)
-    V0, F0 = gr.esfera(2); tr = pecas('torroes_p', [malha('tp%d' % j, V0*(1 + .3*np.sin(V0[:, :1]*3.1 + j) + .22*np.sin(V0[:, 1:2]*4.7 + j*2) + np.random.default_rng(j).normal(0, .07, (len(V0), 1))), F0, corte, dict(ref=('POINT', 'FLOAT_VECTOR', V0*.05 - [0, 0, .1])), liso=False) for j in range(6)]); m = 900; s = rng.choice(len(p0), min(m, n), replace=False); q = len(s); v1 = v0[s]*[.8, .62, .75]; P, v, ch = voa(p0[s], v1, dt[s], np.full(q, .7)); solta('torrao_voa', P, v, rng.random((q, 3))*6.28, rng.lognormal(np.log(.009), .6, q).clip(.003, .035), rng.integers(0, 6, q), tr, f)
+    p0, v0, t0 = np.concatenate(PP), np.concatenate(VV_), np.concatenate(T0); dt = (f - t0)/30.; N_ = len(p0); some = .45
+    if not (dt > 0).any(): return
+    # tudo sorteado antes do corte: cada fio e o mesmo fio em todos os quadros, e so some depois de pousar
+    kk = rng.uniform(.7, 2.3, N_); g0, g1, e, idx = rng.random((N_, 3))*6.28, rng.normal(0, 9, (N_, 3)), rng.uniform(.5, 1.25, N_), rng.integers(0, 12, N_); sorte = np.random.default_rng(78).random(N_); tor = rng.choice(N_, min(2600, N_), replace=False); et, it = rng.lognormal(np.log(.009), .6, len(tor)).clip(.003, .035), rng.integers(0, 6, len(tor)); gt = rng.random((len(tor), 3))*6.28
+    P, v, ch = voa(p0, v0, np.maximum(dt, 0), kk); tl = voa.pouso; giro = g0 + g1*np.minimum(np.maximum(dt, 0), tl)[:, None]; giro[ch, 1] *= .06; e = e*np.clip((tl + some - dt)/.35, 0, 1); c = m15.cortador(f)
+    if c: xc, yc, sn = c; ao = (P[:, 1] - yc)*sn; dentro_ = np.clip((xc + .30 - P[:, 0])/.3, 0, 1)*np.clip((ao + 1.25)/.3, 0, 1)*np.clip((1.15 - ao)/.3, 0, 1)*np.clip((1.30 - P[:, 2])/.3, 0, 1); e = e*(1 - dentro_*(sorte < .88))      # nada de palha tapando a maquina, e sem piscar na beirada
+    k = (dt > 0) & (e > .02)
+    if k.any(): solta('palha_voa', P[k], v[k], giro[k], e[k], idx[k], pc, f)
+    V0, F0 = gr.esfera(2); tr = pecas('torroes_p', [malha('tp%d' % j, V0*(1 + .3*np.sin(V0[:, :1]*3.1 + j) + .22*np.sin(V0[:, 1:2]*4.7 + j*2) + np.random.default_rng(j).normal(0, .07, (len(V0), 1))), F0, corte, dict(ref=('POINT', 'FLOAT_VECTOR', V0*.05 - [0, 0, .1])), liso=False) for j in range(6)])
+    dtt = dt[tor]; P, v, ch = voa(p0[tor], v0[tor]*[.8, .62, .75], np.maximum(dtt, 0), np.full(len(tor), .7)); e = et*np.clip((voa.pouso + some - dtt)/.35, 0, 1); k = (dtt > 0) & (e > .0005)
+    if k.any(): solta('torrao_voa', P[k], v[k], gt[k] + 4*np.minimum(np.maximum(dtt, 0), voa.pouso)[k][:, None], e[k], it[k], tr, f)
 
 def solta(nome_, P, v, R, e, idx, pc, f):
     """peca solta no ar com a velocidade certa para o borrao (m/s a 30 quadros)"""
@@ -45,6 +53,7 @@ def palha(f):
     """SAME HOUSE.: bloco do proprio gramado seco, face clara, terra e raiz na lateral, cova umida atras"""
     corte, raiz, solo = morto.mat_corte(), morto.mat_raiz(), morto.mat_solo(); mg = morto.mat_grama_morta(True); mg.name = 'palha_clara'; m, t = material('cova'); g = ruido(t, no(t, 'ShaderNodeNewGeometry'), 14, 6, .7); fecha(t, principled(t, Base_Color=mist(t, g, (.010, .007, .005), (.030, .020, .013)), Roughness=1., Specular_IOR_Level=.0, Normal=relevo(t, g, .8, .02))); bl = []
     for i, objs, y, w, cs in letras.letreiro(P_['texto_velho'], False, [solo, corte, mg, raiz]):
+        if f > m15.PASSADAS[1][1]: [bpy.data.objects.remove(o) for o in objs]; bl.append((i, y, w, cs)); continue
         if f >= m15.PASSADAS[1][0]:
             for o, por in zip(objs, (0, 12, 28)): corta_malha(o, y, f, por or 1)
         for o in objs: em_pe(o, f, y, lambda q, i=i: m15.palha(q, i))

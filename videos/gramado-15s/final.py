@@ -1,5 +1,5 @@
 """Montagem da cena 5: fundo + nome que floresce + textos.  python final.py 440 540 props.json saida.jpg"""
-import sys, time; from montagem import *
+import sys, time; from montagem import *; from montagem import _mem
 import aerea
 from PIL import ImageDraw, ImageFont, ImageFilter
 NEV = (95., 420., (.34, .25, .19), .5)
@@ -31,7 +31,15 @@ def clareia(larg, forma, quanto=.38):
     """o gramado dentro da moldura do nome um pouco mais claro, com beirada macia"""
     K = m15.CANTEIRO; k = larg/1080; q = [m15.projeta((K['x0'] + a, b, aerea.BASE), aerea.CAM)[:2] for a, b in ((-1., -K['larg']/2), (-1., K['larg']/2), (K['alt'] + 1., K['larg']/2), (K['alt'] + 1., -K['larg']/2))]; m = Image.new('L', (forma[1], forma[0]), 0); ImageDraw.Draw(m).polygon([(float(x)*k, float(y)*k) for x, y in q], fill=255); return 1 + quanto*np.asarray(m.filter(ImageFilter.GaussianBlur(14*k)), np.float32)[..., None]/255
 
+def _pecas5(larg, pr):
+    """fundo e nome com nevoa e clareado: iguais em todos os quadros da cena"""
+    fo = aerea.ficha(pr['nome']); k = 'p5_%s_%d' % (fo, larg)
+    if k not in _mem: F = camada('aerea_fundo_%d' % larg); im = nevoa(F, F['z']); im = im*clareia(larg, im.shape); V0, V1 = [camada('nome_%s_%s_%d' % (fo, t, larg), True) for t in ('folha', 'flor')]; d = np.linalg.norm(V1['p0'] - np.array(aerea.CAM[:3], np.float32), axis=-1); _mem[k] = im, nevoa(V0, d), V0['a'], nevoa(V1, d), V1['a'], V1
+    return _mem[k]
+
 def quadro5(f, larg, pr, saida):
-    F = camada('aerea_fundo_%d' % larg); im = nevoa(F, F['z']); fo = aerea.ficha(pr['nome']); V0, V1 = [camada('nome_%s_%s_%d' % (fo, t, larg), True) for t in ('folha', 'flor')]; im = im*clareia(larg, im.shape); d = np.linalg.norm(V1['p0'] - np.array(aerea.CAM[:3], np.float32), axis=-1); m = np.ones(im.shape[:2]) if f >= m15.FLOR1 else abre(f, pr['nome'], V1); m = np.where(V1['p0'][..., 2] > aerea.BASE + .9, m, 1 if f >= m15.FLOR1 else 0)[..., None].astype(np.float32); c = nevoa(V0, d)*(1 - m) + nevoa(V1, d)*m; a = V0['a']*(1 - m) + V1['a']*m; im = por_cima(im, c, a); return termina(im, larg, f, saida, textos(f, pr), vin=.35, expo=1.15, cor=lambda q: pos.satura(q, 1.12)*np.array([1.01, 1., .985], np.float32))
+    T = m15.TEXTO5; fim = max(T['servico'], T['telefone'], T['chamada']) + T['dur']; par = 'fim_%s_%d' % (aerea.ficha(pr['nome']), larg) if f >= fim else None; cor = lambda q: pos.satura(q, 1.12)*np.array([1.01, 1., .985], np.float32)
+    if par in _mem: return termina(None, larg, f, saida, parado=par)
+    im, c0, a0, c1, a1, V1 = _pecas5(larg, pr); m = np.ones(im.shape[:2]) if f >= m15.FLOR1 else abre(f, pr['nome'], V1); m = np.where(V1['p0'][..., 2] > aerea.BASE + .9, m, 1 if f >= m15.FLOR1 else 0)[..., None].astype(np.float32); im = por_cima(im, c0*(1 - m) + c1*m, a0*(1 - m) + a1*m); return termina(im, larg, f, saida, textos(f, pr), vin=.35, expo=1.15, cor=cor, parado=par)
 
 if __name__ == '__main__': f, l = int(sys.argv[1]), int(sys.argv[2]); pr = json.load(open(sys.argv[3])); pr['nome'] = pr[sys.argv[5]] if len(sys.argv) > 5 else pr['nome']; t = time.time(); quadro5(f, l, pr, sys.argv[4]); print('MONTAGEM5 %.1fs' % (time.time() - t))
