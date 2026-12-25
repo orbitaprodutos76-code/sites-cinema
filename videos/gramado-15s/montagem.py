@@ -21,6 +21,11 @@ def moita(x, y, cel=.12, s=0): i, j = np.floor(x/cel), np.floor(y/cel); return n
 def ruidinho(h, w, esc, s=0): return morto.campo(*np.meshgrid(np.arange(w)/esc, np.arange(h)/esc), 1., s, 3)
 
 _brota, _borda = {}, {}
+def _longe(A, i, x, y):
+    """ao longe cada pixel cobre varias touceiras: manchas largas, senao vira pontilhado"""
+    k = (id(A), i, 'l')
+    if k not in _borda: _borda[k] = morto.campo(x*.5, y, 2.6, 41, 3)
+    return _borda[k]
 def _fixa(A, i, x, y, z):
     """camera parada: a divisa irregular so precisa ser calculada uma vez"""
     k = (id(A), i)
@@ -43,7 +48,7 @@ def mascara(f, A, B):
     n = len([k for k in A if k[0] == 'p' and k[1:].isdigit()]); M = 0.; novo_ = 0.; som = 0.
     beira = np.any([B['m%d' % i] == 3 for i in range(n)], 0); beira = np.asarray(Image.fromarray(beira.astype(np.uint8)*255).filter(ImageFilter.MaxFilter(5))) > 0      # pe da casa, na borda dos arbustos: vira junto com eles
     for i in range(n):
-        p, c = A['p%d' % i], A['m%d' % i]; q, d = B['p%d' % i], B['m%d' % i]; chao = c == 1; usa = np.where((d == 3)[..., None], q, p); x, y, z = usa[..., 0], usa[..., 1], usa[..., 2]; di_ = np.hypot(x - m15.CAM[0], y); r = np.where(di_ < 11, moita(x, y)*.75 + moita(x, y, .02, 3)*.25, moita(x, y, .34, 5)); xb = np.where(chao, _fixa(A, i, x, y, z), x); T = m15.hora_verde(xb, y); divisa = chao & (T > f) & (m15.hora_verde(xb + .11, y) <= f)
+        p, c = A['p%d' % i], A['m%d' % i]; q, d = B['p%d' % i], B['m%d' % i]; chao = c == 1; usa = np.where((d == 3)[..., None], q, p); x, y, z = usa[..., 0], usa[..., 1], usa[..., 2]; di_ = np.hypot(x - m15.CAM[0], y); r = np.where(di_ < 11, moita(x, y)*.75 + moita(x, y, .02, 3)*.25, moita(x, y, .34, 5)); r = np.where(di_ > 38, np.clip((_longe(A, i, x, y) - .5)*3, -1, 1), r); xb = np.where(chao, _fixa(A, i, x, y, z), x); T = m15.hora_verde(xb, y); divisa = chao & (T > f) & (m15.hora_verde(xb + .11, y) <= f)
         m = m15.verde(f, xb, y, r); cant = (d == 3) | (beira & (c == 2) & (d == 2)); m = np.where(cant, m15.suave(-1.5, 5., f - T - 9*np.clip(z, 0, 2) - 3*r), m)
         perto = ((d == 4) | (c == 4)) & ~chao; fundo = ((d == 5) | (c == 5)) & ~chao & ~perto; arv = perto | fundo; m = np.where(arv, np.clip((f - brota(B, i, q, perto, arv))/2., 0, 1), m)
         fixo = ((c == 2) | (c == 6)) & ~cant & ~perto & ~fundo; m = np.where(fixo, m15.suave(150, 240, f), m); m = np.where((c == d) & ~cant & ((c == 2) | (c == 6)), 1., m); m = np.where((c == 0) & (d == 0), 0., m)

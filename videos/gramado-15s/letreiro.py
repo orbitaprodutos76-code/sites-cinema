@@ -43,7 +43,7 @@ def solta(nome_, P, v, R, e, idx, pc, f):
 
 def palha(f):
     """SAME HOUSE.: bloco do proprio gramado seco, face clara, terra e raiz na lateral, cova umida atras"""
-    corte, raiz, solo = morto.mat_corte(), morto.mat_raiz(), morto.mat_solo(); mg = morto.mat_grama_morta(True); mg.name = 'palha_clara'; m, t = material('cova'); g = ruido(t, no(t, 'ShaderNodeNewGeometry'), 14, 6, .7); fecha(t, principled(t, Base_Color=mist(t, g, (.010, .007, .005), (.030, .020, .013)), Roughness=.55, Normal=relevo(t, g, .8, .02))); bl = []
+    corte, raiz, solo = morto.mat_corte(), morto.mat_raiz(), morto.mat_solo(); mg = morto.mat_grama_morta(True); mg.name = 'palha_clara'; m, t = material('cova'); g = ruido(t, no(t, 'ShaderNodeNewGeometry'), 14, 6, .7); fecha(t, principled(t, Base_Color=mist(t, g, (.010, .007, .005), (.030, .020, .013)), Roughness=1., Specular_IOR_Level=.0, Normal=relevo(t, g, .8, .02))); bl = []
     for i, objs, y, w, cs in letras.letreiro(P_['texto_velho'], False, [solo, corte, mg, raiz]):
         if f >= m15.PASSADAS[1][0]:
             for o, por in zip(objs, (0, 12, 28)): corta_malha(o, y, f, por or 1)

@@ -11,7 +11,8 @@ def esqueleto(rng, alt=9., abre=.52, sobe=.10, niveis=8, tronco=.26, grosso=.022
             rr = (r + (r1 - r)*i/S)*(1 + .08*rng.normal()); VV.append(q + rr*(np.cos(th)[:, None]*a + np.sin(th)[:, None]*b))
             if nv >= niveis - 2 and i: PT.append((*q, *dd, mae))
             dd = dd + rng.normal(0, .09 + .02*nv, 3); dd /= np.linalg.norm(dd); q = q + dd*L/S
-        i = np.arange(S)[:, None]*m; j = np.arange(m)[None]; FF.append(np.stack([i+j, i+(j+1) % m, i+m+(j+1) % m, i+m+j], -1).reshape(-1, 4) + k); k += (S + 1)*m
+        VV.append(q + r1*(np.cos(th)[:, None]*a + np.sin(th)[:, None]*b))                    # anel final: sem ele o galho acabava antes de onde o proximo comeca
+        i = np.arange(S + 1)[:, None]*m; j = np.arange(m)[None]; FF.append(np.stack([i+j, i+(j+1) % m, i+m+(j+1) % m, i+m+j], -1).reshape(-1, 4) + k); k += (S + 2)*m
         if nv < niveis:
             for _ in range(2 if rng.random() < .55 else 3):
                 if nv == 2: galho += 1
