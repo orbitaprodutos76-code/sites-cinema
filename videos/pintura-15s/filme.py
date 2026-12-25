@@ -3,7 +3,7 @@ python filme.py 134 LARG saida.jpg"""
 import sys, time, cv2, glob; from adapta import *
 from PIL import Image
 W, H = mp.W, mp.H; _m = {}
-NEVOA = dict(cinza=(40., 260., (.60, .64, .68), .50), ouro=(50., 230., (1.00, .78, .54), .62))
+NEVOA = dict(cinza=(40., 260., (.60, .64, .68), .50), ouro=(55., 250., (1.10, .80, .48), .58))
 
 def mascara(n):
     """a passada 'cor', media das fotos"""

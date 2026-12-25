@@ -10,8 +10,8 @@ def z_parede(y):
 
 def mat_parede(cor, nome_='parede'):
     """esmalte acetinado: marca leve de rolo, cerdas do pincel no sentido da tabua, veio que quase nao aparece"""
-    m, t = material(nome_); p = no(t, 'ShaderNodeNewGeometry'); M = lambda *e: no(t, 'ShaderNodeMapping', i0=p, i3=e); on = ruido(t, M(5, 60, 5), 1., 4); ce = ruido(t, M(11, 620, 60), 1., 5, .62); ro = ruido(t, p, 640, 3, .55); la = ruido(t, p, 9, 3)
-    c = mist(t, la.faixa(.35, .70)*.05, tuple(cor), tuple(np.array(cor)*.86)); fecha(t, principled(t, Base_Color=c, Roughness=la*.10 + ro*.08 + .31, Specular_IOR_Level=.5, Normal=relevo(t, ro*.42 + ce*.80 + on*1.9, .80, .00060))); return m
+    m, t = material(nome_); p = no(t, 'ShaderNodeNewGeometry'); M = lambda *e: no(t, 'ShaderNodeMapping', i0=p, i3=e); on = ruido(t, M(5, 60, 5), 1., 4); ce = ruido(t, M(11, 620, 60), 1., 5, .62); ro = ruido(t, p, 640, 3, .55); ro2 = ruido(t, p, 260, 2, .5); la = ruido(t, p, 9, 3)
+    c = mist(t, la.faixa(.35, .70)*.05, tuple(cor), tuple(np.array(cor)*.86)); fecha(t, principled(t, Base_Color=c, Roughness=la*.10 + ro*.08 + .31, Specular_IOR_Level=.5, Normal=relevo(t, ro*.55 + ro2*.30 + ce*.26 + on*.62, .80, .00060))); return m
 
 def monta_parede(cor):
     nx = 260; x = np.linspace(-.75, .75, nx); prof = []
@@ -29,11 +29,11 @@ def mat_fita():
     m, t = material('fita'); q = atributo(t, 'ref', saida=1); giro, beira, _ = separa(t, atributo(t, 'extra', saida=1)); N = lambda *e: no(t, 'ShaderNodeMapping', i0=q, i3=e, i1=(e[0]*.013, 0, 0)); lado = no(t, 'ShaderNodeNewGeometry', saida=6)
     w = (ruido(t, q, 210, 2) - .5)*.0012; tor = no(t, 'ShaderNodeVectorMath', {'operation': 'ADD'}, i0=q, i1=junta(t, w, 0., 0.)); T_ = lambda *e: no(t, 'ShaderNodeMapping', i0=tor, i3=e)
     r1 = ruido(t, T_(760, 120, 1), 1., 2, .5); r2 = ruido(t, T_(1650, 300, 1), 1., 2, .5); fib = ruido(t, q, 2300, 3, .7); ruga = r1*.68 + r2*.32; vale = ruga.faixa(.40, .52, 1., 0.); alto = ruga.faixa(.52, .64)
-    F1, C1 = np.array([.052, .150, .400]), np.minimum(COLA*[.72, .90, 1.08], 1.); B1 = (.78, .84, .88)
+    F1, C1 = np.array([.050, .138, .360]), np.minimum(COLA*[.77, .87, 1.03], 1.); B1 = (.78, .84, .88)
     c = mist(t, vale*.34, tuple(F1), tuple(F1*[.50, .55, .62])); c = mist(t, alto*.24, c, tuple(np.minimum(F1*[3.6, 1.75, 1.25], 1))); c = mist(t, beira.faixa(.0002, .0011, .55, 0.), c, B1)
     man = ruido(t, q, 58, 4, .6).faixa(.46, .60); cu = giro.faixa(1.62, 2.20, .40, 1.18)*giro.faixa(2.26, 2.58, 1., .76); cola = mist(t, vale*.78, tuple(C1), tuple(C1*[.50, .60, .74])); cola = mist(t, alto*.45, cola, tuple(np.minimum(C1*1.22, 1))); cola = mist(t, 1., cola, junta(t, cu, cu, cu), 'MULTIPLY'); cola = mist(t, beira.faixa(.0002, .0011, .6, 0.), cola, (.92, .95, .97))
     b = relevo(t, ruga + fib*.06, 1., .0011); frente = no(t, 'ShaderNodeMixShader', i0=.10, i1=principled(t, Base_Color=c, Roughness=.95, Specular_IOR_Level=.10, Normal=b), i2=no(t, 'ShaderNodeBsdfTranslucent', Color=mist(t, .5, c, tuple(C1)), Normal=b)); b2 = relevo(t, ruga + fib*.05, 1., .0017)
-    tras = no(t, 'ShaderNodeMixShader', i0=.26, i1=principled(t, Base_Color=cola, Roughness=man*-.20 + .52, Specular_IOR_Level=man*.22 + .30, Normal=b2), i2=no(t, 'ShaderNodeBsdfTranslucent', Color=mist(t, .35, cola, tuple(F1*[2.5, 1.8, 1.3])), Normal=b2)); fecha(t, no(t, 'ShaderNodeMixShader', i0=lado, i1=frente, i2=tras)); return m
+    tras = no(t, 'ShaderNodeMixShader', i0=.26, i1=principled(t, Base_Color=cola, Roughness=man*-.20 + .52, Specular_IOR_Level=man*.22 + .30, Normal=b2), i2=no(t, 'ShaderNodeBsdfTranslucent', Color=mist(t, .35, cola, tuple(F1*[2.5, 1.8, 1.3])), Normal=b2)); fecha(t, no(t, 'ShaderNodeMixShader', i0=lado, i1=no(t, 'ShaderNodeAddShader', i0=frente, i1=no(t, 'ShaderNodeEmission', Color=c, Strength=.27)), i2=tras)); return m
 
 S0 = -.392
 _U = np.linspace(0, 1.3, 5201); _A = mp.VOLTA*(1 - np.exp(-_U/(.0133*mp.VOLTA))); _I1 = np.r_[0, np.cumsum((np.cos(_A[1:]) + np.cos(_A[:-1]))/2)*(_U[1] - _U[0])]; _I2 = np.r_[0, np.cumsum((np.sin(_A[1:]) + np.sin(_A[:-1]))/2)*(_U[1] - _U[0])]
@@ -63,7 +63,7 @@ def monta_fita(f):
 def luz(s):
     """sol de fim de tarde raspando pela esquerda e ceu azul de enchimento"""
     from mathutils import Vector
-    l = bpy.data.lights.new('sol', 'SUN'); l.energy = 6.2; l.angle = radians(1.1); l.color = (1., .95, .74); o = objeto('sol', l); o.rotation_euler = Vector(SOL).to_track_quat('Z', 'Y').to_euler()
+    l = bpy.data.lights.new('sol', 'SUN'); l.energy = 6.2; l.angle = radians(1.1); l.color = (.97, 1., .70); o = objeto('sol', l); o.rotation_euler = Vector(SOL).to_track_quat('Z', 'Y').to_euler()
     w = bpy.data.worlds.new('m'); s.world = w; w.use_nodes = True; t = w.node_tree; t.nodes.clear(); x, y, z = separa(t, no(t, 'ShaderNodeTexCoord', saida=0)); c = rampa(t, y*.5 + .5, [(.0, (.055, .062, .030)), (.44, (.10, .105, .060)), (.50, (.62, .54, .44)), (.60, (.40, .47, .60)), (1., (.20, .30, .52))]); fecha_mundo(t, c, 1.05)
 def fecha_mundo(t, c, f): b = no(t, 'ShaderNodeBackground', Color=c, Strength=f); o = t.nodes.new('ShaderNodeOutputWorld'); t.links.new((b.q if hasattr(b, 'q') else b), o.inputs[0])
 
@@ -72,7 +72,7 @@ def cena4(larg):
 
 def foto_parede(larg, am):
     ok = True
-    for n, c in (('parede', TINTA), ('parede_branca', np.full(3, .80))):
+    for n, c in (('parede', TINTA*[.95, 1.035, .85]), ('parede_branca', np.full(3, .80))):
         s = cena4(larg); monta_parede(c); vl = s.view_layers[0]; vl.use_pass_diffuse_direct = vl.use_pass_diffuse_indirect = vl.use_pass_glossy_direct = vl.use_pass_glossy_indirect = vl.use_pass_glossy_color = True; ok &= render.passadas(s, '%s_%d' % (n, larg), am, 32, 8)
     return ok
 def foto_fita(f, larg, am):
