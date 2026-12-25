@@ -134,4 +134,4 @@ def monta(f):
     if f > 178: nome.cercas(f, cam)
     if 158 < f < 205: letras_vivas(f, gr.mat_grama('grama_letra', (1.15, 1.25, 1.0)))
     if 166 < f < 200: sopro(f)
-    ceu.rebate(2.6 if alto else 1.9); canteiros(f, cam); bairro(f, cam, alto); ceu.mundo_vivo(.32); ceu.sol(SOL_FORCA, alt=SOL_ALTO if alto else ceu.SOL_ALT)
+    ceu.rebate(2.6 if alto else 3.4 if f > 185 else 1.9); canteiros(f, cam); bairro(f, cam, alto); ceu.mundo_vivo(.32); ceu.sol(SOL_FORCA, alt=SOL_ALTO if alto else ceu.SOL_ALT)

@@ -28,6 +28,10 @@ def brilho(im, limiar=3.0, forca=.10, esc=1.0):
     """so o que estoura brilha: sol, janela, agua"""
     l = im.max(-1, keepdims=True); q = im*np.clip((l - limiar)/np.maximum(l, 1e-6), 0, 1); q = np.minimum(q, 30.); return im + forca*(.55*borra(q, 5*esc) + .30*borra(q, 18*esc) + .15*borra(q, 60*esc))
 
+def sol_na_lente(im, x, y, forca=1., cor=(1., .60, .27)):
+    """clarao do sol dentro da lente: so existe se o disco estiver a vista, e lava o contraste em volta dele"""
+    h, w = im.shape[:2]; X, Y = np.meshgrid(np.arange(w, dtype=np.float32), np.arange(h, dtype=np.float32)); cx, cy = x*w, y*h; r = np.hypot(X - cx, Y - cy)/w; vis = float(np.clip((im.max(-1)[r < .012] > 6).mean()*1.6, 0, 1)); g = 2.6*np.exp(-r/.022) + .62*np.exp(-r/.09) + .10*np.exp(-r/.30); print('SOL visivel %.2f' % vis); return im + forca*vis*g[..., None]*np.array(cor, np.float32)
+
 def lente(im, k=-.018, vin=.30, crom=.0006):
     h, w = im.shape[:2]; y, x = np.mgrid[0:h, 0:w].astype(np.float32); R_ = np.hypot(w, h)/2; dx, dy = (x - (w-1)/2)/R_, (y - (h-1)/2)/R_; r2 = dx*dx + dy*dy; out = np.empty_like(im[..., :3])
     for c, e in enumerate((1 + crom, 1., 1 - crom)):

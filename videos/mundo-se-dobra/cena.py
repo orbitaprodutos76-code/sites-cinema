@@ -34,15 +34,18 @@ def contato(q):
         a = np.asarray(cam.resize((w, h), Image.LANCZOS), np.float32)[..., None]/255; return px*(1 - a) + np.array([1., .985, .955], np.float32)*a
     return poe
 
+def sol_no_quadro(q, forca):
+    cam = mv.camera(q); fr, di, ci = mv.base(cam); d = ceu.dir_sol(); z = d @ fr; k = cam[6]/mv.SENSOR; return (.5 + (d @ di)*k/z*mv.H/mv.W, .5 - (d @ ci)*k/z, forca)
+
 def ajustes(q):
     if q == 'grama': return dict(borrao=0, exposicao=.45, cru=.25, bri=.08, vin=.35)
     if q == 122: return dict(borrao=.18, exposicao=1.2, bri=.14, cor=frio)
-    if q == 76: return dict(borrao=.5, exposicao=.75, cor=frio)
+    if q == 76: return dict(borrao=.5, exposicao=.88, cor=frio)
     if q == 104: return dict(borrao=.2, exposicao=.55, cor=frio, bri=.14)
     if q == 24: return dict(borrao=0, exposicao=1.1, cor=gota_, bri=.20, cycles=dict(max_bounces=12, transmission_bounces=10))
     if q == 420: return dict(borrao=.5, exposicao=1.15, vin=.35, cor=vivo_, nevoa=(95., 420., (.34, .25, .19), .5, 0.), texto=contato(q))
     if q == 178: return dict(borrao=.25, exposicao=.8, nevoa=(30., 420., (.95, .60, .34), .42, 0.), cor=vivo_)
-    if q in (206, 208): return dict(borrao=.36, exposicao=1.75, cor=vivo_, bri=.20)
+    if q in (206, 208): return dict(borrao=.24, exposicao=1.45, cor=vivo_, bri=.20, flare=sol_no_quadro(q, .34))
     if q == 150: return dict(borrao=.05, exposicao=.88, bri=.14, nevoa=(20., 240., (1.10, .60, .26), .50, .55), cor=vivo_)
     return dict(borrao=.5)
 

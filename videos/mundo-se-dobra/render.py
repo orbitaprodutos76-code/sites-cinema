@@ -56,12 +56,13 @@ def nevoa_da_cena(d, ini, esc, cor, forca, no_ceu, ceu=4000.):
         return a
     d = np.where(d > 0, d, ceu); mn, mx = vizinho(d, np.minimum, 3), vizinho(d, np.maximum); mn = np.where(mn < 130, mn, vizinho(d, np.minimum)); misto = (mx > 1500) & (d > 130); perto = np.where(misto, np.minimum(mn, 1500), d); a = np.where(mn > 1500, 1., np.where(misto, np.clip((d - mn)/(np.maximum(mx, 2000) - mn), 0, 1), 0.)); return ((1 - a)*(1 - np.exp(-np.clip(perto - ini, 0, 4000)/esc)) + a*no_ceu)*forca
 
-def acaba(nome, saida, exposicao=0., look='AgX - Medium High Contrast', cru=.25, cor=None, qual=93, bri=.10, vin=.30, texto=None, gr=.018, nevoa=None):
+def acaba(nome, saida, exposicao=0., look='AgX - Medium High Contrast', cru=.25, cor=None, qual=93, bri=.10, vin=.30, texto=None, gr=.018, nevoa=None, flare=None):
     import pos; from PIL import Image
     d = pos.media(sorted(glob.glob(os.path.join(CACHE, nome + '_p[0-9][0-9].exr')))); ch = {k.split('.', 1)[-1]: v for k, v in d.items()}; normal = np.stack([ch['Denoising Normal.' + e] for e in 'XYZ'], -1)
     bruto = ch.get('Noisy Image', ch.get('Combined'))[..., :3]; limpo = tira_ruido(bruto, ch['Denoising Albedo'], normal)
     sujo = np.minimum(bruto, limpo*3 + .2); im = limpo*(1 - cru) + sujo*cru; esc = im.shape[1]/1080
     if nevoa: f_ = nevoa_da_cena(ch['Denoising Depth.Z'], *nevoa)[..., None]; im = im*(1 - f_) + np.array(nevoa[2], np.float32)*f_
+    if flare: im = pos.sol_na_lente(im, *flare)
     im = pos.lente(pos.brilho(im, forca=bri, esc=esc), vin=vin)
     if cor is not None: im = cor(im)
     px = revela(im, exposicao, look)
