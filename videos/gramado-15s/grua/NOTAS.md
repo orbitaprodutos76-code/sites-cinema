@@ -75,3 +75,10 @@ Mudei os cortes sugeridos: a parte 4 passaria de 6 h.
 
 ## Ficou como ele aprovou, mas anoto
 - Em alta, ao pé da varanda (por volta do quadro 350), há uma faixa curta de chão verde sem fio de grama. Não mexi.
+
+## Final em alta (pronto)
+`gramado_15s_1080.mp4`: 1080x1920, 450 quadros, 30 por segundo, 15 s, sem som. As quatro partes foram feitas nesta máquina e unidas por `junta_final.sh`.
+- Emendas: 40 juntas conferidas, nenhuma visível. Tranco entre quadros vizinhos: nenhum em 450.
+- Contra a prévia aprovada, quadro a quadro: diferença média de 3 em 255, maior de 4,4 no quadro 325. Mesma câmera, mesmos tempos, mesmos textos.
+- Essa diferença é do render, não do arquivo: em alta a grama tem mais fios e mais sombra entre eles, e fica cerca de 1% mais escura.
+- Tempo medido por quadro: 120 a 190 s, 330 a 360 s na virada (240 a 289, duas camadas), 390 a 470 s no nome aparado (380 a 390).
