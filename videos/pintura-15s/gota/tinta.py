@@ -16,11 +16,11 @@ def mapa(cache=None, relevo=None):
     if cache and os.path.exists(cache): return np.load(cache)
     from scipy.sparse import coo_matrix; from scipy.sparse.csgraph import dijkstra
     z = g.z_da_parede(SS)[:, None]; y = YS[None]; tel = (SS < g.S1)[:, None]; par = (SS > g.S2)[:, None]
-    v = np.exp(.55*campo(1, .016, .30)+.48*campo(2, .045, .50)+.30*campo(3, .15, .9)); cx = 1.2+.10*np.clip((SS-1.5)/4, 0, 1); v = v*(1+1.5*np.exp(-((y-cx[:, None])/.30)**2)); v = np.where(par, np.exp(.34*campo(4, .014, .35)+.46*campo(5, .040, .6)+.28*campo(6, .13, .8))*(1+1.1*np.exp(-((y-1.32)/.22)**2)), v)
+    v = np.exp(.55*campo(1, .016, .30)+.48*campo(2, .045, .50)+.30*campo(3, .15, .9)); cx = 1.2+.10*np.clip((SS-1.5)/4, 0, 1); v = v*(1+1.3*np.exp(-((y-cx[:, None])/.42)**4)); v = np.where(par, np.exp(.34*campo(4, .014, .35)+.46*campo(5, .040, .6)+.28*campo(6, .13, .8))*(1+1.1*np.exp(-((y-1.32)/.22)**2)), v)
     # telha: cada carreira e um degrau, cada emenda e uma canaleta. Tabua: a tinta para um instante no labio e pula
     if relevo is not None: h = relevo - cv2.GaussianBlur(relevo, (0, 0), 6); v = v*np.where(tel, np.exp(-np.clip(h, -.012, .012)*55), 1)
     fase = ((z-.42) % .165)/.165; v = v*np.where(par & (z > .42) & (z < 2.86), 1-.72*np.exp(-((fase-.02)/.07)**2), 1); s_ = SS[:, None]; v = v*np.where((s_ > g.SB-.03) & (s_ < g.S2+.10), .55, 1)
-    lat = v*np.where(tel, .34, .13); jamb = par & (y > g.BATENTE[0]) & (y < g.BATENTE[1]+.01) & (z < 2.72); lat = np.where(jamb, v*.42, lat); v = np.where(jamb, v*.72*np.exp(-np.clip(y-1.69, 0, 1)*16), v); up = v*.030; livre = ~_obst()
+    lat = v*np.where(tel, .43+.45*np.exp(-np.clip(SS, 0, 9)/.55)[:, None], .13); jamb = par & (y > g.BATENTE[0]) & (y < g.BATENTE[1]+.01) & (z < 2.72); lat = np.where(jamb, v*.42, lat); v = np.where(jamb, v*.72*np.exp(-np.clip(y-1.69, 0, 1)*16), v); up = v*.030; livre = ~_obst()
     idx = np.arange(NS*NY).reshape(NS, NY); L, C, D = [], [], []
     for ds, dy in ((1, 0), (1, 1), (1, -1), (0, 1), (0, -1), (-1, 0), (-1, 1), (-1, -1), (2, 1), (2, -1)):
         a = (slice(max(0, -ds), NS-max(0, ds)), slice(max(0, -dy), NY-max(0, dy))); b = (slice(max(0, ds), NS-max(0, -ds)), slice(max(0, dy), NY-max(0, -dy))); vd = v if ds >= 0 else up; c = .5*(np.hypot(ds/vd[a], dy/lat[a])+np.hypot(ds/vd[b], dy/lat[b]))*P; k = livre[a] & livre[b]; L.append(idx[a][k]); C.append(idx[b][k]); D.append(c[k])
@@ -28,9 +28,9 @@ def mapa(cache=None, relevo=None):
     # o relogio: a ponta mais adiantada chega em cada altura na hora marcada em movimento_gota.ponta
     perto = np.abs(y-1.2) < .6; lid = np.where(perto, T, np.inf).min(1); k = (SS >= 0) & (SS <= 6.8) & np.isfinite(lid); lid = np.maximum.accumulate(lid[k])+np.arange(k.sum())*1e-6; tt = np.arange(g.TOQUE, 10.9, .005); hora = np.interp(SS[k], np.maximum.accumulate(g.ponta(tt))+np.arange(len(tt))*1e-7, tt); mx = np.nanmax(np.where(np.isfinite(T), T, np.nan)[SS > .3]); O = np.interp(T, np.r_[lid, max(mx, lid[-1]*1.6)], np.r_[hora, 13.6]); O[~np.isfinite(T)] = 99
     # perto da porta termina antes da sombra. O resto da casa espera a camera abrir: a tinta corre pela cumeeira para os dois lados e desce em cortina
-    s_ = SS[:, None]; lad = np.maximum(np.abs(y-.9)-1.1, 0); lon = 14.95+.20*lad+np.minimum(s_+1.95, 1.95+g.S1)/6.2+np.maximum(s_-g.S1, 0)/2.7 + .10*campo(21, .05, .5)+.13*campo(22, .16, .9)+.05*campo(23, .02, .3); lon = lon+np.where(par, .05*np.exp(-((fase-.02)/.07)**2), 0); porta = (y > .02) & (y < 2.9); O = np.where(porta & par, np.minimum(O, 11.95), np.minimum(np.where(O < 10.9, O, 99), lon))
+    s_ = SS[:, None]; lad = np.maximum(np.abs(y-.9)-1.1, 0); lon = 14.95+.20*lad+np.minimum(s_+1.95, 1.95+g.S1)/6.2+np.maximum(s_-g.S1, 0)/2.7 + .10*campo(21, .05, .5)+.13*campo(22, .16, .9)+.05*campo(23, .02, .3); lon = lon+np.where(par, .05*np.exp(-((fase-.02)/.07)**2), 0); porta = (y > -.50) & (y < 2.9); O = np.where(porta & par, np.minimum(O, 11.95), np.minimum(np.where(O < 10.9, O, 99), lon))
     # porta, janelas e guarnicoes ganham cor quando o sol abre; o alto do telhado, idem
-    o = _obst(); po = o & (y > 1.6) & (y < 3); O[po] = np.broadcast_to(11.7+.45*(y-1.75), O.shape)[po]; jn = o & ~po; A = np.where(jn, 0, np.minimum(O, 20)).astype(np.float32); w = cv2.blur((~o).astype(np.float32), (1, 181))+1e-6; O[jn] = np.maximum((cv2.blur(A*(~o), (1, 181))/w)[jn], np.where(np.broadcast_to(y, O.shape)[jn] > -.42, 12., 15.)); O = np.minimum(O, 40.).astype(np.float32); O = cv2.GaussianBlur(O, (0, 0), .8)*(~o)+O*o
+    o = _obst(); po = o & (y > 1.6) & (y < 3); O[po] = 12.; jn = o & ~po; A = np.where(jn, 0, np.minimum(O, 20)).astype(np.float32); w = cv2.blur((~o).astype(np.float32), (1, 181))+1e-6; O[jn] = np.maximum((cv2.blur(A*(~o), (1, 181))/w)[jn], np.where(np.broadcast_to(y, O.shape)[jn] > -.47, 12., 15.)); O = np.minimum(O, 40.).astype(np.float32); O = cv2.GaussianBlur(O, (0, 0), .8)*(~o)+O*o
     if cache: np.save(cache, O)
     return O
 def distancia(T, t, passo=P, redondo=None, fora=None):
@@ -41,7 +41,7 @@ def distancia(T, t, passo=P, redondo=None, fora=None):
     if redondo is not None: d = d + redondo
     if fora is not None: d = np.where(fora, np.minimum(d, -.02), d)
     return d.astype(np.float32)
-def redondo(ss, t): return (np.where(ss < SB_, .026, .017)*float(np.clip((t-g.TOQUE)/.5, .3, 1)))[:, None].astype(np.float32)
+def redondo(ss, t): return (np.where(ss < SB_, .034, .017)*float(np.clip((t-g.TOQUE)/.5, .3, 1)))[:, None].astype(np.float32)
 SB_ = g.SB
 if __name__ == '__main__':
     import time; t0 = time.time(); T = mapa(); print('mapa %.1fs' % (time.time()-t0)); F = []

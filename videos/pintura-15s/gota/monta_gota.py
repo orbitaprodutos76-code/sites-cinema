@@ -26,11 +26,11 @@ def letreiro(px, t):
     if t < g.TXT['nome'][3]: return px
     AZ = np.array([int(P_['cor_do_nome'][i:i+2], 16) for i in (1, 3, 5)], np.float32)/255; BR = np.array([1., .985, .95], np.float32); red = lambda A: cv2.resize(A, (w, h), interpolation=cv2.INTER_AREA)
     M, y0, y1, x0, x1, atr, ini = _nome(w, h); X = np.arange(w*S); ordem = .26*(X-x0)/max(x1-x0, 1); u = np.clip((t-ini-ordem-np.abs(atr)*.55)/.62, 0, 1.2); frente = y0-3*S+(y1-y0+8*S)*(u**1.7); Y = np.arange(h*S)[:, None]; cheio = (Y <= frente[None]).astype(np.float32)*M; bord = np.clip(1-np.abs(Y-frente[None]+4*S)/(5*S), 0, 1)*cheio*(u[None] < 1.1); m = red(cheio)[..., None]; b = red(bord)[..., None]; so = cv2.GaussianBlur(m[..., 0], (0, 0), 16*k)[..., None]; px = px*(1-.30*so); px = px*(1-m)+BR*m; px = px*(1-b*.35)+np.array([1., .74, .16], np.float32)*b*.35
-    yc, lm, am, ini = g.TXT['telefone']; v = float(g.e(ini, ini+.45, t))
+    yc, lm, am, ini = g.TXT['telefone']; v = float(g.e(ini, ini+.32, t))
     if v > 0:
         if 'tel' not in _t: _t['tel'] = red(escrito(P_['telefone'], os.path.join(FO, 'Montserrat-800.ttf'), yc, lm, am, w, h))
         m = np.roll(_t['tel'], int(round((1-v)*26*k)), 0)[..., None]*v; so = cv2.GaussianBlur(m[..., 0], (0, 0), 12*k)[..., None]; px = px*(1-.34*so); px = px*(1-m)+BR*m
-    yc, lm, am, ini = g.TXT['chamada']; v = float(g.e(ini, ini+.45, t))
+    yc, lm, am, ini = g.TXT['chamada']; v = float(g.e(ini, ini+.32, t))
     if v > 0:                                                             # botao amarelo com letra azul: le em cima de ceu, nuvem ou arvore
         if 'bot' not in _t:
             A = escrito(P_['chamada'], os.path.join(FO, 'Montserrat-800.ttf'), yc, lm, am, w, h); xs = np.where(A.max(0) > .5)[0]; q = k*S; B = Image.new('L', (w*S, h*S), 0); ImageDraw.Draw(B).rounded_rectangle((xs.min()-44*q, (yc-46)*q, xs.max()+44*q, (yc+46)*q), 46*q, fill=255); _t['bot'] = (red(np.asarray(B, np.float32)/255), red(A))

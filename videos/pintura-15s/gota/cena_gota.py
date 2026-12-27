@@ -28,7 +28,7 @@ def grupo():
     for i, v in enumerate((cor, q, l)): G.links.new(v.q, s.inputs[i])
     return G
 def quadro_mapa(f):
-    G = grupo(); t = S(f); G.nodes['VARRE'].outputs[0].default_value = float(g.varre(t)); T = hora(); q = T_.distancia(T, t, T_.P, T_.redondo(T_.SS, t)) if t > g.TOQUE else np.full_like(T, -9.); ob = MAPA.setdefault('ob', T_._obst()); q = np.where(ob, np.clip((t-T)*.9, -9, 9), q); mac = np.where(MAPA.setdefault('ob', T_._obst()), .22, .012).astype(np.float32); alto = (T_.SS < .05)[:, None]; mac = np.where(alto, .02, mac); velha = G.nodes['TINTA'].image; h, w = q.shape
+    G = grupo(); t = S(f); G.nodes['VARRE'].outputs[0].default_value = float(g.varre(t)); T = hora(); q = T_.distancia(T, t, T_.P, T_.redondo(T_.SS, t)) if t > g.TOQUE else np.full_like(T, -9.); ob = MAPA.setdefault('ob', T_._obst()); q = np.where(ob, np.clip((t-T)*.9, -9, 9), q); mac = np.where(ob, .22, .012).astype(np.float32); mac = np.where(ob & (T_.YS[None] > 1.6) & (T_.YS[None] < 3), 1.1, mac); alto = (T_.SS < .05)[:, None]; mac = np.where(alto, .02, mac); velha = G.nodes['TINTA'].image; h, w = q.shape
     im = bpy.data.images.new('mapa_tinta', w, h, alpha=False, float_buffer=True); im.colorspace_settings.name = 'Non-Color'          # imagem nova a cada quadro: a antiga fica presa na memoria do render
     b = np.ones((h, w, 4), np.float32); b[..., 0] = q; b[..., 1] = mac; im.pixels.foreach_set(b.ravel()); im.update(); G.nodes['TINTA'].image = im; MAPA['q'] = q
     if velha: bpy.data.images.remove(velha)
@@ -42,7 +42,7 @@ def refaz(mod, f_, *trocas, **extra):
     s = inspect.getsource(getattr(mod, f_))
     for a, b in trocas: assert a in s, (f_, a); s = s.replace(a, b)
     mod.__dict__.update(extra); exec(s, mod.__dict__)
-refaz(B, 'casa_principal', ("casa.monta('viva'", "casa_cape.monta('viva'"), ('guarnicao=tinta_de_casa(\'guarn\', np.minimum(G, .86), (.74, .72, .68), .46), ', ''))
+refaz(B, 'casa_principal', ("casa.monta('viva'", "casa_cape.monta('viva'"), ('guarnicao=tinta_de_casa(\'guarn\', np.minimum(G, .86), (.74, .72, .68), .46), ', ''), ("porta=tinta_de_casa('porta_p', D, (.24, .24, .23), .36, rug=.30), ", ''))
 refaz(B, 'tinta_de_casa', ('trinca*(pre*.85 + .10)', 'trinca*(pre*.45 + .02)'), ('trinca*(pre*.6 + .1)', 'trinca*(pre*.35 + .02)'), ('q.faixa(-.075, -.030, 0., .86)', 'q.faixa(-.022, -.004, 0., .40)'))
 refaz(B, 'lascas', ('jan = [(-5, -3), (-1, 1), (3.4, 5.4)]', 'jan = %r' % (g.JAN,)), ("falta = np.linalg.norm(P - mp.P0, axis=1) - (mp.raio(f) if f >= mp.IMPACTO else -999)", 'falta = -q_em(P, f/60.); falta = np.where(falta < 0, falta*6, falta)'), ('n = 7600', 'n = 3000'), ('.16*w**2', '.035*w**2'), ('rng.normal(0, 1.6, (n, 3))', 'rng.normal(0, .8, (n, 3))'), q_em=q_em)
 refaz(B, 'gramado', ('(7.2, 15., 36.)', '(0., 6., 20.)'))
@@ -86,9 +86,9 @@ def pele(f):
     if not _b:
         h = chao(); ys, ss = np.arange(YA, YB+1e-6, PM), np.arange(SA, SB_+1e-6, PM); T = hora(); u, v = np.meshgrid((ys-T_.Y0)/T_.P, (ss-T_.S0)/T_.P); C, N = g.perfil(ss); vz = np.exp(.5*T_.campo(1, .016, .30)+.4*T_.campo(5, .040, .6)); m = lambda A: cv2.remap(A.astype(np.float32), u.astype(np.float32), v.astype(np.float32), cv2.INTER_CUBIC)
         _b.update(fora=m(T_._obst()) > .5, h=h, liso=cv2.GaussianBlur(h, (0, 0), .014/PM), ys=ys, ss=ss, T=cv2.GaussianBlur(np.where(m(T_._obst()) > .5, 60, cv2.remap(T, u.astype(np.float32), v.astype(np.float32), cv2.INTER_LINEAR)), (0, 0), .6), C=C, N=N, gordo=np.clip(cv2.GaussianBlur(m(vz), (0, 0), 3), .5, 2.2), risco=m(T_.campo(11, .012, .35)))
-    b = _b; q = T_.distancia(b['T'], t, PM, T_.redondo(b['ss'], t), b['fora']); s = b['ss'][:, None]; tel = np.clip((g.SB-s)/.2, 0, 1); r = .017 + .016*tel; hb = (.0095 + .0125*tel)*b['gordo']; x = np.clip(q/r, 0, 1); bojo = hb*np.sqrt(np.clip(1-(1-x)**2, 0, 1)); cai = np.exp(-np.clip(q-r, 0, 9)/(.05+.10*tel)); fino = .0012 + .0016*tel + .0007*np.clip(b['risco'], -1, 2); sec = float(g.e(10.6, 12.6, t)); esp = np.where(q > 0, np.minimum(bojo, fino) + (bojo-np.minimum(bojo, fino))*cai, 0)*(1-.55*sec)
+    b = _b; q = T_.distancia(b['T'], t, PM, T_.redondo(b['ss'], t), b['fora']); s = b['ss'][:, None]; tel = np.clip((g.SB-s)/.2, 0, 1); r = .017 + .026*tel; hb = (.0095 + .0205*tel)*b['gordo']; x = np.clip(q/r, 0, 1); bojo = hb*np.sqrt(np.clip(1-(1-x)**2, 0, 1)); cai = np.exp(-np.clip(q-r, 0, 9)/(.05+.07*tel)); fino = .0012 + .0045*tel + (.0007+.0016*tel)*np.clip(b['risco'], -1, 2); sec = float(g.e(10.6, 12.6, t)); esp = np.where(q > 0, np.minimum(bojo, fino) + (bojo-np.minimum(bojo, fino))*cai, 0)*(1-.55*sec)
     ju = float(g.e(g.BEIRAL, 6.35, t)*(1-.55*g.e(6.6, 7.8, t))); lob = .55+.45*onda_1d(b['ys'], 3)[None]; esp = esp + ju*.020*np.exp(-((s-(g.S2+.012))/.030)**2)*lob*np.clip(q/.02, 0, 1)                        # junta no beiral antes de descer
-    b['esp'], b['q'] = esp, q; cob = np.clip(esp/.006, 0, 1); H = b['h']*(1-cob*.75) + np.maximum(b['liso'], b['h']-.004)*cob*.75; H = np.maximum(H, b['h']) + esp; H = np.where(b['h'] < -.14, b['liso']+esp, H); ok = q > -.0015
+    esp = cv2.GaussianBlur(esp.astype(np.float32), (0, 0), 1.15); b['esp'], b['q'] = esp, q; esp = np.where(q < .003, esp-np.clip(.003-q, 0, .012)*(.6+.8*tel), esp); cob = np.clip(esp/.006, 0, 1); H = b['h']*(1-cob*.8) + np.maximum(b['liso'], b['h']-.004)*cob*.8; H = np.maximum(H, b['h']) + esp; H = np.where(b['h'] < -.14, b['liso']+esp, H); ok = q > -2.4*PM
     if t >= g.FITA_TIRA[0]: ok &= ~((b['ys'][None] > g.BATENTE[0]-.001) & (s > g.s_da_parede(2.72)))
     if t > 7.6: ok &= s > g.S1 - .3*max(0, 1-(t-7.6))                                                                                     # o telhado ja saiu do quadro: quem mostra e o material dele
     k = ok[:-1, :-1] & ok[1:, :-1] & ok[:-1, 1:] & ok[1:, 1:]
@@ -131,7 +131,7 @@ def fita(f):
     nz, ny = 300, 17; ys = np.linspace(-.5, .5, ny)*FITA_L; zf = max(float(g.rolo_z(t)), .42) if t < a1 else .42; zs = np.linspace(2.70, zf, nz); 
     if t < b0: C = np.c_[np.full(nz, g.X_BAT-.0012), np.full(nz, YF), zs]; N = np.tile([-1., 0, 0], (nz, 1)); pi_ = np.zeros((nz, ny)); al = pi_
     else:
-        Xc = corrente(); k = min((t-b0)*60, max(Xc)-1e-3); i = int(k); X = Xc[i]*(1-(k-i)) + Xc[min(i+1, max(Xc))]*(k-i); u = np.linspace(0, 63, nz); C = np.stack([np.interp(u, np.arange(64), cv2.GaussianBlur(X[:, j:j+1].astype(np.float32), (1, 5), 1.)[:, 0]) for j in range(3)], 1); d = np.gradient(C, axis=0); d /= np.maximum(np.linalg.norm(d, axis=1, keepdims=True), 1e-9); la = np.array([0, 1., 0]); N = np.cross(d, la); N = N/np.linalg.norm(N, axis=1, keepdims=True); N = np.where((N[:1, 0:1] > 0), -N, N) if N[-1, 0] > 0 else N
+        Xc = corrente(); k = min((t-b0)*60, max(Xc)-1e-3); i = int(k); X = Xc[i]*(1-(k-i)) + Xc[min(i+1, max(Xc))]*(k-i); u = np.linspace(0, 63, nz); C = np.stack([np.interp(u, np.arange(64), cv2.GaussianBlur(X[:, j:j+1].astype(np.float32), (1, 5), 1.)[:, 0]) for j in range(3)], 1); d = np.gradient(C, axis=0); d /= np.maximum(np.linalg.norm(d, axis=1, keepdims=True), 1e-9); la = np.array([0, 1., 0]); N = np.cross(d, la); N = N/np.linalg.norm(N, axis=1, keepdims=True); N = -N
         if 'pf' not in _b: q = T_.distancia(_b['T'], b0, PM, T_.redondo(_b['ss'], b0), _b['fora']); u_, v_ = np.meshgrid((YF+ys-YA)/PM, (g.s_da_parede(np.linspace(2.70, .42, nz))-SA)/PM); _b['pf'] = (cv2.remap(q, u_.astype(np.float32), v_.astype(np.float32), cv2.INTER_LINEAR), cv2.remap((_b['esp'] if 'esp' in _b else np.zeros_like(q)).astype(np.float32), u_.astype(np.float32), v_.astype(np.float32), cv2.INTER_LINEAR))
         pi_ = np.clip(_b['pf'][0]/.004+.5, 0, 1); al = _b['pf'][1]*pi_
     P = C[:, None] + np.array([0, 1., 0])*ys[None, :, None] + N[:, None]*(al[..., None]+.0002); i = np.arange(nz*ny).reshape(nz, ny); F = np.stack([i[:-1, :-1], i[:-1, 1:], i[1:, 1:], i[1:, :-1]], -1).reshape(-1, 4); me = malha('fita', P.reshape(-1, 3), F, mat_fita(), dict(pint=('POINT', 'FLOAT', pi_.ravel()))); objeto('fita', me)
@@ -192,7 +192,7 @@ def poe_caixas(t):
     from mathutils import Vector
     c = g.camera(t); fr, di, ci = g.base(c); p = np.array(c[:3]); al = p + fr*g.foco(t); L = g.luz(t); k = (1-.75*L)*(1-float(g.e(14.6, 15.4, t)))*float(g.e(g.TOQUE, 3.3, t))
     for n, q in (('cx_alto', p + np.array([0, 0, 1.])*.95 - fr*.1), ('cx_lado', p + di*.95 + ci*.25)):
-        o = bpy.data.objects[n]; o.location = tuple(q); o.rotation_euler = Vector(q-al).to_track_quat('Z', 'Y').to_euler(); o.data.energy = (3. + 1.4*float(g.e(6.6, 7.6, t)))*k
+        o = bpy.data.objects[n]; o.location = tuple(q); o.rotation_euler = Vector(q-al).to_track_quat('Z', 'Y').to_euler(); o.data.energy = (4.6 - 1.6*float(g.e(6.6, 7.6, t)))*k
 def camera_viva(s):
     from mathutils import Matrix
     d = bpy.data.cameras.new('cam'); d.sensor_fit = 'VERTICAL'; d.sensor_height = 36; d.sensor_width = 20.25; d.clip_start = .004; d.clip_end = 5000; d.dof.use_dof = True; o = objeto('cam', d); o.rotation_mode = 'QUATERNION'; ant = None; s.camera = o
