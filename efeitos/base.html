@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Efeitos de site</title>
+<meta name="claude:search" content="Galeria de dez efeitos de site em movimento, cada um sozinho na própria tela, com nota, explicação de como recriar e link da referência. A pessoa assiste, arrasta a barra para controlar o efeito e marca os favoritos. Fundo claro, telas grandes e escuras. Também: biblioteca de animações, catálogo de efeitos cinematográficos.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#161615);--ink:light-dark(#111,#f3f2ee);--mut:light-dark(#5a5a56,#a9a8a2);--li:light-dark(#d8d8d4,#3a3a37);--pl:light-dark(#efefec,#21211f);--am:#ffe600}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:12px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 "Hanken Grotesk",Arial,sans-serif;overflow-x:clip}
+main,header,footer,#esc{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+h1{font-size:clamp(34px,5.4vw,56px);line-height:1.02;letter-spacing:-.025em;font-weight:700;margin:0;text-wrap:balance}
+h2{font-size:clamp(27px,3.6vw,40px);line-height:1.05;letter-spacing:-.02em;font-weight:700;margin:0;text-wrap:balance}
+h3{font-size:15px;font-weight:700;margin:0 0 4px}p{margin:0;max-width:62ch}
+a{color:inherit;text-underline-offset:3px;overflow-wrap:anywhere}
+button{font:inherit;font-weight:500;color:inherit;background:none;border:1.5px solid var(--ink);border-radius:0;min-height:44px;padding:0 16px;cursor:pointer}
+button:hover{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid var(--am);outline-offset:2px;box-shadow:0 0 0 2px #111}
+header{padding-block:clamp(24px,4vw,48px) clamp(20px,3vw,36px);display:grid;gap:14px clamp(24px,5vw,72px)}
+header p{color:var(--mut)}
+nav{display:grid;border-top:1.5px solid var(--ink);margin-top:10px}
+nav a{display:flex;gap:16px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--li);text-decoration:none;min-height:44px}
+nav a:hover{background:var(--pl)}nav b{font-weight:700;font-variant-numeric:tabular-nums;width:2.4em}
+@media(min-width:760px){nav{grid-template-columns:1fr 1fr;column-gap:clamp(24px,5vw,72px)}}
+section{padding-block:clamp(26px,4vw,54px)}
+.palco{position:relative;background:#0c0c0d;aspect-ratio:16/9;max-height:86vh;width:100%;overflow:hidden}
+.palco canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;transition:opacity .35s}
+.palco p{position:absolute;inset:auto 16px 16px;color:#ddd;font-size:15px}
+:fullscreen.palco{aspect-ratio:auto;max-height:none;height:100%}
+.ctl{display:flex;align-items:center;gap:12px;padding:10px 0 0}
+.ctl button{min-width:92px}
+input[type=range]{flex:1;height:44px;margin:0;background:none;appearance:none;-webkit-appearance:none;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:4px;background:linear-gradient(90deg,var(--ink) var(--p,0%),var(--li) var(--p,0%))}
+input[type=range]::-moz-range-track{height:4px;background:var(--li)}input[type=range]::-moz-range-progress{height:4px;background:var(--ink)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-9px;background:var(--am);border:2px solid #111;border-radius:50%}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;background:var(--am);border:2px solid #111;border-radius:50%}
+.info{display:grid;gap:18px clamp(24px,5vw,72px);margin-top:16px}
+.cab{display:flex;gap:16px;align-items:flex-start;justify-content:space-between}
+.nota{background:var(--am);color:#111;font-weight:800;font-size:clamp(27px,3.6vw,40px);line-height:1;letter-spacing:-.03em;padding:6px 10px 8px;flex:none;font-variant-numeric:tabular-nums}
+.oq{font-size:19px;line-height:1.45;margin-top:12px}
+.par{display:grid;gap:16px}
+.par p{color:var(--mut)}.par h3{color:var(--ink)}
+dl{display:grid;grid-template-columns:repeat(5,auto);justify-content:space-between;gap:4px 12px;margin:18px 0 0;border-top:1px solid var(--li);padding-top:10px;font-size:14px}
+dl div{display:grid}dt{color:var(--mut)}dd{margin:0;font-weight:700;font-size:17px}
+label.q{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:500;cursor:pointer;margin-top:14px}
+label.q input{width:24px;height:24px;margin:0;accent-color:#111}:root[data-theme=dark] label.q input{accent-color:var(--am)}
+@media(min-width:860px){.info{grid-template-columns:1fr 1fr}header{grid-template-columns:1fr 1fr;align-items:end}nav{grid-column:1/-1}}
+@media(max-width:600px){.palco{aspect-ratio:1/1.02;margin-inline:-16px;width:auto}dl{grid-template-columns:repeat(3,auto)}}
+#fim{background:var(--pl)}#fim>div{max-width:1240px;margin:auto;padding:clamp(28px,4vw,56px) max(16px,3vw)}
+#fim ul{list-style:none;padding:0;margin:18px 0 0;border-top:1.5px solid var(--ink)}#fim li{display:grid;grid-template-columns:3.2em 1fr;gap:2px 12px;padding:10px 0;border-bottom:1px solid var(--li)}
+#fim li span{grid-column:2;color:var(--mut);font-size:15px}#fim li b{font-variant-numeric:tabular-nums}
+#esc{padding-block:clamp(26px,4vw,54px)}#lista{margin:12px 0 16px;white-space:pre-line;color:var(--mut);max-width:none}
+footer{padding-block:20px 48px;color:var(--mut);font-size:15px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.palco canvas{transition:none}}
+</style></head><body>
+<header><h1>Dez efeitos que passaram de 8</h1>
+<p>De 50 efeitos avaliados, estes ficaram. Cada um roda sozinho, feito com o nosso código. Arraste a barra para andar no efeito com a sua mão, como a rolagem faria num site.</p>
+<nav id="ind" aria-label="Lista de efeitos"></nav></header>
+<main id="m"></main>
+<div id="fim"><div><h2>Ficaram perto, mas não passaram</h2><p style="margin-top:10px">Notas entre 7,7 e 7,93. Sem demonstração; o link leva à referência.</p><ul id="qs"></ul></div></div>
+<div id="esc"><h2>Seus escolhidos</h2><p id="lista">Nenhum ainda. Marque “Quero este” nos efeitos que gostar.</p><button id="cop" type="button">Copiar lista</button></div>
+<footer><p>A nota junta quatro coisas: impacto (40%), se dá para refazer (25%), originalidade (20%) e se ajuda a vender (15%). “Dá para refazer” é estimativa. Nada aqui foi testado em celular de verdade ainda. Fotos de exemplo de bancos livres (Pexels e CC0) e do nosso modelo de guincho.</p></footer>
+<script>const FOTOS=/*FOTOS*/;</script>
+<script>/*DADOS*/</script>
+<script>/*FX*/</script>
+<script>
+{const $=s=>document.querySelector(s),vg=(n,c=1)=>n.toFixed(c).replace('.',','),calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
+$('#ind').innerHTML=EF.map(e=>`<a href="#${e.id}"><b>${vg(e.nota,2)}</b>${e.n}</a>`).join('');
+$('#m').innerHTML=EF.map(e=>`<section id="${e.id}"><div class="palco"><canvas role="img" aria-label="Demonstração: ${e.n}. ${e.o}"></canvas></div>
+<div class="ctl"><button type="button" class="pl">Pausar</button><input type="range" id="r-${e.id}" min="0" max="1000" value="0" aria-label="Andamento do efeito ${e.n}"><button type="button" class="tc">Tela cheia</button></div>
+<div class="info"><div><div class="cab"><h2>${e.n}</h2><span class="nota" aria-label="Nota ${vg(e.nota,2)}">${vg(e.nota,2)}</span></div><p class="oq">${e.o}</p>${e.dedo?'<p style="margin-top:8px;color:var(--mut)">Passe o mouse ou o dedo na tela para levar a luz.</p>':''}
+<dl>${['Impacto','Original','Refazer','Vende'].map((k,i)=>`<div><dt>${k}</dt><dd>${vg(e.s[i])}</dd></div>`).join('')}<div><dt>Dificuldade</dt><dd>${e.df}</dd></div></dl>
+<label class="q"><input type="checkbox" id="q-${e.id}">Quero este</label></div>
+<div class="par"><div><h3>Como a gente recria</h3><p>${e.f}</p></div><div><h3>Onde usar</h3><p>${e.u}</p></div><div><h3>O que falta nesta amostra</h3><p>${e.v}</p></div><div><h3>De onde veio a ideia</h3><p><a href="${e.l}" target="_blank" rel="noopener">${e.l.replace(/^https?:\/\/(www\.)?/,'').split('/')[0]}</a>. ${e.c}.</p></div></div></div></section>`).join('');
+$('#qs').innerHTML=QUASE.map(q=>`<li><b>${vg(q[0],2)}</b><a href="${q[2]}" target="_blank" rel="noopener">${q[1]}</a><span>${q[3]}</span></li>`).join('');
+
+const P=EF.map(e=>{const s=document.getElementById(e.id),c=s.querySelector('canvas');return{e,s,c,cx:s.querySelector('.palco'),r:s.querySelector('input[type=range]'),pl:s.querySelector('.pl'),x:calmo?600:0,toca:!calmo,q:1,m:null,vis:0,ms:[]}});
+let atual=null,ant=0;
+const mede=a=>{const w=a.cx.clientWidth,h=a.cx.clientHeight,d=Math.min(devicePixelRatio||1,1.6),k=Math.min(1,Math.sqrt(921600/(w*h*d*d)))*d*a.q,W=Math.round(w*k),H=Math.round(h*k);if(W&&H&&(a.c.width!=W||a.c.height!=H)){a.c.width=W;a.c.height=H;return true}};
+async function abre(a){if(a.fx||a.abrindo)return;a.abrindo=1;mede(a);try{a.fx=await FX[a.e.id](a.c);desenha(a)}catch(err){console.error(a.e.id,err);const p=document.createElement('p');p.textContent=String(err.message)=='sem-webgl'?'Este navegador não consegue mostrar este efeito. Tente no Chrome ou em outro aparelho.':'Este efeito não abriu aqui. Recarregue a página ou tente em outro aparelho.';a.cx.append(p)}}
+const desenha=a=>{if(!a.fx)return;mede(a);a.fx(Math.min(1,Math.max(0,a.x/1000)),performance.now()/1000,a.m);a.r.value=Math.min(1000,a.x);a.r.style.setProperty('--p',Math.min(100,a.x/10)+'%')};
+const botao=a=>a.pl.textContent=a.toca?'Pausar':'Tocar';
+function roda(t){requestAnimationFrame(roda);const dt=Math.min(80,t-ant);const cru=t-ant;ant=t;const a=atual;if(!a||!a.fx||document.hidden)return;
+  if(a.toca){a.x+=dt/(a.e.d*1000)*1000;const f=1000+1900/(a.e.d)*1;if(a.x>f){a.c.style.opacity=0;if(!a.volta)a.volta=setTimeout(()=>{a.x=0;a.volta=0;a.c.style.opacity=1},360);a.x=Math.min(a.x,f+50)}}
+  else if(calmo&&!a.m)return;
+  desenha(a);
+  if(cru<400){a.ms.push(cru);if(a.ms.length>40){const me=a.ms.sort((x,y)=>x-y)[20];a.ms=[];if(me>38&&a.q>.45)a.q*=.76}}}
+const io=new IntersectionObserver(L=>{for(const l of L){const a=P.find(a=>a.cx==l.target);a.vis=l.intersectionRatio*l.intersectionRect.height;if(l.isIntersecting)abre(a)}
+  const m=P.reduce((x,y)=>y.vis>x.vis?y:x);atual=m.vis>0?m:null},{threshold:[0,.15,.3,.45,.6,.75,.9,1],rootMargin:'60px 0px'});
+P.forEach(a=>{io.observe(a.cx);botao(a);
+  a.pl.onclick=()=>{a.toca=!a.toca;if(a.toca&&a.x>=1000)a.x=0;botao(a);atual=a};
+  a.r.oninput=()=>{clearTimeout(a.volta);a.volta=0;a.c.style.opacity=1;a.toca=false;botao(a);a.x=+a.r.value;desenha(a)};
+  const f=a.s.querySelector('.tc');if(!a.cx.requestFullscreen)f.remove();else f.onclick=()=>a.cx.requestFullscreen().catch(()=>{});
+  if(a.e.dedo){const mv=e=>{const b=a.c.getBoundingClientRect();a.m={x:(e.clientX-b.left)/b.width,y:(e.clientY-b.top)/b.height};if(!a.toca)desenha(a)};a.c.onpointermove=mv;a.c.onpointerdown=mv;a.c.onpointerleave=a.c.onpointercancel=()=>{a.m=null;desenha(a)}}});
+let rs;addEventListener('resize',()=>{clearTimeout(rs);rs=setTimeout(()=>P.forEach(a=>a.fx&&desenha(a)),150)});
+requestAnimationFrame(roda);
+let esc=[];try{esc=JSON.parse(localStorage.getItem('efeitos-escolhidos')||'[]')}catch{}
+const mostra=()=>{const l=EF.filter(e=>esc.includes(e.id));$('#lista').textContent=l.length?l.map(e=>e.n).join('\n'):'Nenhum ainda. Marque “Quero este” nos efeitos que gostar.';return l};
+EF.forEach(e=>{const i=$('#q-'+e.id);i.checked=esc.includes(e.id);i.onchange=()=>{esc=esc.filter(x=>x!=e.id);if(i.checked)esc.push(e.id);try{localStorage.setItem('efeitos-escolhidos',JSON.stringify(esc))}catch{}mostra()}});mostra();
+$('#cop').onclick=async()=>{const l=mostra(),b=$('#cop');if(!l.length)return;try{await navigator.clipboard.writeText('Quero estes efeitos: '+l.map(e=>e.n).join(', '));b.textContent='Copiado'}catch{b.textContent='Selecione e copie acima'}setTimeout(()=>b.textContent='Copiar lista',2200)};
+}</script></body></html>
