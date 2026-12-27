@@ -48,7 +48,7 @@ label.q{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-wei
 label.q input{width:24px;height:24px;margin:0;accent-color:#111}:root[data-theme=dark] label.q input{accent-color:var(--am)}
 @media(min-width:860px){.info{grid-template-columns:1fr 1fr}header{grid-template-columns:1fr 1fr;align-items:end}nav{grid-column:1/-1}}
 @media(max-width:600px){.palco{aspect-ratio:1/1.02;margin-inline:-16px;width:auto}dl{grid-template-columns:repeat(3,auto)}}
-.parte{font-size:clamp(34px,5vw,56px);border-top:3px solid var(--ink);padding-top:14px;margin-top:8px}.sub{color:var(--mut);margin-top:10px}#video{padding-top:clamp(20px,4vw,50px)}.min{color:var(--mut);font-size:15px;margin-top:4px}select{font:inherit;font-weight:700;min-height:44px;min-width:92px;padding:0 10px;color:inherit;background:var(--bg);border:1.5px solid var(--ink);border-radius:0}#fim{background:var(--pl)}#fim>div{max-width:1240px;margin:auto;padding:clamp(28px,4vw,56px) max(16px,3vw)}
+.parte{font-size:clamp(34px,5vw,56px);border-top:3px solid var(--ink);padding-top:14px;margin-top:8px}.sub{color:var(--mut);margin-top:10px}#video{padding-top:clamp(20px,4vw,50px)}.min{color:var(--mut);font-size:15px;margin-top:4px}select{font:inherit;font-weight:700;min-height:44px;min-width:92px;padding:0 10px;color:inherit;background:var(--bg);border:1.5px solid var(--ink);border-radius:0}#sites{padding-block:clamp(20px,4vw,50px)}#ls{list-style:none;padding:0;margin:20px 0 0}#ls li{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;padding:16px 0;border-bottom:1px solid var(--li)}#ls .nota{grid-row:span 3;align-self:start;font-size:24px}#ls a{font-size:22px;font-weight:700;line-height:1.2}#ls span:last-child{color:var(--mut);font-size:15px}#fim{background:var(--pl)}#fim>div{max-width:1240px;margin:auto;padding:clamp(28px,4vw,56px) max(16px,3vw)}
 #fim ul{list-style:none;padding:0;margin:18px 0 0;border-top:1.5px solid var(--ink)}#fim li{display:grid;grid-template-columns:3.2em 1fr;gap:2px 12px;padding:10px 0;border-bottom:1px solid var(--li)}
 #fim li span{grid-column:2;color:var(--mut);font-size:15px}#fim li b{font-variant-numeric:tabular-nums}
 #esc{padding-block:clamp(26px,4vw,54px)}#lista{margin:12px 0 16px;white-space:pre-line;color:var(--mut);max-width:none}
@@ -59,7 +59,7 @@ footer{padding-block:20px 48px;color:var(--mut);font-size:15px}
 <p>Quatro que você salvou e 26 novos, quase todos tirados do seu vídeo e refeitos do zero, só com letra, forma, cor e luz. Arraste a barra para andar no efeito com a mão, como a rolagem faria.</p>
 <nav id="ind" aria-label="Lista de efeitos"></nav></header>
 <main><h2 class="parte" id="ficam">Os quatro que ficaram</h2><div id="m1"></div>
-<div id="video"><h2 class="parte">Vindos do vídeo</h2><p class="sub">O número ao lado do nome é a minha nota. A sua vale mais: dê de 0 a 10 em cada um.</p></div><div id="m2"></div><!--SITES--></main>
+<div id="video"><h2 class="parte">Vindos do vídeo</h2><p class="sub">O número ao lado do nome é a minha nota. A sua vale mais: dê de 0 a 10 em cada um.</p></div><div id="m2"></div><div id="sites"><h2 class="parte">Sites para estudar na fonte</h2><p class="sub">De 27 indicações avaliadas, estes sete sites passaram de 8. Abra no computador e olhe só o que está escrito. A nota é da busca; a sua manda.</p><ul id="ls"></ul><p class="sub" id="ls2"></p></div></main>
 <div id="esc"><h2>Suas notas</h2><p id="lista">Nenhuma ainda.</p><button id="cop" type="button">Copiar notas</button></div>
 <footer><p>Os minutos são da gravação de tela que você mandou. Nenhuma imagem, marca ou código dos vídeos foi usado; só o movimento serviu de referência. Conferido em navegador de computador e em formato de celular, ainda sem teste em aparelho de verdade.</p></footer>
 <script>const FOTOS=/*FOTOS*/;</script>
@@ -68,11 +68,12 @@ footer{padding-block:20px 48px;color:var(--mut);font-size:15px}
 <script>
 {const $=s=>document.querySelector(s),vg=(n,c=1)=>n.toFixed(c).replace('.',','),calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const EF=[...FICA,...VIDEO];const it=e=>`<a href="#${e.id}"><b>${e.no?vg(e.no):'✓'}</b>${e.n}</a>`;
-$('#ind').innerHTML=EF.map(it).join('');
+$('#ind').innerHTML=EF.map(it).join('')+'<a href="#sites"><b>+7</b>Sites para estudar na fonte</a>';
 const card=e=>`<section id="${e.id}"><div class="palco"><canvas role="img" aria-label="Demonstração: ${e.n}. ${e.o}"></canvas></div>
 <div class="ctl"><button type="button" class="pl">Pausar</button><input type="range" id="r-${e.id}" min="0" max="1000" value="0" aria-label="Andamento do efeito ${e.n}"><button type="button" class="tc">Tela cheia</button></div>
 <div class="info"><div><div class="cab"><div><h2>${e.n}</h2>${e.m?`<p class="min">${/^\d/.test(e.m)?'No vídeo: '+e.m:e.m}</p>`:''}</div>${e.no?`<span class="nota" aria-label="Minha nota: ${vg(e.no)}">${vg(e.no)}</span>`:''}</div></div>
 <div class="par"><p class="oq" style="margin:0;color:var(--ink)">${e.o}</p>${e.dedo?'<p>Passe o mouse ou o dedo na tela.</p>':''}<div><h3>Como foi feito</h3><p>${e.f}</p></div><label class="q" style="margin:0">Sua nota <select id="q-${e.id}"><option value="">–</option>${[10,9,8,7,6,5,4,3,2,1,0].map(k=>`<option>${k}</option>`).join('')}</select></label></div></div></section>`;
+$('#ls').innerHTML=SITES.map(s=>`<li><span class="nota">${vg(s[0])}</span><a href="${s[2]}" target="_blank" rel="noopener">${s[1]}</a><span>${s[3]}</span><span>${s[4]}</span></li>`).join('');$('#ls2').innerHTML='Ficaram perto: '+SITES2.map(s=>`<a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a> (${s[2]})`).join('; ')+'.';
 $('#m1').innerHTML=FICA.map(card).join('');$('#m2').innerHTML=VIDEO.map(card).join('');
 
 const P=EF.map(e=>{const s=document.getElementById(e.id),c=s.querySelector('canvas');return{e,s,c,cx:s.querySelector('.palco'),r:s.querySelector('input[type=range]'),pl:s.querySelector('.pl'),x:calmo?600:0,toca:!calmo,q:1,m:null,vis:0,ms:[]}});

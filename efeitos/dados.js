@@ -30,3 +30,12 @@ const VIDEO=[
 {id:'mergulho',n:'Do espaço ao centro da arena',m:'6:38',d:9,no:7.5,o:'A câmera cai do espaço, fura as nuvens, passa pela cidade acesa e para no centro.',f:'Três escalas emendadas por nuvem e velocidade.'},
 {id:'detalhes',n:'Seis detalhes que reagem',m:'2:14',d:12,no:7.5,o:'Contador que rola, botão elástico, texto que se decifra, leque, confirmação que se desenha e lista que dobra.',f:'Movimentos pequenos, com mola e peso. São o acabamento de um site caro.'},
 {id:'neve',n:'Neve que vira o nome',m:'2:04',d:10,no:7.5,o:'A neve para no ar, se junta no nome, brilha e estoura abrindo a cena.',f:'3.400 flocos, cada um com um ponto da letra como destino.'}];
+const SITES=[
+[8.7,'KPRverse','https://kprverse.com/','A abertura. Traços pretos se multiplicam, engordam e se fundem nas letras. Uma fenda abre dentro da letra e já é a página.','Só no computador; no celular ele pede uma tela maior.'],
+[8.5,'Ellusion Creative','https://ellusioncreative.com/','A bola de papel que se abre e vira a página. O papel monta o nome, as cores, o notebook e o celular, sem corte.','Demora a carregar. Tem versão para celular.'],
+[8.5,'Oryzo','https://oryzo.ai/','Um círculo que nunca sai da tela: vira desenho, objeto, foto e, no fim, a letra O do nome.','A abertura funciona no celular; o resto não foi conferido lá.'],
+[8.5,'Wodniack','https://wodniack.dev/','A palavra apertada dentro de uma cápsula. Ela estoura, vira a tela inteira, e as letras se abrem em ondas.','É o mais perto do seu “texto vira página”.'],
+[8.3,'Casa di Solare','https://casadisolare.com/','O arco do logo vira janela, a janela vira sol, e o sol constrói o lugar enquanto o nome se escreve.','A abertura fica bonita no celular.'],
+[8.3,'Demo Festival','https://demofestival.com/','Letras que disputam espaço como borracha: uma cresce e espreme as outras.','Só preto e branco. Prova que movimento sozinho segura.'],
+[8.2,'Horeca Social','https://www.horeca-social.com/en','A palavra cresce até uma letra tomar a tela, e a cor dela vira o fundo da próxima parte.','Role devagar logo depois do começo.']];
+const SITES2=[['Dropbox Design','https://www.dropbox.design','as linhas do logo viram a planta da página'],['SuperPlay','https://www.superplay.co/','a frase engole a tela e abre o próximo mundo'],['PushButton','https://pushbutton.sg/','duas letras viram o dedo que aperta o botão'],['EPIC','https://www.epic.net/en/','o parágrafo se solta em ondas e sobra o lema'],['MANA','https://manayerbamate.com/','a lata tomba e vira o mundo em volta']];
