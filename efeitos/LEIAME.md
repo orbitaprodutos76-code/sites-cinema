@@ -1,11 +1,9 @@
-# Efeitos de site (em construção)
+# Efeitos de site
 
-Biblioteca de efeitos em movimento, cada um isolado, feitos em código nosso. A referência é só o movimento; nenhuma imagem, marca ou código de terceiros.
+Trinta efeitos em movimento, cada um isolado, em código nosso. A referência é só o movimento; nenhuma imagem, marca ou código de terceiros. `three.min.js` é a biblioteca Three.js r128 (licença MIT).
 
-- `fx.js`: os 4 mantidos são `pedra`, `letras` (NOITE), `papel` e `relevo` (LUZ). Os outros deste arquivo foram reprovados e saem da página.
-- `fx2.js`: massa (texto vira página), traco, atras, laco, ingresso, mundos, rasgo, dianoite, tema, rastro, comercial, quadro, neve.
-- `fx4.js`: mergulho, tunel, lente, vidro, cortes, detalhes.
-- `fx3.js` (3D): carga, estrada, blocos, corrente, roda, camadas, predio. Escritos, ainda sem conferência visual.
-- Total: 4 + 26 = 30.
-- Testar: `python3 -m http.server 8123` nesta pasta e `node shot.js <efeitos> 640 360 <andamentos>`.
+- `fx.js`: pedra, letras (NOITE), papel, relevo (LUZ). São os quatro que o senhor salvou.
+- `fx2.js`: desenho em duas dimensões e texto que vira página. `fx4.js`: luz, vidro e cortes. `fx3.js`: 3D leve.
+- `dados.js`: nomes, minuto no vídeo, descrição e nota. `base.html`: a página. `build.py` junta tudo em `../saida/`.
 - Cada efeito devolve `draw(p, t, m)`: andamento de 0 a 1, tempo em segundos, ponteiro ou nulo.
+- Testar um efeito: `python3 -m http.server 8123` nesta pasta e `node shot.js <efeitos> 640 360 0,.5,1`.
