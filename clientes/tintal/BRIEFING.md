@@ -2,8 +2,8 @@
 
 Marca inventada, para mostrar a prospects e trocar pelo nome do cliente.
 
-- **Conceito:** cada letra do nome é uma lata de tinta. A pessoa molha o cursor numa letra e pinta a casa.
-- **Paleta:** branco quente + coral `#ff5a36`, amarelo `#f7b21b`, azul `#1a3bd0`, verde `#0f8a5f`, rosa `#f588ad`, turquesa `#12a5c4`. Cada cena tem a sua cor.
+- **Conceito:** a tinta do nome pinta a casa. A pessoa pinta com o cursor e escolhe a cor.
+- **Paleta:** branco quente, azul `#1a3bd0` no comando, apoio em verde `#1c5a47`, terracota `#b9563a` e ocre `#dfa32a`. **Uma cor de tinta por vez.** Seis cores juntas foi testado e reprovado (pouco profissional).
 - **Fonte:** Archivo (uma família só).
 - **Ordem das cenas:** abertura, linha de tinta, troca de cor, partes da casa, dentro de casa, antes e depois, avaliações, orçamento.
 - **Regra de vida:** nada parado e quase tudo responde ao mouse ou ao dedo. Sem interação, a tinta brinca sozinha.

@@ -1,6 +1,6 @@
 from casa import *
 import sys
-AZ,AM,VE='#1a3bd0','#f4b01e','#17694a';W,H=2400,1350
+AZ,AM,VE='#1a3bd0','#dfa32a','#1c5a47';W,H=2400,1350
 CO,PK,TQ='#ff5a36','#f588ad','#12a5c4'
 fundo=lambda c:np.ones((H,W,3),np.float32)*hexc(c)*(.97+.05*ruido(H,W,700,2,3))[...,None]
 Y0,X0=np.mgrid[0:CH,0:CW].astype(np.float32)
@@ -30,11 +30,11 @@ if cena=='a1':
 if cena=='a2':
   t,_,b=nome(W,H,['TINTAL'],547,165,0,0);a=junta(t,10,.47);g,al=tinta(a,AZ,64,1.1);salva('a2.png',poe(comp(parede_lisa(H,W),g,al),casa,.735,W/2+225,H+330,W,H))
 if cena=='p':
-  base,m,q=porta(AM);pin=pintada(AZ);pin=pin*(1-m)+q*m;salva('p.png',poe(fundo(PK),pin,1.03,W/2+470,H+10,W,H))
+  base,m,q=porta(AM);pin=pintada(AZ);pin=pin*(1-m)+q*m;salva('p.png',poe(parede_lisa(H,W),pin,1.03,W/2+470,H+10,W,H))
 if cena=='i':
   # sala: parede, sol da janela, rodapé e chão
   par2=parede_lisa(H,W)*.985;x=np.arange(W,dtype=np.float32)[None,:];y=np.arange(H,dtype=np.float32)[:,None]
-  fx=ruido(400,3000,9,3,5);f2=ruido(400,3000,2.5,2,6);c=hexc('#0f8a5f');k=np.zeros((H,W),np.float32);tex=np.zeros((H,W),np.float32)
+  fx=ruido(400,3000,9,3,5);f2=ruido(400,3000,2.5,2,6);c=hexc('#1c5a47');k=np.zeros((H,W),np.float32);tex=np.zeros((H,W),np.float32)
   for i in range(8):
     xa=1010+i*176;top=150+[0,14,-10,20,4,-14,10,0][i];fim=[1400,1400,1400,1400,1400,1120,760,0][i]
     if not fim:continue
@@ -49,14 +49,14 @@ if cena=='i':
   sol=cv2.GaussianBlur(sol.astype(np.float32)/255,(0,0),7);amb=.84+.05*np.clip(1-x/W,0,1);o=o*(amb+.24*sol)[...,None]*(1+np.array([.03,.0,-.05])*sol[...,None])
   yr=1130;ch=np.clip((y-yr)/1.5,0,1);rod=np.ones((H,W,3))*np.array([.955,.95,.93])*(.88+.10*np.exp(-((y-yr-14)/7)**2)-.10*np.exp(-((y-yr-2)/3)**2)-.16*np.exp(-((y-yr-38)/3)**2)-.10*np.clip((y-yr-60)/60,0,1))[...,None];o=o*(1-ch[...,None])+rod*ch[...,None]
   yp=1236;v=np.clip((y-yp)/(H-yp),0,1);z=1/(.30+v);wx=(x-1200)*z/1.5;tb=np.floor((v*0+z)*5.2);gr=ruido(H,W,60,3,90);mad=np.array([.66,.47,.30])*(.86+.16*np.sin(tb*7.3)*.5+.22*(gr-.5)+.10*(ruido(H,W,4,2,91)-.5))[...,None];jun=np.exp(-((z*5.2-tb)/.045)**2);mad=mad*(1-.4*jun[...,None])*(.72+.3*v)[...,None];ch=np.clip((y-yp)/1.5,0,1)[...,None];o=o*(1-ch)+mad*ch;o=o*(1-.35*np.exp(-np.clip(y-yp,0,None)/16)*(y>yp))[...,None]
-  o=rolinho(np.clip(o,0,1),1010+6*176,770,'#0f8a5f',206,100,H,W);salva('i.png',np.clip(o,0,1))
+  o=rolinho(np.clip(o,0,1),1010+6*176,770,'#1c5a47',206,100,H,W);salva('i.png',np.clip(o,0,1))
 if cena=='d':
   L=casa.mean(2);g=ruido(CH,CW,60,5,21);g2=ruido(CH,CW,9,4,22);tab=ruido(CH,CW,26,3,23);g3=cv2.resize(ruido(CH,CW//5,8,4,24),(CW,CH));des=np.clip((g*.45+g3*.55-.645+.06*np.clip((Y0-300)/900,0,1))/.03,0,1)*par
   v=pinta('#c3bca6');mad=np.array([.50,.45,.39])*np.clip(L/.9,0,1.1)[...,None]*(.8+.5*(tab-.5))[...,None];v=v*(1-des[...,None]*.85)+mad*des[...,None]*.85;v=v*(1-.16*np.clip((g-.45)*3,0,1)*par)[...,None];v=v*np.array([.95,.95,.94])
-  s=.90;cx=W/2+300;div=(1290-cx)/s+1358;k=np.clip((div-X0)/2+.5,0,1)[...,None];pin=v*(1-k)+pintada(AM)*k;o=poe(fundo(TQ),pin,s,cx,H-40,W,H);salva('d.png',o)
+  s=.90;cx=W/2+300;div=(1290-cx)/s+1358;k=np.clip((div-X0)/2+.5,0,1)[...,None];pin=v*(1-k)+pintada(AZ)*k;o=poe(parede_lisa(H,W),pin,s,cx,H-40,W,H);salva('d.png',o)
 if cena=='o':
-  bg=np.ones((H,W,3),np.float32)*hexc(AM)*(.97+.05*ruido(H,W,700,2,3))[...,None]
-  o=poe(bg,pintada(AZ),.70,690,H-60,W,H);salva('o.png',np.clip(o,0,1))
+  bg=np.ones((H,W,3),np.float32)*hexc(AZ)*(.97+.05*ruido(H,W,700,2,3))[...,None]
+  o=poe(bg,pintada(AM),.70,690,H-60,W,H);salva('o.png',np.clip(o,0,1))
 if cena in('m1','m2','m3'):
   W,H=1170,2532
   if cena=='m1':
