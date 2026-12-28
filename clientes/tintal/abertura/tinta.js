@@ -6,7 +6,7 @@ const PALETA=['#1a3bd0','#1c5a47','#b9563a','#dfa32a'];let cur=0;
 const hex=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16)/255),COR=PALETA.map(hex);
 const $=i=>document.getElementById(i),hero=$('h'),cv=$('t'),calmo=matchMedia('(prefers-reduced-motion:reduce)').matches,teste=location.hash=='#teste';
 const gl=cv.getContext('webgl2',{alpha:false,antialias:false,powerPreference:'high-performance'});
-const semGL=()=>{const i=new Image;i.src='parada.jpg';i.alt='';i.className='foto';cv.replaceWith(i);hero.classList.add('vai')};
+const semGL=()=>{if(window.levar){window.levar();return}const i=new Image;i.src='parada.jpg';i.alt='';i.className='foto';cv.replaceWith(i);hero.classList.add('vai')};
 if(!gl||!(gl.getExtension('EXT_color_buffer_float')||gl.getExtension('EXT_color_buffer_half_float')))semGL();else{
 const lim=(v,a,b)=>v<a?a:v>b?b:v,mix=(a,b,t)=>a+(b-a)*t,sua=t=>(t=lim(t,0,1))*t*(3-2*t),expo=t=>t>=1?1:1-2**(-10*t),R=(a,b)=>a+Math.random()*(b-a);
 // ---------- shaders
@@ -107,7 +107,7 @@ function letras(){ // desenha o nome, mede a distância até a borda e vira volu
   if(tx)gl.deleteTexture(tx);tx=tex(w,h,gl.RGBA16F,gl.RGBA,gl.FLOAT,D);const velho=nome.L;nome={L,TR:[0,topo-pad,W,h/e],alt,topo,px,o,w,h,e,base:L[0].base,f:lim(px/273,vert?.66:.6,1.5)};if(velho)L.forEach(l=>l.ench=1)
 }
 function mede(){
-  const w=hero.clientWidth,h=hero.clientHeight;if(!w)return;W=w;Hh=h;vert=W/Hh<.8;dpr=Math.min(devicePixelRatio||1,vert?2:1.5)*qual;cv.width=Math.round(W*dpr);cv.height=Math.round(Hh*dpr);
+  const w=hero.clientWidth,h=hero.clientHeight;if(!w)return;W=w;Hh=h;vert=W/Hh<.8;dpr=Math.min(devicePixelRatio||1,1.5,Math.sqrt(2.1e6/(W*Hh)))*qual;cv.width=Math.round(W*dpr);cv.height=Math.round(Hh*dpr);
   const e=Math.min(1,1300/W,vert?1.5:1);e1=1/e;for(const a of[F0,F1,S0,GA,GB])solta(a);const fw=Math.ceil(W*e),fh=Math.ceil(Hh*e);e1=W/fw;F0=alvo(fw,fh,1);F1=alvo(fw,fh,1);S0=alvo(Math.ceil(W/4),Math.ceil(Hh/4));const gw=vert?72:140,gh=Math.round(gw*Hh/W);GA=alvo(gw,gh,1);GB=alvo(gw,gh,1);got.length=0;{const b=hero.querySelector('h1'),n=b.parentNode;fala=[vert?W:n.offsetLeft+b.offsetWidth+14,n.offsetTop+b.offsetTop]}
   if(vert){casa.s=Math.min(W/1773,Hh*.0003);casa.cx=W/2;casa.y=fala[1]-12}else{casa.s=Math.min(.685*Hh/1258,.60*W/1756);casa.cx=W*.594;casa.y=Hh*.935}letras()
 }
@@ -137,7 +137,7 @@ function pincela(x,y,x2,y2,c){const a=fonte(x,y),b=fonte(x2,y2),d=Math.hypot(b[0
 let pinc=0;
 // ---------- mão: ponteiro de verdade ou piloto automático
 const mao={x:-200,y:-200,vx:0,vy:0,c:COR[0],cv:[...COR[0]],viva:0,ult:-9,r:0,an:0},rabo=Array.from({length:6},()=>({x:-200,y:-200})),pil={f:0,t:0,l:2,x:0,y:0,on:false};
-const cssCor=c=>{const l=.299*c[0]+.587*c[1]+.114*c[2],s=document.documentElement.style;s.setProperty('--c','rgb('+c.map(v=>Math.round(v*255))+')');s.setProperty('--on',l>.47?'#10131c':'#fff')};
+const cssCor=c=>{window.corViva=c;const l=.299*c[0]+.587*c[1]+.114*c[2],s=document.documentElement.style;s.setProperty('--c','rgb('+c.map(v=>Math.round(v*255))+')');s.setProperty('--on',l>.47?'#10131c':'#fff')};
 const naLetra=(x,y)=>{const n=nome;if(!n.L)return-1;const u=x*n.e|0,v=(y-n.TR[1])*n.e|0;if(u<0||v<0||u>=n.w||v>=n.h||n.o[v*n.w+u]<4)return-1;let b=-1;n.L.forEach((l,i)=>{if(x>=l.x0-2&&x<=l.x1+2&&(n.L.at(-1).linha==0||Math.abs(y-l.base+n.alt/2)<n.alt*.6))b=i});return b};
 let prox=0,mudaT=0,feito=0;const bts=[...document.querySelectorAll('[data-c]')];
 function marca(i){cssCor(COR[i]);bts.forEach((b,k)=>b.setAttribute('aria-pressed',k==i))}
@@ -198,9 +198,9 @@ img('folhas.webp').then(i=>folhas=timg(i));
 let ant=0,vis=true,som=0,qn=0;
 function anda(dt,so){let r=dt;while(r>1e-4){const d=Math.min(r,1/60);passo(d);gelat(d);r-=d}if(!so)desenha();if(T>2&&!pront){pront=1;hero.classList.add('vai')}}
 function parado(){if(!nome.L||!ligC)return;nome.L.forEach(l=>{l.ench=1;l.cheio=1});T=9;casa.sobe=0;casa.ok=1;casa.t0=1;casa.b=casa.p=1;derrama(COR[cur],560,2160,{y:1500});passoCasa(.1);desenha();hero.classList.add('vai')}
-function laco(t){if(!vis||document.hidden){ant=0;requestAnimationFrame(laco);return}const dt=ant?Math.min((t-ant)/1000,.05):1/60;if(ant&&T>1){som+=t-ant;if(++qn==50){const m=som/50;if(m>24&&qual>.5){qual*=.8;dpr=Math.min(devicePixelRatio||1,vert?2:1.5)*qual;cv.width=Math.round(W*dpr);cv.height=Math.round(Hh*dpr)}som=qn=0}}ant=t;anda(dt);requestAnimationFrame(laco)}
+function laco(t){if(window.LEVE)return;if(!vis||document.hidden){ant=0;requestAnimationFrame(laco);return}const dt=ant?Math.min((t-ant)/1000,.05):1/60;if(ant&&T>.25){som+=t-ant;if(++qn==(T<2.5?16:50)){const m=som/qn;if(m>60||m>30&&qual<=.55){window.levar?.();return}if(m>22&&qual>.5){qual*=.8;dpr=Math.min(devicePixelRatio||1,1.5,Math.sqrt(2.1e6/(W*Hh)))*qual;cv.width=Math.round(W*dpr);cv.height=Math.round(Hh*dpr)}som=qn=0}}ant=t;anda(dt);requestAnimationFrame(laco)}
 new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(hero);
-cv.addEventListener('webglcontextlost',e=>{e.preventDefault();semGL()});
+cv.addEventListener('webglcontextlost',e=>{e.preventDefault();if(!window.LEVE)window.levar?window.levar():semGL()});
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(hero.clientWidth!=W||Math.abs(hero.clientHeight-Hh)>90){mede();if(calmo)parado()}},160)});
 marca(0);document.fonts.load('900 100px Nome').catch(()=>0).then(()=>{mede();if(calmo)parado();else if(teste)window.__anda=anda,window.__e={muda,mao,casa,nome:()=>nome,toca,aponta:(x,y)=>{alvoM=[x,y];mao.viva=1;mao.ult=T;pil.on=false}};else requestAnimationFrame(laco)});
 }}

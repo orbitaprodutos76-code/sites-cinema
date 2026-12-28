@@ -7,10 +7,12 @@ Marca inventada, para mostrar a prospects e trocar pelo nome do cliente.
 - **Fonte:** Archivo (uma família só).
 - **Ordem das cenas:** abertura, linha de tinta, troca de cor, partes da casa, dentro de casa, antes e depois, avaliações, orçamento.
 - **Regra de vida:** nada parado e quase tudo responde ao mouse ou ao dedo. Sem interação, a tinta brinca sozinha.
+- **Celular nunca calcula tinta ao vivo.** A primeira versão travou num celular real. Celular, tablet e aparelho fraco usam `leve.js` (vídeo curto e imagens prontas). O computador usa `tinta.js` e `linha.js` e cai sozinho para a leve se ficar lento.
+- **Já reprovado:** seis cores juntas e nome em fita de pintor.
 - **Sempre à vista:** botão de orçamento e WhatsApp.
 
 ## Pastas
-- `abertura/`: teste vivo da cena 1 (abrir por servidor local). `#RIVERA` no fim do endereço troca o nome.
+- `abertura/`: cenas 1 e 2 funcionando (abrir por servidor local). `#RIVERA` no fim do endereço troca o nome.
 - `storyboard/`: as oito cenas em imagem.
 - `fontes/`: imagens de origem e scripts que geram os quadros.
 
