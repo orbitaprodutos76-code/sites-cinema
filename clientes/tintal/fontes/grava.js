@@ -42,7 +42,7 @@ const FAI=C+`uniform sampler2D N;uniform vec3 cor;uniform vec4 z;void main(){vec
 const VS=`#version 300 es
 layout(location=0)in vec4 a;layout(location=1)in vec4 b;out vec2 q;flat out vec4 K;void main(){q=vec2(gl_VertexID&1,gl_VertexID>>1)*2.-1.;K=b;gl_Position=vec4((a.xy+q*a.z*1.25)/vec2(2720,1536.8)*2.-1.,0,1);}`;
 const CAR=C+`in vec2 q;flat in vec4 K;void main(){float n=ns(gl_FragCoord.xy*.09)*.6+ns(gl_FragCoord.xy*.3)*.4;float d=length(q)*1.25+(n-.5)*.34*K.a;float a=clamp((1.-d)*14.,0.,1.);if(a<=0.)discard;o=vec4(K.rgb*a,a);}`;
-const FIM=C+CASA+`uniform sampler2D F,S,X,Q,Z,L;uniform float dpr,casaOk,folha;uniform vec2 m,TB;uniform vec3 cg[18];uniform vec3 mao;uniform vec4 luz;
+const FIM=C+CASA+`uniform sampler2D F,S,X,Q,Z,L;uniform float dpr,casaOk,folha;uniform int modo;uniform vec2 m,TB;uniform vec3 cg[18];uniform vec3 mao;uniform vec4 luz;
 float hf(vec2 p){return 32.*pow(texture(F,p/W).a,.33333);}
 float cx(vec2 r,vec2 c,vec2 s,float k){vec2 d=abs(r-c)/s;return 1./(1.+exp((max(d.x,d.y)-1.)*k));}
 vec3 tinta(vec3 c,vec2 g,vec2 p){g+=vec2(ns(p*.013+tm*.21)-ns(p*.013+vec2(.7,0)+tm*.21),ns(p*.013+tm*.21)-ns(p*.013+vec2(0,.7)+tm*.21))*.55;
@@ -61,10 +61,10 @@ vec3 hs=min(texture(Z,clamp(hu,.002,.998)).rgb/vec3(.973,.957,.922),vec3(1));
 vec2 so=texture(S,(p-vec2(11,15))/W).rg,so2=texture(S,(p-vec2(3,5))/W).rg;float sb=max(so.r*.30,so2.r*.20);sb=max(sb,texture(S,(p-vec2(15,8))/W).g*.20*casaOk*(1.-k));
 col*=1.-sb*vec3(.86,.90,1.);col*=mix(vec3(1),hs,k*(1.-lat)*fb*casaOk);if(hp.y>yg)col*=1.-casaOk*(.045*clamp((hp.y-yg)/300.,0.,1.)+.05*exp(-(hp.y-yg)/40.)*clamp(1.-abs(hp.x-1358.)/1500.,0.,1.));
 // nome
-float h=hf(p);if(h>2.){float a=smoothstep(2.6,4.9,h);float e=1.4;vec2 g=vec2(hf(p+vec2(e,0))-hf(p-vec2(e,0)),hf(p+vec2(0,e))-hf(p-vec2(0,e)))/(2.*e);vec4 f=texture(F,p/W);vec3 c=f.rgb/max(f.a,1e-6);
+float h=hf(p);if(modo==1){float e=1.2;vec2 g=vec2(hf(p+vec2(e,0))-hf(p-vec2(e,0)),hf(p+vec2(0,e))-hf(p-vec2(0,e)))/(2.*e)*smoothstep(1.,9.,h+3.);vec3 n=normalize(vec3(-g*1.9,1.));float a=smoothstep(2.6,4.9,h);o=vec4(mix(vec2(.5),n.xy*.5+.5,smoothstep(.6,2.6,h)),a,1);return;}if(h>2.&&modo!=2){float a=smoothstep(2.6,4.9,h);float e=1.4;vec2 g=vec2(hf(p+vec2(e,0))-hf(p-vec2(e,0)),hf(p+vec2(0,e))-hf(p-vec2(0,e)))/(2.*e);vec4 f=texture(F,p/W);vec3 c=f.rgb/max(f.a,1e-6);
 col=mix(col,tinta(c,g*smoothstep(1.,9.,h+3.),p)*(1.-fo*.10),a);}
 // casa
-if(hu.x>0.&&hu.x<1.&&hu.y>0.&&hu.y<1.&&casaOk>.5){vec2 w=vec2(0);float sebe=smoothstep(1188.,1215.,hp.y)*step(hp.y,1372.)*(step(hp.x,1100.)+step(1615.,hp.x));w.x=sebe*((ns(hp*.022+vec2(tm*.9,0))-.5)*11.+(ns(hp*.07-vec2(tm*1.7,0))-.5)*5.);
+if(hu.x>0.&&hu.x<1.&&hu.y>0.&&hu.y<1.&&casaOk>.5&&modo!=2){vec2 w=vec2(0);float sebe=smoothstep(1188.,1215.,hp.y)*step(hp.y,1372.)*(step(hp.x,1100.)+step(1615.,hp.x));w.x=sebe*((ns(hp*.022+vec2(tm*.9,0))-.5)*11.+(ns(hp*.07-vec2(tm*1.7,0))-.5)*5.);
 vec2 u=(hp+w)/vec2(2720,1536);vec3 M=texture(X,u).rgb,c=texture(Z,u).rgb;float Y=dot(c,vec3(.3333));
 if(M.r>.01){vec2 ru=u+vec2(ns(hp*.09)-.5,ns(hp*.09+9.)-.5)*.0016;vec4 t=texture(Q,ru);if(t.a>.004){vec3 q=t.rgb/t.a;float kk=clamp(Y/.90,0.,1.15);vec3 r=q*pow(kk,1.25)+clamp(kk-.93,0.,1.)*.22;r=r*.94+.06*kk*vec3(1,.97,.9);
 vec4 b=texture(Q,ru+vec2(0,7./1536.)),d=texture(Q,ru-vec2(0,6./1536.));float lb=clamp(length(b.rgb-t.rgb)*1.6,0.,1.),sh=clamp(length(d.rgb-t.rgb)*1.4,0.,1.);r+=lb*vec3(.10,.105,.11);r*=1.-.20*sh;c=mix(c,r,M.r*t.a);}
@@ -202,5 +202,5 @@ function laco(t){if(!vis||document.hidden){ant=0;requestAnimationFrame(laco);ret
 new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(hero);
 cv.addEventListener('webglcontextlost',e=>{e.preventDefault();semGL()});
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(hero.clientWidth!=W||Math.abs(hero.clientHeight-Hh)>90){mede();if(calmo)parado()}},160)});
-marca(0);document.fonts.load('900 100px Nome').catch(()=>0).then(()=>{mede();if(calmo)parado();else if(teste)window.__anda=anda,window.__e={muda,pinta:i=>{nome.L.forEach(l=>l.cor=i);got.forEach(g=>g.c=[...COR[i]]);cur=prox=i;gl.bindFramebuffer(gl.FRAMEBUFFER,PC.b);gl.clearColor(...COR[i],1);gl.clear(gl.COLOR_BUFFER_BIT);desenha()},mao,casa,nome:()=>nome,toca,aponta:(x,y)=>{alvoM=[x,y];mao.viva=1;mao.ult=T;pil.on=false}};else requestAnimationFrame(laco)});
+marca(0);document.fonts.load('900 100px Nome').catch(()=>0).then(()=>{mede();if(calmo)parado();else if(teste)window.__anda=anda,window.__e={muda,despeja:q=>{gl.useProgram(pg.fim.p);gl.uniform1i(pg.fim.u.modo,q);desenha();return[...orig(),casa.s*cam.s,cam.x,cam.y]},pinta:i=>{nome.L.forEach(l=>l.cor=i);got.forEach(g=>g.c=[...COR[i]]);cur=prox=i;gl.bindFramebuffer(gl.FRAMEBUFFER,PC.b);gl.clearColor(...COR[i],1);gl.clear(gl.COLOR_BUFFER_BIT);desenha()},mao,casa,nome:()=>nome,toca,aponta:(x,y)=>{alvoM=[x,y];mao.viva=1;mao.ult=T;pil.on=false}};else requestAnimationFrame(laco)});
 }}

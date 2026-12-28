@@ -137,13 +137,13 @@ function pincela(x,y,x2,y2,c){const a=fonte(x,y),b=fonte(x2,y2),d=Math.hypot(b[0
 let pinc=0;
 // ---------- mão: ponteiro de verdade ou piloto automático
 const mao={x:-200,y:-200,vx:0,vy:0,c:COR[0],cv:[...COR[0]],viva:0,ult:-9,r:0,an:0},rabo=Array.from({length:6},()=>({x:-200,y:-200})),pil={f:0,t:0,l:2,x:0,y:0,on:false};
-const cssCor=c=>{window.corViva=c;const l=.299*c[0]+.587*c[1]+.114*c[2],s=document.documentElement.style;s.setProperty('--c','rgb('+c.map(v=>Math.round(v*255))+')');s.setProperty('--on',l>.47?'#10131c':'#fff')};
+const cssCor=c=>{window.corViva=c;window.corIdx=COR.indexOf(c);const l=.299*c[0]+.587*c[1]+.114*c[2],s=document.documentElement.style;s.setProperty('--c','rgb('+c.map(v=>Math.round(v*255))+')');s.setProperty('--on',l>.47?'#10131c':'#fff')};
 const naLetra=(x,y)=>{const n=nome;if(!n.L)return-1;const u=x*n.e|0,v=(y-n.TR[1])*n.e|0;if(u<0||v<0||u>=n.w||v>=n.h||n.o[v*n.w+u]<4)return-1;let b=-1;n.L.forEach((l,i)=>{if(x>=l.x0-2&&x<=l.x1+2&&(n.L.at(-1).linha==0||Math.abs(y-l.base+n.alt/2)<n.alt*.6))b=i});return b};
 let prox=0,mudaT=0,feito=0;const bts=[...document.querySelectorAll('[data-c]')];
 function marca(i){cssCor(COR[i]);bts.forEach((b,k)=>b.setAttribute('aria-pressed',k==i))}
 function muda(i){if(!nome.L||mudaT)return;marca(i);if(calmo){cur=prox=i;nome.L.forEach(l=>l.cor=i);derrama(COR[i],560,2160,{y:1500});passoCasa(.1);desenha();return}
   if(i!=cur){prox=i;mudaT=T;nome.L.forEach((l,k)=>{if(k%2==0)chute(l.cx,l.base-nome.alt*.9,520,130)})}mao.c=COR[i];feito=0;derrama(COR[i],560,2160,{esp:i!=cur?.45:0})}
-bts.forEach((b,i)=>b.onclick=()=>{mao.ult=T;pil.on=false;muda(i)});
+bts.forEach((b,i)=>b.onclick=()=>{mao.ult=T;pil.on=false;muda(i)});addEventListener('cor',e=>{const i=e.detail;if(!nome.L)return;marca(i);cur=prox=i;mudaT=0;nome.L.forEach(l=>{l.cor=i;l.tr=0});mao.c=COR[(i+1)%COR.length];feito=0;derr.length=0;derrama(COR[i],560,2160,{y:1500});if(calmo){passoCasa(.1);desenha()}});
 function toca(x,y){const i=naLetra(x,y);if(i>=0){const l=nome.L[i];chute(x,y,900,150);for(let k=0;k<3;k++)pingo(l);muda(COR.indexOf(mao.c));return}if(naCasa(x,y)){const[a,b]=fonte(x,y),s=1/casa.s;car2.push([a,b,46*s,0,...mao.c,1.4]);for(let k=0;k<11;k++){const t=R(0,6.28),d=R(40,88)*s;car2.push([a+Math.cos(t)*d,b+Math.sin(t)*d,R(3,11)*s,0,...mao.c,.8])}for(let k=0;k<5;k++)desp.push({x:a+R(-34,34)*s,y:b+R(8,30)*s,r:R(7,13),L:R(90,330),v:60,vm:R(90,200),c:mao.c,s:R(0,9)});return}espirro(x,y,mao.c,9,F()**.5)}
 const pos=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};let alvoM=null,baixo=null;
 cv.addEventListener('pointermove',e=>{const[x,y]=pos(e);if(!mao.viva||pil.on){if(e.pointerType=='mouse'&&!alvoM){mao.x=x;mao.y=y;rabo.forEach(r=>{r.x=x;r.y=y})}}pil.on=false;alvoM=[x,y];mao.ult=T;mao.viva=1});
