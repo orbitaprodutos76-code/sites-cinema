@@ -137,7 +137,7 @@ function pincela(x,y,x2,y2,c){const a=fonte(x,y),b=fonte(x2,y2),d=Math.hypot(b[0
 let pinc=0;
 // ---------- mão: ponteiro de verdade ou piloto automático
 const mao={x:-200,y:-200,vx:0,vy:0,c:COR[0],cv:[...COR[0]],viva:0,ult:-9,r:0,an:0},rabo=Array.from({length:6},()=>({x:-200,y:-200})),pil={f:0,t:0,l:2,x:0,y:0,on:false};
-const cssCor=c=>{window.corViva=c;window.corIdx=COR.indexOf(c);const l=.299*c[0]+.587*c[1]+.114*c[2],s=document.documentElement.style;s.setProperty('--c','rgb('+c.map(v=>Math.round(v*255))+')');s.setProperty('--on',l>.47?'#10131c':'#fff')};
+const cssCor=c=>{window.corViva=c;window.corIdx=COR.indexOf(c);dispatchEvent(new Event('cores'));const l=.299*c[0]+.587*c[1]+.114*c[2],s=document.documentElement.style;s.setProperty('--c','rgb('+c.map(v=>Math.round(v*255))+')');s.setProperty('--on',l>.47?'#10131c':'#fff')};
 const naLetra=(x,y)=>{const n=nome;if(!n.L)return-1;const u=x*n.e|0,v=(y-n.TR[1])*n.e|0;if(u<0||v<0||u>=n.w||v>=n.h||n.o[v*n.w+u]<4)return-1;let b=-1;n.L.forEach((l,i)=>{if(x>=l.x0-2&&x<=l.x1+2&&(n.L.at(-1).linha==0||Math.abs(y-l.base+n.alt/2)<n.alt*.6))b=i});return b};
 let prox=0,mudaT=0,feito=0;const bts=[...document.querySelectorAll('[data-c]')];
 function marca(i){cssCor(COR[i]);bts.forEach((b,k)=>b.setAttribute('aria-pressed',k==i))}

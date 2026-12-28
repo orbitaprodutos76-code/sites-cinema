@@ -12,12 +12,12 @@ Marca inventada, para mostrar a prospects e trocar pelo nome do cliente.
 - **Sempre à vista:** botão de orçamento e WhatsApp.
 
 ## Pastas
-- `abertura/`: cenas 1, 2 e 3 funcionando (abrir por servidor local). `#RIVERA` no fim do endereço troca o nome.
+- `abertura/`: o site modelo completo, com as oito cenas funcionando (abrir por servidor local). `#RIVERA` no fim do endereço troca o nome.
 - `storyboard/`: as oito cenas em imagem.
 - `fontes/`: imagens de origem e scripts que geram os quadros.
 
 ## TODO
-- Aprovar a abertura e as cenas.
+- Correções do senhor nas animações.
 - Montar o site em Astro a partir de `template/`.
-- Links de orçamento e WhatsApp são de mentira.
+- O formulário e o WhatsApp ainda não enviam nada (aviso de demonstração na tela).
 - Fotos, avaliações, licença e região: só do cliente real.
