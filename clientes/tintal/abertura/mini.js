@@ -19,7 +19,7 @@ const img=async u=>{const i=new Image;i.src=(window.ATIVOS||{})[u]||u;await i.de
 const sobra=()=>0;let rolou=0;addEventListener('scroll',()=>rolou=performance.now(),{passive:true});const parada=()=>performance.now()-rolou>280;
 // prepara as próximas cenas uma por vez, com a página parada, para não engasgar na chegada
 const fila=[];let abriu=0;const depois=f=>{fila.push(f);if(abriu)anda()};let ocup=0;const anda=async()=>{if(ocup)return;ocup=1;while(fila.length){try{await fila.shift()()}catch(e){}await new Promise(r=>setTimeout(r,120))}ocup=0};const comeca=()=>{if(!abriu){abriu=1;anda()}};setTimeout(comeca,matchMedia('(pointer:coarse),(max-width:760px)').matches?1200:6500);addEventListener('scroll',comeca,{once:true,passive:true});
-function abre(cv){const gl=cv.getContext('webgl2',{alpha:false,antialias:false,powerPreference:'default'});if(!gl)return null;gl.bindVertexArray(gl.createVertexArray());gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.NONE);
+function abre(cv){const gl=cv.getContext('webgl2',{alpha:true,antialias:false,powerPreference:'default'});if(!gl)return null;gl.bindVertexArray(gl.createVertexArray());gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.NONE);
   const par=(x,f)=>{for(const[k,v]of[[gl.TEXTURE_MIN_FILTER,f],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);return x};
   // ruído pronto numa textura: a mesma cara, uma leitura em vez de quatro contas
   const Nz=gl.createTexture(),rd=new Uint8Array(65536);{let z=7;for(let i=0;i<65536;i++){z=z*16807%2147483647;rd[i]=z>>12&255}}gl.bindTexture(gl.TEXTURE_2D,Nz);gl.texImage2D(gl.TEXTURE_2D,0,gl.R8,256,256,0,gl.RED,gl.UNSIGNED_BYTE,rd);for(const k of[gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,k,gl.LINEAR);
@@ -30,10 +30,10 @@ function abre(cv){const gl=cv.getContext('webgl2',{alpha:false,antialias:false,p
   sobe(x,src){gl.bindTexture(gl.TEXTURE_2D,x);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,gl.RGBA,gl.UNSIGNED_BYTE,src)},
   liga(g,ts){gl.useProgram(g.p);let i=0;for(const k in ts){gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,ts[k]);gl.uniform1i(g.u[k],i++)}gl.activeTexture(gl.TEXTURE15);gl.bindTexture(gl.TEXTURE_2D,Nz);gl.uniform1i(g.u.Nz,15);gl.activeTexture(gl.TEXTURE0)},tri(){gl.drawArrays(gl.TRIANGLES,0,3)}}}
 // ciclo com freio: se pesar, baixa a nitidez, mas só com a página parada; "dorme" congela a tela que está só passando
-function roda(el,cv,quadro,{lento,dorme}={}){let vis=false,ant=0,morto=false,s=0,n=0,muda=0,lig=0;const ob=new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis&&!lig&&!morto){lig=1;requestAnimationFrame(f)}});ob.observe(el);
+function roda(el,cv,quadro,{lento,dorme,piso=.55}={}){let vis=false,ant=0,morto=false,s=0,n=0,muda=0,lig=0;const ob=new IntersectionObserver(e=>{vis=e.at(-1).isIntersecting;if(vis&&!lig&&!morto){lig=1;requestAnimationFrame(f)}});ob.observe(el);
   function f(t){if(morto)return;if(!vis||document.hidden){ant=0;lig=0;if(vis){lig=1;setTimeout(()=>requestAnimationFrame(f),400)}return}requestAnimationFrame(f);if(dorme?.()){ant=0;s=n=0;return}
     if(muda&&parada()){api.q=muda;muda=0;s=n=0;api.mede?.();ant=0;return}
-    const dt=ant?lim((t-ant)/1000,.004,.05):1/60;if(ant){s+=t-ant;if(++n==40){const m=s/n;s=n=0;if(m>48&&api.q<=.6){morto=true;ob.disconnect();lento?.();return}if(m>21&&api.q>.55&&!muda)muda=api.q*.82}}ant=t;quadro(dt)}
+    const dt=ant?lim((t-ant)/1000,.004,.05):1/60;if(ant){s+=t-ant;if(++n==40){const m=s/n;s=n=0;if(m>75&&api.q<=.56){morto=true;ob.disconnect();lento?.();return}if((m>21&&api.q>piso||m>37&&api.q>.55)&&!muda)muda=api.q*.82}}ant=t;quadro(dt)}
   const api={q:1,mata(){morto=true;ob.disconnect()}};return api}
 const ROLO=`uniform float lw,rol;uniform vec4 Hd;uniform vec3 cor;
 float cap(vec2 p,vec2 a,vec2 b){vec2 q=p-a,d=b-a;return length(q-d*clamp(dot(q,d)/dot(d,d),0.,1.));}

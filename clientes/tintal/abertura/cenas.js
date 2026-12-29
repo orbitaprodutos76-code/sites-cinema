@@ -8,18 +8,20 @@ const tela=[];function pega(k){return tela[k]||(tela[k]=(async()=>{const cv=D.cr
 const cenas=[];
 function cena(id,k,fs,o){const sec=D.getElementById(id),pal=$('.palco',sec);o.sec=sec;o.pal=pal;o.T=0;o.p=0;
   const desiste=()=>{if(sec.classList.contains('sem'))return;sec.classList.add('sem','on');const f=D.createElement('img');f.alt='';f.src=`leve/e${id}${innerWidth/innerHeight<.8?'m':'d'}.webp`;f.className='pinta';pal.prepend(f);o.morta=1;o.reserva?.()};
-  let foi=0;const comeca=async()=>{if(foi)return;foi=1;if(window.SEMVIDEO)return desiste();let S;try{S=await pega(k)}catch(e){return desiste()}const{cv,G,gl}=S,pg=G.prog(BASE+CASA+fs);let q=1;o.S=S;o.pg=pg;
+  let foi=0;const comeca=async()=>{if(foi)return;foi=1;if(window.SEMVIDEO)return desiste();
+    // no celular o formulário não abre outra tela de desenho: cor lisa e a sombra das folhas em imagem
+    if(D.documentElement.classList.contains('passo')){o.morta=1;const f=D.createElement('div');f.className='som';pal.append(f);new IntersectionObserver(e=>sec.classList.toggle('on',e.at(-1).isIntersecting),{threshold:.25}).observe(sec);return}let S;try{S=await pega(k)}catch(e){return desiste()}const{cv,G,gl}=S,pg=G.prog(BASE+CASA+fs);let q=1;o.S=S;o.pg=pg;
     o.mede=()=>{o.W=pal.clientWidth;o.H=pal.clientHeight;o.vert=o.W/o.H<.8;o.E=o.vert?.72:lim(o.W/1200,.7,1.4);const d=Math.min(devicePixelRatio||1,o.vert?2.4:2,Math.sqrt(3.4e6/(o.W*o.H)))*q;o.cw=Math.round(o.W*d);o.ch=Math.round(o.H*d);o.arruma?.()};
     const prende=()=>{if(cv.parentNode!=pal){pal.prepend(cv);cv.className='pinta'}if(cv.width!=o.cw||cv.height!=o.ch){cv.width=o.cw;cv.height=o.ch}};
     o.casa=(s,cx,by)=>[cx-1358*s,by-1300*s,s];
     o.passa=dt=>{o.T+=dt;const r=sec.getBoundingClientRect(),h=innerHeight,a=calmo?(o.fixo??1):lim(-r.top/Math.max(1,r.height-h-M.sobra(sec)),0,1);o.cru=a;o.ent=lim((h-r.top)/h,0,1);o.pq=mix(o.pq||0,a,1-Math.exp(-dt*13));o.p=mix(o.p,o.pq,1-Math.exp(-dt*13));sec.classList.toggle('on',calmo||o.ent>.55);o.passo?.(dt)};
     o.pinta=()=>{prende();G.liga(pg,{...S.t,...(o.tex?.()||{})});const u=pg.u;gl.viewport(0,0,o.cw,o.ch);gl.uniform2f(u.W,o.W,o.H);gl.uniform1f(u.dpr,o.cw/o.W);gl.uniform1f(u.tm,o.T);gl.uniform1f(u.E,o.E);gl.uniform1f(u.fl,1);gl.uniform2f(u.m,.1+Math.sin(o.T*.5)*.5,Math.cos(o.T*.4)*.35);o.uni(gl,u);G.tri()};
     await G.espera(pg);o.mede();o.pronto?.();addEventListener('resize',()=>{clearTimeout(o.z);o.z=setTimeout(()=>{if(pal.clientWidth!=o.W||Math.abs(pal.clientHeight-o.H)>90)o.mede()},160)});
-    if(calmo){new IntersectionObserver(e=>{if(e[0].isIntersecting){o.passa(.016);o.pinta()}}).observe(sec);return}
+    if(calmo){new IntersectionObserver(e=>{if(e.at(-1).isIntersecting){o.passa(.016);o.pinta()}}).observe(sec);return}
     if(!teste){o.passa(.016);o.pinta();gl.finish();const a=roda(sec,cv,dt=>{let t=dt;while(t>1e-4){const s=Math.min(t,1/60);o.passa(s);t-=s}o.pinta()},{lento:()=>{cv.remove();desiste()}});a.mede=()=>{q=a.q;o.mede()}}
   };
   o.reveja=()=>{if(calmo&&o.pg&&!o.morta){o.passa(.016);o.pinta()}};
-  if(!teste)M.depois(comeca);if(teste)comeca();else new IntersectionObserver((e,b)=>{if(e[0].isIntersecting){b.disconnect();comeca()}},{rootMargin:'70%'}).observe(sec);cenas.push(o);return o}
+  if(!teste)M.depois(comeca);if(teste)comeca();else new IntersectionObserver((e,b)=>{if(e.at(-1).isIntersecting){b.disconnect();comeca()}},{rootMargin:'70%'}).observe(sec);cenas.push(o);return o}
 const pos=(e,el)=>{const r=el.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
 
 // ============ 8. orçamento

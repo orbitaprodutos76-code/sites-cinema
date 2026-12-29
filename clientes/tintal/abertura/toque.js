@@ -49,4 +49,4 @@ cv.addEventListener('pointermove',e=>{const q=pos(e);if(!an){if(e.pointerType!='
 const solta=e=>{if(an&&mx<8&&e?.type=='pointerup')empurra(an[0],an[1],0,150,60);an=null;dedo.on=0};cv.addEventListener('pointerup',solta);cv.addEventListener('pointercancel',solta);cv.addEventListener('pointerleave',()=>an=null);
 passo(1/60);pinta();
 const r={muda(i){ult=T;fan=null;espera=9;muda(i)},salta(i){corr=null;seca=0;fan=null;cur=i;A=rgb(PAL[i]);prox=i;B=[...rgb(PAL[i])];limpa();pts=[];gasto=0;sujo=1},get cur(){return cur},get ocupado(){return!!corr},set aoMudar(f){aoMudar=f},tam(a,b){w=a;h=b;mede();pinta()},anda(n){for(let i=0;i<n;i++)passo(1/60);pinta()},toca:borra,arrasta(a,b){dedo.x=b[0];dedo.y=b[1];dedo.vx=(b[0]-a[0])*20;passaDedo(a,b)},fim:null};
-api=roda(box,cv,dt=>{let t=dt;while(t>1e-4){const s=Math.min(t,1/60);passo(s);t-=s}pinta()},{lento:()=>r.fim?.(),dorme:()=>scrollY>innerHeight*.12});api.mede=mede;r.mata=()=>api.mata();return r};
+api=roda(box,cv,dt=>{let t=dt;while(t>1e-4){const s=Math.min(t,1/60);passo(s);t-=s}pinta()},{piso:.8,lento:()=>r.fim?.(),dorme:()=>scrollY>innerHeight*.12});api.mede=mede;r.mata=()=>api.mata();return r};
