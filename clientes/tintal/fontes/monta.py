@@ -20,7 +20,7 @@ def at(n, l):
 P = ('relevo.webp', 'parede.webp', 'casa.webp', 'masc.webp', 'partes.webp')
 at('ativos.js', ('casa.webp', 'masc.webp', 'partes.webp', 'folhas.webp'))
 at('ativos-leve.js', ['leve/' + p for p in P] + ['folhas.webp'])
-for f in ('mini.js', 'toque.js', 'linha.js', 'cor.js', 'cenas.js', 'leve.js', 'tinta.js', 'parada.jpg'):
+for f in ('mini.js', 'toque.js', 'linha.js', 'cor.js', 'cenas.js', 'leve.js', 'tinta.js', 'lenis.min.js', 'parada.jpg'):
     shutil.copy('abre/' + f, d + '/' + f)
 for f in os.listdir('abre/leve'):
     if f not in P:

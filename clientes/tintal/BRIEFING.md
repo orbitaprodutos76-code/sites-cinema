@@ -8,7 +8,10 @@ Marca inventada, para mostrar a prospects e trocar pelo nome do cliente.
 - **Ordem das cenas:** abertura, linha de tinta, troca de cor, partes da casa, dentro de casa, antes e depois, avaliações, orçamento.
 - **Regra de vida:** nada parado e quase tudo responde ao mouse ou ao dedo. Sem interação, a tinta brinca sozinha.
 - **Celular nunca roda a tinta completa ao vivo.** A primeira versão travou num celular real. Celular e tablet usam vídeo na queda da tinta e, depois, `toque.js`: relevo das letras já pronto e uma passada só por quadro. Sem placa de vídeo, `leve.js` usa imagens prontas. O computador usa `tinta.js` e `linha.js` e cai sozinho para a leve se ficar lento.
-- **Já reprovado:** seis cores juntas e nome em fita de pintor.
+- **Já reprovado:** seis cores juntas, nome em fita de pintor, primeira tela com tinta que segue o dedo ou o mouse, casa solta depois do formulário.
+- **Primeira tela é vitrine:** só bonita, sem brincadeira. A pessoa escolhe a cor e pronto.
+- **Entre as cenas passa uma onda de tinta** (`leve/w0..3.webp`, feitas em `fontes/ondas.py`). A cena de trás fica presa enquanto a próxima passa por cima.
+- **Foto da casa em alta:** `fontes/nitida.py` amplia e `fontes/ativos2.py` gera as texturas.
 - **Sempre à vista:** botão de orçamento e WhatsApp.
 
 ## Pastas
@@ -20,4 +23,4 @@ Marca inventada, para mostrar a prospects e trocar pelo nome do cliente.
 - Correções do senhor nas animações.
 - Montar o site em Astro a partir de `template/`.
 - O formulário e o WhatsApp ainda não enviam nada (aviso de demonstração na tela).
-- Fotos, avaliações, licença e região: só do cliente real.
+- Fotos, avaliações, licença e região: só do cliente real. No site modelo, a cena de avaliações virou "Good questions".
