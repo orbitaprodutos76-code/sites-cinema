@@ -42,11 +42,11 @@ function passo(dt){T+=dt;if((soc-=dt)<0&&!dedo.on){soc=.9+Math.random()*1.3;empu
   for(let q=pts.length;q--;){const g=pts[q],y=g.Y;g.v=mix(g.v,g.vm*(Math.random()<.04?.2:1),1-Math.exp(-dt*6));g.Y+=g.v*dt;g.L-=g.Y-y;risco([g.X+Math.sin(y*.05+g.s),y],[g.X+Math.sin(g.Y*.05+g.s),g.Y],g.r*(g.L<8?1.35:1));sujo=1;if(g.L<0)pts.splice(q,1)}
   if(corr)cortina(dt);else if(seca&&(seca-=dt)<=0)pronta();gel(dt)}
 function pinta(){if(sujo){G.sobe(tT,mk);sujo=0}G.liga(p,{N:tN,F:tF,C:tC,K:tK,T:tT,J:tJ});const u=p.u;gl.viewport(0,0,cv.width,cv.height);gl.uniform2f(u.W,AW,AH);gl.uniform1f(u.tm,T);gl.uniform1f(u.dpr,cv.width/AW);gl.uniform3fv(u.A,A);gl.uniform3fv(u.B,B);gl.uniform3fv(u.H,H0);gl.uniform1f(u.vs,seca?sua(seca/.55):1);gl.uniform2f(u.m,.18+Math.sin(T*.55)*.55,-.08+Math.cos(T*.43)*.4);G.tri()}
-function mede(){d=Math.min(devicePixelRatio||1,2.6)*(api?.q||1);cv.width=Math.round(w*d);cv.height=Math.round(h*d)}mede();
+function mede(){d=Math.min(devicePixelRatio||1,2.2)*(api?.q||1);cv.width=Math.round(w*d);cv.height=Math.round(h*d)}mede();
 const pos=e=>{const b=cv.getBoundingClientRect();return[(e.clientX-b.left)/b.width*AW,(e.clientY-b.top)/b.height*AH]};let an=null,mx=0;
 cv.addEventListener('pointerdown',e=>{an=pos(e);mx=0;ult=T;fan=null;espera=9;dedo.on=1});
 cv.addEventListener('pointermove',e=>{const q=pos(e);if(!an){if(e.pointerType!='mouse')return;an=q}ult=T;const l=Math.hypot(q[0]-an[0],q[1]-an[1]);if(l<1.5||corr)return;mx+=l;dedo.vx=lim((q[0]-an[0])*60,-700,700);dedo.vy=lim((q[1]-an[1])*60,-700,700);dedo.x=q[0];dedo.y=q[1];an=q});
 const solta=e=>{if(an&&mx<8&&e?.type=='pointerup')empurra(an[0],an[1],0,150,60);an=null;dedo.on=0};cv.addEventListener('pointerup',solta);cv.addEventListener('pointercancel',solta);cv.addEventListener('pointerleave',()=>an=null);
 passo(1/60);pinta();
 const r={muda(i){ult=T;fan=null;espera=9;muda(i)},salta(i){corr=null;seca=0;fan=null;cur=i;A=rgb(PAL[i]);prox=i;B=[...rgb(PAL[i])];limpa();pts=[];gasto=0;sujo=1},get cur(){return cur},get ocupado(){return!!corr},set aoMudar(f){aoMudar=f},tam(a,b){w=a;h=b;mede();pinta()},anda(n){for(let i=0;i<n;i++)passo(1/60);pinta()},toca:borra,arrasta(a,b){dedo.x=b[0];dedo.y=b[1];dedo.vx=(b[0]-a[0])*20;passaDedo(a,b)},fim:null};
-api=roda(box,cv,dt=>{let t=dt;while(t>1e-4){const s=Math.min(t,1/60);passo(s);t-=s}pinta()},{lento:()=>r.fim?.()});api.mede=mede;r.mata=()=>api.mata();return r};
+api=roda(box,cv,dt=>{let t=dt;while(t>1e-4){const s=Math.min(t,1/60);passo(s);t-=s}pinta()},{lento:()=>r.fim?.(),dorme:()=>scrollY>innerHeight*.12});api.mede=mede;r.mata=()=>api.mata();return r};

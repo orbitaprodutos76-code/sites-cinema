@@ -20,10 +20,10 @@ def at(n, l):
 P = ('relevo.webp', 'parede.webp', 'casa.webp', 'masc.webp', 'partes.webp')
 at('ativos.js', ('casa.webp', 'masc.webp', 'partes.webp', 'folhas.webp'))
 at('ativos-leve.js', ['leve/' + p for p in P] + ['folhas.webp'])
-for f in ('mini.js', 'toque.js', 'linha.js', 'cor.js', 'cenas.js', 'leve.js', 'tinta.js', 'lenis.min.js', 'parada.jpg'):
+for f in ('mini.js', 'toque.js', 'linha.js', 'palco.js', 'cenas.js', 'leve.js', 'tinta.js', 'lenis.min.js', 'parada.jpg'):
     shutil.copy('abre/' + f, d + '/' + f)
 for f in os.listdir('abre/leve'):
-    if f not in P:
+    if f not in P and not re.match(r'w\d', f):
         shutil.copy('abre/leve/' + f, d + '/leve/' + f)
 h = open('abre/index.html').read()
 h = re.sub(r'<link rel="preload"[^>]*>\n', '', h)

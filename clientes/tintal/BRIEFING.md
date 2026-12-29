@@ -10,7 +10,9 @@ Marca inventada, para mostrar a prospects e trocar pelo nome do cliente.
 - **Celular nunca roda a tinta completa ao vivo.** A primeira versão travou num celular real. Celular e tablet usam vídeo na queda da tinta e, depois, `toque.js`: relevo das letras já pronto e uma passada só por quadro. Sem placa de vídeo, `leve.js` usa imagens prontas. O computador usa `tinta.js` e `linha.js` e cai sozinho para a leve se ficar lento.
 - **Já reprovado:** seis cores juntas, nome em fita de pintor, primeira tela com tinta que segue o dedo ou o mouse, casa solta depois do formulário.
 - **Primeira tela é vitrine:** só bonita, sem brincadeira. A pessoa escolhe a cor e pronto.
-- **Entre as cenas passa uma onda de tinta** (`leve/w0..3.webp`, feitas em `fontes/ondas.py`). A cena de trás fica presa enquanto a próxima passa por cima.
+- **Palco único** (`abertura/palco.js`): cor, partes, dentro, antes e perguntas acontecem na mesma tela, em plano-sequência. A casa fica parada; a tinta cai, cobre e escorre, e a câmera entra pela porta.
+- **Reprovado:** onda de tinta em imagem passando entre as cenas. Travava no celular e ficou com cara de PowerPoint.
+- **Rolagem:** só uma tela desenha por vez, e ela congela enquanto está só entrando ou saindo. A nitidez é escolhida antes e nunca muda com a página em movimento. Medir com `fontes/rolar.js`.
 - **Foto da casa em alta:** `fontes/nitida.py` amplia e `fontes/ativos2.py` gera as texturas.
 - **Sempre à vista:** botão de orçamento e WhatsApp.
 
