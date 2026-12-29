@@ -37,14 +37,28 @@ function roda(el,cv,quadro,{lento,dorme}={}){let vis=false,ant=0,morto=false,s=0
   const api={q:1,mata(){morto=true;ob.disconnect()}};return api}
 const ROLO=`uniform float lw,rol;uniform vec4 Hd;uniform vec3 cor;
 float cap(vec2 p,vec2 a,vec2 b){vec2 q=p-a,d=b-a;return length(q-d*clamp(dot(q,d)/dot(d,d),0.,1.));}
-vec2 loc(vec2 p){vec2 q=p-Hd.xy;return vec2(dot(q,vec2(-Hd.w,Hd.z)),dot(q,Hd.zw));}
-vec2 fe(vec2 q){float l=lw,a=.545*l;vec2 P0=vec2(a,0),P1=vec2(a+.22*l,.02*l),P2=vec2(a+.24*l,.46*l),P3=vec2(.04*l,.60*l),P4=vec2(0,1.0*l);float d=min(min(cap(q,P0,P1),cap(q,P1,P2)),min(cap(q,P2,P3),cap(q,P3,P4)));float y=(q.y-.88*l)/(1.6*l);float w=l*(.115+.05*smoothstep(.1,.9,y)-.03*exp(-pow((y-.22)/.12,2.)));float g=max(abs(q.x)-w,max(.88*l-q.y,q.y-2.7*l));return vec2(d-.038*l,g);}
-vec3 rolo(vec3 col,vec2 p){if(length(p-Hd.xy)<lw*3.3){vec2 q=loc(p),qs=loc(p-vec2(10.,15.)*lw/98.);float rl=lw*.545,rr=lw*.265;vec2 fs=fe(qs);float sr=max(abs(qs.x)-rl,abs(qs.y)-rr);float so=max(smoothstep(lw*.16,-lw*.10,sr),max(smoothstep(lw*.09,-lw*.03,fs.x),smoothstep(lw*.14,-lw*.06,fs.y)));col*=1.-.30*so;
-vec2 f=fe(q);if(f.x<1.){float x=clamp(1.+f.x/(lw*.038),0.,1.);vec2 e2=vec2(fe(q+vec2(1,0)).x-fe(q-vec2(1,0)).x,fe(q+vec2(0,1)).x-fe(q-vec2(0,1)).x)*.5;vec2 gw=vec2(-Hd.w,Hd.z)*e2.x+Hd.zw*e2.y;vec3 nr=normalize(vec3(gw*x,sqrt(max(1.-x*x,.02))));float tt=max(dot(nr,normalize(vec3(-.5,-.6,.62))),0.);col=mix(col,vec3(.80,.82,.85)*(.28+.72*tt)+pow(tt,24.)*.6,smoothstep(.8,-.6,f.x));}
-if(f.y<1.){float w=max(abs(q.x)-f.y,1.);w=lw*.15;float x=clamp(q.x/w,-1.,1.);vec2 gw=vec2(-Hd.w,Hd.z)*x;vec3 nr=normalize(vec3(gw,sqrt(max(1.-x*x,.03))));float tt=max(dot(nr,normalize(vec3(-.55,-.35,.76))),0.);col=mix(col,vec3(.13,.135,.15)*(.4+tt)+pow(max(dot(nr,normalize(vec3(-.62,-.2,.76))),0.),30.)*.32,smoothstep(.8,-.6,f.y));}
-float y=q.y/rr,z=sqrt(max(1.-y*y,0.));float th=asin(clamp(y,-1.,1.))*rr+rol;float pl=ns(vec2(q.x*.34,th*.34)*98./lw)*.6+ns(vec2(q.x*.75,th*.75)*98./lw)*.4-.5;float b=max(abs(q.x)-rl*(1.+pl*.03),abs(q.y)-rr*(1.+pl*.13));if(b<1.){vec2 gw=Hd.zw*y;vec3 nr=vec3(gw,z);float li=max(dot(nr,normalize(vec3(-.40,-.62,.68))),0.);vec3 k=cor*(.34+.80*li+pl*.62)+pow(li,16.)*.34*clamp(pl+.6,0.,1.);col=mix(col,k,smoothstep(.7,-.7,b));}
-float t2=max(abs(q.x-rl-lw*.03)-lw*.03,abs(q.y)-rr*.72);col=mix(col,vec3(.87,.88,.89)*(.72+.3*z),smoothstep(.7,-.7,t2));}
-return col;}
+// rolo em medidas próprias (1 = largura da faixa): x = lado, y = rumo do cabo
+vec2 loc(vec2 p){vec2 q=(p-Hd.xy)/lw;return vec2(dot(q,vec2(-Hd.w,Hd.z)),dot(q,Hd.zw));}
+const vec2 PT[12]=vec2[12](vec2(.50,0),vec2(.60,.0),vec2(.648,.012),vec2(.682,.045),vec2(.695,.095),vec2(.695,.27),vec2(.683,.325),vec2(.640,.362),vec2(.115,.505),vec2(.045,.540),vec2(.008,.600),vec2(0,.80));
+float arame(vec2 q){if(q.y>.84)return 1.;float d=9.;for(int i=0;i<11;i++)d=min(d,cap(q,PT[i],PT[i+1]));return d-.027;}
+float larg(float t){float w=.074+.046*smoothstep(0.,.34,t)-.036*smoothstep(.36,.70,t)+.040*smoothstep(.68,.92,t);float a=max(t-.915,0.)/.085,b=max(.03-t,0.)/.03;return w*sqrt(max(1.-a*a,0.))*sqrt(max(1.-b*b*.6,0.));}
+float cabo(vec2 q){float t=(q.y-.80)/1.50;if(t<-.02||t>1.02)return 1.;return max(abs(q.x)-larg(clamp(t,0.,1.)),(abs(t-.5)-.5)*1.5);}
+float pelo(vec2 q,float g){vec2 d=abs(q)-vec2(.545,.195)+.062;return length(max(d,0.))+min(max(d.x,d.y),0.)-.062-g;}
+vec3 rolo(vec3 col,vec2 p){if(length(p-Hd.xy)<lw*2.5){vec2 q=loc(p),qs=loc(p-vec2(9.,14.)*lw/98.);float a=.75/lw;
+float so=max(smoothstep(.17,-.11,pelo(qs,0.)),max(smoothstep(.075,-.03,arame(qs))*.8,smoothstep(.12,-.07,cabo(qs))));col*=1.-.32*so;
+vec2 lx=vec2(-Hd.w,Hd.z),ly=Hd.zw;vec3 L=normalize(vec3(-.45,-.58,.68));
+// arame de aço com as dobras redondas
+float f=arame(q);if(f<a){vec2 g=vec2(arame(q+vec2(.006,0))-f,arame(q+vec2(0,.006))-f)/.006;float x=clamp(1.+f/.027,0.,1.);g*=x;vec3 n=normalize(vec3(lx*g.x+ly*g.y,sqrt(max(1.-x*x,.03))));float t=max(dot(n,L),0.);vec3 k=vec3(.70,.73,.77)*(.22+.72*t)+pow(t,30.)*.85+.10*smoothstep(.2,-.7,n.y);col=mix(col,k,smoothstep(a,-a,f));}
+// cabo de madeira torneada, com anel de metal e furo para pendurar
+f=cabo(q);if(f<a){float t=clamp((q.y-.80)/1.50,0.,1.),w=max(larg(t),.01),x=clamp(q.x/w,-1.,1.),dw=(larg(min(t+.01,1.))-larg(max(t-.01,0.)))/.03;vec3 n=normalize(vec3(lx*x-ly*clamp(dw,-1.2,1.2)*.55,sqrt(max(1.-x*x,.04))));float d=max(dot(n,L),0.);
+float ve=ns(vec2(q.x*30.+ns(q*vec2(5.,2.))*3.,q.y*2.6))*.65+ns(vec2(q.x*85.,q.y*7.))*.35;vec3 k=mix(vec3(.80,.545,.31),vec3(.56,.335,.165),ve)*(.34+.86*d)+pow(max(dot(n,normalize(vec3(-.40,-.44,.80))),0.),42.)*.42;
+float an=smoothstep(.066,.058,t);k=mix(k,vec3(.74,.76,.79)*(.25+.8*d)+pow(d,22.)*.6,an);k*=1.-.45*exp(-pow((t-.066)/.006,2.))-.22*exp(-pow((t-.11)/.005,2.));float fu=length((q-vec2(0,2.165))*vec2(1.,1.))-.026;k=mix(k,vec3(.13,.085,.05),smoothstep(a,-a,fu));k+=.16*smoothstep(.014,0.,abs(fu-.006))*step(0.,q.y-2.165);col=mix(col,k,smoothstep(a,-a,f));}
+// tampa clara nas duas pontas
+vec2 e=vec2(abs(q.x)-.555,q.y);f=length(e/vec2(.034,.128))-1.;if(f<.2){float t=.62+.38*clamp(.5-q.y*3.*(ly.y>0.?1.:-1.),0.,1.);col=mix(col,vec3(.90,.905,.91)*t,smoothstep(.08,-.08,f));}
+// lã encharcada: gira de verdade, pontas macias
+float y=clamp(q.y/.195,-1.,1.),z=sqrt(max(1.-y*y,0.)),th=asin(y)*.195+rol/lw,pl=ns(vec2(q.x*31.,th*31.))*.55+ns(vec2(q.x*70.,th*70.))*.45-.5;f=pelo(q,pl*.032);float mo=ns(vec2(q.x*6.,th*9.))+.5*ns(vec2(q.x*14.+3.,th*19.))-.75;
+if(f<a){float ex=smoothstep(.455,.55,abs(q.x));vec3 n=normalize(vec3(lx*sign(q.x)*ex*.95+ly*y,z+.05));float d=max(dot(n,L),0.),br=pow(max(dot(n,normalize(vec3(-.34,-.44,.83))),0.),14.);vec3 k=cor*(.26+.88*d+pl*(.50+.25*z)+mo*.42)+br*(.20+.55*clamp(pl+.25,0.,1.))*mix(vec3(1),cor,.25);k+=cor*.14*smoothstep(.35,1.,y*(ly.y>0.?1.:-1.));k*=1.-.30*ex*(1.-d);col=mix(col,k,smoothstep(a,-a,f));}
+}return col;}
 `,CASA=`uniform sampler2D C,K,P,L;uniform vec3 H;uniform float E,fl;uniform vec2 m;
 vec3 lisa(vec2 p){return vec3(.973,.961,.922)*(1.012-.035*p.x/W.x)*(1.008-.02*p.y/W.y)*(.988+.022*ns(p*.006+9.));}
 float folha(vec2 p){float ts=max(W.x*.55,W.y*.7);vec2 u=vec2(1.-(W.x-p.x)/ts,p.y/ts-.12);u+=vec2(sin(tm*.7+u.y*4.),cos(tm*.61+u.x*5.))*.0065;return fl*step(0.,u.x)*step(0.,u.y)*step(u.y,1.)*texture(L,u).r;}

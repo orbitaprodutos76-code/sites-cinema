@@ -12,6 +12,7 @@ Marca inventada, para mostrar a prospects e trocar pelo nome do cliente.
 - **Primeira tela é vitrine:** só bonita, sem brincadeira. A pessoa escolhe a cor e pronto.
 - **Palco único** (`abertura/palco.js`): cor, partes, dentro, antes e perguntas acontecem na mesma tela, em plano-sequência. A casa fica parada; a tinta cai, cobre e escorre, e a câmera entra pela porta.
 - **Reprovado:** onda de tinta em imagem passando entre as cenas. Travava no celular e ficou com cara de PowerPoint.
+- **Linha de tinta:** caminho com cantos marcados (aprovado), faixa grossa com textura e respingos; o texto fica sempre dentro dela. Rolo com cabo de madeira, pontas redondas e peso na curva.
 - **Rolagem:** só uma tela desenha por vez, e ela congela enquanto está só entrando ou saindo. A nitidez é escolhida antes e nunca muda com a página em movimento. Medir com `fontes/rolar.js`.
 - **Foto da casa em alta:** `fontes/nitida.py` amplia e `fontes/ativos2.py` gera as texturas.
 - **Sempre à vista:** botão de orçamento e WhatsApp.
