@@ -10,6 +10,10 @@ Marca inventada, para mostrar a prospects e trocar pelo nome do cliente.
 - **Celular nunca roda a tinta completa ao vivo.** A primeira versão travou num celular real. Celular e tablet usam vídeo na queda da tinta e, depois, `toque.js`: relevo das letras já pronto e uma passada só por quadro. Sem placa de vídeo, `leve.js` usa imagens prontas. O computador usa `tinta.js` e `linha.js` e cai sozinho para a leve se ficar lento.
 - **Já reprovado:** seis cores juntas, nome em fita de pintor, primeira tela com tinta que segue o dedo ou o mouse, casa solta depois do formulário.
 - **Primeira tela é vitrine:** só bonita, sem brincadeira. A pessoa escolhe a cor e pronto.
+- **Celular simples usa `camadas.js`** (Moto G05 abria tudo parado): o mesmo filme feito com imagens prontas, sem placa de vídeo e sem depender de vídeo. Entra sozinho em Android com até 4 GB, em placa fraca, quando o desenho ao vivo passa do tempo ou quando o aparelho derruba a placa. `#camadas` no endereço força esse modo; `#vivo` força o outro. Peças: `fontes/camadas.py` e `fontes/camadas.js`. Conferir com `fontes/fita.js`.
+- **Animações desligadas no aparelho:** o site respeita e mostra o botão "Play the animation".
+- **Passada curta também troca de cena** (antes voltava para trás).
+- **Antes e depois é em close**, para a casa inteira não se repetir. Nas perguntas ela não aparece.
 - **Palco único** (`abertura/palco.js`): cor, partes, dentro, antes e perguntas acontecem na mesma tela, em plano-sequência. A casa fica parada; a tinta cai, cobre e escorre, e a câmera entra pela porta.
 - **Reprovado:** onda de tinta em imagem passando entre as cenas. Travava no celular e ficou com cara de PowerPoint.
 - **Linha de tinta:** caminho com cantos marcados (aprovado), faixa grossa com textura e respingos; o texto fica sempre dentro dela. Rolo com cabo de madeira, pontas redondas e peso na curva.
@@ -26,5 +30,6 @@ Marca inventada, para mostrar a prospects e trocar pelo nome do cliente.
 ## TODO
 - Correções do senhor nas animações.
 - Montar o site em Astro a partir de `template/`.
-- O formulário e o WhatsApp ainda não enviam nada (aviso de demonstração na tela).
-- Fotos, avaliações, licença e região: só do cliente real. No site modelo, a cena de avaliações virou "Good questions".
+- Contato: preencher `CONTATO` no começo de `abertura/index.html`. Sem número, o WhatsApp abre com a mensagem pronta e a pessoa escolhe para quem mandar. O telefone (407) 555-0134 é fictício.
+- Conferir num Moto G05 e num iPhone de verdade.
+- Fotos, avaliações, licença e garantia: só do cliente real; a seção "Your proof goes here" mostra onde entram. No site modelo, a cena de avaliações virou "Good questions".

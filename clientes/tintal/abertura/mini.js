@@ -18,6 +18,7 @@ vec3 lambri(vec3 c,vec3 q){float k=clamp(dot(c,vec3(.3333))/.90,0.,1.15);return 
 const img=async u=>{const i=new Image;i.src=(window.ATIVOS||{})[u]||u;await i.decode();return i};
 const sobra=()=>0;let rolou=0;addEventListener('scroll',()=>rolou=performance.now(),{passive:true});const parada=()=>performance.now()-rolou>280;
 // prepara as próximas cenas uma por vez, com a página parada, para não engasgar na chegada
+window.fraqueja=()=>{if(window.FRACO)return;window.FRACO=1;dispatchEvent(new Event('fraco'))};
 const fila=[];let abriu=0;const depois=f=>{fila.push(f);if(abriu)anda()};let ocup=0;const anda=async()=>{if(ocup)return;ocup=1;while(fila.length){try{await fila.shift()()}catch(e){}await new Promise(r=>setTimeout(r,120))}ocup=0};const comeca=()=>{if(!abriu){abriu=1;anda()}};setTimeout(comeca,matchMedia('(pointer:coarse),(max-width:760px)').matches?1200:6500);addEventListener('scroll',comeca,{once:true,passive:true});
 function abre(cv){const gl=cv.getContext('webgl2',{alpha:true,antialias:false,powerPreference:'default'});if(!gl)return null;gl.bindVertexArray(gl.createVertexArray());gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.NONE);
   const par=(x,f)=>{for(const[k,v]of[[gl.TEXTURE_MIN_FILTER,f],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);return x};
@@ -33,7 +34,7 @@ function abre(cv){const gl=cv.getContext('webgl2',{alpha:true,antialias:false,po
 function roda(el,cv,quadro,{lento,dorme,piso=.55}={}){let vis=false,ant=0,morto=false,s=0,n=0,muda=0,lig=0;const ob=new IntersectionObserver(e=>{vis=e.at(-1).isIntersecting;if(vis&&!lig&&!morto){lig=1;requestAnimationFrame(f)}});ob.observe(el);
   function f(t){if(morto)return;if(!vis||document.hidden){ant=0;lig=0;if(vis){lig=1;setTimeout(()=>requestAnimationFrame(f),400)}return}requestAnimationFrame(f);if(dorme?.()){ant=0;s=n=0;return}
     if(muda&&parada()){api.q=muda;muda=0;s=n=0;api.mede?.();ant=0;return}
-    const dt=ant?lim((t-ant)/1000,.004,.05):1/60;if(ant){s+=t-ant;if(++n==40){const m=s/n;s=n=0;if(m>75&&api.q<=.56){morto=true;ob.disconnect();lento?.();return}if((m>21&&api.q>piso||m>37&&api.q>.55)&&!muda)muda=api.q*.82}}ant=t;quadro(dt)}
+    const dt=ant?lim((t-ant)/1000,.004,.05):1/60;if(ant){s+=t-ant;if(++n==40){const m=s/n;s=n=0;if(m>(window.LEVE?42:75)&&api.q<=.56){morto=true;ob.disconnect();lento?.();return}if((m>21&&api.q>piso||m>37&&api.q>.55)&&!muda)muda=api.q*.82}}ant=t;quadro(dt)}
   const api={q:1,mata(){morto=true;ob.disconnect()}};return api}
 const ROLO=`uniform float lw,rol;uniform vec4 Hd;uniform vec3 cor;
 float cap(vec2 p,vec2 a,vec2 b){vec2 q=p-a,d=b-a;return length(q-d*clamp(dot(q,d)/dot(d,d),0.,1.));}
@@ -70,5 +71,7 @@ vec2 huv(vec2 hp){vec2 u=hp/vec2(2720,1536);float se=smoothstep(1188.,1215.,hp.y
 vec3 vidro(vec2 hp){return smoothstep(.45,.8,ns(hp*vec2(.0042,.007)+vec2(tm*.09,-tm*.02)))*vec3(.26,.31,.36);}
 bool dentro(vec2 u){return u.x>0.&&u.x<1.&&u.y>0.&&u.y<1.;}
 `;
-window.M={sobra,parada,depois,ROLO,CASA,lim,mix,sua,PAL,rgb,BASE,img,abre,roda,calmo:matchMedia('(prefers-reduced-motion:reduce)').matches,teste:location.hash=='#teste'};
+// perguntas no celular: cada cartão abaixo do outro pela altura real, sem tapar texto
+const pilha=(es,H)=>{const h=es.map(e=>e.offsetHeight||180),topo=H*.135+8,cabe=H-92-topo,soma=h.reduce((a,b)=>a+b),v=Math.min(10,(cabe-soma)/2),s0=topo+Math.max(0,(cabe-soma-2*v)*.35);let y=s0;return h.map(q=>{const c=y+q/2;y+=q+v;return c-H*.485})};
+window.M={pilha,sobra,parada,depois,ROLO,CASA,lim,mix,sua,PAL,rgb,BASE,img,abre,roda,calmo:window.CALMO,teste:location.hash=='#teste'};
 }

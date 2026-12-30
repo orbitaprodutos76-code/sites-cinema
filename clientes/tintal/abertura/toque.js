@@ -1,7 +1,7 @@
 /* Abertura no celular: relevo das letras já pronto; ao vivo só brilho, gelatina e a tinta do dedo. Uma passada por quadro. */
 window.Toque=async function(box,w,h,cv){
 const{lim,mix,sua,PAL,rgb,BASE,img,abre,roda,teste}=M,AW=390,AH=680,H0=[-39.2478,418.7467,.1737];
-const G=abre(cv);if(!G)throw 0;const gl=G.gl,[iR,iP,iC,iK]=await Promise.all(['leve/relevo.webp','leve/parede.webp','leve/casa.webp','leve/masc.webp'].map(img));
+const G=abre(cv);if(!G)throw 0;cv.addEventListener('webglcontextlost',e=>{e.preventDefault();r.mata();r.fim?.()});const gl=G.gl,[iR,iP,iC,iK]=await Promise.all(['leve/relevo.webp','leve/parede.webp','leve/casa.webp','leve/masc.webp'].map(img));
 const p=G.prog(BASE+`uniform sampler2D N,F,C,K,T,J;uniform vec3 A,B,H;uniform vec2 m;uniform float vs;
 vec2 des(vec2 p){return (texture(J,p/W).rg-.50196)*40.;}
 void main(){vec2 p=vec2(gl_FragCoord.x,0.)/dpr;p.y=W.y-gl_FragCoord.y/dpr;vec2 u=p/W,d=des(p);vec3 col=texture(F,u).rgb;
