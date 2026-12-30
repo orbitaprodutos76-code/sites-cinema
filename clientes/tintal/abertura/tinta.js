@@ -4,7 +4,7 @@
 const NOME=/^#[A-Za-z]{2,9}$/.test(location.hash)&&!/exterior|interior|colors|estimate|whatsapp|teste/i.test(location.hash)?location.hash.slice(1).toUpperCase():'TINTAL';
 const PALETA=['#1a3bd0','#1c5a47','#b9563a','#dfa32a'];let cur=0;
 const hex=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16)/255),COR=PALETA.map(hex);
-const $=i=>document.getElementById(i),hero=$('h'),cv=$('t'),calmo=matchMedia('(prefers-reduced-motion:reduce)').matches,teste=location.hash=='#teste';
+const $=i=>document.getElementById(i),hero=$('h'),cv=$('t'),calmo=window.CALMO,teste=location.hash=='#teste';
 const gl=cv.getContext('webgl2',{alpha:false,antialias:false,powerPreference:'high-performance'});
 const semGL=()=>{if(window.levar){window.levar();return}const i=new Image;i.src='parada.jpg';i.alt='';i.className='foto';cv.replaceWith(i);hero.classList.add('vai')};
 if(!gl||!(gl.getExtension('EXT_color_buffer_float')||gl.getExtension('EXT_color_buffer_half_float')))semGL();else{
