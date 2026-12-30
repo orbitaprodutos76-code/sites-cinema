@@ -8,7 +8,7 @@ const tela=[];function pega(k){return tela[k]||(tela[k]=(async()=>{const cv=D.cr
 const cenas=[];
 function cena(id,k,fs,o){const sec=D.getElementById(id),pal=$('.palco',sec);o.sec=sec;o.pal=pal;o.T=0;o.p=0;
   const desiste=()=>{if(sec.classList.contains('sem'))return;sec.classList.add('sem','on');const f=D.createElement('img');f.alt='';f.src=`leve/e${id}${innerWidth/innerHeight<.8?'m':'d'}.webp`;f.className='pinta';pal.prepend(f);o.morta=1;o.reserva?.()};
-  let foi=0;const comeca=async()=>{if(foi)return;foi=1;if(window.SEMVIDEO)return desiste();
+  let foi=0;const comeca=async()=>{if(foi)return;foi=1;if(window.SEMVIDEO||window.FRACO&&!D.documentElement.classList.contains('passo'))return desiste();
     // no celular o formulário não abre outra tela de desenho: cor lisa e a sombra das folhas em imagem
     if(D.documentElement.classList.contains('passo')){o.morta=1;const f=D.createElement('div');f.className='som';pal.append(f);new IntersectionObserver(e=>sec.classList.toggle('on',e.at(-1).isIntersecting),{threshold:.25}).observe(sec);return}let S;try{S=await pega(k)}catch(e){return desiste()}const{cv,G,gl}=S,pg=G.prog(BASE+CASA+fs);let q=1;o.S=S;o.pg=pg;
     o.mede=()=>{o.W=pal.clientWidth;o.H=pal.clientHeight;o.vert=o.W/o.H<.8;o.E=o.vert?.72:lim(o.W/1200,.7,1.4);const d=Math.min(devicePixelRatio||1,o.vert?2.4:2,Math.sqrt(3.4e6/(o.W*o.H)))*q;o.cw=Math.round(o.W*d);o.ch=Math.round(o.H*d);o.arruma?.()};

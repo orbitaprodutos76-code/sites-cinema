@@ -1,7 +1,7 @@
 /* Cena 2: a letra L desce, vira linha de tinta e o rolo anda com a rolagem. */
 {
 const sec=document.getElementById('linha'),cv=sec.querySelector('canvas'),calmo=window.CALMO;
-window.Linha=1;let caiu=0;const camadas=()=>window.LEVE&&window.Camadas?.serve(),desiste=()=>{if(caiu)return;caiu=1;if(camadas()){window.fraqueja();Camadas.linha()}else if(window.LEVE)window.linhaSimples?.();else window.levar?.()};addEventListener('fraco',()=>{if(camadas())desiste()});let foi=0;const inicia=()=>{if(foi||caiu)return;foi=1;if(window.FRACO&&camadas())return desiste();cv.addEventListener('webglcontextlost',e=>{e.preventDefault();window.Linha=0;desiste()});const gl=cv.getContext('webgl2',{alpha:false,antialias:false});
+window.Linha=1;let caiu=0;const camadas=()=>window.LEVE&&window.Camadas?.serve(),desiste=()=>{if(caiu)return;caiu=1;if(camadas()){window.fraqueja();Camadas.linha()}else if(window.LEVE)window.linhaSimples?.();else window.levar?.()};addEventListener('fraco',()=>{if(camadas())desiste()});let foi=0;const inicia=()=>{if(foi||caiu)return;foi=1;if(window.FRACO)return desiste();cv.addEventListener('webglcontextlost',e=>{e.preventDefault();window.Linha=0;desiste()});const gl=cv.getContext('webgl2',{alpha:false,antialias:false});
 if(!gl||!(gl.getExtension('EXT_color_buffer_float')||gl.getExtension('EXT_color_buffer_half_float')))desiste();else{
 const lim=(v,a,b)=>v<a?a:v>b?b:v,mix=(a,b,t)=>a+(b-a)*t,sua=t=>(t=lim(t,0,1))*t*(3-2*t);
 const V=`#version 300 es
