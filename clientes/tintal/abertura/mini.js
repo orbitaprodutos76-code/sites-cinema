@@ -72,6 +72,10 @@ vec3 vidro(vec2 hp){return smoothstep(.45,.8,ns(hp*vec2(.0042,.007)+vec2(tm*.09,
 bool dentro(vec2 u){return u.x>0.&&u.x<1.&&u.y>0.&&u.y<1.;}
 `;
 // perguntas no celular: cada cartão abaixo do outro pela altura real, sem tapar texto
-const pilha=(es,H)=>{const h=es.map(e=>e.offsetHeight||180),topo=H*.135+8,cabe=H-92-topo,soma=h.reduce((a,b)=>a+b),v=Math.min(10,(cabe-soma)/2),s0=topo+Math.max(0,(cabe-soma-2*v)*.35);let y=s0;return h.map(q=>{const c=y+q/2;y+=q+v;return c-H*.485})};
-window.M={pilha,sobra,parada,depois,ROLO,CASA,lim,mix,sua,PAL,rgb,BASE,img,abre,roda,calmo:window.CALMO,teste:location.hash=='#teste'};
+const pilha=(es,H)=>{const h=es.map(e=>e.offsetHeight||180),t=es[0].closest('.ato').querySelector('.t2'),topo=Math.max(H*.135+8,t.offsetTop+t.offsetHeight+16),cabe=H-92-topo,soma=h.reduce((a,b)=>a+b),v=Math.min(10,(cabe-soma)/2),s0=topo+Math.max(0,(cabe-soma-2*v)*.35);let y=s0;return h.map(q=>{const c=y+q/2;y+=q+v;return c-H*.485})};
+// rolo largo da sala: braço parado, lã que gira. poe(x, y do centro, escala, quanto rodou)
+const rolao=(p,a)=>{const e=document.createElement('div');e.className='rolao';e.setAttribute('aria-hidden','true');e.innerHTML='<img alt="" src="leve/rolo-braco.webp"><img class="la" alt=""><div><i></i></div>';p.insertBefore(e,a||null);const la=e.querySelector('.la'),fi=e.querySelector('i');let c=-1;return{e,poe(x,y,k,r,cor){if(cor!=c)la.src=`leve/rolo-la${c=cor}.webp`;e.style.transform=`translate3d(${(x-225).toFixed(1)}px,${(y-60).toFixed(1)}px,0) scale(${k.toFixed(3)})`;fi.style.transform=`translate3d(0,${((r/k%120+120)%120).toFixed(1)}px,0)`}}};
+// a qualidade acende quando o rolo passa por ela
+const acende=(L,y)=>L.forEach(e=>{const on=y>e.offsetTop+e.parentNode.offsetTop+e.offsetHeight*.72;if(e.on!==on)e.classList.toggle('on',e.on=on)});
+window.M={rolao,acende,pilha,sobra,parada,depois,ROLO,CASA,lim,mix,sua,PAL,rgb,BASE,img,abre,roda,calmo:window.CALMO,teste:location.hash=='#teste'};
 }

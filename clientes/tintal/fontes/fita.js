@@ -9,7 +9,7 @@ const dedo=async(k=1)=>{const y=k>0?600:200;await d.send('Input.dispatchTouchEve
 const T=[250,600,950,1300,1700,2200,3000,4300];let li=0;const linha=async(n,f)=>{const q=await grava(f,4600,T);q.forEach((f,i)=>fs.writeFileSync(`${out}/${li}-${i}.jpg`,Buffer.from(f[1],'base64')));li++;const r=await p.evaluate(()=>{const L=__L.sort((a,b)=>a-b);__L=[];return{y:+(scrollY/innerHeight).toFixed(2),med:Math.round(L[L.length>>1]),p95:Math.round(L[L.length*.95|0]),pior:Math.round(L.at(-1)),q:window.__cam?.q,fr:window.FRACO,cls:document.documentElement.className,c:window.corIdx}});console.log(n,JSON.stringify(r))};
 await linha('abre',()=>p.goto('http://localhost:'+s.address().port+'/'+hash));
 if(modo=='calmo+'){await linha('liga',()=>p.click('.mover'))}
-for(let i=0;i<8;i++)await linha('passada'+(i+1),()=>dedo());
+for(let i=0;i<+(process.env.N||8);i++)await linha('passada'+(i+1),()=>dedo());
 await b.close();s.close();require('child_process').execFileSync('python3',['-c',`
 import glob
 from PIL import Image

@@ -1,4 +1,4 @@
-/* Orçamento: a casa se pinta conforme o formulário é preenchido. O resto do site mora em palco.js. */
+/* Orçamento: a tinta ondula conforme o formulário é preenchido. O resto do site mora em palco.js. */
 {
 const{lim,mix,sua,PAL,rgb,BASE,CASA,ROLO,img,abre,roda,calmo,teste}=M,D=document,$=(s,e=D)=>e.querySelector(s),$$=(s,e=D)=>[...e.querySelectorAll(s)];
 const TINTAS=[...PAL,'#cbbfa8','#f4efe2'],NOMES=['Cobalt','Pine','Clay','Ochre','Sand','White'],atual=()=>window.corIdx||0,apoio=()=>atual()==3?0:3;
@@ -7,7 +7,7 @@ const pedido=window.pedido=window.pedido||{partes:new Set};
 const tela=[];function pega(k){return tela[k]||(tela[k]=(async()=>{const cv=D.createElement('canvas');cv.setAttribute('aria-hidden','true');const G=abre(cv);if(!G)throw 0;const b=window.LEVE?'leve/':'',[c,m,p,l]=await Promise.all([b+'casa.webp',b+'masc.webp',b+'partes.webp','folhas.webp'].map(img));return{cv,G,gl:G.gl,t:{C:G.tex(c,1),K:G.tex(m,1),P:G.tex(p,1),L:G.tex(l,1)}}})())}
 const cenas=[];
 function cena(id,k,fs,o){const sec=D.getElementById(id),pal=$('.palco',sec);o.sec=sec;o.pal=pal;o.T=0;o.p=0;
-  const desiste=()=>{if(sec.classList.contains('sem'))return;sec.classList.add('sem','on');const f=D.createElement('img');f.alt='';f.src=`leve/e${id}${innerWidth/innerHeight<.8?'m':'d'}.webp`;f.className='pinta';pal.prepend(f);o.morta=1;o.reserva?.()};
+  const desiste=()=>{if(sec.classList.contains('sem'))return;sec.classList.add('sem','on');o.morta=1;o.reserva?.()};
   let foi=0;const comeca=async()=>{if(foi)return;foi=1;if(window.SEMVIDEO||window.FRACO&&!D.documentElement.classList.contains('passo'))return desiste();
     // no celular o formulário não abre outra tela de desenho: cor lisa e a sombra das folhas em imagem
     if(D.documentElement.classList.contains('passo')){o.morta=1;const f=D.createElement('div');f.className='som';pal.append(f);new IntersectionObserver(e=>sec.classList.toggle('on',e.at(-1).isIntersecting),{threshold:.25}).observe(sec);return}let S;try{S=await pega(k)}catch(e){return desiste()}const{cv,G,gl}=S,pg=G.prog(BASE+CASA+fs);let q=1;o.S=S;o.pg=pg;
@@ -33,7 +33,7 @@ col=mix(cor,col,smoothstep(0.,W.y*.22,p.y));o=vec4(col+(h1(gl_FragCoord.xy)-.5)/
 const sec=D.getElementById('estimate'),fm=$('form',sec),nm=$('#nome'),tl=$('#fone'),pt=$$('[name=parte]',fm),cr=$$('[name=tom]',fm),av=$('.aviso',fm);let F=-120,J=[0,0,9,0],n0=0,foi=0,luz=0;
 const conta=()=>(nm.value.trim()?1:0)+(tl.value.trim()?1:0)+(pt.some(c=>c.checked)?1:0)+(cr.some(c=>c.checked)?1:0);
 let c8;const onda=e=>{if(!c8?.W)return;const r=e?.getBoundingClientRect?.(),q=c8.pal.getBoundingClientRect();J=r?[r.left+r.width/2-q.left,r.top+r.height/2-q.top,0,1]:[c8.W/2,c8.H/2,0,1]};
-c8=cena('estimate',0,FIM,{fixo:1,arruma(){if(this.vert){this.s=.0001;this.cx=-9e3;this.by=9e3}else{this.s=Math.min(this.H*.66/1258,this.W*.47/1756);this.cx=this.W*.305;this.by=this.H*.955}},
+c8=cena('estimate',0,FIM,{fixo:1,arruma(){this.s=.0001;this.cx=-9e3;this.by=9e3},
   passo(dt){const n=conta();if(n!=n0){n0=n;onda(D.activeElement?.closest?.('form')?D.activeElement:null)}const al=foi?1420:[-120,390,700,980,1420][n];F=calmo?al:mix(F,al,1-Math.exp(-dt*2.1));J[2]+=dt;luz=mix(luz,foi,1-Math.exp(-dt*2))},
   uni(gl,u){gl.uniform3f(u.H,...this.casa(this.s,this.cx,this.by));const c=rgb(PAL[atual()]);this.cor=(this.cor||c).map((q,i)=>mix(q,c[i],.07));gl.uniform3fv(u.cor,this.cor);gl.uniform1f(u.f,F);gl.uniform1f(u.noite,luz);gl.uniform4fv(u.J,J)}});
 // o que a pessoa fez no site já chega preenchido

@@ -1,7 +1,7 @@
-// quadros da versão em camadas, tirados das cenas ao vivo: node fontes/camadas.js (dentro de clientes/tintal)
+// quadros da versão em camadas, tirados das cenas ao vivo: node fontes/camadas.js [antes,depois: só estas] (dentro de clientes/tintal)
 const{chromium}=require('playwright'),http=require('http'),fs=require('fs'),{execFileSync}=require('child_process');
 const ty={html:'text/html',js:'text/javascript',webp:'image/webp',woff2:'font/woff2'},A='abertura/',PAL=['#1a3bd0','#1c5a47','#b9563a','#dfa32a'];
-const troca={'/linha.js':[['if(cab>0.)col=rolo(col,p);',''],['Math.max(0,-sec.getBoundingClientRect().top)','0']],'/palco.js':[['if(lw>1.)col=rolo(col,p);',''],['window.__palco={','window.__palco={set v(q){v=al=q;vv=0;uso=1},FOLHA,']]};
+const troca={'/linha.js':[['if(cab>0.)col=rolo(col,p);',''],['Math.max(0,-sec.getBoundingClientRect().top)','0']],'/palco.js':[['window.__palco={','window.__palco={set v(q){v=al=q;vv=0;uso=1},FOLHA,']]};
 const sv=http.createServer((q,r)=>{let u=q.url.split('?')[0];if(u=='/')u='/index.html';if(!fs.existsSync(A+u)){r.statusCode=404;return r.end()}let b=fs.readFileSync(A+u);if(troca[u]){b=b.toString();for(const[a,z]of troca[u]){if(!b.includes(a))throw a;b=b.replace(a,z)}}r.setHeader('content-type',ty[u.split('.').pop()]||'');r.end(b)}).listen(0,async()=>{
 const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']}),tmp=fs.mkdtempSync('/tmp/camadas-');
 const um=async i=>{const p=await(await b.newContext({viewport:{width:412,height:800},isMobile:true,hasTouch:true,deviceScaleFactor:1.6})).newPage();p.on('pageerror',e=>console.log('ERRO',e.message));p.on('console',m=>/stall|no longer/.test(m.text())||console.log(m.text().slice(0,300)));
@@ -13,7 +13,7 @@ if(!i){await p.evaluate(()=>scrollTo(0,0));guarda('faixa-base',await p.evaluate(
 guarda('faixa'+i,await p.evaluate(()=>{const e=document.getElementById('linha');scrollTo({top:e.offsetTop+e.offsetHeight-innerHeight,behavior:'instant'});__linha(260);return document.querySelector('#linha canvas').toDataURL('image/png')}));
 // sala, antes e depois
 const pal=(t,n)=>p.evaluate(([t,n])=>{__palco.vai(t,n);return document.querySelector('#palco canvas').toDataURL('image/png')},[t,n]);
-await pal(3,90);await p.evaluate(i=>corIdx=i,i);await pal(3,240);if(!i)guarda('sala-base',await pal(4.84,60));guarda('sala'+i,await pal(6.05,420));
+await pal(3,90);await p.evaluate(i=>corIdx=i,i);await pal(3,240);if(!i)guarda('sala-base',await pal(4.84,60));
 await pal(7.6,60);await p.evaluate(()=>__palco.v=1.1);guarda('depois'+i,await p.evaluate(()=>{__palco.v=1.1;__palco.vai(7.6,1);return document.querySelector('#palco canvas').toDataURL('image/png')}));
 if(!i)guarda('antes',await p.evaluate(()=>{__palco.v=-.02;__palco.vai(7.6,1);return document.querySelector('#palco canvas').toDataURL('image/png')}));
 // folha de tinta com gotas, fundo transparente
@@ -25,6 +25,8 @@ execFileSync('python3',['-c',`
 import glob,os
 from PIL import Image
 for f in glob.glob('${tmp}/*.png'):
-    n=os.path.basename(f)[:-4];im=Image.open(f);im=im if n.startswith('tinta') else im.convert('RGB')
+    n=os.path.basename(f)[:-4]
+    if '${process.argv[2]||''}' and not n.startswith(tuple('${process.argv[2]||''}'.split(','))): continue
+    im=Image.open(f);im=im if n.startswith('tinta') else im.convert('RGB')
     im.save('abertura/leve/'+n+'.webp',quality=80,method=6);print(n,im.size,os.path.getsize('abertura/leve/'+n+'.webp'))
 `],{stdio:'inherit'})});

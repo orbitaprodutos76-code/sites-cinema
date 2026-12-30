@@ -19,7 +19,7 @@ def at(n, l):
 
 P = ('relevo.webp', 'parede.webp', 'casa.webp', 'masc.webp', 'partes.webp')
 at('ativos.js', ('casa.webp', 'masc.webp', 'partes.webp', 'folhas.webp'))
-at('ativos-leve.js', ['leve/' + p for p in P] + ['folhas.webp'])
+at('ativos-leve.js', ['leve/' + p for p in P[:2]] + ['folhas.webp'])
 for f in ('mini.js', 'camadas.js', 'toque.js', 'linha.js', 'palco.js', 'cenas.js', 'leve.js', 'tinta.js', 'lenis.min.js', 'parada.jpg'):
     shutil.copy('abertura/' + f, d + '/' + f)
 for f in os.listdir('abertura/leve'):
