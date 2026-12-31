@@ -1,16 +1,14 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Tintal | House painting, inside and out</title>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>House painting, inside and out</title><meta name="robots" content="noindex">
 <meta name="description" content="House painting, inside and out. Pick a color, watch the house change and ask for a free estimate. Demo site by Cinematic Sites.">
-<meta property="og:type" content="website"><meta property="og:title" content="Tintal | Your house, in a new color."><meta property="og:description" content="Pick a color, watch the house change and ask for a free estimate."><meta property="og:image" content="parada.jpg"><meta name="theme-color" content="#f7f4ea">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%231a3bd0' d='M3 4h26v9h-3v9a2.500 2.500 0 0 1-5 0v-9h-2v14a3 3 0 0 1-6 0V13h-3v4a2 2 0 0 1-4 0v-4H3z'/%3E%3C/svg%3E">
-<meta name="claude:search" content="Site modelo para empresa de pintura de casas, marca inventada Tintal. Tinta azul cai, forma o nome e pinta a casa. A pessoa escolhe entre quatro cores. A rolagem mostra o serviço, a troca de cor, as partes da casa, o antes e depois e o pedido de orçamento. Textos em inglês.">
+<meta property="og:type" content="website"><meta property="og:title" content="Your house, in a new color."><meta property="og:description" content="Pick a color, watch the house change and ask for a free estimate."><meta property="og:image" content="parada.jpg"><meta name="theme-color" content="#f7f4ea">
+<link rel="icon" href="data:,">
+<meta name="claude:search" content="Site modelo para empresa de pintura de casas, com o nome da empresa na abertura. Tinta azul cai, forma o nome e pinta a casa. A pessoa escolhe entre quatro cores. A rolagem mostra o serviço, a troca de cor, as partes da casa, o antes e depois e o pedido de orçamento. Textos em inglês.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preload" href="nome.woff2" as="font" type="font/woff2" crossorigin>
+<script src="cliente.js"></script><script src="leve/gerado.js"></script><script src="molde.js"></script>
 <script>
-// Contato da empresa. Com "whatsapp" vazio, o botão abre o WhatsApp com a mensagem pronta e a pessoa escolhe para quem mandar.
-window.CONTATO={whatsapp:'',fone:'(407) 555-0134'};
-window.zap=t=>`https://wa.me/${CONTATO.whatsapp}?text=${encodeURIComponent(t)}`;
 // celular com animações desligadas: respeita, mas oferece ligar
-window.CALMO=matchMedia('(prefers-reduced-motion:reduce)').matches;try{if(localStorage.getItem('tintal-mover'))CALMO=false}catch(e){}document.documentElement.classList.toggle('calmo',CALMO);
+window.CALMO=matchMedia('(prefers-reduced-motion:reduce)').matches;try{if(localStorage.getItem('mover'))CALMO=false}catch(e){}document.documentElement.classList.toggle('calmo',CALMO);
 </script>
 <style>
 @font-face{font-family:Nome;src:url(nome.woff2) format("woff2");font-weight:900;font-display:block}
@@ -21,7 +19,7 @@ html,body{margin:0;background:#f7f4ea;color:#10131c;font:500 17px/1.5 Texto,Aria
 canvas,.foto{position:absolute;inset:0;width:100%;height:100%;display:block}.foto{object-fit:cover}
 canvas{touch-action:pan-y}
 nav{position:absolute;z-index:2;left:4%;right:4%;top:20px;display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;pointer-events:none}
-nav b{font-weight:900;font-stretch:112%;font-size:19px;margin-right:auto}nav a{pointer-events:auto;color:inherit;text-decoration:none;padding:10px 11px}nav a:hover{text-decoration:underline;text-underline-offset:4px}
+nav b{font-weight:900;font-stretch:112%;font-size:19px;margin-right:auto;flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}nav b.duas{white-space:normal;line-height:1.12;max-height:2.3em;margin-top:-9px}[data-marca] img{display:block;height:30px;width:auto;max-width:100%;object-fit:contain}[data-marca] small{margin-left:10px;font-size:14px;font-weight:500;font-stretch:100%;opacity:.8}nav a{pointer-events:auto;color:inherit;text-decoration:none;padding:10px 11px}nav a:hover{text-decoration:underline;text-underline-offset:4px}
 h1{margin:0;font-weight:800;font-stretch:112%;letter-spacing:-.025em;line-height:1.03;font-size:clamp(27px,3.42vw,58px)}
 .fala{position:absolute;z-index:2;left:4%;bottom:6.4%;pointer-events:none}.fala p{margin:10px 0 0;max-width:19em;font-size:16px;line-height:1.4}
 .b{pointer-events:auto;display:inline-flex;align-items:center;justify-content:center;height:54px;padding:0 27px;border-radius:27px;background:var(--c);color:var(--on);font:700 17px Texto,Arial,sans-serif;text-decoration:none;white-space:nowrap;transition:background-color .5s,color .3s,transform .25s cubic-bezier(.2,.9,.3,1.4)}
@@ -97,7 +95,7 @@ html.passo .linha{height:220vh;height:220svh}html.passo .tudo{height:560vh!impor
 </style></head><body>
 <section class="hero" id="h"><canvas id="t" aria-hidden="true"></canvas>
 <button class="mover" type="button">Play the animation</button>
-<nav><b>Tintal</b><a href="#partes">Exterior</a><a href="#dentro">Interior</a><a href="#cor">Colors</a></nav>
+<nav><b data-marca></b><a href="#partes">Exterior</a><a href="#dentro">Interior</a><a href="#cor">Colors</a></nav>
 <div class="fala"><h1 class="e">Your house,<br>in a new color.</h1><p class="e" style="--d:.1s">Pick a color. Watch the house change.</p><div class="cs e" style="--d:.15s" role="group" aria-label="Paint colors"><button data-c aria-label="Cobalt" title="Cobalt" style="background:#1a3bd0"></button><button data-c aria-label="Pine" title="Pine" style="background:#1c5a47"></button><button data-c aria-label="Clay" title="Clay" style="background:#b9563a"></button><button data-c aria-label="Ochre" title="Ochre" style="background:#dfa32a"></button></div><a class="b e" style="--d:.2s" href="#estimate">Get a free estimate</a></div>
 
 </section>
@@ -112,7 +110,7 @@ html.passo .linha{height:220vh;height:220svh}html.passo .tudo{height:560vh!impor
 <div class="lista" role="group" aria-label="Parts of the house"><button data-parte aria-pressed="false">Siding</button><button data-parte aria-pressed="false">Trim</button><button data-parte aria-pressed="false">Front door</button><button data-parte aria-pressed="false">Porch</button></div></div>
 <p class="sub m2">Tap a part of the house and watch it get painted. Tap again for another color.</p></div>
 <div class="ato" id="dentro"><div class="topo"><h2 class="t2" aria-label="Inside, we leave only the color."><span aria-hidden="true"><i style="--n:0">Inside, we</i></span><span aria-hidden="true"><i style="--n:1">leave only</i></span><span aria-hidden="true"><i style="--n:2">the color.</i></span></h2><p class="sub">Floors covered, furniture moved and put back. You come home to a finished room.</p></div>
-<ul class="quali"><li>Licensed and insured</li><li>Warranty in writing</li><li>Quote in 24 hours</li><li>Our own crew, no subs</li><li>Spotless cleanup</li></ul></div>
+<ul class="quali"></ul></div>
 <div class="ato" id="antes"><div class="topo"><h2 class="t2" aria-label="Drag to paint it."><span aria-hidden="true"><i style="--n:0">Drag to</i></span><span aria-hidden="true"><i style="--n:1">paint it.</i></span></h2><p class="sub">Same wall, before and after.</p></div><input class="faixa-in" type="range" min="1" max="99" value="20" aria-label="Before and after"><div class="pega" aria-hidden="true"><b><svg viewBox="0 0 30 30" fill="none" stroke="#10131c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 8l-7 7 7 7M20 8l7 7-7 7"/></svg></b></div></div>
 <div class="ato" id="reviews"><h2 class="t2" aria-label="Good questions."><span aria-hidden="true"><i style="--n:0">Good questions.</i></span></h2><div class="grupo"><article class="aval" style="--t:#1c5a47"><h3>Do I have to leave the house?</h3><p>No. We work one room at a time, and you get your kitchen back every night.</p></article><article class="aval" style="--t:var(--c)"><h3>What if it rains?</h3><p>We wait. Good paint on a wet wall is money in the gutter.</p></article><article class="aval" style="--t:#dfa32a"><h3>Who picks the color?</h3><p>You do. We put samples on your own wall, in your own light.</p></article></div></div>
 </div></section>
@@ -122,10 +120,10 @@ html.passo .linha{height:220vh;height:220svh}html.passo .tudo{height:560vh!impor
 <fieldset><legend>Color</legend><div class="ops tons"><label style="--t:#1a3bd0"><input type="radio" name="tom" id="t0" value="Cobalt" aria-label="Cobalt"><span></span></label><label style="--t:#1c5a47"><input type="radio" name="tom" id="t1" value="Pine" aria-label="Pine"><span></span></label><label style="--t:#b9563a"><input type="radio" name="tom" id="t2" value="Clay" aria-label="Clay"><span></span></label><label style="--t:#dfa32a"><input type="radio" name="tom" id="t3" value="Ochre" aria-label="Ochre"><span></span></label></div></fieldset>
 <button class="b" type="submit">Get a free estimate</button><p class="aviso" role="alert"></p><p class="nota">Demo site: the next step opens WhatsApp. You choose who gets the message.</p>
 <div class="ok" tabindex="-1"><strong>Your request is ready.</strong><p>On your site, it goes straight to your company. In this demo, WhatsApp opens and you choose who gets it.</p><a class="b manda" href="#" target="_blank" rel="noopener">Open in WhatsApp</a><button type="button" class="outra">Start over</button></div></form></div></section>
-<footer class="rodape"><b>Tintal</b><a class="liga" href="#">Call</a><span>A demo site by Cinematic Sites. The company, the phone and the promises are samples.</span></footer>
+<footer class="rodape"><b data-marca="rodape"></b><a class="liga" href="#">Call</a><span data-aviso></span></footer>
 <a class="b fx" href="#estimate" tabindex="-1">Get a free estimate</a><a class="tel liga" href="#" aria-label="Call"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M6.600 2.500 9.700 3l1.500 4.600-2.100 2a13 13 0 0 0 5.300 5.300l2-2.100 4.600 1.500.5 3.100c.1 1.600-1.200 3.100-2.900 3.100C10.500 20.500 3.500 13.500 3.500 5.400c0-1.700 1.500-3 3.100-2.900z"/></svg></a><a class="z" href="#" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2zm0 18.200c-1.500 0-3-.4-4.200-1.200l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.3-.4.7-1.300.1-.2 0-.3 0-.4l-.8-1.900c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3c-.3.3-.9.9-.9 2.200s.9 2.500 1.100 2.700c.1.2 1.800 2.800 4.400 3.900 1.600.7 2.300.7 3.100.6.5-.1 1.500-.6 1.700-1.200s.2-1.100.2-1.200-.3-.2-.8-.5z"/></svg></a>
 <script>
-{const t='tel:+1'+CONTATO.fone.replace(/\D/g,'');document.querySelectorAll('.liga').forEach(a=>{a.href=t;if(!a.classList.contains('tel'))a.textContent=CONTATO.fone+' (sample number)'});document.querySelector('.z').href=zap('Hi! I saw your website and would like a free painting estimate.')}
+vesteCliente();
 {const f=window.passada=()=>document.documentElement.classList.toggle('passo',!window.PARADO&&!window.SEMVIDEO&&location.hash!='#teste'&&innerHeight>=540&&matchMedia('(pointer:coarse)').matches&&!window.CALMO);f();addEventListener('resize',f)}
 // passada curta também troca de cena: se a página ia voltar para trás, leva até a próxima parada
 {const R=document.documentElement,q=[...document.querySelectorAll('.hero,.linha,.ponto,#estimate')],pts=()=>{const h=innerHeight;L=[];return q.flatMap((e,k)=>{const r=e.getBoundingClientRect(),a=Math.round(r.top+scrollY),z=Math.round(a+r.height-h);if(!e.matches('.linha,.longo')||z-a<h*.5){L.push(-1);return[a]}L.push(k,k);return[a,z]})};let t=null,L=[];
@@ -139,7 +137,7 @@ const fraco=matchMedia('(pointer:coarse),(max-width:760px)').matches||(navigator
 // celular simples vai direto para a versão em camadas, sem tentar o desenho ao vivo e engasgar
 if(fraco&&location.hash!='#teste'){let g='',ok=0;try{const c=document.createElement('canvas').getContext('webgl2');if(c){ok=1;const e=c.getExtension('WEBGL_debug_renderer_info');g=e?c.getParameter(e.UNMASKED_RENDERER_WEBGL):'';c.getExtension('WEBGL_lose_context')?.loseContext()}}catch(e){}
 window.FRACO=location.hash=='#camadas'||location.hash!='#vivo'&&(!ok||/Android/.test(navigator.userAgent)&&(navigator.deviceMemory||8)<=4||/Mali-(T|4|G(31|5[127]|6[128]))|Adreno\D*([345]\d\d|6[01]\d)|PowerVR|SwiftShader|llvmpipe/i.test(g))?1:0;
-document.querySelector('.mover').onclick=()=>{try{localStorage.setItem('tintal-mover','1')}catch(e){}window.CALMO=false;window.PARADO=window.SEMVIDEO=0;window.FRACO=1;document.documentElement.classList.remove('calmo');passada();if(Camadas.serve()){Camadas.linha();Camadas.palco();abreLeve()}else location.reload()};
+document.querySelector('.mover').onclick=()=>{try{localStorage.setItem('mover','1')}catch(e){}window.CALMO=false;window.PARADO=window.SEMVIDEO=0;window.FRACO=1;document.documentElement.classList.remove('calmo');passada();if(Camadas.serve()){Camadas.linha();Camadas.palco();abreLeve()}else location.reload()};
 window.LEVE=1;// já marca aqui: em rede lenta, as cenas podem ligar antes de leve.js chegar
 pe('mini.js','camadas.js','toque.js','linha.js','palco.js','cenas.js','leve.js')}else{pe('mini.js','tinta.js','linha.js','palco.js','cenas.js');if(location.hash!='#teste'&&!window.CALMO){const l=document.createElement('script');l.src='lenis.min.js';l.onload=()=>window.lenis=new Lenis({lerp:.095,wheelMultiplier:.95,autoRaf:true});document.body.append(l)}}}
 </script><script>{const f=document.querySelector('.fx'),m=document.querySelector('#estimate form');let u;const v=()=>{const r=m.getBoundingClientRect(),o=scrollY>innerHeight*.72&&!(r.top<innerHeight*.8&&r.bottom>0);if(o!==u){u=o;f.classList.toggle('on',o);f.tabIndex=o?0:-1}};addEventListener('scroll',v,{passive:true});v()}</script></body></html>

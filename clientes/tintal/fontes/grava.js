@@ -1,7 +1,7 @@
 /* Abertura viva: o nome é tinta de verdade (volume, brilho, gelatina) numa cor só por vez: nome, casa e botão andam juntos.
    Tudo roda num canvas só. Trocar o cliente = trocar NOME e PALETA. */
 {
-const NOME=/^#[A-Za-z]{2,9}$/.test(location.hash)&&!/exterior|interior|colors|estimate|whatsapp|teste/i.test(location.hash)?location.hash.slice(1).toUpperCase():'TINTAL';
+const NOME=CLIENTE.curto;
 const PALETA=['#1a3bd0','#1c5a47','#b9563a','#dfa32a'];let cur=0;
 const hex=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16)/255),COR=PALETA.map(hex);
 const $=i=>document.getElementById(i),hero=$('h'),cv=$('t'),calmo=matchMedia('(prefers-reduced-motion:reduce)').matches,teste=location.hash=='#teste';
@@ -91,7 +91,7 @@ let W=0,Hh=0,dpr=1,T=0,vert=false,e1=1,cam={x:0,y:0,s:1},F0,F1,S0,GA,GB,tx,nome=
 const PC=alvo(1600,904),NF=512,fdados=new Float32Array(NF*4),ftex=tex(NF,1,gl.RGBA16F,gl.RGBA,gl.FLOAT,fdados);
 function letras(){ // desenha o nome, mede a distância até a borda e vira volume
   const linhas=vert&&NOME.length>4?[NOME.slice(0,Math.ceil(NOME.length/2)),NOME.slice(Math.ceil(NOME.length/2))]:[NOME],c=document.createElement('canvas'),x=c.getContext('2d',{willReadFrequently:true});
-  let px=100;const f=p=>x.font=`900 ${p}px Nome, Archivo, Arial Black, sans-serif`;f(100);const lg=Math.max(...linhas.map(l=>x.measureText(l).width));px=100*W*(vert?.93:.925)/lg;px=Math.min(px,(vert?(linhas.length>1?(casa.y-1258*casa.s-(window.__arte?Hh-502:Math.max(58,Hh*.085)))/1.78:Hh*.2):Hh*.34)/.7);const e=Math.min(1,1100/W);
+  let px=100;const f=p=>x.font=`900 ${p}px Nome, Archivo, Arial Black, sans-serif`;f(100);const lg=Math.max(...linhas.map(l=>x.measureText(l).width));px=100*W*(vert?.93:.925)/lg;px=Math.min(px,(vert?(linhas.length>1?(casa.y-1258*casa.s-(window.__arte?Hh-502:Math.max(58,Hh*.085)))/2.0:Hh*.2):Hh*.34)/.7);const e=Math.min(1,1100/W);
   f(px);const mt=x.measureText('H'),alt=mt.actualBoundingBoxAscent,topo=vert?(window.__arte?Hh-502:Math.max(58,Hh*.085)):Math.max(72,Hh*.121),ent=alt*1.23,pad=26,w=Math.ceil(W*e),h=Math.ceil((alt+(linhas.length-1)*ent+pad*2)*e);
   c.width=w;c.height=h;x.scale(e,e);f(px);const dono=new Float32Array(w*h).fill(-1),mas=new Uint8Array(w*h),L=[];let k=0;
   linhas.forEach((l,li)=>{const tw=x.measureText(l).width,x0=(W-tw)/2,y=pad+alt+li*ent;[...l].forEach((ch,i)=>{const a=x0+x.measureText(l.slice(0,i+1)).width-x.measureText(ch).width;x.clearRect(0,0,W,h/e);x.fillText(ch,a,y);const d=x.getImageData(0,0,w,h).data;let mi=w,ma=0;for(let q=0;q<w*h;q++)if(d[q*4+3]>127){mas[q]=1;dono[q]=k;const u=q%w;if(u<mi)mi=u;if(u>ma)ma=u}
