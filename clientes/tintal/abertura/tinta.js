@@ -1,7 +1,7 @@
 /* Abertura viva: o nome é tinta de verdade (volume, brilho, gelatina) numa cor só por vez: nome, casa e botão andam juntos.
    Tudo roda num canvas só. Trocar o cliente = trocar NOME e PALETA. */
 {
-const NOME=/^#[A-Za-z]{2,9}$/.test(location.hash)&&!/exterior|interior|colors|estimate|whatsapp|teste/i.test(location.hash)?location.hash.slice(1).toUpperCase():'TINTAL';
+const NOME=CLIENTE.curto;
 const PALETA=['#1a3bd0','#1c5a47','#b9563a','#dfa32a'];let cur=0;
 const hex=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16)/255),COR=PALETA.map(hex);
 const $=i=>document.getElementById(i),hero=$('h'),cv=$('t'),calmo=window.CALMO,teste=location.hash=='#teste';

@@ -2,6 +2,19 @@
 
 Marca inventada, para mostrar a prospects e trocar pelo nome do cliente.
 
+## Fazer para outro cliente
+1. Copie esta pasta para `clientes/<slug>/`.
+2. Edite **só** `abertura/cliente.js`: nome curto, nome completo, logo, telefone, WhatsApp, cidade e promessas.
+3. Rode `node gerar.js` (uns 40 segundos). Ele regrava o vídeo do celular, as imagens, o relevo e as gotas, e monta a pasta `pronto/`, que é a que vai para o ar.
+   - Na primeira vez no PC: `npm install && npx playwright install chromium`.
+   - Mudou só telefone, cidade ou promessas: `node gerar.js --so-montar`.
+
+- **Nome curto:** de 2 a 9 letras; acento e espaço saem sozinhos. Se não servir, a abertura usa a primeira palavra do nome completo que couber. O completo vai no menu, no título da aba e no rodapé.
+- **Quebra no celular:** com 5 letras ou mais, o nome vai em duas linhas (SIL / VA, BRUSH / WORK).
+- **Cena do rolo no computador:** nome com L começa na letra L; sem L, a tinta desce e faz a curva.
+- **Rodapé:** o aviso de amostra da Cinematic Sites é fixo. Com telefone de verdade, ele passa a dizer que não é o site oficial da empresa.
+- **Promessas:** começam neutras. Só entra licença, seguro ou garantia que o cliente confirmou.
+
 - **Conceito:** a tinta do nome pinta a casa. A pessoa pinta com o cursor e escolhe a cor.
 - **Paleta:** branco quente, azul `#1a3bd0` no comando, apoio em verde `#1c5a47`, terracota `#b9563a` e ocre `#dfa32a`. **Uma cor de tinta por vez.** Seis cores juntas foi testado e reprovado (pouco profissional).
 - **Fonte:** Archivo (uma família só).
@@ -27,13 +40,13 @@ Marca inventada, para mostrar a prospects e trocar pelo nome do cliente.
 - **Sempre à vista:** botão de orçamento e WhatsApp.
 
 ## Pastas
-- `abertura/`: o site modelo completo, com as oito cenas funcionando (abrir por servidor local). `#RIVERA` no fim do endereço troca o nome.
+- `abertura/`: o site modelo completo, com as oito cenas funcionando (abrir por servidor local).
 - `storyboard/`: as oito cenas em imagem.
 - `fontes/`: imagens de origem e scripts que geram os quadros.
 
 ## TODO
 - Correções do senhor nas animações.
 - Montar o site em Astro a partir de `template/`.
-- Contato: preencher `CONTATO` no começo de `abertura/index.html`. Sem número, o WhatsApp abre com a mensagem pronta e a pessoa escolhe para quem mandar. O telefone (407) 555-0134 é fictício.
+- Contato: fica em `abertura/cliente.js`. Sem número, o WhatsApp abre com a mensagem pronta e a pessoa escolhe para quem mandar. O telefone (407) 555-0134 é fictício.
 - Conferir num Moto G05 e num iPhone de verdade.
 - Fotos, avaliações, licença e garantia: só do cliente real. No site modelo, a cena de avaliações virou "Good questions".
