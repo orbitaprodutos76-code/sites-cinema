@@ -1,22 +1,13 @@
-// Lê abertura/cliente.js, esculpe o nome (ou o logo) na seda e monta a pasta "pronto", que vai para o ar.
-// Uso: node gerar.js     (mudou só telefone, cidade ou promessas: node gerar.js --so-montar)
-const fs=require('fs'),path=require('path'),vm=require('vm'),http=require('http');
-const A=path.join(__dirname,'abertura'),G=path.join(A,'gerado'),P=path.join(__dirname,'pronto'),le=f=>fs.readFileSync(path.join(A,f)),t0=Date.now(),diz=m=>console.log(`[${((Date.now()-t0)/1000).toFixed(1).padStart(5)}s] ${m}`);
-const erro=m=>{console.error('\nPAROU: '+m+'\n');process.exit(1)},fora=f=>/^(https?:|data:)/.test(f);
+// Lê abertura/cliente.js, confere tudo e monta a pasta "pronto", que vai para o ar. Uso: node gerar.js
+const fs=require('fs'),path=require('path'),vm=require('vm');
+const A=path.join(__dirname,'abertura'),P=path.join(__dirname,'pronto'),le=f=>fs.readFileSync(path.join(A,f)),erro=m=>{console.error('\nPAROU: '+m+'\n');process.exit(1)},fora=f=>/^(https?:|data:)/.test(f),existe=f=>fora(f)||fs.existsSync(path.join(A,f));
 const g={console};g.window=g;vm.createContext(g);try{vm.runInContext(le('cliente.js')+'',g);vm.runInContext('var globalThis=this;'+le('molde.js'),g)}catch(e){erro('o cliente.js tem erro de escrita. '+e.message)}const C=g.CLIENTE;
-if(C.cortou&&!C.logoNaSeda)console.log(`Aviso: o nome curto precisa ter de 2 a 9 letras. Vou usar "${C.curto}" na seda e "${C.completo}" no resto.`);
-if(C.logo&&!fora(C.logo)&&!fs.existsSync(path.join(A,C.logo)))erro(`não achei o logo "${C.logo}" dentro da pasta abertura.`);
-if(C.promessas.length<3)erro('coloque de 3 a 5 promessas no cliente.js.');if(C.tratamentos.length<3)erro('coloque 3 ou 4 tratamentos no cliente.js.');
-const TY={html:'text/html',js:'text/javascript',webp:'image/webp',woff2:'font/woff2',png:'image/png',svg:'image/svg+xml',jpg:'image/jpeg'};
-async function esculpe(){
-  const pw=(()=>{for(const n of['playwright','playwright-core'])try{return require(n)}catch(e){}})();if(!pw)erro('falta instalar as peças. Nesta pasta, rode uma vez: npm install && npx playwright install chromium');
-  const sv=await new Promise(ok=>{const s=http.createServer((q,r)=>{const u=decodeURIComponent(q.url.split('?')[0]).slice(1);try{if(!u){r.setHeader('content-type','text/html');return r.end('<!doctype html><style>@font-face{font-family:Relevo;src:url(relevo.woff2)}</style><script src="relevo.js"></script>')}const f=path.join(A,u);if(!f.startsWith(A))throw 0;const b=fs.readFileSync(f);r.setHeader('content-type',TY[u.split('.').pop()]||'');r.end(b)}catch(e){r.statusCode=404;r.end()}}).listen(0,'127.0.0.1',()=>ok(s))});
-  const b=await pw.chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']}),p=await b.newPage();await p.goto('http://127.0.0.1:'+sv.address().port+'/');diz(C.logoNaSeda?`esculpindo o logo ${C.logo}`:`esculpindo "${C.curto}"`);
-  const cenas=JSON.parse(le('base/cenas.json')),saida=[];for(const t of['m','d']){const u=await p.evaluate(async o=>(await Relevo(o)).toDataURL('image/webp',.86),{seda:`base/seda-${t}.webp`,normais:`base/normais-${t}.webp`,cena:cenas[t],grau:cenas[t].grau,nome:C.curto,logo:C.logoNaSeda?C.logo:null}).catch(e=>erro('não consegui esculpir: '+e.message));saida.push([`nome-${t}.webp`,Buffer.from(u.split(',')[1],'base64')])}
-  await b.close();sv.close();fs.mkdirSync(G,{recursive:true});for(const[n,d]of saida)fs.writeFileSync(path.join(G,n),d);fs.writeFileSync(path.join(G,'gerado.js'),`// escrito pelo gerar.js, não edite\nwindow.GERADO=${JSON.stringify({marca:C.marca})};\n`)}
-function monta(){const o={};o.window=o;try{vm.runInNewContext(le('gerado/gerado.js')+'',o)}catch(e){erro('ainda não há nome esculpido. Rode: node gerar.js')}if(o.GERADO.marca!=C.marca)erro(`a seda está com "${o.GERADO.marca}" e o cliente é "${C.marca}". Rode: node gerar.js`);
-  const L=['cliente.js','molde.js','titulo.woff2','texto.woff2','gerado/gerado.js','gerado/nome-m.webp','gerado/nome-d.webp','base/sala-m.webp','base/sala-d.webp','base/feixe-m.webp','base/feixe-d.webp',...(C.logo&&!fora(C.logo)?[C.logo]:[])];
-  for(const f of L){fs.mkdirSync(path.dirname(path.join(P,f)),{recursive:true});fs.writeFileSync(path.join(P,f),le(f))}
-  const e=t=>t.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'),b=f=>'url(data:font/woff2;base64,'+le(f).toString('base64')+')';let h=le('index.html')+'';
-  h=h.replace(/<title>[^<]*/,()=>'<title>'+e(C.titulo)).replace(/(name="description" content=")[^"]*/,(_,a)=>a+e(C.descricao)).replace(/(property="og:title" content=")[^"]*/,(_,a)=>a+e(C.titulo)).replace('url(titulo.woff2)',()=>b('titulo.woff2')).replace('url(texto.woff2)',()=>b('texto.woff2'));fs.writeFileSync(path.join(P,'index.html'),h)}
-(async()=>{if(!process.argv.includes('--so-montar'))await esculpe();monta();diz('pronto: '+P)})().catch(e=>erro(e.message));
+if(C.cortou)console.log(`Aviso: o nome curto passou de 14 letras. Na capa vai "${C.curto}".`);
+if(C.logo&&!existe(C.logo))erro(`não achei o logo "${C.logo}" dentro da pasta abertura.`);
+if(C.promessas.length<3)erro('coloque de 3 a 5 promessas no cliente.js.');if(C.tratamentos.length<3)erro('coloque de 3 a 5 tratamentos no cliente.js.');
+for(const t of C.tratamentos)if(!existe(t.foto))erro(`não achei a foto "${t.foto}" do tratamento ${t.nome}.`);
+const L=new Set(['cliente.js','molde.js',...['capa-d','capa-m','capa-d-frente','capa-m-frente','outro','hora-d','hora-m','pedras','espera'].map(n=>`fotos/${n}.webp`),...C.tratamentos.map(t=>t.foto),C.logo].filter(f=>f&&!fora(f)));
+fs.rmSync(P,{recursive:true,force:true});for(const f of L){fs.mkdirSync(path.dirname(path.join(P,f)),{recursive:true});fs.writeFileSync(path.join(P,f),le(f))}
+const e=t=>t.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'),b=f=>'url(data:font/woff2;base64,'+le(f).toString('base64')+')';
+fs.writeFileSync(path.join(P,'index.html'),(le('index.html')+'').replace(/<title>[^<]*/,()=>'<title>'+e(C.titulo)).replace(/(name="description" content=")[^"]*/,(_,a)=>a+e(C.descricao)).replace(/(property="og:title" content=")[^"]*/,(_,a)=>a+e(C.titulo)).replace('url(titulo.woff2)',()=>b('titulo.woff2')).replace('url(texto.woff2)',()=>b('texto.woff2')));
+console.log(`Pronto: "${C.curto}", ${L.size+1} arquivos em ${P}`);

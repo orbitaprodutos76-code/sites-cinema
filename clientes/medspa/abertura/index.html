@@ -1,32 +1,60 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Quiet luxury for your skin</title><meta name="robots" content="noindex">
-<meta name="description" content="Med spa. Demo site by Cinematic Sites."><meta property="og:title" content="Quiet luxury for your skin"><meta property="og:image" content="gerado/nome-d.webp"><meta name="theme-color" content="#1e1714">
-<meta name="claude:search" content="Site modelo de med spa de luxo, com o nome da empresa esculpido em um tecido de seda rosé. Fundo café escuro, luz champanhe. Primeira etapa: três cenas paradas, o nome sob a seda, a sala de atendimento e o botão que prende a seda. Textos em inglês.">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Your skin, in its best light</title><meta name="robots" content="noindex">
+<meta name="description" content="Med spa. Demo site by Cinematic Sites."><meta property="og:title" content="Your skin, in its best light"><meta property="og:image" content="fotos/capa-d.webp"><meta name="theme-color" content="#1e1714">
+<meta name="claude:search" content="Site modelo de med spa de luxo em inglês, com fotografia real. Capa de revista com o nome da clínica gigante atrás da cliente, lista de tratamentos com fotos, primeira visita e pedido de horário pelo WhatsApp. Cores café, rosé e champanhe.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<script src="cliente.js"></script><script src="gerado/gerado.js"></script><script src="molde.js"></script>
+<link rel="preload" as="image" href="fotos/capa-m.webp" media="(max-aspect-ratio:4/5)"><link rel="preload" as="image" href="fotos/capa-d.webp" media="(min-aspect-ratio:4/5)">
+<script src="cliente.js"></script><script src="molde.js"></script>
 <style>
-@font-face{font-family:Titulo;src:url(titulo.woff2);font-display:swap}
+@font-face{font-family:Titulo;src:url(titulo.woff2);font-weight:400 600;font-display:swap}
 @font-face{font-family:Texto;src:url(texto.woff2);font-weight:400 700;font-display:swap}
-:root{--cafe:#1e1714;--rose:#e8c4b8;--ouro:#c9a36a}*{box-sizing:border-box}
-body{margin:0;background:var(--cafe);color:var(--rose);font:400 17px/1.6 Texto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
-.cena{position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden}.cena picture,.cena picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-h1,h2{margin:0;font:400 clamp(42px,5vw,84px)/1.04 Titulo,Georgia,serif;letter-spacing:-.012em;text-wrap:balance}p{margin:0;max-width:30em;text-wrap:pretty}
-nav{position:absolute;z-index:3;left:5%;right:5%;top:30px;display:flex;justify-content:space-between;align-items:center;font-size:15px}nav b{font-weight:500}nav a{color:inherit;text-decoration:none;margin-left:34px}[data-marca] img{display:block;height:34px;width:auto}
-.b{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:0 34px;border-radius:29px;background:var(--ouro);color:var(--cafe);font-weight:600;font-size:16.5px;text-decoration:none;white-space:nowrap;box-shadow:0 14px 34px rgba(10,6,4,.45),inset 0 1px 0 rgba(255,244,224,.45)}
-.b:focus-visible,a:focus-visible{outline:2px solid var(--rose);outline-offset:4px}
-#nome::after{content:"";position:absolute;inset:0;mix-blend-mode:multiply;background:linear-gradient(#6b534a,#fff 17%,#fff 50%,#5a443b 74%,#1e1714 96%)}#nome::before{content:"";position:absolute;z-index:1;inset:60% 0 0;background:linear-gradient(#1e171400,#1e1714e6)}
-#nome .pe{position:absolute;z-index:2;left:5%;right:5%;bottom:7%;display:flex;justify-content:space-between;align-items:flex-end}
-#sala .t{position:absolute;left:26.5%;top:27%;width:22%}#sala h2{font-size:clamp(38px,3.9vw,70px)}#sala p{margin-top:24px;max-width:16em}
-#agenda .t{position:absolute;left:0;right:0;top:11%;text-align:center}#agenda .b{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);min-height:66px;padding:0 44px;border-radius:33px;font-size:18px}
-#agenda .pe{position:absolute;left:0;right:0;bottom:9%;text-align:center;font-size:16px}#agenda .pe p{margin:auto}#agenda .pe span+span::before{content:"\b7";margin:0 .7em}
-footer{padding:30px 5%;display:flex;gap:12px 40px;flex-wrap:wrap;font-size:14.5px;border-top:1px solid #e8c4b826}footer b{font-weight:500}footer small{margin-left:10px;opacity:.75;font-size:inherit}footer a{color:inherit}footer p{max-width:none;flex:1 1 420px}
-@media(max-aspect-ratio:4/5){nav{top:22px;left:24px;right:24px}nav span{display:none}
-#nome .pe{left:24px;right:24px;bottom:34px;display:block}#nome .b{width:100%;margin-top:30px}#nome h1{font-size:clamp(42px,12.4vw,60px)}
-#sala::after{content:"";position:absolute;inset:62% 0 0;background:linear-gradient(#1e171400,#1e1714e0 34%,#1e1714)}#sala .t{z-index:1;left:24px;right:24px;top:auto;bottom:54px;width:auto}#sala h2{font-size:clamp(40px,11.6vw,56px)}#sala p{margin-top:14px;max-width:none}
-#agenda .t{left:24px;right:auto;top:21%;width:40%;text-align:left}#agenda h2{font-size:clamp(34px,9.6vw,46px)}#agenda .pe{left:auto;right:24px;bottom:11%;width:32%;text-align:right;font-size:17px;line-height:1.9}#agenda .pe span{display:block}#agenda .pe span+span::before{content:none}}
+:root{--cafe:#1e1714;--rose:#e8c4b8;--claro:#f6e9e2;--ouro:#c9a36a;--m:4vw}*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cafe);color:var(--claro);font:400 18px/1.55 Texto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block}h1,h2{margin:0;font:400 clamp(44px,5.4vw,96px)/1 Titulo,Georgia,serif;font-variation-settings:'opsz' 30;letter-spacing:-.022em;text-wrap:balance}p{margin:0;text-wrap:pretty}ul{list-style:none;margin:0;padding:0}a{color:inherit}button{font:inherit;color:inherit}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:60px;padding:0 36px;border-radius:30px;background:var(--ouro);color:var(--cafe);font-weight:600;font-size:17px;text-decoration:none;white-space:nowrap;transition:background .25s,transform .25s cubic-bezier(.2,.8,.2,1)}
+.b:active{transform:scale(.97)}@media(hover:hover){.b:hover{background:#dab67e}}:focus-visible{outline:2px solid currentColor;outline-offset:4px}.b:focus-visible{outline-color:var(--ouro)}
+#capa{position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden;background:#8d6c4c}#capa picture,#capa picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+#nome{position:absolute;left:0;right:0;top:9%;display:flex;justify-content:center;align-items:center;font:400 22vw/1 Titulo,Georgia,serif;letter-spacing:-.02em;color:var(--claro);white-space:nowrap;visibility:hidden;font-variation-settings:'opsz' 48,'wght' 480}#capa.ok #nome{visibility:visible}#nome span{display:inline-block;transform:translateY(-.012em)}#nome img{width:auto}
+#capa::after{content:"";position:absolute;inset:40% 45% 0 0;background:radial-gradient(farthest-side at 0 100%,#1e1714b8,#1e171400)}
+#capa nav{position:absolute;z-index:3;left:var(--m);right:var(--m);top:22px;display:flex;justify-content:space-between;align-items:center;font-size:16px;font-weight:500}nav a{text-decoration:none;margin-left:36px;padding:6px 0}@media(hover:hover){nav a:hover,footer a:hover{text-decoration:underline;text-underline-offset:5px}}[data-marca] img{height:34px;width:auto}
+#capa .pe{position:absolute;z-index:3;left:var(--m);right:var(--m);bottom:5.5vh;display:flex;justify-content:space-between;align-items:flex-end}#capa .pe p{margin-top:20px;font-size:19px;max-width:30em}
+#ideia{display:grid;grid-template-columns:1fr 42vw;min-height:100vh}#ideia .t{padding:150px 7vw 150px var(--m);display:flex;flex-direction:column;justify-content:space-between;gap:90px}#ideia img{width:100%;height:100%;object-fit:cover}#ideia .t>p,#ideia .t div p{font-size:clamp(20px,1.6vw,26px);line-height:1.45;max-width:25em;margin-top:34px}
+#ideia ul{font:400 clamp(26px,2.3vw,40px)/1.5 Titulo,Georgia,serif;letter-spacing:-.01em;font-variation-settings:'opsz' 20;color:var(--rose)}
+#trata{background:var(--claro);color:var(--cafe);display:grid;grid-template-columns:42vw 1fr;min-height:100vh}#fotos{position:relative;overflow:hidden;background:#d9bfae}#fotos img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}#fotos img.on{opacity:1}
+#trata .t{padding:120px var(--m) 120px 7vw;display:flex;flex-direction:column;justify-content:center}#trata h2{font-size:clamp(24px,1.9vw,32px);letter-spacing:-.01em;margin-bottom:36px}
+#lista button{display:block;background:none;border:0;padding:0;margin:0;text-align:left;cursor:pointer;font:400 clamp(56px,7.4vw,132px)/1.06 Titulo,Georgia,serif;letter-spacing:-.03em;font-variation-settings:'opsz' 30;color:#1e171480;transition:color .35s}#lista .on button{color:var(--cafe)}#lista p{max-width:24em;font-size:19px;height:0;opacity:0;overflow:hidden}#lista .on p{height:auto;opacity:1;padding:8px 0 24px}
+#hora{position:relative;height:100vh;min-height:620px;overflow:hidden;color:var(--cafe)}#hora picture,#hora picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}#hora h2{position:absolute;right:var(--m);top:11vh;width:min(46vw,9.2em)}
+#visita{background:var(--rose);color:var(--cafe);display:grid;grid-template-columns:1fr 36vw;gap:7vw;padding:150px var(--m);align-items:center}#visita img{width:100%;height:auto}#visita ul{margin-top:64px;display:grid;gap:40px;max-width:36em}#visita b{display:block;font:400 clamp(30px,2.7vw,46px)/1.15 Titulo,Georgia,serif;letter-spacing:-.015em;font-variation-settings:'opsz' 22;margin-bottom:8px}#visita li{font-size:19px}
+#agenda{display:grid;grid-template-columns:36vw 1fr;gap:7vw;padding:150px var(--m);align-items:center}#agenda>img{width:100%;height:auto}fieldset{border:0;padding:0;margin:44px 0 0}legend{padding:0;margin-bottom:16px;font-size:19px}fieldset div{display:flex;flex-wrap:wrap;gap:10px}
+label span{display:flex;align-items:center;min-height:52px;padding:0 24px;border-radius:26px;background:#3a2d27;cursor:pointer;transition:background .25s,color .25s}input{position:absolute;opacity:0;width:1px;height:1px}input:checked+span{background:var(--rose);color:var(--cafe)}input:focus-visible+span{outline:2px solid var(--claro);outline-offset:3px}@media(hover:hover){label:hover input:not(:checked)+span{background:#4b3b33}}
+.vai{display:flex;flex-wrap:wrap;gap:20px 32px;align-items:center;margin-top:48px}.vai a:not(.b){padding:10px 0}
+footer{padding:0 var(--m) 34px}#fim{font:400 20vw/.82 Titulo,Georgia,serif;letter-spacing:-.02em;color:var(--rose);font-variation-settings:'opsz' 48,'wght' 480;white-space:nowrap;padding:.06em 0 .12em}#fim span{display:inline-block}footer .l{display:flex;justify-content:space-between;gap:14px 60px;font-size:15px;line-height:1.5}footer .l p{max-width:38em}footer b{font-weight:500;white-space:nowrap}
+#fixo{display:none}
+@media(max-aspect-ratio:4/5){:root{--m:20px}h1,h2{font-size:clamp(42px,11.8vw,72px)}nav span{display:none}#capa nav{top:18px;justify-content:center}#capa picture img{object-position:50% var(--y,0%)}#capa::after{inset:54% 0 0 0;background:linear-gradient(#1e171400,#1e1714d6 46%,#1e1714)}
+#capa .pe{display:block;bottom:26px}#capa .pe p{margin-top:12px;font-size:17px;line-height:1.45}#capa .b{width:100%;margin-top:22px}
+#ideia{display:flex;flex-direction:column}#ideia img{order:-1}#ideia .t{padding:96px var(--m) 72px;gap:48px;display:block}#ideia .t>p,#ideia .t div p{font-size:20px;margin-top:24px}#ideia ul{margin-top:44px;font-size:26px;line-height:1.5}#ideia img{height:auto}
+#trata{display:flex;flex-direction:column;min-height:0}#nome{font-variation-settings:'opsz' 30,'wght' 480}#fotos{aspect-ratio:1/.84}#trata .t{padding:30px var(--m) 104px}#trata h2{margin-bottom:12px;font-size:24px}#lista button{font-size:clamp(44px,13vw,84px);line-height:1.1;min-height:52px}#lista p{font-size:17px}#lista .on p{padding:4px 0 16px}
+#hora{height:100svh}#hora h2{right:auto;left:var(--m);width:auto;max-width:6.6em;top:12vh}
+#visita{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0 0 88px}#visita img{order:-1}#visita .t{padding:72px var(--m) 0}#visita ul{margin-top:40px;gap:30px}#visita b{font-size:32px}#visita li{font-size:17px}
+#agenda{display:block;padding:0 0 76px}#agenda .t{padding:64px var(--m) 0}fieldset{margin-top:34px}label span{min-height:50px;padding:0 20px}.vai{margin-top:38px}.vai .b{width:100%}
+footer{padding-bottom:28px}footer .l{display:block}footer .l p{margin-top:12px}
+#fixo{display:flex;position:fixed;z-index:9;left:20px;right:20px;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateY(160%);visibility:hidden;transition:transform .45s cubic-bezier(.2,.8,.2,1),visibility 0s .45s}#fixo.on{transform:none;visibility:visible;transition:transform .45s cubic-bezier(.2,.8,.2,1)}}
+@media(max-aspect-ratio:4/5) and (max-height:740px){#capa h1{font-size:clamp(34px,10.4vw,60px)}#capa .pe{bottom:18px}#capa .pe p{font-size:16px;margin-top:8px}#capa .b{margin-top:16px;min-height:54px}#capa::after{inset:60% 0 0 0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style></head><body>
-<nav><b data-marca></b><span><a href="#sala">Rooms</a><a href="#sala">Treatments</a><a href="#agenda">Visit</a></span></nav>
-<section class="cena" id="nome"><picture><source media="(max-aspect-ratio:4/5)" srcset="gerado/nome-m.webp"><img src="gerado/nome-d.webp" alt=""></picture><div class="pe"><h1>Quiet luxury<br>for your skin.</h1><a class="b" href="#agenda">Book your visit</a></div></section>
-<section class="cena" id="sala"><picture><source media="(max-aspect-ratio:4/5)" srcset="base/sala-m.webp"><img src="base/sala-d.webp" alt="Treatment room with an arched niche and a silk curtain drawn aside"></picture><div class="t"><h2>Come in. Slow down.</h2><p>Private rooms, unhurried visits, and a plan made for you.</p></div></section>
-<section class="cena" id="agenda"><picture><source media="(max-aspect-ratio:4/5)" srcset="base/feixe-m.webp"><img src="base/feixe-d.webp" alt=""></picture><div class="t"><h2>Your hour is waiting.</h2></div><a class="b" href="#agenda">Book your visit</a><div class="pe"><p data-tratamentos></p></div></section>
-<footer><b data-marca="rodape"></b><a class="liga" href="#">Call</a><p data-aviso></p></footer>
+<header id="capa">
+<picture><source media="(max-aspect-ratio:4/5)" srcset="fotos/capa-m.webp"><img src="fotos/capa-d.webp" alt="Woman with her eyes closed in window light, a rose quartz stone against her cheek" fetchpriority="high"></picture>
+<div id="nome" data-nome aria-hidden="true"></div>
+<picture class="frente"><source media="(max-aspect-ratio:4/5)" srcset="fotos/capa-m-frente.webp"><img src="fotos/capa-d-frente.webp" alt=""></picture>
+<nav><b data-marca></b><span><a href="#trata">Treatments</a><a href="#visita">First visit</a><a href="#agenda">Book</a></span></nav>
+<div class="pe"><div><h1>Your skin,<br>in its best light.</h1><p data-frase></p></div><a class="b" href="#agenda">Book your visit</a></div>
+</header>
+<main>
+<section id="ideia"><div class="t"><div><h2>We look first. We treat later.</h2><p>Your skin has a history. We ask about it, look closely in good light, and only then suggest anything. Sometimes the answer is less than you came in for.</p></div><ul data-promessas></ul></div><img src="fotos/outro.webp" alt="Rose quartz roller along a client’s neck" width="1000" height="1250" loading="lazy"></section>
+<section id="trata"><div id="fotos"></div><div class="t"><h2>Treatments</h2><ul id="lista"></ul></div></section>
+<section id="hora"><picture><source media="(max-aspect-ratio:4/5)" srcset="fotos/hora-m.webp"><img src="fotos/hora-d.webp" alt="Therapist’s hands on a client’s forehead, sunlight on the wall behind" loading="lazy"></picture><h2>An hour with nothing else in it.</h2></section>
+<section id="visita"><div class="t"><h2>Your first visit</h2><ul><li><b>We look.</b>Clean skin, good light, and questions about what you already use at home.</li><li><b>We plan.</b>What we suggest, in what order, and what each part costs. In writing.</li><li><b>You decide.</b>Start the same day, come back next month, or take the plan home and think.</li></ul></div><img src="fotos/pedras.webp" alt="Rose quartz stone and roller on linen, in striped sunlight" width="1000" height="1250" loading="lazy"></section>
+<section id="agenda"><img src="fotos/espera.webp" alt="Woman in a towel, resting in the sun" width="1000" height="1250" loading="lazy"><div class="t"><h2>Your hour is waiting.</h2><form id="pedido"><fieldset><legend>What would you like to book?</legend><div id="oque"></div></fieldset><fieldset><legend>When suits you best?</legend><div id="quando"></div></fieldset><div class="vai"><a class="b" href="#" target="_blank" rel="noopener">Ask for a time</a><a class="liga" href="#">Call</a></div></form></div></section>
+</main>
+<footer><div id="fim" data-nome aria-hidden="true"></div><div class="l"><b data-marca></b><p data-aviso></p></div></footer>
+<a class="b" id="fixo" href="#agenda">Book your visit</a>
 <script>vesteCliente()</script></body></html>
